@@ -1,0 +1,92 @@
+import { evaluate } from '../../src/feedback/evaluate';
+import { buildCorrection } from '../../src/feedback/correction';
+import { romanizeWithTone, toneDescription, toneOrdinal } from '../../src/tones/describe';
+import type { Evaluation, Syllable, Tone, ToneResult, SoundOutcome } from '../../src/types';
+
+const syl = (char: string, base: string, tone: Tone): Syllable => ({ char, base, tone });
+const tr = (expected: Tone, detected: Tone | null, status: ToneResult['status']): ToneResult =>
+  ({ expected, detected, status, confidence: 0.5, contour: [], target: [] });
+const segOk = (n: number) => ({ ok: true as const, segments: Array.from({ length: n }, (_, i) => ({ start: i, end: i + 0.5 })) });
+const noSound: SoundOutcome = { ok: false, reason: 'offline' };
+const graded = (e: Evaluation) => { if (e.kind !== 'graded') throw new Error('not graded'); return e; };
+
+describe('evaluate', () => {
+  test('segmentation silence -> retry silence', () => {
+    expect(evaluate([syl('妈', 'ma', 1)], { ok: false, reason: 'silence' }, null, noSound)).toEqual({ kind: 'retry', reason: 'silence' });
+  });
+  test('segmentation mismatch -> retry mismatch', () => {
+    expect(evaluate([syl('妈', 'ma', 1)], { ok: false, reason: 'mismatch' }, null, noSound)).toEqual({ kind: 'retry', reason: 'mismatch' });
+  });
+  test('any unsure tone -> retry unsure (never counted correct)', () => {
+    const e = evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, null, 'unsure')], noSound);
+    expect(e).toEqual({ kind: 'retry', reason: 'unsure' });
+  });
+  test('tones correct, sound unavailable -> graded pass, score 100', () => {
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
+    expect(e.verdicts[0].pass).toBe(true);
+    expect(e.verdicts[0].sound).toBeNull();
+    expect(e.score).toBe(100);
+    expect(e.worst).toBeNull();
+  });
+  test('tone wrong -> fail, worst points at it', () => {
+    const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 90, errorType: 'None' }, { accuracy: 80, errorType: 'None' }] };
+    const e = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, 4, 'wrong')], sound));
+    expect(e.verdicts.map((v) => v.pass)).toEqual([true, false]);
+    expect(e.worst).toBe(1);
+    expect(e.score).toBe(Math.round(((50 + 45) + (0 + 40)) / 2));
+  });
+  test('sound below 60 fails even with correct tone', () => {
+    const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 55, errorType: 'Mispronunciation' }] };
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], sound));
+    expect(e.verdicts[0].pass).toBe(false);
+    expect(e.worst).toBe(0);
+  });
+});
+
+describe('describe', () => {
+  test('ordinals and descriptions', () => {
+    expect(toneOrdinal(1)).toBe('first');
+    expect(toneOrdinal(6)).toBe('sixth');
+    expect(toneDescription('mandarin', 4)).toBe('falling sharply');
+    expect(toneDescription('cantonese', 3)).toBe('mid and flat');
+    expect(toneDescription('cantonese', 5)).toBe('rising from low to mid');
+  });
+  test.each([
+    ['ma', 1, 'mā'], ['ma', 3, 'mǎ'], ['lüe', 4, 'lüè'], ['gou', 3, 'gǒu'], ['xie', 4, 'xiè'],
+    ['gui', 4, 'guì'], ['liu', 2, 'liú'], ['nv', 3, 'nǚ'], ['xie', 5, 'xie'],
+  ] as [string, Tone, string][])('pinyin %s%d -> %s', (base, tone, out) => {
+    expect(romanizeWithTone('mandarin', base, tone)).toBe(out);
+  });
+  test('jyutping appends tone number', () => expect(romanizeWithTone('cantonese', 'si', 3)).toBe('si3'));
+});
+
+describe('buildCorrection', () => {
+  test('Mandarin tone error, exact copy', () => {
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 3, 'wrong')], noSound));
+    const c = buildCorrection('mandarin', e)!;
+    expect(c.text).toBe('Not quite. 妈 should be first tone, high and flat: mā. You said mǎ.');
+    expect(c.ssml).toContain('zh-CN-XiaoxiaoNeural');
+    expect(c.ssml).toContain('en-US-JennyNeural');
+  });
+  test('Cantonese tone error, exact copy', () => {
+    const e = graded(evaluate([syl('試', 'si', 3)], segOk(1), [tr(3, 1, 'wrong')], noSound));
+    const c = buildCorrection('cantonese', e)!;
+    expect(c.text).toBe('Not quite. 試 should be third tone, mid and flat: si3. You said si1.');
+    expect(c.ssml).toContain('zh-HK-HiuGaaiNeural');
+  });
+  test('sound-only error', () => {
+    const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 30, errorType: 'Mispronunciation' }] };
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], sound));
+    expect(buildCorrection('mandarin', e)!.text).toBe('Close. Listen to 妈 again: mā.');
+  });
+  test('all pass -> null', () => {
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
+    expect(buildCorrection('mandarin', e)).toBeNull();
+  });
+  test('SSML is XML-escaped', () => {
+    const e = graded(evaluate([syl('&', 'ma', 1)], segOk(1), [tr(1, 3, 'wrong')], noSound));
+    const ssml = buildCorrection('mandarin', e)!.ssml;
+    expect(ssml).toContain('&amp;');
+    expect(ssml).not.toMatch(/>&</);
+  });
+});
