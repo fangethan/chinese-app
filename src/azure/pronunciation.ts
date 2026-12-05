@@ -1,0 +1,74 @@
+import type { Language, Segment, SoundOutcome, SoundResult } from '../types';
+import { base64FromUtf8 } from '../util/base64';
+import { getAzureConfig } from './keys';
+
+export const LOCALE: Record<Language, string> = { mandarin: 'zh-CN', cantonese: 'zh-HK' };
+const TICKS_PER_S = 10_000_000;
+
+type AzureWord = {
+  Word: string; Offset?: number; Duration?: number;
+  PronunciationAssessment?: { AccuracyScore?: number; ErrorType?: SoundResult['errorType'] };
+};
+
+/** Map Azure's word list onto one result per reference character. */
+export function parseAssessment(body: any, charCount: number): { perSyllable: SoundResult[]; timestamps?: Segment[] } {
+  const words: AzureWord[] = body?.NBest?.[0]?.Words ?? [];
+  const per: SoundResult[] = [];
+  for (const w of words) {
+    const pa = w.PronunciationAssessment ?? {};
+    if (pa.ErrorType === 'Insertion') continue; // not part of the reference text
+    const chars = [...w.Word];
+    const timed = w.Offset !== undefined && w.Duration !== undefined;
+    chars.forEach((_, i) => {
+      const r: SoundResult = { accuracy: pa.AccuracyScore ?? 0, errorType: pa.ErrorType ?? 'None' };
+      if (timed) {
+        const each = w.Duration! / chars.length;
+        r.start = (w.Offset! + each * i) / TICKS_PER_S;
+        r.end = (w.Offset! + each * (i + 1)) / TICKS_PER_S;
+      }
+      per.push(r);
+    });
+  }
+  while (per.length < charCount) per.push({ accuracy: 0, errorType: 'Omission' });
+  per.length = charCount;
+  const allTimed = per.every((r) => r.start !== undefined && r.end !== undefined);
+  return { perSyllable: per, timestamps: allTimed ? per.map((r) => ({ start: r.start!, end: r.end! })) : undefined };
+}
+
+export async function assessPronunciation(
+  wav: Uint8Array, referenceText: string, lang: Language,
+): Promise<SoundOutcome & { timestamps?: Segment[] }> {
+  const config = await getAzureConfig();
+  if (!config) return { ok: false, reason: 'offline' };
+  const header = base64FromUtf8(JSON.stringify({
+    ReferenceText: referenceText, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive',
+  }));
+  let res: Response;
+  try {
+    res = await fetch(
+      `https://${config.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=${LOCALE[lang]}&format=detailed`,
+      {
+        method: 'POST',
+        headers: {
+          'Ocp-Apim-Subscription-Key': config.speechKey,
+          'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000',
+          'Pronunciation-Assessment': header,
+          Accept: 'application/json',
+        },
+        body: wav as unknown as BodyInit,
+      },
+    );
+  } catch {
+    return { ok: false, reason: 'offline' };
+  }
+  if (res.status === 401 || res.status === 403) return { ok: false, reason: 'auth' };
+  if (res.status === 429) return { ok: false, reason: 'quota' };
+  if (res.status === 400 && lang === 'cantonese') return { ok: false, reason: 'unsupported' };
+  if (!res.ok) return { ok: false, reason: 'error' };
+  try {
+    const parsed = parseAssessment(await res.json(), [...referenceText].length);
+    return { ok: true, ...parsed };
+  } catch {
+    return { ok: false, reason: 'error' };
+  }
+}
