@@ -7,7 +7,8 @@ export interface Syllable { char: string; base: string; tone: Tone }
 export interface PitchFrame { t: number; hz: number | null }
 /** seconds */
 export interface Segment { start: number; end: number }
-export interface SpeakerProfile { centerHz: number; stPerChao: number }
+/** calibrated = set from the user's high/low calibration; otherwise estimated from the clip. */
+export interface SpeakerProfile { centerHz: number; stPerChao: number; calibrated?: boolean }
 export interface ToneResult {
   expected: Tone;
   detected: Tone | null;
