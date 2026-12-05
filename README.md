@@ -26,7 +26,8 @@ Keys are entered inside the app (Settings) and stored in the iPhone keychain. **
 
 ```bash
 nvm use
-npm install
+export LANG=en_US.UTF-8   # CocoaPods crashes without a UTF-8 locale
+npm install               # also applies patches/ (Xcode 26.3 fix for expo-modules-jsi)
 npx expo run:ios --device
 ```
 
