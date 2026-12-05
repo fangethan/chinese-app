@@ -1,0 +1,14 @@
+[
+  { "id": "c-si1", "text": "詩", "roman": "si1", "english": "poem" },
+  { "id": "c-si2", "text": "史", "roman": "si2", "english": "history" },
+  { "id": "c-si3", "text": "試", "roman": "si3", "english": "to try" },
+  { "id": "c-si4", "text": "時", "roman": "si4", "english": "time" },
+  { "id": "c-si5", "text": "市", "roman": "si5", "english": "market; city" },
+  { "id": "c-si6", "text": "事", "roman": "si6", "english": "matter; thing" },
+  { "id": "c-neihou", "text": "你好", "roman": "nei5 hou2", "english": "hello" },
+  { "id": "c-mgoi", "text": "唔該", "roman": "m4 goi1", "english": "thanks (for a service); excuse me" },
+  { "id": "c-dodze", "text": "多謝", "roman": "do1 ze6", "english": "thank you (for a gift)" },
+  { "id": "c-zousan", "text": "早晨", "roman": "zou2 san4", "english": "good morning" },
+  { "id": "c-hai", "text": "係", "roman": "hai6", "english": "yes; to be" },
+  { "id": "c-zoigin", "text": "再見", "roman": "zoi3 gin3", "english": "goodbye" }
+]

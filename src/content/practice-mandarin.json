@@ -1,0 +1,14 @@
+[
+  { "id": "m-ma1", "text": "妈", "roman": "ma1", "english": "mum" },
+  { "id": "m-ma2", "text": "麻", "roman": "ma2", "english": "numb; hemp" },
+  { "id": "m-ma3", "text": "马", "roman": "ma3", "english": "horse" },
+  { "id": "m-ma4", "text": "骂", "roman": "ma4", "english": "to scold" },
+  { "id": "m-nihao", "text": "你好", "roman": "ni3 hao3", "english": "hello" },
+  { "id": "m-xiexie", "text": "谢谢", "roman": "xie4 xie5", "english": "thank you" },
+  { "id": "m-bushi", "text": "不是", "roman": "bu4 shi4", "english": "it isn't; no" },
+  { "id": "m-yige", "text": "一个", "roman": "yi1 ge4", "english": "one (of something)" },
+  { "id": "m-laoshi", "text": "老师", "roman": "lao3 shi1", "english": "teacher" },
+  { "id": "m-zhongguo", "text": "中国", "roman": "zhong1 guo2", "english": "China" },
+  { "id": "m-wohenhao", "text": "我很好", "roman": "wo3 hen3 hao3", "english": "I'm fine" },
+  { "id": "m-zaijian", "text": "再见", "roman": "zai4 jian4", "english": "goodbye" }
+]
