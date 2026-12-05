@@ -13,18 +13,25 @@ jest.mock('expo-secure-store', () => {
 });
 jest.mock('expo-file-system', () => {
   const written = new Set<string>();
+  const mod: any = { __failNextWrite: false };
   class File {
     uri: string;
     constructor(...parts: any[]) { this.uri = parts.map((p) => (typeof p === 'string' ? p : p.uri)).join('/'); }
     get exists() { return written.has(this.uri); }
-    write() { written.add(this.uri); }
+    async write() {
+      await Promise.resolve();
+      if (mod.__failNextWrite) { mod.__failNextWrite = false; throw new Error('disk full'); }
+      written.add(this.uri);
+    }
+    async move(dest: File) { written.delete(this.uri); written.add(dest.uri); }
+    delete() { written.delete(this.uri); }
   }
   class Directory {
     uri: string;
     constructor(...parts: any[]) { this.uri = parts.map((p) => (typeof p === 'string' ? p : p.uri)).join('/'); }
     create() {}
   }
-  return { File, Directory, Paths: { cache: { uri: 'file:///cache' } } };
+  return Object.assign(mod, { File, Directory, Paths: { cache: { uri: 'file:///cache' } } });
 });
 
 const fetchMock = jest.fn();
@@ -132,4 +139,30 @@ test('synthesize failure throws TtsUnavailable', async () => {
 
 test('base64FromUtf8 handles Chinese', () => {
   expect(Buffer.from(base64FromUtf8('你好 ok'), 'base64').toString('utf8')).toBe('你好 ok');
+});
+
+test('I4: request enables miscue detection', async () => {
+  fetchMock.mockResolvedValue(ok(fixture));
+  await assessPronunciation(new Uint8Array([1]), '你好', 'mandarin');
+  const pa = JSON.parse(Buffer.from(fetchMock.mock.calls[0][1].headers['Pronunciation-Assessment'], 'base64').toString('utf8'));
+  expect(pa.EnableMiscue).toBe(true);
+});
+
+test('I4: any omission drops timestamps so segmentation does not trust them', () => {
+  const r = parseAssessment({ NBest: [{ Words: [
+    { Word: '你', Offset: 0, Duration: 1000000, PronunciationAssessment: { AccuracyScore: 90, ErrorType: 'None' } },
+    { Word: '好', Offset: 1000000, Duration: 1000000, PronunciationAssessment: { AccuracyScore: 0, ErrorType: 'Omission' } },
+  ] }] }, 2);
+  expect(r.timestamps).toBeUndefined();
+});
+
+test('I5: a failed cache write is not left behind as a cached file', async () => {
+  const fs = require('expo-file-system');
+  fs.__failNextWrite = true;
+  fetchMock.mockResolvedValue(ok({}));
+  await expect(synthesize('<speak>broken</speak>')).rejects.toBeInstanceOf(TtsUnavailable);
+  fetchMock.mockClear();
+  fetchMock.mockResolvedValue(ok({}));
+  await synthesize('<speak>broken</speak>');
+  expect(fetchMock).toHaveBeenCalledTimes(1); // fetched again, not served from a broken cache
 });

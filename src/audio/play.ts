@@ -9,3 +9,8 @@ export function playUri(uri: string): void {
   player.seekTo(0);
   player.play();
 }
+
+/** Stop any playback, e.g. before recording so the app doesn't record itself. */
+export function stopPlayback(): void {
+  player?.pause();
+}

@@ -1,13 +1,32 @@
 import type { Language, PitchFrame, Segment, SpeakerProfile, Tone, ToneResult } from '../types';
 import { toSemitones } from '../pitch/normalize';
-import { MANDARIN_T3_ALT, POINTS, TEMPLATES, resample, templateSemitones } from './templates';
+import { MANDARIN_T3_ALT, POINTS, TEMPLATES, templateSemitones } from './templates';
 
 const MIN_COVERAGE = 0.5;
+/** From voicing onset to segment end, at least this much must be voiced (catches whispered/creaky ends). */
+const MIN_TAIL_COVERAGE = 0.7;
+const MAX_INTERNAL_GAP_S = 0.06;
+/** A neutral tone may move at most this many Chao steps. */
+const NEUTRAL_MAX_CHAO_RANGE = 2;
 const MIN_CONFIDENCE = 0.15;
 const NEUTRAL_MAX_S = 0.25;
 const OCTAVE_ST = 9;
-/** Cantonese tones that share a shape and differ only in height. */
-const SAME_SHAPE: Tone[][] = [[1, 3, 6], [2, 5]];
+/** Cantonese level tones: same shape, differ only in height, so they need calibration. */
+const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
+
+/** Resample voiced points to POINTS values evenly spaced in time. */
+function resampleByTime(pts: { t: number; st: number }[]): number[] {
+  if (pts.length === 0) return new Array(POINTS).fill(0);
+  if (pts.length === 1) return new Array(POINTS).fill(pts[0].st);
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+  let k = 0;
+  return Array.from({ length: POINTS }, (_, i) => {
+    const t = t0 + ((t1 - t0) * i) / (POINTS - 1);
+    while (k < pts.length - 2 && pts[k + 1].t < t) k++;
+    const a = pts[k], b = pts[k + 1];
+    return b.t === a.t ? a.st : a.st + ((b.st - a.st) * (t - a.t)) / (b.t - a.t);
+  });
+}
 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -25,20 +44,33 @@ export function classifyTone(
   const expectedChao = TEMPLATES[lang][expected];
   const target = expectedChao ? templateSemitones(expectedChao, profile) : new Array(POINTS).fill(0);
 
-  let st = inSeg.filter((f) => f.hz !== null).map((f) => toSemitones(f.hz as number, profile));
-  if (st.length) {
-    const med = [...st].sort((a, b) => a - b)[Math.floor(st.length / 2)];
-    st = st.filter((x) => Math.abs(x - med) < OCTAVE_ST); // drop octave errors
+  let voiced = inSeg.filter((f) => f.hz !== null).map((f) => ({ t: f.t, st: toSemitones(f.hz as number, profile) }));
+  if (voiced.length) {
+    const sorted = voiced.map((v) => v.st).sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    voiced = voiced.filter((v) => Math.abs(v.st - med) < OCTAVE_ST); // drop octave errors
   }
-  const contour = resample(st);
+  const contour = resampleByTime(voiced);
   const unsure = (detected: Tone | null, confidence: number): ToneResult =>
     ({ expected, detected, confidence, status: 'unsure', contour, target });
 
+  if (inSeg.length === 0 || voiced.length / inSeg.length < MIN_COVERAGE) return unsure(null, 0);
+  // voicing must carry through to the end of the syllable, without long holes
+  const onsetIdx = inSeg.findIndex((f) => f.hz !== null);
+  const tail = inSeg.slice(onsetIdx);
+  if (tail.filter((f) => f.hz !== null).length / tail.length < MIN_TAIL_COVERAGE) return unsure(null, 0);
+  for (let i = 1; i < voiced.length; i++) {
+    if (voiced[i].t - voiced[i - 1].t > MAX_INTERNAL_GAP_S + 0.011) return unsure(null, 0);
+  }
+
   if (lang === 'mandarin' && expected === 5) {
-    if (seg.end - seg.start > NEUTRAL_MAX_S) return unsure(null, 0);
+    const range = Math.max(...contour) - Math.min(...contour);
+    if (seg.end - seg.start > NEUTRAL_MAX_S || range > NEUTRAL_MAX_CHAO_RANGE * profile.stPerChao) return unsure(null, 0);
     return { expected, detected: 5, confidence: 1, status: 'correct', contour, target };
   }
-  if (inSeg.length === 0 || st.length / inSeg.length < MIN_COVERAGE) return unsure(null, 0);
+  if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(expected)) {
+    return unsure(null, 0); // level-tone height can't be judged without calibration
+  }
 
   const heightWeight = profile.calibrated ? 1 : 0.25;
   const scores: { tone: Tone; d: number }[] = [];
@@ -53,9 +85,8 @@ export function classifyTone(
   const confidence = second.d === 0 ? 0 : Math.max(0, Math.min(1, (second.d - best.d) / second.d));
 
   if (confidence < MIN_CONFIDENCE) return unsure(best.tone, confidence);
-  if (lang === 'cantonese' && !profile.calibrated && best.tone !== expected
-      && SAME_SHAPE.some((g) => g.includes(best.tone) && g.includes(expected))) {
-    return unsure(best.tone, confidence); // height can't be judged without calibration
+  if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(best.tone)) {
+    return unsure(best.tone, confidence); // heard a level tone, but its height can't be judged
   }
   return { expected, detected: best.tone, confidence, status: best.tone === expected ? 'correct' : 'wrong', contour, target };
 }

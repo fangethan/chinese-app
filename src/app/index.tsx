@@ -1,8 +1,7 @@
-import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Link, router, useFocusEffect } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { getPracticeItems } from '../content/practice';
-import { loadProfile } from '../state/calibration';
+import { useIsCalibrated } from '../state/useIsCalibrated';
 import { useLanguage } from '../state/language';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
 import { useTheme } from '../ui/theme';
@@ -11,8 +10,7 @@ import { romanizeWithTone } from '../tones/describe';
 export default function PracticeList() {
   const t = useTheme();
   const [lang, setLang] = useLanguage();
-  const [calibrated, setCalibrated] = useState(true);
-  useFocusEffect(useCallback(() => { loadProfile(lang).then((p) => setCalibrated(!!p)); }, [lang]));
+  const calibrated = useIsCalibrated(lang);
   const items = getPracticeItems(lang);
 
   return (

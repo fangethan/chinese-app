@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { File } from 'expo-file-system';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { getPracticeItem } from '../../content/practice';
 import { useRecorder, MicDenied } from '../../audio/useRecorder';
 import { playUri } from '../../audio/play';
@@ -10,6 +10,7 @@ import { synthesize, TtsUnavailable } from '../../azure/tts';
 import { analyzeAttempt } from '../../feedback/analyze';
 import { buildCorrection, modelSsml } from '../../feedback/correction';
 import { loadProfile } from '../../state/calibration';
+import { useIsCalibrated } from '../../state/useIsCalibrated';
 import { romanizeWithTone } from '../../tones/describe';
 import { SyllableRow } from '../../components/SyllableRow';
 import { PitchChart } from '../../components/PitchChart';
@@ -33,8 +34,7 @@ export default function SpeakScreen() {
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [modelBusy, setModelBusy] = useState(false);
   const [modelError, setModelError] = useState<string | null>(null);
-
-  useEffect(() => () => { if (rec.recording) rec.stop().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const calibrated = useIsCalibrated(item?.lang ?? 'mandarin');
 
   if (!item) return <Text style={{ padding: 24, color: t.text }}>Item not found.</Text>;
   const lang = item.lang;
@@ -120,7 +120,14 @@ export default function SpeakScreen() {
       {phase.kind === 'error' && <Text style={{ color: t.bad, textAlign: 'center' }}>{phase.message}</Text>}
 
       {phase.kind === 'result' && phase.evaluation.kind === 'retry' && (
-        <Text style={[styles.message, { color: t.text }]}>{RETRY_COPY[phase.evaluation.reason]}</Text>
+        <View style={{ gap: 8, alignItems: 'center' }}>
+          <Text style={[styles.message, { color: t.text }]}>{RETRY_COPY[phase.evaluation.reason]}</Text>
+          {phase.evaluation.reason === 'unsure' && lang === 'cantonese' && !calibrated && (
+            <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>
+              Calibrate your voice so Cantonese level tones can be checked
+            </Link>
+          )}
+        </View>
       )}
 
       {phase.kind === 'result' && phase.evaluation.kind === 'graded' && (

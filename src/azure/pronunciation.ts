@@ -14,6 +14,8 @@ type AzureWord = {
 export function parseAssessment(body: any, charCount: number): { perSyllable: SoundResult[]; timestamps?: Segment[] } {
   const words: AzureWord[] = body?.NBest?.[0]?.Words ?? [];
   const per: SoundResult[] = [];
+  // Omitted/inserted words mean Azure's alignment doesn't match what was said: don't trust its timing.
+  const miscue = words.some((w) => w.PronunciationAssessment?.ErrorType === 'Omission' || w.PronunciationAssessment?.ErrorType === 'Insertion');
   for (const w of words) {
     const pa = w.PronunciationAssessment ?? {};
     if (pa.ErrorType === 'Insertion') continue; // not part of the reference text
@@ -31,7 +33,7 @@ export function parseAssessment(body: any, charCount: number): { perSyllable: So
   }
   while (per.length < charCount) per.push({ accuracy: 0, errorType: 'Omission' });
   per.length = charCount;
-  const allTimed = per.every((r) => r.start !== undefined && r.end !== undefined);
+  const allTimed = !miscue && per.every((r) => r.start !== undefined && r.end !== undefined);
   return { perSyllable: per, timestamps: allTimed ? per.map((r) => ({ start: r.start!, end: r.end! })) : undefined };
 }
 
@@ -42,6 +44,7 @@ export async function assessPronunciation(
   if (!config) return { ok: false, reason: 'offline' };
   const header = base64FromUtf8(JSON.stringify({
     ReferenceText: referenceText, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive',
+    EnableMiscue: true,
   }));
   let res: Response;
   try {

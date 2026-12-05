@@ -1,0 +1,51 @@
+import { act, renderHook } from '@testing-library/react-native';
+
+const mockRecorder = {
+  uri: 'file:///rec.wav' as string | null,
+  prepareToRecordAsync: jest.fn(async () => {}),
+  record: jest.fn(),
+  stop: jest.fn(async () => {}),
+};
+const mockSetAudioMode = jest.fn(async (_: unknown) => {});
+jest.mock('expo-audio', () => ({
+  AudioQuality: { MAX: 127 },
+  IOSOutputFormat: { LINEARPCM: 'lpcm' },
+  useAudioRecorder: () => mockRecorder,
+  getRecordingPermissionsAsync: async () => ({ granted: true, canAskAgain: true }),
+  requestRecordingPermissionsAsync: async () => ({ granted: true }),
+  setAudioModeAsync: (m: unknown) => mockSetAudioMode(m),
+}));
+const mockStopPlayback = jest.fn();
+jest.mock('../../src/audio/play', () => ({ stopPlayback: () => mockStopPlayback() }));
+
+import { useRecorder } from '../../src/audio/useRecorder';
+
+beforeEach(() => { jest.clearAllMocks(); mockRecorder.stop.mockImplementation(async () => {}); });
+
+test('I6: unmounting while recording stops and restores playback mode', async () => {
+  const { result, unmount } = await renderHook(() => useRecorder());
+  await act(async () => { await result.current.start(); });
+  await act(async () => { unmount(); });
+  expect(mockRecorder.stop).toHaveBeenCalled();
+  expect(mockSetAudioMode).toHaveBeenLastCalledWith({ allowsRecording: false, playsInSilentMode: true });
+});
+
+test('starting a recording stops any audio that is playing', async () => {
+  const { result } = await renderHook(() => useRecorder());
+  await act(async () => { await result.current.start(); });
+  expect(mockStopPlayback).toHaveBeenCalled();
+});
+
+test('double tap on start only prepares once', async () => {
+  const { result } = await renderHook(() => useRecorder());
+  await act(async () => { await Promise.all([result.current.start(), result.current.start()]); });
+  expect(mockRecorder.prepareToRecordAsync).toHaveBeenCalledTimes(1);
+});
+
+test('stop resets audio mode even if the recorder throws', async () => {
+  const { result } = await renderHook(() => useRecorder());
+  await act(async () => { await result.current.start(); });
+  mockRecorder.stop.mockRejectedValueOnce(new Error('boom'));
+  await act(async () => { await expect(result.current.stop()).rejects.toThrow('boom'); });
+  expect(mockSetAudioMode).toHaveBeenLastCalledWith({ allowsRecording: false, playsInSilentMode: true });
+});
