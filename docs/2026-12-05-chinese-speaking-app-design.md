@@ -1,0 +1,170 @@
+# Chinese Speaking App — Design
+
+*Working name: "Sheng" (声, "sound/tone"). Date: 2026-12-05. Status: draft for approval.*
+
+## 1. Intent and the why
+
+A personal, speaking-first app for learning **Mandarin and Cantonese side by side**, built for one user (the author). Its structure is modelled on HelloChinese's step-by-step, bite-sized lessons for beginners, but its purpose is real conversational ability, not a game.
+
+The motivating complaint: apps like Duolingo turn into streak-chasing and multiple-choice tapping, and you don't actually learn to speak. This app should make the user **say things out loud, find out exactly what they got wrong, and keep old material alive** until it sticks.
+
+Success = after working through the stages, the user can hold basic spoken conversations in both languages, with tones good enough to be understood.
+
+## 2. Goals, non-goals, anti-goals
+
+**Goals (v1)**
+- Speaking practice: record yourself, play it back, get a pronunciation score.
+- **Tone feedback with a spoken correction.** When a syllable is wrong, highlight it, show the user's pitch line against the correct shape, and play audio such as: *"Not quite. 妈 should be first tone, high and flat: mā. You said mǎ."*
+- **Shadowing.** Play a native clip, record yourself immediately after, play both back to back with pitch lines overlaid.
+- **Stage tests** at the end of each stage; pass to unlock the next.
+- **Spaced review.** Everything learned in passed stages keeps coming back on a schedule, just before it would be forgotten.
+- **Quick translate.** A search bar reachable from every screen: type English (or Chinese), get characters, romanisation, audio for both languages, and a button to add it to the review deck.
+- Mandarin/Cantonese switch, each with its own course and review queue, plus a "compare" view showing a word in both languages.
+- Content for **Stage 0 (Sounds & tones) and Stage 1 (Survival)** in both languages.
+
+**Non-goals (v1)**
+- Character reading/writing track (planned for later; speaking comes first).
+- Stages 2–6 content (added incrementally after v1).
+- Accounts, cloud sync, multiple users, app store release.
+- Free-form AI conversation partner (possible later).
+
+**Anti-goals (would make it a failure even if it works)**
+- Marking the user correct when they said it wrong. Feedback must be strict and specific.
+- XP, streaks, leagues, hearts, or any reward loop that replaces learning.
+- Exercises that are mostly recognition (tapping tiles). Production — speaking, recalling — is the default.
+- Any path that can bill the user's card.
+
+## 3. Constraints
+
+- **React Native**, single user, runs on the user's own phone.
+- **$0 cost.** All cloud services on Azure **free tier (F0)** only, which stops at the monthly cap rather than billing:
+  - Speech: ~5 audio hours/month recognition + pronunciation assessment; ~0.5M characters/month neural voices.
+  - Translator: ~2M characters/month.
+  - Expected use is far below these caps.
+- Azure keys are entered by the user in the app's Settings and kept in the phone's secure storage — never written into source code or committed.
+- Tone checking must work **without internet**. Lessons and reviews must work offline. Azure-backed features (sound scoring, translate, new voice audio) need internet and must degrade gracefully when offline or over quota.
+- Simplified characters for Mandarin; Traditional characters for Cantonese. Pinyin for Mandarin; Jyutping for Cantonese.
+
+## 4. Approaches considered
+
+| | What it is | Trade-off |
+|---|---|---|
+| **A. On-phone tone checking + Azure free tier (chosen)** | Phone analyses pitch for tones; Azure scores sounds, provides native voices and translation | Best feedback and voices, $0 on F0; needs a card to sign up and internet for sound scoring |
+| B. Everything on the phone | Whisper or Apple recognition, phone voices, offline dictionaries | $0 with no card, fully offline; recognisers "guess what you meant" so they pass mistakes, weak Cantonese, synthetic voices |
+| C. Google Cloud | Google recognition, voices, translate | No pronunciation scoring at all |
+
+**User picked A**, after weighing cost. Known caveat: Azure pronunciation assessment is confirmed for Mandarin (zh-CN) but **not confirmed for Cantonese (zh-HK)**. If it is unavailable, Cantonese sound checking falls back to "recognise and compare" (see §6.3), while Cantonese tone checking is unaffected because it runs on the phone.
+
+## 5. Learning path (full roadmap; v1 builds Stages 0–1)
+
+| Stage | Goal | Content | Stage test |
+|---|---|---|---|
+| 0. Sounds | Hear and say every sound | Mandarin: pinyin initials/finals, 4 tones + neutral, tone sandhi (3-3, 一, 不), tone pairs. Cantonese: Jyutping initials/finals, 6 tones, entering tones (-p/-t/-k) | Identify tones by ear; say 20 syllables, scored |
+| 1. Survival (HSK1-ish, ~150 words) | Basic exchanges | Greetings, numbers, dates/time, family, "I want / have / am", yes/no questions | Introduce yourself aloud; understand a slow dialogue |
+| 2. Everyday (HSK2) | Daily errands | Shopping, food, directions, transport, aspect markers, measure words, comparisons | Role-play ordering food |
+| 3. Conversational (HSK3) | Sustain casual chat | Hobbies, plans, travel, complements, connectives | 2-minute conversation |
+| 4. Independent (HSK4) | Opinions and stories | Narration, opinions, idioms, passive | Describe a picture/story |
+| 5. Fluent (HSK5) | Native-speed media | News, podcasts, register, chengyu | Unscripted listening; argue a position |
+| 6. Advanced (HSK6+) | Near-native nuance | Specialised vocab, written style, humour | Open conversation |
+
+Cantonese follows the same stage shape with Cantonese-specific vocabulary (e.g. 係 hai6 vs 是 shì, 唔該 m4 goi1 vs 谢谢 xièxie), since there is no HSK equivalent.
+
+Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exercise types, weighted toward production:
+1. **Listen & tone ID** — hear a syllable/word, pick its tone(s). (Stage 0 heavy; recognition is allowed here because ear training must precede speaking.)
+2. **Say it** — see meaning + romanisation (+ characters), hear the model, say it, get scored with tone feedback.
+3. **Recall & say** — see English only, say the Chinese. No model audio until after the attempt.
+4. **Shadowing** — play a phrase/short dialogue line, repeat immediately, compare.
+5. **Dialogue role-play** — a short scripted conversation; the app speaks one side, the user speaks the other.
+6. **Listening comprehension** — hear a line, answer a meaning question.
+
+## 6. How it works
+
+### 6.1 App structure (screens)
+- **Home** — Mandarin/Cantonese switch; "Reviews due today (n)"; "Continue: Stage X, Unit Y"; stage map.
+- **Unit player** — runs a unit's exercises one after another.
+- **Speak feedback panel** (shared by Say it / Recall / Shadowing / Role-play) — record button, play-my-recording, play-model, per-syllable result row (green/red), pitch-line chart (user vs target), spoken correction auto-plays on error, "try again".
+- **Shadowing** — also available as a standalone practice mode over any learned phrase.
+- **Review** — today's due items, presented as Recall & say (production-first).
+- **Stage test** — fixed-length test; pass mark (builder's call, suggested 80%) unlocks the next stage; failed items get pushed into review.
+- **Translate** — global search sheet (button on every screen). Results show characters, romanisation, model audio in both languages, "add to review".
+- **Compare** — one word/phrase in Mandarin and Cantonese side by side.
+- **Settings** — Azure keys and region, voice choices, "check my Azure connection", usage this month (counted locally), voice range calibration.
+
+### 6.2 Tone checking (on the phone, offline)
+- Record mono WAV at 16 kHz.
+- Extract the pitch contour (e.g. YIN algorithm) from the raw audio.
+- **Split into syllables**: use Azure's per-word/syllable timestamps when online; offline, split on voiced segments and energy dips, guided by the expected syllable count.
+- **Normalise to the user's voice** (semitones relative to their own range). A one-time **calibration** in Settings (say a few reference syllables high/low) sets the range; this matters most for Cantonese, whose three level tones differ only by height.
+- **Classify** each syllable's contour against expected tone shapes:
+  - Mandarin: 1 high-level, 2 rising, 3 low-dipping (often just low in context), 4 falling, neutral short.
+  - Cantonese: 1 high-level (55), 2 high-rising (25), 3 mid-level (33), 4 low-falling (21), 5 low-rising (23), 6 low-level (22).
+- Expected tones account for **sandhi** (Mandarin 3+3 → 2+3; 一 and 不 changes), so a correct sandhi is not marked wrong.
+- Output per syllable: expected tone, detected tone, confidence, the two contours for the chart.
+
+### 6.3 Sound checking (Azure, online)
+- Mandarin: Azure Speech **pronunciation assessment** (REST, short audio, reference text) → accuracy per word/syllable/phoneme + timestamps.
+- Cantonese: use pronunciation assessment for zh-HK if Azure supports it; otherwise run recognition and compare the recognised text/Jyutping to the expected, flagging mismatched syllables.
+- If offline or over quota: show tone results only and say sound checking is unavailable right now.
+
+### 6.4 Feedback and spoken corrections
+- Combine tone result + sound result into a per-syllable verdict and an overall score.
+- On any error, build a correction line naming the worst problem first (tone errors take priority over minor sound errors) and play it:
+  *"Not quite. 妈 should be first tone, high and flat: mā. You said mǎ."*
+  Spoken with Azure neural voices (English narrator voice + Chinese voice for the target, via SSML). The correct syllable is played in the native voice.
+- Correction audio is cached on the phone by its text, so repeats cost nothing and work offline.
+- If correction audio can't be generated (offline, uncached), show the same text and play the cached model audio for the target.
+
+### 6.5 Native voices and lesson audio
+- All lesson audio (Stages 0–1, both languages) is **generated once by a build-time script** using Azure neural voices (Mandarin: zh-CN voice; Cantonese: zh-HK voice), and bundled with the app, so lessons work offline and don't touch the monthly voice allowance during use.
+- Voices for new translate results are generated on demand and cached.
+
+### 6.6 Spaced review
+- Every learned item (word, phrase, tone pair) becomes a review card per language.
+- Scheduling uses the FSRS algorithm (open-source, e.g. `ts-fsrs`). The grade comes from the speaking result (fail / hard / good / easy mapped from score), not from self-rating.
+- Passing a stage doesn't retire its items; they keep coming back on schedule. Stage test failures feed straight back into review.
+- Items added from Translate join the review queue too.
+
+### 6.7 Translate
+- Azure Translator (F0): English ↔ Simplified Chinese (`zh-Hans`) and English ↔ Cantonese (`yue`).
+- Romanisation: pinyin via a pinyin library (e.g. `pinyin-pro`); Jyutping via a Jyutping library/dictionary (e.g. CC-Canto-based).
+- Offline: fall back to a bundled word dictionary (CC-CEDICT / CC-Canto) for single-word lookups.
+
+### 6.8 Data
+- All progress on the phone in SQLite: progress per stage/unit, review cards and FSRS state, attempt history (score, per-syllable verdicts, date — recordings kept for the last N attempts so the user can replay), cached audio index, monthly usage counters.
+- Course content lives as versioned JSON files per language in the app bundle (stages → units → exercises → items with characters, romanisation, tones, English, audio file).
+
+## 7. How-it-gets-made decisions
+
+- **Framework:** React Native with Expo (development build, TypeScript). *Builder's call within this.*
+- **Azure:** Speech + Translator on F0 only; user creates them and pastes keys into Settings. The setup guide in the repo must tell the user to pick **Free F0** and set a $1 budget alert.
+- **Storage:** on-device only (SQLite + secure storage for keys).
+- **Device: iPhone only.** Installed from the user's Mac via Xcode with a free Apple ID (*builder's call, to keep $0*): the install expires after 7 days and is re-installed weekly with one command. The README must document this. Android is not targeted.
+- **Audio on iOS:** record 16 kHz mono linear-PCM WAV; pitch analysis can run in TypeScript on the decoded samples (clips are a few seconds), so no custom native module is required unless profiling shows it's too slow.
+
+## 7a. Who the learner is
+
+- **Cantonese: some prior knowledge** (the user knows some Cantonese). Cantonese Stage 0 starts with a short **placement check** — a tone-ID and say-it diagnostic across all 6 tones and common sounds. Tones/sounds the user already gets right are fast-tracked (one confirmation drill); weak ones get the full drills. Cantonese Stage 1 vocab the user already knows can be "tested out" by passing a speaking check on it, which marks those items learned and sends them to review.
+- **Mandarin: true beginner.** Full Stage 0 and Stage 1.
+- The compare view is especially useful here: anchor new Mandarin words to Cantonese the user knows.
+
+## 7b. Scoring policies (builder's calls, user may override)
+
+- **"Unsure" never counts as correct.** A low-confidence tone result asks the user to try again and is left out of the score for that attempt, so the app can't falsely pass a mistake.
+- **Stage tests require internet**, so both tones and sounds are scored.
+- **Offline reviews still update the schedule**, but a tone-only result is capped below the top grade ("easy"), so those items return sooner.
+
+## 7c. Content accuracy
+
+- No native-speaker reviewer is available by default. Every item's characters, romanisation and tones are checked by script against open dictionaries — **CC-CEDICT** (Mandarin) and **words.hk / CC-Canto** (Cantonese). Any mismatch or item missing from the dictionary is flagged in a review list rather than shipped silently.
+- Mandarin Stage 1 vocab is drawn from the official HSK 1 list.
+
+## 8. Risks
+
+1. **Cantonese tone detection is hard** (three level tones differ only by pitch height). Mitigation: calibration step + speaker-relative normalisation; treat low-confidence results as "unsure" rather than "wrong".
+2. **Azure pronunciation assessment may not support Cantonese.** Mitigation: recognise-and-compare fallback (§6.3).
+3. **Syllable splitting offline** may misalign. Mitigation: use Azure timestamps when available; expected syllable count guides offline splitting.
+4. **Content effort.** Writing Stage 0–1 for two languages is real work. Builder drafts it; a script checks it against open dictionaries (§7c) and flags anything uncertain.
+
+## 9. Left to the builder
+
+- Exact library choices (audio recording, charts, pitch algorithm implementation), screen visual design, unit lengths, scoring thresholds and the score → FSRS grade mapping, stage test length, the exact wording/templates of corrections, project folder layout, and testing approach.

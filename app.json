@@ -1,25 +1,22 @@
 {
   "expo": {
-    "name": "sheng-tmp",
-    "slug": "sheng-tmp",
+    "name": "Sheng",
+    "slug": "sheng",
+    "scheme": "sheng",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.personal.sheng"
     },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      ["expo-audio", { "microphonePermission": "Sheng listens to your pronunciation." }],
+      "expo-secure-store",
+      "expo-router",
+      "expo-asset"
+    ],
+    "experiments": { "typedRoutes": true }
   }
 }
