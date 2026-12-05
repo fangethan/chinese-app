@@ -12,11 +12,15 @@
       "bundleIdentifier": "com.personal.sheng"
     },
     "plugins": [
-      ["expo-audio", { "microphonePermission": "Sheng listens to your pronunciation." }],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Sheng listens to your pronunciation."
+        }
+      ],
       "expo-secure-store",
       "expo-router",
       "expo-asset"
-    ],
-    "experiments": { "typedRoutes": true }
+    ]
   }
 }
