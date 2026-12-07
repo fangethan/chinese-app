@@ -1,0 +1,18 @@
+{
+  "stage": 0,
+  "title": "Sounds",
+  "units": [
+    {
+      "id": "m0-u1",
+      "title": "The four tones",
+      "goal": "Hear and say the four tones (and the light neutral tone) on ma.",
+      "items": [
+        { "id": "m0-u1-ma1", "text": "妈", "roman": "ma1", "english": "mum" },
+        { "id": "m0-u1-ma2", "text": "麻", "roman": "ma2", "english": "numb; hemp" },
+        { "id": "m0-u1-ma3", "text": "马", "roman": "ma3", "english": "horse" },
+        { "id": "m0-u1-ma4", "text": "骂", "roman": "ma4", "english": "to scold" },
+        { "id": "m0-u1-ma5", "text": "吗", "roman": "ma5", "english": "(question particle)" }
+      ]
+    }
+  ]
+}

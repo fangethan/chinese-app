@@ -4,9 +4,10 @@ import { applyMandarinSandhi } from '../tones/sandhi';
 import mandarin from './practice-mandarin.json';
 import cantonese from './practice-cantonese.json';
 
-type Raw = { id: string; text: string; roman: string; english: string };
+export type Raw = { id: string; text: string; roman: string; english: string };
 
-function build(lang: Language, raw: Raw[]): PracticeItem[] {
+/** Build items from raw content: parse romanisation, apply Mandarin tone sandhi for grading. */
+export function buildItems(lang: Language, raw: Raw[]): PracticeItem[] {
   return raw.map((r) => {
     const chars = [...r.text];
     const parts = r.roman.trim().split(/\s+/);
@@ -22,8 +23,8 @@ function build(lang: Language, raw: Raw[]): PracticeItem[] {
 }
 
 const ITEMS: Record<Language, PracticeItem[]> = {
-  mandarin: build('mandarin', mandarin as Raw[]),
-  cantonese: build('cantonese', cantonese as Raw[]),
+  mandarin: buildItems('mandarin', mandarin as Raw[]),
+  cantonese: buildItems('cantonese', cantonese as Raw[]),
 };
 
 export const getPracticeItems = (lang: Language): PracticeItem[] => ITEMS[lang];

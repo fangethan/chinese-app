@@ -1,0 +1,71 @@
+import { getStages, getUnit, getCourseItem } from '../../src/content/course';
+import { checkRomanisation } from '../../src/content/course/verify';
+import { getPracticeItems } from '../../src/content/practice';
+import type { Language } from '../../src/types';
+
+const LANGS: Language[] = ['mandarin', 'cantonese'];
+
+describe.each(LANGS)('%s course', (lang) => {
+  const stages = getStages(lang);
+  test('has Stage 0 with units in order', () => {
+    expect(stages[0].stage).toBe(0);
+    expect(stages[0].units.length).toBeGreaterThan(0);
+    stages[0].units.forEach((u, i) => {
+      expect(u.index).toBe(i);
+      expect(u.lang).toBe(lang);
+      expect(getUnit(u.id)).toBe(u);
+    });
+  });
+  test('each unit teaches 4–8 items, each with English', () => {
+    for (const s of stages) for (const u of s.units) {
+      expect(u.items.length).toBeGreaterThanOrEqual(4);
+      expect(u.items.length).toBeLessThanOrEqual(8);
+      u.items.forEach((it) => expect(it.english.length).toBeGreaterThan(0));
+    }
+  });
+  test('every romanisation matches the dictionary', () => {
+    const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases]))
+      .flatMap((it) => checkRomanisation(lang, { id: it.id, text: it.text, roman: it.syllables.map((x) => x.base + x.tone).join(' ') }));
+    expect(problems).toEqual([]);
+  });
+});
+
+test('unit and item ids are unique across course and practice list', () => {
+  const units = LANGS.flatMap((l) => getStages(l).flatMap((s) => s.units));
+  const unitIds = units.map((u) => u.id);
+  expect(new Set(unitIds).size).toBe(unitIds.length);
+  const itemIds = [
+    ...units.flatMap((u) => [...u.items, ...u.phrases].map((i) => i.id)),
+    ...LANGS.flatMap((l) => getPracticeItems(l).map((i) => i.id)),
+  ];
+  expect(new Set(itemIds).size).toBe(itemIds.length);
+});
+
+test('course items can be looked up, as can practice items', () => {
+  const first = getStages('mandarin')[0].units[0].items[0];
+  expect(getCourseItem(first.id)).toBe(first);
+  expect(getCourseItem('m-ma1')?.text).toBe('妈');
+});
+
+describe('checkRomanisation', () => {
+  test('reports a wrong Mandarin tone with the expected reading', () => {
+    expect(checkRomanisation('mandarin', { id: 'x', text: '妈', roman: 'ma3' })).toEqual([
+      expect.objectContaining({ id: 'x', expected: 'ma1', actual: 'ma3' }),
+    ]);
+  });
+  test('Mandarin compares dictionary tones (no sandhi) and treats neutral as 5 and ü/v alike', () => {
+    expect(checkRomanisation('mandarin', { id: 'x', text: '一个', roman: 'yi1 ge4' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie4 xie5' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '女', roman: 'nv3' })).toEqual([]);
+  });
+  test('neutral tone allowed only after the first syllable', () => {
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie5 xie4' })).toHaveLength(1);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie4 xie3' })).toHaveLength(1);
+  });
+  test('reports a wrong Cantonese reading', () => {
+    expect(checkRomanisation('cantonese', { id: 'x', text: '十', roman: 'sap1' })).toEqual([
+      expect.objectContaining({ expected: 'sap6' }),
+    ]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '你好', roman: 'nei5 hou2' })).toEqual([]);
+  });
+});

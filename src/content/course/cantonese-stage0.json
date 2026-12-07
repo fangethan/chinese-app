@@ -1,0 +1,20 @@
+{
+  "stage": 0,
+  "title": "Sounds",
+  "units": [
+    {
+      "id": "c0-u1",
+      "title": "Six tones",
+      "goal": "Hear and say all six Cantonese tones on si.",
+      "placementTags": ["tones-1", "tones-2", "tones-3", "tones-4", "tones-5", "tones-6"],
+      "items": [
+        { "id": "c0-u1-si1", "text": "詩", "roman": "si1", "english": "poem" },
+        { "id": "c0-u1-si2", "text": "史", "roman": "si2", "english": "history" },
+        { "id": "c0-u1-si3", "text": "試", "roman": "si3", "english": "to try" },
+        { "id": "c0-u1-si4", "text": "時", "roman": "si4", "english": "time" },
+        { "id": "c0-u1-si5", "text": "市", "roman": "si5", "english": "market; city" },
+        { "id": "c0-u1-si6", "text": "事", "roman": "si6", "english": "matter; thing" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+import { pinyin } from 'pinyin-pro';
+import type { Language } from '../../types';
+
+/** One romanisation that doesn't match the dictionary. */
+export interface RomanisationProblem { id: string; text: string; expected: string; actual: string }
+
+const normMandarin = (s: string) => s.replace(/v/g, 'ü').replace(/0$/, '5');
+
+function expected(lang: Language, text: string): string[] {
+  if (lang === 'mandarin') {
+    return pinyin(text, { toneType: 'num', type: 'array', toneSandhi: false }).map(normMandarin);
+  }
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const ToJyutping = require('to-jyutping');
+  const tj = ToJyutping.default ?? ToJyutping;
+  return (tj.getJyutpingList(text) as [string, string | null][]).map(([, j]) => j ?? '?');
+}
+
+/**
+ * Compare an item's romanisation with the dictionary reading (dictionary tones,
+ * before Mandarin tone sandhi). Used by tests so wrong content can't ship.
+ */
+export function checkRomanisation(lang: Language, raw: { id: string; text: string; roman: string }): RomanisationProblem[] {
+  const want = expected(lang, raw.text);
+  const got = raw.roman.trim().split(/\s+/).map((p) => (lang === 'mandarin' ? normMandarin(p) : p));
+  // Mandarin: a light neutral tone (5) after the first syllable is standard even where the
+  // dictionary lists a full tone (谢谢 xièxie). Any other difference is an error.
+  const same = want.length === got.length && want.every((w, i) =>
+    w === got[i] || (lang === 'mandarin' && i > 0 && got[i] === w.replace(/[1-5]$/, '5')));
+  return same ? [] : [{ id: raw.id, text: raw.text, expected: want.join(' '), actual: got.join(' ') }];
+}
