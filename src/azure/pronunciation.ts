@@ -1,6 +1,9 @@
 import type { Language, Segment, SoundOutcome, SoundResult } from '../types';
 import { base64FromUtf8 } from '../util/base64';
 import { getAzureConfig } from './keys';
+import { transcriptOutcome } from '../feedback/transcript';
+
+export { transcriptOutcome };
 
 export const LOCALE: Record<Language, string> = { mandarin: 'zh-CN', cantonese: 'zh-HK' };
 const TICKS_PER_S = 10_000_000;
@@ -35,26 +38,6 @@ export function parseAssessment(body: any, charCount: number): { perSyllable: So
   per.length = charCount;
   const allTimed = !miscue && per.every((r) => r.start !== undefined && r.end !== undefined);
   return { perSyllable: per, timestamps: allTimed ? per.map((r) => ({ start: r.start!, end: r.end! })) : undefined };
-}
-
-/** Strip whitespace and punctuation (CJK and ASCII) from a recognised transcript. */
-function cleanTranscript(t: string): string {
-  return t.replace(/[\s\p{P}\p{S}]/gu, '');
-}
-
-/**
- * Strict sound check from a plain transcript (used when Azure can't score a language).
- * Exact characters required: a transcript that differs in length fails every character.
- */
-export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
-  const heard = [...cleanTranscript(transcript)];
-  const want = [...reference];
-  const pass: SoundResult = { accuracy: 100, errorType: 'None' };
-  const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };
-  const perSyllable = heard.length === want.length
-    ? want.map((c, i) => (heard[i] === c ? { ...pass } : { ...miss }))
-    : want.map(() => ({ ...miss }));
-  return { ok: true, perSyllable, heard: heard.join('') };
 }
 
 function endpoint(region: string, lang: Language): string {

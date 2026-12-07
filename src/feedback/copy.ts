@@ -7,6 +7,7 @@ export const RETRY_COPY = {
 /** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
   offline: 'No internet, so Sheng can only check your tones, not your sounds.',
+  'not-allowed': 'Allow Speech Recognition for Sheng in iOS Settings so it can check your sounds.',
   'no-key': 'Add your Azure key in Settings so Sheng can check your sounds.',
   auth: 'Sound check failed: check your Azure key in Settings.',
   quota: 'Monthly free limit reached, so only your tones were checked.',

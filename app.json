@@ -20,7 +20,14 @@
       ],
       "expo-secure-store",
       "expo-router",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Sheng listens to your pronunciation.",
+          "speechRecognitionPermission": "Sheng checks your pronunciation by recognising what you said."
+        }
+      ]
     ]
   }
 }
