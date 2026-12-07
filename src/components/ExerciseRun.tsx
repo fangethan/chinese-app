@@ -1,0 +1,65 @@
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import type { PracticeItem } from '../content/types';
+import type { Exercise, Outcome } from '../lessons/session';
+import { SpeakPanel, type SpeakResult } from './SpeakPanel';
+import { ToneIdExercise } from './ToneIdExercise';
+import { useTheme } from '../ui/theme';
+
+/** "Try again" this many times on one exercise counts as wrong (tests, placement). */
+export const MAX_RETRIES = 3;
+export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retry'> }
+
+/** Runs a fixed list of exercises once each (no repetition), e.g. a stage test or placement check. */
+export function ExerciseRun({ exercises, findItem, onFinish }: {
+  exercises: Exercise[];
+  findItem: (id: string) => PracticeItem | undefined;
+  onFinish: (results: RunResult[]) => void;
+}) {
+  const t = useTheme();
+  const [index, setIndex] = useState(0);
+  const [retries, setRetries] = useState(0);
+  const [answer, setAnswer] = useState<SpeakResult | null>(null);
+  const [results, setResults] = useState<RunResult[]>([]);
+  const ex = exercises[index];
+  const item = ex ? findItem(ex.itemId) : undefined;
+
+  const onResult = (r: SpeakResult) => {
+    if (r.outcome !== 'retry') { setAnswer(r); return; }
+    const n = retries + 1;
+    setRetries(n);
+    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
+  };
+
+  const onContinue = () => {
+    if (!ex || !answer) return;
+    const next = [...results, { exercise: ex, outcome: answer.outcome as RunResult['outcome'] }];
+    setResults(next);
+    setAnswer(null);
+    setRetries(0);
+    if (index + 1 >= exercises.length) onFinish(next);
+    else setIndex(index + 1);
+  };
+
+  if (!ex || !item) return null;
+  const key = `${index}-${ex.kind}-${ex.itemId}`;
+  return (
+    <View style={{ gap: 14 }}>
+      <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {exercises.length}</Text>
+      {ex.kind === 'tone-id'
+        ? <ToneIdExercise key={key} item={item} onResult={onResult} />
+        : <SpeakPanel key={key} item={item} mode="say" onResult={onResult} />}
+      {answer && (
+        <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
+          <Text style={styles.primaryText}>Continue</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  count: { textAlign: 'center', fontWeight: '700' },
+  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
+  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
+});
