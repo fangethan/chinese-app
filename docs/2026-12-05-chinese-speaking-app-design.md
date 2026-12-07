@@ -69,6 +69,17 @@ Success = after working through the stages, the user can hold basic spoken conve
 
 Cantonese follows the same stage shape with Cantonese-specific vocabulary (e.g. 係 hai6 vs 是 shì, 唔該 m4 goi1 vs 谢谢 xièxie), since there is no HSK equivalent.
 
+### Course outline by lesson (approved 2026-12-08; Stages 2–6 may be refined when built)
+
+- **Stage 0 Sounds.** Mandarin (10): four tones on ma; tones 1&4; tones 2&3; neutral tone; b p m f d t n l; g k h j q x; zh ch sh r vs z c s; finals incl. ü, -n/-ng; tone pairs; tone changes. Cantonese (8, after placement): six tones on si; level tones 1/3/6; rising 2/5; low falling 4; entering -p/-t/-k; n/l and ng-; gw/kw; tone pairs.
+- **Stage 1 Survival (15).** Greetings; me & you; numbers 1–10; numbers to 99 & prices; questions; family; countries & languages; want/have; food & drink; time; days & dates; where is…; likes; dialogue: introduce yourself; dialogue: order a drink/snack.
+- **Stage 2 Everyday (~15).** Shopping & paying; clothes & colours; restaurant; cooking & ingredients; directions; transport; weather; doctor; daily routine; phone & messaging; hotels & bookings; measure words; comparisons; past actions (了/過); dialogue: a day out.
+- **Stage 3 Conversational (~15).** Hobbies & sport; plans & invitations; travel stories; work & study; friends & dating; feelings; renting & home; festivals; food culture; complaining & apologising; connectives; telling a story in order; polite requests; phone calls; 2-minute chat.
+- **Stage 4 Independent (~15).** Opinions; advice; job interviews; money & banking; technology; health & lifestyle; environment; describing people; retelling a film/book; idioms; the passive; family & generations; news basics; debate; picture description.
+- **Stage 5 Fluent (~15).** News; TV & podcasts at native speed; business meetings; formal vs casual register; chengyu; humour & slang; regional accents; negotiating; presentations; arguing a position.
+- **Stage 6 Advanced.** Specialised topics (medicine, law, tech); written vs spoken style; poetry & classic sayings; jokes & wordplay; open conversation.
+- **Cantonese** follows the same themes with Cantonese vocabulary and Hong Kong life (yum cha, MTR, cha chaan teng), and sentence-final particles (啦 喎 囉) from Stage 2.
+
 Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exercise types, weighted toward production:
 1. **Listen & tone ID** — hear a syllable/word, pick its tone(s). (Stage 0 heavy; recognition is allowed here because ear training must precede speaking.)
 2. **Say it** — see meaning + romanisation (+ characters), hear the model, say it, get scored with tone feedback.
