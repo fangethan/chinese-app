@@ -4,11 +4,15 @@ export const RETRY_COPY = {
   unsure: "I couldn't tell the tone clearly — try again.",
 } as const;
 
+/** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
-  offline: 'Sound check unavailable offline — tones were still checked.',
+  offline: 'No internet, so Sheng can only check your tones, not your sounds.',
   'no-key': 'Add your Azure key in Settings so Sheng can check your sounds.',
   auth: 'Sound check failed: check your Azure key in Settings.',
-  quota: 'Monthly free limit reached — tones still checked.',
-  unsupported: 'Sound scoring isn’t available for Cantonese yet — tones were still checked.',
-  error: 'Sound check had a problem — tones were still checked.',
+  quota: 'Monthly free limit reached, so only your tones were checked.',
+  unsupported: 'Sound checking isn’t available for this language right now, so only your tones were checked.',
+  error: 'The sound check had a problem, so only your tones were checked.',
 } as const;
+
+export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
+export const FALSE_PASS_SUFFIX = 'This could be a false pass.';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { File } from 'expo-file-system';
 import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { getPracticeItem } from '../../content/practice';
@@ -16,7 +16,8 @@ import { SyllableRow } from '../../components/SyllableRow';
 import { PitchChart } from '../../components/PitchChart';
 import { useTheme } from '../../ui/theme';
 import type { Evaluation, SoundOutcome } from '../../types';
-import { RETRY_COPY, SOUND_UNAVAILABLE_COPY } from '../../feedback/copy';
+import { FALSE_PASS_SUFFIX, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
+import { takeUncheckedWarning } from '../../feedback/uncheckedWarning';
 
 type Phase =
   | { kind: 'idle' }
@@ -66,6 +67,9 @@ export default function SpeakScreen() {
         const { evaluation } = analyzeAttempt(bytes, item, profile, sound);
         const correction = evaluation.kind === 'graded' ? buildCorrection(lang, evaluation) : null;
         setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri });
+        if (evaluation.kind === 'graded' && !sound.ok && takeUncheckedWarning()) {
+          Alert.alert('Sounds not checked', `${SOUND_UNAVAILABLE_COPY[sound.reason]} ${FALSE_PASS_SUFFIX}`);
+        }
         if (correction) {
           try { playUri(await synthesize(correction.ssml)); }
           catch { await playModel(); }
@@ -132,9 +136,12 @@ export default function SpeakScreen() {
 
       {phase.kind === 'result' && phase.evaluation.kind === 'graded' && (
         <View style={{ gap: 14 }}>
-          <Text style={[styles.score, { color: phase.correction ? t.bad : t.good }]}>
-            {phase.correction ? `${phase.evaluation.score}` : `${phase.evaluation.score} ✓`}
+          <Text style={[styles.score, { color: phase.correction ? t.bad : phase.evaluation.soundChecked ? t.good : t.text }]}>
+            {phase.correction || !phase.evaluation.soundChecked ? `${phase.evaluation.score}` : `${phase.evaluation.score} ✓`}
           </Text>
+          {!phase.evaluation.soundChecked && (
+            <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>{TONES_ONLY_LABEL}</Text>
+          )}
           <View style={styles.syllables}>
             {phase.evaluation.verdicts.map((v, i) => <SyllableRow key={i} lang={lang} verdict={v} />)}
           </View>

@@ -1,0 +1,71 @@
+import { Alert } from 'react-native';
+import { fireEvent } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+import type { Evaluation, SoundOutcome } from '../../src/types';
+
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
+jest.mock('expo-file-system', () => ({
+  File: class { async bytes() { return new Uint8Array([1]); } },
+}));
+jest.mock('../../src/audio/useRecorder', () => ({
+  MicDenied: class extends Error {},
+  useRecorder: () => ({ start: async () => {}, stop: async () => 'file:///rec.wav', recording: false, permission: 'granted' }),
+}));
+jest.mock('../../src/audio/play', () => ({ playUri: jest.fn(), stopPlayback: jest.fn() }));
+jest.mock('../../src/azure/tts', () => ({
+  TtsUnavailable: class extends Error { reason = 'offline'; },
+  synthesize: jest.fn(async () => { throw new Error('offline'); }),
+}));
+let mockSound: SoundOutcome = { ok: false, reason: 'offline' };
+let mockEvaluation: Evaluation;
+jest.mock('../../src/azure/pronunciation', () => ({ assessPronunciation: jest.fn(async () => mockSound) }));
+jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => ({ evaluation: mockEvaluation })) }));
+
+import SpeakScreen from '../../src/app/practice/[id]';
+import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
+
+const passing = (soundChecked: boolean): Evaluation => ({
+  kind: 'graded', score: 100, worst: null, soundChecked,
+  verdicts: [{
+    syllable: { char: '妈', base: 'ma', tone: 1 },
+    tone: { expected: 1, detected: 1, status: 'correct', confidence: 0.9, contour: [], target: [] },
+    sound: soundChecked ? { accuracy: 95, errorType: 'None' } : null,
+    pass: true,
+  }],
+});
+
+const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+beforeEach(() => { alertSpy.mockClear(); resetUncheckedWarningForTests(); });
+
+async function attempt(view: Awaited<ReturnType<typeof renderRouter>>) {
+  await fireEvent.press(view.getByLabelText('Record'));
+  await fireEvent.press(await view.findByLabelText('Stop recording'));
+  await view.findByLabelText('Record');
+}
+
+test('unchecked pass shows tones-only label, no ✓, and one pop-up across two attempts', async () => {
+  mockSound = { ok: false, reason: 'offline' };
+  mockEvaluation = passing(false);
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  expect(await view.findByText('Tones only · sounds not checked')).toBeTruthy();
+  expect(view.queryByText(/✓/)).toBeNull();
+  expect(alertSpy).toHaveBeenCalledTimes(1);
+  expect(alertSpy).toHaveBeenCalledWith(
+    'Sounds not checked',
+    'No internet, so Sheng can only check your tones, not your sounds. This could be a false pass.',
+  );
+  await attempt(view);
+  expect(alertSpy).toHaveBeenCalledTimes(1);
+});
+
+test('checked pass shows ✓, no label and no pop-up', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+  mockEvaluation = passing(true);
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  expect(await view.findByText(/✓/)).toBeTruthy();
+  expect(view.queryByText('Tones only · sounds not checked')).toBeNull();
+  expect(alertSpy).not.toHaveBeenCalled();
+});
