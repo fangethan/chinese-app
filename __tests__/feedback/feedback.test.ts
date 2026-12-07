@@ -41,6 +41,28 @@ describe('evaluate', () => {
     expect(e.verdicts[0].pass).toBe(false);
     expect(e.worst).toBe(0);
   });
+  test('sound unavailable -> graded, soundChecked false', () => {
+    const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
+    expect(e.soundChecked).toBe(false);
+  });
+  test('sound checked -> soundChecked true', () => {
+    const s: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+    expect(graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], s)).soundChecked).toBe(true);
+  });
+  test('strict: accuracy 79 fails, 80 passes', () => {
+    const at = (a: number): SoundOutcome => ({ ok: true, perSyllable: [{ accuracy: a, errorType: 'None' }] });
+    expect(graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], at(79))).verdicts[0].pass).toBe(false);
+    expect(graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], at(80))).verdicts[0].pass).toBe(true);
+  });
+  test('strict: high accuracy but Mispronunciation fails', () => {
+    const s: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'Mispronunciation' }] };
+    expect(graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], s)).verdicts[0].pass).toBe(false);
+  });
+  test('strict: sound ok but fewer results than syllables -> missing syllable fails', () => {
+    const s: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+    const e = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, 3, 'correct')], s));
+    expect(e.verdicts[1].pass).toBe(false);
+  });
 });
 
 describe('describe', () => {

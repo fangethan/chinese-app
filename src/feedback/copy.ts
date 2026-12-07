@@ -6,6 +6,7 @@ export const RETRY_COPY = {
 
 export const SOUND_UNAVAILABLE_COPY = {
   offline: 'Sound check unavailable offline — tones were still checked.',
+  'no-key': 'Add your Azure key in Settings so Sheng can check your sounds.',
   auth: 'Sound check failed: check your Azure key in Settings.',
   quota: 'Monthly free limit reached — tones still checked.',
   unsupported: 'Sound scoring isn’t available for Cantonese yet — tones were still checked.',

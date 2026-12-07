@@ -1,7 +1,9 @@
-import type { Evaluation, SoundOutcome, Syllable, SyllableVerdict, ToneResult } from '../types';
+import type { Evaluation, SoundOutcome, SoundResult, Syllable, SyllableVerdict, ToneResult } from '../types';
 import type { SegmentResult } from '../pitch/segment';
 
-export const SOUND_PASS = 60;
+/** Online sound pass mark (0–100). Strict on purpose: see design §7d. */
+export const SOUND_PASS = 80;
+const MISSING: SoundResult = { accuracy: 0, errorType: 'Omission' };
 
 /** Merge tone and sound results into per-syllable verdicts. "Unsure" is never graded. */
 export function evaluate(
@@ -13,7 +15,8 @@ export function evaluate(
   }
   const verdicts: SyllableVerdict[] = syllables.map((syllable, i) => {
     const tone = tones[i];
-    const s = sound.ok ? sound.perSyllable[i] ?? null : null;
+    // Online, a syllable Azure returned nothing for counts as missing. Offline, only tones are judged.
+    const s = sound.ok ? sound.perSyllable[i] ?? MISSING : null;
     const soundOk = !s || (s.accuracy >= SOUND_PASS && s.errorType === 'None');
     return { syllable, tone, sound: s, pass: tone.status === 'correct' && soundOk };
   });
@@ -30,5 +33,5 @@ export function evaluate(
       if (!v.pass && v.sound && (worst === null || v.sound.accuracy < verdicts[worst].sound!.accuracy)) worst = i;
     });
   }
-  return { kind: 'graded', verdicts, score, worst };
+  return { kind: 'graded', verdicts, score, worst, soundChecked: sound.ok };
 }
