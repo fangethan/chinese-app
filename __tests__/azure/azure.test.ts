@@ -171,20 +171,20 @@ const pass = { accuracy: 100, errorType: 'None' };
 const miss = { accuracy: 0, errorType: 'Mispronunciation' };
 
 test('transcriptOutcome exact match (punctuation ignored) passes every char', () => {
-  expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass] });
+  expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
 });
 test('transcriptOutcome same length marks only the wrong char', () => {
-  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss] });
+  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你老' });
 });
 test('transcriptOutcome different length fails every char', () => {
-  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss] });
+  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss], heard: '你' });
 });
 
 test('Cantonese 400 falls back to plain speech-to-text without the assessment header', async () => {
   fetchMock
     .mockResolvedValueOnce(status(400))
     .mockResolvedValueOnce(ok({ RecognitionStatus: 'Success', DisplayText: '你好。' }));
-  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [pass, pass] });
+  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
   const [url, init] = fetchMock.mock.calls[1];
   expect(url).toContain('language=zh-HK');
   expect(init.headers['Pronunciation-Assessment']).toBeUndefined();
@@ -194,7 +194,7 @@ test('Cantonese fallback that recognises nothing fails every char', async () => 
   fetchMock
     .mockResolvedValueOnce(status(400))
     .mockResolvedValueOnce(ok({ RecognitionStatus: 'NoMatch' }));
-  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [miss, miss] });
+  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [miss, miss], heard: '' });
 });
 
 test('Cantonese fallback network failure -> offline', async () => {

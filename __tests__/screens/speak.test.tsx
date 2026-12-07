@@ -28,7 +28,7 @@ jest.mock('../../src/dev/strictnessCapture', () => ({ saveStrictnessSample: (...
 import SpeakScreen from '../../src/app/practice/[id]';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
 
-const passing = (soundChecked: boolean): Evaluation => ({
+const passing = (soundChecked: boolean): Extract<Evaluation, { kind: 'graded' }> => ({
   kind: 'graded', score: 100, worst: null, soundChecked,
   verdicts: [{
     syllable: { char: '妈', base: 'ma', tone: 1 },
@@ -80,8 +80,26 @@ test('dev: save buttons keep the recording for the strictness test', async () =>
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
   await fireEvent.press(view.getByText('Save as correct'));
-  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'pass', 'correct');
+  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'pass', 'correct', null);
   await fireEvent.press(view.getByText('Save as mistake'));
-  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'fail', 'said ma3');
+  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'fail', 'said ma3', null);
   promptSpy.mockRestore();
+});
+
+test('transcript-checked result that failed shows what Azure heard', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '是' };
+  mockEvaluation = { ...passing(true), worst: 0, score: 50,
+    verdicts: [{ ...passing(true).verdicts[0], sound: { accuracy: 0, errorType: 'Mispronunciation' }, pass: false }] };
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  expect(await view.findByText(/Heard as 是/)).toBeTruthy();
+});
+
+test('Azure-scored result shows no "Heard as" line', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+  mockEvaluation = passing(true);
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  await view.findByText(/✓/);
+  expect(view.queryByText(/Heard as/)).toBeNull();
 });

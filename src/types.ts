@@ -25,7 +25,8 @@ export interface SoundResult {
   end?: number;
 }
 export type SoundOutcome =
-  | { ok: true; perSyllable: SoundResult[] }
+  /** `heard` is set when sounds were checked by matching a transcript (no per-syllable score). */
+  | { ok: true; perSyllable: SoundResult[]; heard?: string }
   | { ok: false; reason: 'offline' | 'no-key' | 'auth' | 'quota' | 'unsupported' | 'error' };
 export interface SyllableVerdict { syllable: Syllable; tone: ToneResult; sound: SoundResult | null; pass: boolean }
 export type Evaluation =

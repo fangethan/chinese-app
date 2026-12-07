@@ -54,7 +54,7 @@ export function transcriptOutcome(transcript: string, reference: string): SoundO
   const perSyllable = heard.length === want.length
     ? want.map((c, i) => (heard[i] === c ? { ...pass } : { ...miss }))
     : want.map(() => ({ ...miss }));
-  return { ok: true, perSyllable };
+  return { ok: true, perSyllable, heard: heard.join('') };
 }
 
 function endpoint(region: string, lang: Language): string {

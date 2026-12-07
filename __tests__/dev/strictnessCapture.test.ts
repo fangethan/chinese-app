@@ -37,3 +37,12 @@ test('copies the recording and appends to the manifest without overwriting', asy
   expect(manifest[0].file).toMatch(/^m-ma1-pass-\d+\.wav$/);
   expect(fs.__files.get(`file:///doc/strictness/${manifest[1].file}`)).toEqual(new Uint8Array([2]));
 });
+
+test('stores the calibration profile the app scored with, so the test scores the same way', async () => {
+  const profile = { centerHz: 180, stPerChao: 2.2, calibrated: true };
+  await saveStrictnessSample('file:///rec1.wav', 'c-si3', 'pass', 'careful', profile);
+  await saveStrictnessSample('file:///rec2.wav', 'c-si3', 'pass', 'careful', null);
+  const manifest = JSON.parse(fs.__files.get('file:///doc/strictness/manifest.json'));
+  expect(manifest[0].profile).toEqual(profile);
+  expect(manifest[1].profile).toBeUndefined();
+});

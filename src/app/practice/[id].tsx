@@ -15,8 +15,8 @@ import { romanizeWithTone } from '../../tones/describe';
 import { SyllableRow } from '../../components/SyllableRow';
 import { PitchChart } from '../../components/PitchChart';
 import { useTheme } from '../../ui/theme';
-import type { Evaluation, SoundOutcome } from '../../types';
-import { FALSE_PASS_SUFFIX, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
+import type { Evaluation, SoundOutcome, SpeakerProfile } from '../../types';
+import { FALSE_PASS_SUFFIX, heardAsCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
 import { takeUncheckedWarning } from '../../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../../dev/strictnessCapture';
 
@@ -24,7 +24,7 @@ type Phase =
   | { kind: 'idle' }
   | { kind: 'recording' }
   | { kind: 'analyzing' }
-  | { kind: 'result'; evaluation: Evaluation; sound: SoundOutcome; correction: string | null; recordingUri: string }
+  | { kind: 'result'; evaluation: Evaluation; sound: SoundOutcome; correction: string | null; recordingUri: string; profile: SpeakerProfile | null }
   | { kind: 'error'; message: string };
 
 export default function SpeakScreen() {
@@ -67,7 +67,7 @@ export default function SpeakScreen() {
         ]);
         const { evaluation } = analyzeAttempt(bytes, item, profile, sound);
         const correction = evaluation.kind === 'graded' ? buildCorrection(lang, evaluation) : null;
-        setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri });
+        setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile });
         if (evaluation.kind === 'graded' && !sound.ok && takeUncheckedWarning()) {
           Alert.alert('Sounds not checked', `${SOUND_UNAVAILABLE_COPY[sound.reason]} ${FALSE_PASS_SUFFIX}`);
         }
@@ -139,12 +139,12 @@ export default function SpeakScreen() {
         <View style={styles.buttons}>
           <Btn
             label="Save as correct"
-            onPress={() => { void saveStrictnessSample(phase.recordingUri, item.id, 'pass', 'correct'); }}
+            onPress={() => { void saveStrictnessSample(phase.recordingUri, item.id, 'pass', 'correct', phase.profile); }}
           />
           <Btn
             label="Save as mistake"
             onPress={() => Alert.prompt('What was wrong?', 'e.g. "said ma3", "z instead of zh"', (note) => {
-              void saveStrictnessSample(phase.recordingUri, item.id, 'fail', note || 'mistake');
+              void saveStrictnessSample(phase.recordingUri, item.id, 'fail', note || 'mistake', phase.profile);
             })}
           />
         </View>
@@ -163,6 +163,9 @@ export default function SpeakScreen() {
           </View>
           {phase.correction && <Text style={[styles.message, { color: t.text }]}>{phase.correction}</Text>}
           <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} />
+          {phase.sound.ok && phase.sound.heard !== undefined && phase.correction && (
+            <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard)}</Text>
+          )}
           {!phase.sound.ok && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>{SOUND_UNAVAILABLE_COPY[phase.sound.reason]}</Text>
           )}

@@ -9,6 +9,7 @@ import { analyzeAttempt } from '../../src/feedback/analyze';
 import { assessPronunciation } from '../../src/azure/pronunciation';
 import { getPracticeItem } from '../../src/content/practice';
 import type { SoundOutcome, SpeakerProfile } from '../../src/types';
+import { nodeFetch } from '../helpers/nodeFetch';
 
 jest.mock('../../src/azure/keys', () => ({
   getAzureConfig: async () => (process.env.AZURE_SPEECH_KEY && process.env.AZURE_REGION
@@ -22,6 +23,8 @@ const dir = process.env.STRICTNESS_DIR ?? path.join(__dirname, '../../strictness
 const manifestPath = path.join(dir, 'manifest.json');
 const entries: Entry[] = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : [];
 const online = Boolean(process.env.AZURE_SPEECH_KEY && process.env.AZURE_REGION);
+// jest-expo stubs global fetch; online runs need a real network request.
+if (online) (globalThis as any).fetch = nodeFetch;
 
 if (entries.length === 0) {
   test.skip('no strictness recordings yet (see README → Strictness test)', () => {});

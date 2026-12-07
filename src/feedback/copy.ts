@@ -16,3 +16,7 @@ export const SOUND_UNAVAILABLE_COPY = {
 
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
 export const FALSE_PASS_SUFFIX = 'This could be a false pass.';
+
+/** Shown when a transcript-checked attempt failed: a same-sounding character also counts as wrong. */
+export const heardAsCopy = (heard: string) =>
+  `Heard as ${heard || '(nothing)'}. Sounds here are checked by the characters heard, so a same-sounding character also counts as wrong.`;
