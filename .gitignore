@@ -43,3 +43,7 @@ yarn-error.*
 # secrets & workspace
 .env*
 .superpowers/
+
+# strictness recordings (your voice): never commit
+strictness-fixtures/*
+!strictness-fixtures/README.md

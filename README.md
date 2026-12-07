@@ -42,3 +42,21 @@ npm test            # unit tests
 npx tsc --noEmit    # typecheck
 npx expo start      # dev server for the installed dev build
 ```
+
+## 4. Strictness test
+
+Sheng should never pass a mispronunciation. The strictness test proves it with your own voice.
+
+1. In a dev build, practise an item. After the result, tap **Save as correct** for a careful attempt, or **Save as mistake** for a deliberate one (wrong tone, *z* instead of *zh*, a dropped syllable) and say what was wrong, e.g. `said ma3 (tone)`.
+2. Copy the recordings to your Mac:
+   - Simulator (uses your Mac's microphone): `scripts/pull-strictness.sh`
+   - iPhone: Xcode → Window → Devices and Simulators → Sheng → Download Container, then copy `AppData/Documents/strictness/*` into `strictness-fixtures/`.
+3. Run it:
+
+   ```bash
+   AZURE_SPEECH_KEY=<your key> AZURE_REGION=eastasia npx jest __tests__/strictness
+   ```
+
+   Without the two variables it checks tones only. Each failing case is a mistake that slipped through, or a careful attempt that was wrongly failed.
+
+Recordings stay in `strictness-fixtures/`, which is gitignored. Type the key on the command line only; never save it in a file here.

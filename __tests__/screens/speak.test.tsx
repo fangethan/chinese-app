@@ -22,6 +22,9 @@ let mockEvaluation: Evaluation;
 jest.mock('../../src/azure/pronunciation', () => ({ assessPronunciation: jest.fn(async () => mockSound) }));
 jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => ({ evaluation: mockEvaluation })) }));
 
+const mockSave = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/dev/strictnessCapture', () => ({ saveStrictnessSample: (...a: unknown[]) => mockSave(...a) }));
+
 import SpeakScreen from '../../src/app/practice/[id]';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
 
@@ -68,4 +71,17 @@ test('checked pass shows ✓, no label and no pop-up', async () => {
   expect(await view.findByText(/✓/)).toBeTruthy();
   expect(view.queryByText('Tones only · sounds not checked')).toBeNull();
   expect(alertSpy).not.toHaveBeenCalled();
+});
+
+test('dev: save buttons keep the recording for the strictness test', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+  mockEvaluation = passing(true);
+  const promptSpy = jest.spyOn(Alert, 'prompt').mockImplementation((_t, _m, cb: any) => cb('said ma3'));
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  await fireEvent.press(view.getByText('Save as correct'));
+  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'pass', 'correct');
+  await fireEvent.press(view.getByText('Save as mistake'));
+  expect(mockSave).toHaveBeenLastCalledWith('file:///rec.wav', 'm-ma1', 'fail', 'said ma3');
+  promptSpy.mockRestore();
 });

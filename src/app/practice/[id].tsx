@@ -18,6 +18,7 @@ import { useTheme } from '../../ui/theme';
 import type { Evaluation, SoundOutcome } from '../../types';
 import { FALSE_PASS_SUFFIX, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
 import { takeUncheckedWarning } from '../../feedback/uncheckedWarning';
+import { saveStrictnessSample } from '../../dev/strictnessCapture';
 
 type Phase =
   | { kind: 'idle' }
@@ -131,6 +132,21 @@ export default function SpeakScreen() {
               Calibrate your voice so Cantonese level tones can be checked
             </Link>
           )}
+        </View>
+      )}
+
+      {__DEV__ && phase.kind === 'result' && (
+        <View style={styles.buttons}>
+          <Btn
+            label="Save as correct"
+            onPress={() => { void saveStrictnessSample(phase.recordingUri, item.id, 'pass', 'correct'); }}
+          />
+          <Btn
+            label="Save as mistake"
+            onPress={() => Alert.prompt('What was wrong?', 'e.g. "said ma3", "z instead of zh"', (note) => {
+              void saveStrictnessSample(phase.recordingUri, item.id, 'fail', note || 'mistake');
+            })}
+          />
         </View>
       )}
 
