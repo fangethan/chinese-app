@@ -200,14 +200,40 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 
 **Strictness test:** recognition only runs on the phone, so the online part moves into the app: a dev-only screen replays saved recordings through the real pipeline and lists any mistake that slipped through or careful attempt that was failed. The Jest harness keeps checking tones.
 
+## 7g. Lessons, Stages 0–1 (decided 2026-12-08)
+
+**Why:** move from a fixed practice list to a path from complete beginner upward, built around repetition (in a unit and, with Plan 3, across days).
+
+**Units (~5–10 min).** Each unit teaches a handful of items (words, syllables or phrases) through these steps, in order:
+1. **Hear it** — listen and pick the tone(s) (ear training).
+2. **Say it** — model voice, then say it, scored.
+3. **Recall it** — English only, say the Chinese; model plays after the attempt.
+4. **Shadow it** — a phrase plays, repeat straight away.
+5. **Use it** — mini-dialogue: Sheng speaks one side, the learner the other (Stage 1).
+
+**Repetition rule:** an item is done only after **3 correct spoken attempts spread through the unit** (at least two other exercises between them). A wrong attempt brings the item back 2–3 exercises later. A tones-only pass (sounds not checked) counts toward the 3 but is marked, consistent with 7d.
+
+**Progress:** units unlock in order; a stage test unlocks when every unit in the stage is done; the next stage unlocks at **80%** on the test. Failed test items are flagged for review (Plan 3). Stored on the phone.
+
+**Mandarin Stage 0 (Sounds), 10 units:** the 4 tones on *ma*; tones 1 & 4; tones 2 & 3; neutral tone; b p m f d t n l; g k h j q x; zh ch sh r vs z c s; finals incl. ü and -n/-ng; tone pairs (20 combinations); tone changes (3+3, 一, 不). Stage test: tone ID by ear + say 20 syllables.
+
+**Mandarin Stage 1 (Survival, ~150 words), 15 units:** greetings; me & you (我 你 是 叫 名字); numbers 1–10; numbers to 99 & prices; questions (吗 什么 谁); family; countries & languages (我会说广东话); want/have (要 有 没有); food & drink; time; days & dates; where (在哪儿); likes (喜欢); dialogue: introduce yourself; dialogue: ordering. Stage test: introduce yourself aloud.
+
+**Cantonese:** same stages and themes side by side, Cantonese vocabulary. Stage 0 opens with a **placement check** (each of the 6 tones, entering tones -p/-t/-k, n/l and ng-): units whose sounds the learner already gets right are marked done (fast-tracked). Stage 1 words already known can be tested out by a speaking check.
+
+**Content correctness:** every item's romanisation is checked automatically — Mandarin against `pinyin-pro`, Cantonese against an open Jyutping dictionary — and the build fails on any mismatch. Characters shown with pinyin/Jyutping; reading/writing practice comes later.
+
+**Builder's calls:** item choice per unit, unit wording, stage test length (~20 items), exercise layouts.
+
 ## 7e. Build order
 
 1. Plan 1: speaking core (done).
 2. Plan 1b: strict checking (7d), done.
 3. Plan 1c: replace Azure with Apple built-in speech (7f).
-4. Plan 2: course content, unit player with in-lesson repetition, stage tests, placement.
-5. Plan 3: spaced review (FSRS + SQLite).
-6. Plan 4: shadowing, translate, compare.
+4. Plan 2a: lesson engine (unit player, repetition, progress, stage test) + Stage 0 for both languages + Cantonese placement (7g).
+5. Plan 2b: Stage 1 content for both languages, dialogues, test-out.
+6. Plan 3: spaced review (FSRS + SQLite).
+7. Plan 4: shadowing, translate, compare.
 
 ## 8. Risks
 
