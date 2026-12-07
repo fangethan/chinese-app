@@ -181,13 +181,33 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - Inside a lesson a word is done only after it's said correctly several times, spread through the lesson (not back to back).
 - Across days, FSRS review (6.6); failures come back sooner.
 
+## 7f. No Azure: Apple's built-in speech (decided 2026-12-07, supersedes the Azure parts of 3, 6.3, 6.5 and 7d)
+
+**Why:** the Azure free account only runs for 30 days unless upgraded to pay-as-you-go, which removes the spending limit. The user needs something free all year, with no account and no card. Anything that can bill is out.
+
+**Native voice and spoken corrections:** the iPhone's own voices via `expo-speech` (AVSpeechSynthesizer). Mandarin `zh-CN` and Cantonese `zh-HK` voices ship with iOS; the app picks the best-quality installed voice per language and tells the user how to download better (free) voices if none is found. Works offline.
+
+**Sound checking:** Apple's speech recognizer via `expo-speech-recognition`, run on the WAV Sheng already records (`lang` `zh-CN` / `zh-HK`).
+- Strict, same rule as the old Cantonese fallback: the **top** transcript, punctuation stripped, must match the item's characters exactly; a mismatched character fails. Alternatives never rescue a mismatch.
+- The recognizer is never told the expected word (no `contextualStrings`), so it can't be nudged into hearing what we want.
+- A failed match shows "Heard as X", so a same-sounding character is visible.
+- Needs internet unless the phone has the language downloaded for on-device dictation. When it can't run (offline, permission denied, language unavailable), the result is "tones only" with the once-per-session false-pass warning, exactly as 7d.
+- Audio may be sent to Apple for recognition when on-device isn't available; no account is involved.
+
+**Tone checking:** unchanged (on the phone).
+
+**Removed:** Azure Speech, the Settings key screen, `expo-secure-store`, the key-based Jest online run.
+
+**Strictness test:** recognition only runs on the phone, so the online part moves into the app: a dev-only screen replays saved recordings through the real pipeline and lists any mistake that slipped through or careful attempt that was failed. The Jest harness keeps checking tones.
+
 ## 7e. Build order
 
 1. Plan 1: speaking core (done).
-2. Plan 1b: strict checking (7d).
-3. Plan 2: course content, unit player with in-lesson repetition, stage tests, placement.
-4. Plan 3: spaced review (FSRS + SQLite).
-5. Plan 4: shadowing, translate, compare.
+2. Plan 1b: strict checking (7d), done.
+3. Plan 1c: replace Azure with Apple built-in speech (7f).
+4. Plan 2: course content, unit player with in-lesson repetition, stage tests, placement.
+5. Plan 3: spaced review (FSRS + SQLite).
+6. Plan 4: shadowing, translate, compare.
 
 ## 8. Risks
 
