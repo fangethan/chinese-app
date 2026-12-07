@@ -58,3 +58,9 @@ test('the characters stay hidden until the answer is checked (it is an ear test)
   await fireEvent.press(view.getByText('Check'));
   expect(view.getByText('試')).toBeTruthy();
 });
+
+test('🐢 replays the word slowly', async () => {
+  const view = await render(<ToneIdExercise item={si3} onResult={jest.fn()} />);
+  await fireEvent.press(view.getByLabelText('Play slowly'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('試', 'cantonese', { slow: true });
+});

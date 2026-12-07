@@ -40,9 +40,14 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
       <Text style={{ color: t.muted, textAlign: 'center' }}>Listen, then pick the tone{item.spoken.length > 1 ? 's' : ''}</Text>
       {/* An ear test: the characters (which a reader may know) appear only after Check. */}
       <Text style={[styles.hanzi, { color: t.text }]}>{checked === null ? '？' : item.text}</Text>
-      <Pressable accessibilityRole="button" onPress={() => speakModel(item.text, lang).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
-        <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear it again</Text>
-      </Pressable>
+      <View style={styles.row}>
+        <Pressable accessibilityRole="button" onPress={() => speakModel(item.text, lang).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
+          <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear it again</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="Play slowly" onPress={() => speakModel(item.text, lang, { slow: true }).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
+          <Text style={{ color: t.text, fontWeight: '600' }}>🐢</Text>
+        </Pressable>
+      </View>
 
       {item.spoken.map((s, i) => (
         <View key={i} style={{ gap: 8 }}>

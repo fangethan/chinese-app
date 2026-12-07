@@ -81,3 +81,10 @@ test('stopping releases a queued voice that never gets a native callback (button
   stopSpeaking();
   await expect(p).resolves.toBeUndefined();
 });
+
+test('slow plays at 0.6x; normal speed passes no rate', async () => {
+  await speakModel('妈', 'mandarin', { slow: true });
+  expect(speak.mock.calls[0][1].rate).toBe(0.6);
+  await speakModel('妈', 'mandarin');
+  expect(speak.mock.calls[1][1].rate).toBeUndefined();
+});

@@ -142,3 +142,9 @@ test('leaving the panel stops any voice still speaking', async () => {
   await view.unmount();
   expect(voice.stopSpeaking).toHaveBeenCalled();
 });
+
+test('🐢 plays the native voice slowly', async () => {
+  const view = await screen('say');
+  await fireEvent.press(view.getByLabelText('Play slowly'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('妈', 'mandarin', { slow: true });
+});

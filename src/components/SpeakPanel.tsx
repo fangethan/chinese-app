@@ -131,6 +131,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
 
       <View style={styles.buttons}>
         {revealed && <Btn label={modelBusy ? 'Loading…' : '▶ Native'} onPress={playModel} disabled={modelBusy} />}
+        {revealed && <Btn label="🐢" accessibilityLabel="Play slowly" onPress={() => { speakModel(item.text, lang, { slow: true }).catch(() => {}); }} />}
         {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => playUri(phase.recordingUri)} />}
       </View>
       {modelError && <Text style={{ color: t.muted, textAlign: 'center' }}>{modelError}</Text>}
@@ -207,11 +208,12 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
   );
 }
 
-function Btn({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
+function Btn({ label, onPress, disabled, accessibilityLabel }: { label: string; onPress: () => void; disabled?: boolean; accessibilityLabel?: string }) {
   const t = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => [styles.btn, { borderColor: t.line, backgroundColor: t.card, opacity: pressed || disabled ? 0.6 : 1 }]}

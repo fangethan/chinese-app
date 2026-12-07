@@ -3,7 +3,11 @@ import type { Voice } from 'expo-speech';
 import type { Language } from '../types';
 
 /** One piece of a spoken message, in English or a Chinese language. */
-export type SpokenPart = { text: string; lang: 'en' | Language };
+/** One piece of a spoken message. `slow` plays it at SLOW_RATE. */
+export type SpokenPart = { text: string; lang: 'en' | Language; slow?: boolean };
+
+/** 🐢 slow voice speed (design §7j). */
+export const SLOW_RATE = 0.6;
 
 const LOCALE: Record<'en' | Language, string> = { en: 'en-US', mandarin: 'zh-CN', cantonese: 'zh-HK' };
 
@@ -30,13 +34,14 @@ let generation = 0;
 /** Utterances still waiting for a native callback; stopSpeaking() releases them all. */
 const pending = new Set<() => void>();
 
-function sayOne(text: string, voice: Voice | null, lang: 'en' | Language): Promise<void> {
+function sayOne(text: string, voice: Voice | null, lang: 'en' | Language, slow = false): Promise<void> {
   return new Promise((resolve, reject) => {
     const release = () => { pending.delete(release); resolve(); };
     pending.add(release);
     Speech.speak(text, {
       language: LOCALE[lang],
       voice: voice?.identifier,
+      rate: slow ? SLOW_RATE : undefined,
       onDone: release,
       onStopped: release,
       onError: (e) => { pending.delete(release); reject(e); },
@@ -52,13 +57,13 @@ export async function speakParts(parts: SpokenPart[]): Promise<void> {
   const gen = ++generation;
   for (let i = 0; i < parts.length; i++) {
     if (gen !== generation) return;
-    await sayOne(parts[i].text, chosen[i], parts[i].lang);
+    await sayOne(parts[i].text, chosen[i], parts[i].lang, parts[i].slow);
   }
 }
 
-/** The native model of a word or phrase. */
-export function speakModel(text: string, lang: Language): Promise<void> {
-  return speakParts([{ text, lang }]);
+/** The native model of a word or phrase; `slow` plays it at 0.6x. */
+export function speakModel(text: string, lang: Language, opts: { slow?: boolean } = {}): Promise<void> {
+  return speakParts([{ text, lang, slow: opts.slow }]);
 }
 
 export function stopSpeaking(): void {
