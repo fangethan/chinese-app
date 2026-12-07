@@ -20,6 +20,8 @@ import type { Evaluation, SoundOutcome, SpeakerProfile } from '../types';
 import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../feedback/copy';
 import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
+import { confusionsFrom } from '../weakspots/confusions';
+import { recordAttempt } from '../weakspots/store';
 
 type Phase =
   | { kind: 'idle' }
@@ -94,6 +96,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
         setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile });
         if (evaluation.kind === 'graded') {
           setRevealed(true);
+          recordAttempt(lang, confusionsFrom(item, evaluation, sound)).catch(() => {});
           const passed = evaluation.verdicts.every((v) => v.pass);
           onResult?.({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked });
         } else {

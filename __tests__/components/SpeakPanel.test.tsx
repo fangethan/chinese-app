@@ -32,6 +32,9 @@ jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => (
 const mockSave = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/dev/strictnessCapture', () => ({ saveStrictnessSample: (...a: unknown[]) => mockSave(...a) }));
 
+const mockRecordAttempt = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/weakspots/store', () => ({ recordAttempt: (...a: unknown[]) => mockRecordAttempt(...a) }));
+
 import { SpeakPanel } from '../../src/components/SpeakPanel';
 import { getPracticeItem } from '../../src/content/practice';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
@@ -147,4 +150,15 @@ test('🐢 plays the native voice slowly', async () => {
   const view = await screen('say');
   await fireEvent.press(view.getByLabelText('Play slowly'));
   expect(mockSpeakModel).toHaveBeenLastCalledWith('妈', 'mandarin', { slow: true });
+});
+
+
+test('every graded attempt is recorded for weak-spot tracking', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(false); // tone 1 said as tone 3
+  const view = await screen('say');
+  await attempt(view);
+  expect(mockRecordAttempt).toHaveBeenCalledWith('mandarin', expect.objectContaining({
+    mistakes: [{ kind: 'tone', expected: '1', heard: '3' }],
+  }));
 });
