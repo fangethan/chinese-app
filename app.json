@@ -26,6 +26,13 @@
           "microphonePermission": "Sheng listens to your pronunciation.",
           "speechRecognitionPermission": "Sheng checks your pronunciation by recognising what you said."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Sheng uses the camera to read Chinese text, like a menu.",
+          "photosPermission": "Sheng reads Chinese text from photos you choose."
+        }
       ]
     ]
   }
