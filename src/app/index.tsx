@@ -24,7 +24,7 @@ export default function PracticeList() {
           <LanguageSwitch value={lang} onChange={setLang} />
           {!calibrated && (
             <Link href={`/calibrate?lang=${lang}`} asChild>
-              <Pressable style={[styles.banner, { backgroundColor: t.card, borderColor: t.accent }]}>
+              <Pressable style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: t.accent }])}>
                 <Text style={{ color: t.text, fontWeight: '600' }}>Calibrate your voice</Text>
                 <Text style={{ color: t.muted, marginTop: 2 }}>
                   {lang === 'cantonese'
