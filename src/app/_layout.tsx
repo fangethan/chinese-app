@@ -1,4 +1,5 @@
-import { Stack } from 'expo-router';
+import { Pressable, Text } from 'react-native';
+import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
 
 export default function RootLayout() {
@@ -10,12 +11,19 @@ export default function RootLayout() {
         headerTintColor: t.text,
         headerShadowVisible: false,
         contentStyle: { backgroundColor: t.bg },
+        // Look it up from anywhere (design §7h).
+        headerRight: () => (
+          <Pressable accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.push('/lookup')} hitSlop={10}>
+            <Text style={{ fontSize: 20 }}>🔍</Text>
+          </Pressable>
+        ),
       }}
     >
       <Stack.Screen name="index" options={{ title: 'Sheng' }} />
       <Stack.Screen name="practice/[id]" options={{ title: 'Speak' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
+      <Stack.Screen name="lookup" options={{ title: 'Look it up', headerRight: () => null }} />
     </Stack>
   );
 }

@@ -1,3 +1,5 @@
+// Loads the 10 MB dictionary: allow time when the whole suite runs in parallel.
+jest.setTimeout(30000);
 import * as fs from 'fs';
 import * as path from 'path';
 import { loadDictionary, searchEnglish, lookupChinese, segment } from '../../src/lookup/dictionary';

@@ -43,6 +43,10 @@ export default function Home() {
           </Pressable>
         </Link>
       )}
+      <Pressable accessibilityRole="button" onPress={() => router.push('/lookup')} style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: t.line }])}>
+        <Text style={{ color: t.text, fontWeight: '600' }}>🔍 Look it up</Text>
+        <Text style={{ color: t.muted, marginTop: 2 }}>Type English or Chinese, or take a photo of a menu.</Text>
+      </Pressable>
       <View style={styles.links}>
         <Link href="/practice" style={{ color: t.accent, fontSize: 16 }}>Free practice</Link>
         <Link href="/settings" style={{ color: t.accent, fontSize: 16 }}>Settings</Link>

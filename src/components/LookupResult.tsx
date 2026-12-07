@@ -1,0 +1,96 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import type { DictEntry } from '../lookup/dictionary';
+import { cantoneseFor } from '../lookup/cantonese';
+import { speakModel } from '../speech/voice';
+import { romanizeWithTone } from '../tones/describe';
+import { useTheme } from '../ui/theme';
+import type { Language, Tone } from '../types';
+
+/** Max characters for Practise saying it (the scorer can't split long free text reliably). */
+const PRACTISE_MAX = 6;
+
+/** "kuai4 zi5" → "kuài zi". */
+export function pinyinMarks(numbered: string): string {
+  return numbered.split(' ').map((p) => {
+    const m = /^([a-zü]+)([1-5])$/i.exec(p.replace(/v/g, 'ü'));
+    return m ? romanizeWithTone('mandarin', m[1].toLowerCase(), Number(m[2]) as Tone) : p;
+  }).join(' ');
+}
+
+/** Numbered romanisation usable for scoring, or null if it doesn't line up with the characters. */
+function practisable(text: string, roman: string): boolean {
+  const n = [...text].length;
+  const parts = roman.trim().split(/\s+/);
+  return n > 0 && n <= PRACTISE_MAX && parts.length === n && parts.every((p) => /^[a-zü]+[1-6]$/.test(p.toLowerCase()));
+}
+
+function practise(lang: Language, text: string, roman: string, english: string) {
+  router.push({ pathname: '/practice/custom', params: { lang, text, roman: roman.toLowerCase(), english } });
+}
+
+export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry; saved: boolean; onToggleSave: () => void }) {
+  const t = useTheme();
+  const canto = cantoneseFor(entry);
+  const english = entry.english.slice(0, 3).join('; ');
+  const play = (lang: Language, slow: boolean) => {
+    speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch(() => {});
+  };
+  const small = (label: string, a11y: string, onPress: () => void) => (
+    <Pressable key={a11y} accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} style={[styles.small, { borderColor: t.line }]}>
+      <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
+    </Pressable>
+  );
+
+  return (
+    <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
+      <View style={styles.head}>
+        <Text style={{ color: t.text, flex: 1 }}>{english}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={saved ? 'Remove from My words' : 'Save to My words'} onPress={onToggleSave}>
+          <Text style={{ fontSize: 22 }}>{saved ? '⭐' : '☆'}</Text>
+        </Pressable>
+      </View>
+      <View style={styles.langs}>
+        <View style={styles.col}>
+          <Text style={[styles.label, { color: t.muted }]}>Mandarin</Text>
+          <Text style={[styles.hanzi, { color: t.text }]}>{entry.simplified}</Text>
+          <Text style={{ color: t.text, fontSize: 17 }}>{pinyinMarks(entry.pinyin)}</Text>
+          <View style={styles.row}>
+            {small('▶', 'Play Mandarin', () => play('mandarin', false))}
+            {small('🐢', 'Play Mandarin slowly', () => play('mandarin', true))}
+          </View>
+          {practisable(entry.simplified, entry.pinyin) && (
+            <Pressable onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
+              <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
+            </Pressable>
+          )}
+        </View>
+        <View style={styles.col}>
+          <Text style={[styles.label, { color: t.muted }]}>Cantonese{canto.spoken ? '' : ' · written'}</Text>
+          <Text style={[styles.hanzi, { color: t.text }]}>{canto.text}</Text>
+          <Text style={{ color: t.text, fontSize: 17 }}>{canto.jyutping}</Text>
+          <View style={styles.row}>
+            {small('▶', 'Play Cantonese', () => play('cantonese', false))}
+            {small('🐢', 'Play Cantonese slowly', () => play('cantonese', true))}
+          </View>
+          {canto.spoken && practisable(canto.text, canto.jyutping) && (
+            <Pressable onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
+              <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
+            </Pressable>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 10 },
+  head: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  langs: { flexDirection: 'row', gap: 12 },
+  col: { flex: 1, gap: 4 },
+  label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
+  hanzi: { fontSize: 30 },
+  row: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  small: { borderWidth: 1, borderRadius: 10, paddingVertical: 6, paddingHorizontal: 12 },
+});

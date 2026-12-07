@@ -20,6 +20,14 @@ export default function Settings() {
       </Text>
 
       <View style={{ height: 16 }} />
+      <Text style={[styles.h, { color: t.text }]}>About the dictionaries</Text>
+      <Text style={{ color: t.muted, lineHeight: 22 }}>
+        Look it up uses CC-CEDICT (MDBG, CC BY-SA 4.0, mdbg.net/chinese/dictionary?page=cc-cedict) for Mandarin, and
+        to-jyutping (BSD-2-Clause) for Cantonese readings. Translation and photo reading use Apple’s on-device
+        Translation and Vision.
+      </Text>
+
+      <View style={{ height: 16 }} />
       <Text style={[styles.h, { color: t.text }]}>Your voice</Text>
       <Link href="/calibrate?lang=mandarin" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Mandarin</Link>
       <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Cantonese</Link>
