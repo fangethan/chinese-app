@@ -87,19 +87,31 @@ describe('buildCorrection', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 3, 'wrong')], noSound));
     const c = buildCorrection('mandarin', e)!;
     expect(c.text).toBe('Not quite. 妈 should be first tone, high and flat: mā. You said mǎ.');
-    expect(c.ssml).toContain('zh-CN-XiaoxiaoNeural');
-    expect(c.ssml).toContain('en-US-JennyNeural');
+    expect(c.spoken).toEqual([
+      { text: 'Not quite.', lang: 'en' },
+      { text: '妈', lang: 'mandarin' },
+      { text: 'should be first tone, high and flat.', lang: 'en' },
+      { text: 'You said it with a third tone. Listen.', lang: 'en' },
+      { text: '妈', lang: 'mandarin' },
+    ]);
   });
   test('Cantonese tone error, exact copy', () => {
     const e = graded(evaluate([syl('試', 'si', 3)], segOk(1), [tr(3, 1, 'wrong')], noSound));
     const c = buildCorrection('cantonese', e)!;
     expect(c.text).toBe('Not quite. 試 should be third tone, mid and flat: si3. You said si1.');
-    expect(c.ssml).toContain('zh-HK-HiuGaaiNeural');
+    expect(c.spoken.filter((p) => p.lang !== 'en')).toEqual([
+      { text: '試', lang: 'cantonese' }, { text: '試', lang: 'cantonese' },
+    ]);
   });
   test('sound-only error', () => {
     const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 30, errorType: 'Mispronunciation' }] };
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], sound));
-    expect(buildCorrection('mandarin', e)!.text).toBe('Close. Listen to 妈 again: mā.');
+    const c = buildCorrection('mandarin', e)!;
+    expect(c.text).toBe('Close. Listen to 妈 again: mā.');
+    expect(c.spoken).toEqual([
+      { text: 'Close. Listen to', lang: 'en' }, { text: '妈', lang: 'mandarin' },
+      { text: 'again.', lang: 'en' }, { text: '妈', lang: 'mandarin' },
+    ]);
   });
   test('all pass -> null', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
