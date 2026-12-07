@@ -53,6 +53,8 @@ Sheng should never pass a mispronunciation. The strictness test proves it with y
    npx jest __tests__/strictness
    ```
 
-   This checks tones. Sounds are checked by Apple speech recognition, which only runs on the phone. Each failing case is a mistake that slipped through, or a careful attempt that was wrongly failed.
+   This checks tones. Each failing case is a mistake that slipped through, or a careful attempt that was wrongly failed.
+
+4. Sounds are checked by Apple speech recognition, which only runs on the phone. In a dev build, tap **Strictness check (dev)** on the home screen, then **Run on saved recordings**: it replays every saved recording through the real checks and lists any mistake that passed or careful attempt that failed (with what the recognizer heard).
 
 Recordings stay in `strictness-fixtures/`, which is gitignored.

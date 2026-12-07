@@ -35,6 +35,9 @@ export default function PracticeList() {
             </Link>
           )}
           <Link href="/settings" style={{ color: t.accent, alignSelf: 'flex-end' }}>Settings</Link>
+          {__DEV__ && (
+            <Link href="/dev/strictness" style={{ color: t.muted, alignSelf: 'flex-end' }}>Strictness check (dev)</Link>
+          )}
         </View>
       }
       renderItem={({ item }) => (
