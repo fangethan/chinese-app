@@ -9,7 +9,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 beforeEach(() => AsyncStorage.clear());
 const Stub = () => <Text>stub</Text>;
-const routes = { index: Home, calibrate: Stub, 'practice/index': Stub, 'unit/[id]': Stub, settings: Stub };
+const routes = { index: Home, calibrate: Stub, 'practice/index': Stub, 'unit/[id]': Stub, settings: Stub, 'weak/[lang]': Stub };
 
 test('home renders the calibrate banner without crashing', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
@@ -32,4 +32,18 @@ test('a finished unit shows as done and opens the next one', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
   expect(await view.findByLabelText(`${units[0].title}, done`)).toBeTruthy();
   if (units[1]) expect(view.getByLabelText(`${units[1].title}, open`)).toBeTruthy();
+});
+
+test('Practise my weak spots appears, in plain words, once a weak spot has happened twice', async () => {
+  await AsyncStorage.setItem('weakspots.mandarin', JSON.stringify({ 'tone:3>2': 2.5, 'tone:1>4': 1 }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByText('Practise my weak spots')).toBeTruthy();
+  expect(view.getByText(/tone 3 comes out as tone 2/)).toBeTruthy();
+  expect(view.queryByText(/tone 1 comes out as tone 4/)).toBeNull();
+});
+
+test('no weak-spot card without weak spots', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findByText(/Stage 0/);
+  expect(view.queryByText('Practise my weak spots')).toBeNull();
 });
