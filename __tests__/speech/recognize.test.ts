@@ -7,7 +7,12 @@ jest.mock('expo-speech-recognition', () => {
       return { remove: () => listeners.get(ev)!.delete(cb) };
     }),
     start: jest.fn(),
-    abort: jest.fn(),
+    abort: jest.fn(() => {
+      setTimeout(() => {
+        [...(listeners.get('error') ?? [])].forEach((cb) => cb({ error: 'aborted', message: '' }));
+        [...(listeners.get('end') ?? [])].forEach((cb) => cb(null));
+      }, 5);
+    }),
     requestSpeechRecognizerPermissionsAsync: jest.fn(async () => ({ granted: true })),
   };
   return {
@@ -24,6 +29,13 @@ const mod = rec.ExpoSpeechRecognitionModule;
 const pass = { accuracy: 100, errorType: 'None' };
 const miss = { accuracy: 0, errorType: 'Mispronunciation' };
 const flush = () => new Promise((r) => setImmediate(r));
+/** Wait until checkSounds has actually started native recognition (it first waits out the previous run). */
+async function started(n: number) {
+  for (let i = 0; i < 300 && mod.start.mock.calls.length < n; i++) await new Promise((r) => setTimeout(r, 10));
+}
+
+// Let any aborted run's native end arrive before the next test starts.
+afterEach(() => new Promise((r) => setTimeout(r, 30)));
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -31,13 +43,15 @@ beforeEach(() => {
 });
 
 async function run(emit: () => void, ref = '你好', lang: 'mandarin' | 'cantonese' = 'mandarin') {
+  const before = mod.start.mock.calls.length;
   const p = checkSounds('file:///rec.wav', ref, lang);
-  await flush();
+  await started(before + 1);
   emit();
   return p;
 }
 
-const final = (transcript: string) => rec.__emit('result', { isFinal: true, results: [{ transcript, confidence: 0.9, segments: [] }] });
+const finalOnly = (transcript: string) => rec.__emit('result', { isFinal: true, results: [{ transcript, confidence: 0.9, segments: [] }] });
+const final = (transcript: string) => { finalOnly(transcript); rec.__emit('end'); };
 
 test('starts Apple recognition on the recorded file, strict options, never contextualStrings', async () => {
   await run(() => final('你好'), '你好', 'cantonese');
@@ -61,10 +75,38 @@ test('homophone fails, and what was heard is kept', async () => {
 
 test('partial results are ignored until the final one', async () => {
   const p = checkSounds('file:///rec.wav', '你好', 'mandarin');
-  await flush();
+  await started(1);
   rec.__emit('result', { isFinal: false, results: [{ transcript: '你', confidence: 0, segments: [] }] });
   final('你好');
   expect(await p).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+});
+
+test('several final segments (a pause mid-phrase) are joined before checking', async () => {
+  const p = checkSounds('file:///rec.wav', '我很好', 'mandarin');
+  await started(1);
+  finalOnly('我');
+  finalOnly(' 很好');
+  rec.__emit('end');
+  expect(await p).toEqual({ ok: true, perSyllable: [pass, pass, pass], heard: '我很好' });
+});
+
+test('a late end from the previous run cannot resolve the next run', async () => {
+  const first = checkSounds('file:///a.wav', '你好', 'mandarin');
+  await started(1);
+  const second = checkSounds('file:///b.wav', '你好', 'mandarin');
+  expect(await first).toEqual({ ok: false, reason: 'error' });
+  // the old run's aborted/end events fire after a tick; only then does the new run start
+  await started(2);
+  expect(mod.start).toHaveBeenCalledTimes(2);
+  final('你好');
+  expect(await second).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+});
+
+test('start throwing resolves error and leaves no listeners', async () => {
+  mod.start.mockImplementationOnce(() => { throw new Error('bad options'); });
+  expect(await checkSounds('file:///rec.wav', '你好', 'mandarin')).toEqual({ ok: false, reason: 'error' });
+  await new Promise((r) => setTimeout(r, 20));
+  expect(rec.__count()).toBe(0);
 });
 
 test('nomatch fails every char', async () => {
@@ -78,7 +120,7 @@ test('end without any result fails every char', async () => {
 test.each([
   ['network', { ok: false, reason: 'offline' }],
   ['not-allowed', { ok: false, reason: 'not-allowed' }],
-  ['service-not-allowed', { ok: false, reason: 'not-allowed' }],
+  ['service-not-allowed', { ok: false, reason: 'unavailable' }],
   ['language-not-supported', { ok: false, reason: 'unsupported' }],
   ['busy', { ok: false, reason: 'error' }],
   ['unknown', { ok: false, reason: 'error' }],
@@ -96,31 +138,20 @@ test('speech permission denied -> not-allowed, recognition never starts', async 
   expect(mod.start).not.toHaveBeenCalled();
 });
 
-test('no event within the timeout -> aborts and reports error', async () => {
-  jest.useFakeTimers();
-  try {
-    const p = checkSounds('file:///rec.wav', '你好', 'mandarin', 1000);
-    await Promise.resolve(); await Promise.resolve();
-    jest.advanceTimersByTime(1000);
-    expect(await p).toEqual({ ok: false, reason: 'error' });
-    expect(mod.abort).toHaveBeenCalled();
-  } finally {
-    jest.useRealTimers();
-  }
-});
 
 test('all listeners are removed once a run finishes', async () => {
   await run(() => final('你好'));
   expect(rec.__count()).toBe(0);
 });
 
-test('a new run aborts one still in progress', async () => {
-  const first = checkSounds('file:///a.wav', '你好', 'mandarin');
-  await flush();
-  const second = checkSounds('file:///b.wav', '你好', 'mandarin');
-  await flush();
+test('after a timeout, the run waits for the native end before the next run starts', async () => {
+  const p = checkSounds('file:///rec.wav', '你好', 'mandarin', 30);
+  await started(1);
+  expect(await p).toEqual({ ok: false, reason: 'error' });
   expect(mod.abort).toHaveBeenCalled();
-  expect(await first).toEqual({ ok: false, reason: 'error' });
+  const next = checkSounds('file:///b.wav', '你好', 'mandarin');
+  await started(2);
   final('你好');
-  expect(await second).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(await next).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
 });
+

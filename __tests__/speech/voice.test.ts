@@ -73,3 +73,11 @@ test('stopping mid-sequence ends it without speaking the rest', async () => {
   expect(speak).toHaveBeenCalledTimes(1);
   expect(Speech.stop).toHaveBeenCalled();
 });
+
+test('stopping releases a queued voice that never gets a native callback (button never stuck)', async () => {
+  speak.mockImplementation(() => {}); // iOS drops queued utterances on stop without calling back
+  const p = speakModel('妈', 'mandarin');
+  await new Promise((r) => setImmediate(r));
+  stopSpeaking();
+  await expect(p).resolves.toBeUndefined();
+});

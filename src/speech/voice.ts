@@ -27,15 +27,19 @@ export function resetVoicesForTests(): void { voices = null; }
 
 /** Bumped by stopSpeaking() so a sequence in progress stops after the current part. */
 let generation = 0;
+/** Utterances still waiting for a native callback; stopSpeaking() releases them all. */
+const pending = new Set<() => void>();
 
 function sayOne(text: string, voice: Voice | null, lang: 'en' | Language): Promise<void> {
   return new Promise((resolve, reject) => {
+    const release = () => { pending.delete(release); resolve(); };
+    pending.add(release);
     Speech.speak(text, {
       language: LOCALE[lang],
       voice: voice?.identifier,
-      onDone: () => resolve(),
-      onStopped: () => resolve(),
-      onError: (e) => reject(e),
+      onDone: release,
+      onStopped: release,
+      onError: (e) => { pending.delete(release); reject(e); },
     });
   });
 }
@@ -59,5 +63,7 @@ export function speakModel(text: string, lang: Language): Promise<void> {
 
 export function stopSpeaking(): void {
   generation++;
+  // iOS may drop queued utterances on stop without calling back: release them so nothing waits forever.
+  [...pending].forEach((release) => release());
   void Speech.stop();
 }

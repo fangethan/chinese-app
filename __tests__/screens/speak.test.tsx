@@ -139,3 +139,15 @@ test('speech recognition not allowed: tones-only result explains how to allow it
   expect(await view.findByText('Tones only · sounds not checked')).toBeTruthy();
   expect(view.getByText(/Allow Speech Recognition for Sheng/)).toBeTruthy();
 });
+
+test('a tone mistake with the right characters heard shows no "Heard as" line', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  const wrong = passing(true);
+  mockEvaluation = { ...wrong, score: 50, worst: 0,
+    verdicts: [{ ...wrong.verdicts[0], pass: false,
+      tone: { ...wrong.verdicts[0].tone, detected: 3, status: 'wrong' } }] };
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  await view.findByText(/Not quite/);
+  expect(view.queryByText(/Heard as/)).toBeNull();
+});

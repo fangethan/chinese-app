@@ -161,7 +161,7 @@ export default function SpeakScreen() {
           </View>
           {phase.correction && <Text style={[styles.message, { color: t.text }]}>{phase.correction}</Text>}
           <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} />
-          {phase.sound.ok && phase.sound.heard !== undefined && phase.correction && (
+          {phase.sound.ok && phase.sound.heard !== undefined && phase.sound.heard !== item.text && phase.correction && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard)}</Text>
           )}
           {!phase.sound.ok && (
