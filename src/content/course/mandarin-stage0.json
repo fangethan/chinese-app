@@ -7,11 +7,535 @@
       "title": "The four tones",
       "goal": "Hear and say the four tones (and the light neutral tone) on ma.",
       "items": [
-        { "id": "m0-u1-ma1", "text": "妈", "roman": "ma1", "english": "mum" },
-        { "id": "m0-u1-ma2", "text": "麻", "roman": "ma2", "english": "numb; hemp" },
-        { "id": "m0-u1-ma3", "text": "马", "roman": "ma3", "english": "horse" },
-        { "id": "m0-u1-ma4", "text": "骂", "roman": "ma4", "english": "to scold" },
-        { "id": "m0-u1-ma5", "text": "吗", "roman": "ma5", "english": "(question particle)" }
+        {
+          "id": "m0-u1-1",
+          "text": "妈",
+          "roman": "ma1",
+          "english": "mum"
+        },
+        {
+          "id": "m0-u1-2",
+          "text": "麻",
+          "roman": "ma2",
+          "english": "numb; hemp"
+        },
+        {
+          "id": "m0-u1-3",
+          "text": "马",
+          "roman": "ma3",
+          "english": "horse"
+        },
+        {
+          "id": "m0-u1-4",
+          "text": "骂",
+          "roman": "ma4",
+          "english": "to scold"
+        },
+        {
+          "id": "m0-u1-5",
+          "text": "吗",
+          "roman": "ma5",
+          "english": "(question particle)"
+        }
+      ]
+    },
+    {
+      "id": "m0-u2",
+      "title": "Tones 1 and 4",
+      "goal": "High and flat versus falling sharply.",
+      "items": [
+        {
+          "id": "m0-u2-1",
+          "text": "八",
+          "roman": "ba1",
+          "english": "eight"
+        },
+        {
+          "id": "m0-u2-2",
+          "text": "爸",
+          "roman": "ba4",
+          "english": "dad"
+        },
+        {
+          "id": "m0-u2-3",
+          "text": "书",
+          "roman": "shu1",
+          "english": "book"
+        },
+        {
+          "id": "m0-u2-4",
+          "text": "树",
+          "roman": "shu4",
+          "english": "tree"
+        },
+        {
+          "id": "m0-u2-5",
+          "text": "天",
+          "roman": "tian1",
+          "english": "sky; day"
+        },
+        {
+          "id": "m0-u2-6",
+          "text": "电",
+          "roman": "dian4",
+          "english": "electricity"
+        },
+        {
+          "id": "m0-u2-7",
+          "text": "他",
+          "roman": "ta1",
+          "english": "he"
+        },
+        {
+          "id": "m0-u2-8",
+          "text": "大",
+          "roman": "da4",
+          "english": "big"
+        }
+      ]
+    },
+    {
+      "id": "m0-u3",
+      "title": "Tones 2 and 3",
+      "goal": "Rising versus low and dipping.",
+      "items": [
+        {
+          "id": "m0-u3-1",
+          "text": "茶",
+          "roman": "cha2",
+          "english": "tea"
+        },
+        {
+          "id": "m0-u3-2",
+          "text": "好",
+          "roman": "hao3",
+          "english": "good"
+        },
+        {
+          "id": "m0-u3-3",
+          "text": "鱼",
+          "roman": "yu2",
+          "english": "fish"
+        },
+        {
+          "id": "m0-u3-4",
+          "text": "雨",
+          "roman": "yu3",
+          "english": "rain"
+        },
+        {
+          "id": "m0-u3-5",
+          "text": "来",
+          "roman": "lai2",
+          "english": "to come"
+        },
+        {
+          "id": "m0-u3-6",
+          "text": "买",
+          "roman": "mai3",
+          "english": "to buy"
+        },
+        {
+          "id": "m0-u3-7",
+          "text": "人",
+          "roman": "ren2",
+          "english": "person"
+        },
+        {
+          "id": "m0-u3-8",
+          "text": "九",
+          "roman": "jiu3",
+          "english": "nine"
+        }
+      ]
+    },
+    {
+      "id": "m0-u4",
+      "title": "The neutral tone",
+      "goal": "The short, light syllable at the end of many words.",
+      "items": [
+        {
+          "id": "m0-u4-1",
+          "text": "妈妈",
+          "roman": "ma1 ma5",
+          "english": "mum"
+        },
+        {
+          "id": "m0-u4-2",
+          "text": "爸爸",
+          "roman": "ba4 ba5",
+          "english": "dad"
+        },
+        {
+          "id": "m0-u4-3",
+          "text": "谢谢",
+          "roman": "xie4 xie5",
+          "english": "thank you"
+        },
+        {
+          "id": "m0-u4-4",
+          "text": "我们",
+          "roman": "wo3 men5",
+          "english": "we"
+        },
+        {
+          "id": "m0-u4-5",
+          "text": "哥哥",
+          "roman": "ge1 ge5",
+          "english": "older brother"
+        },
+        {
+          "id": "m0-u4-6",
+          "text": "朋友",
+          "roman": "peng2 you5",
+          "english": "friend"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "m0-u4-p1",
+          "text": "谢谢妈妈",
+          "roman": "xie4 xie5 ma1 ma5",
+          "english": "thank you, mum"
+        }
+      ]
+    },
+    {
+      "id": "m0-u5",
+      "title": "b p m f d t n l",
+      "goal": "Lips and tongue-tip sounds.",
+      "items": [
+        {
+          "id": "m0-u5-1",
+          "text": "不",
+          "roman": "bu4",
+          "english": "not"
+        },
+        {
+          "id": "m0-u5-2",
+          "text": "跑",
+          "roman": "pao3",
+          "english": "to run"
+        },
+        {
+          "id": "m0-u5-3",
+          "text": "米",
+          "roman": "mi3",
+          "english": "rice"
+        },
+        {
+          "id": "m0-u5-4",
+          "text": "飞",
+          "roman": "fei1",
+          "english": "to fly"
+        },
+        {
+          "id": "m0-u5-5",
+          "text": "对",
+          "roman": "dui4",
+          "english": "correct"
+        },
+        {
+          "id": "m0-u5-6",
+          "text": "土",
+          "roman": "tu3",
+          "english": "soil"
+        },
+        {
+          "id": "m0-u5-7",
+          "text": "牛",
+          "roman": "niu2",
+          "english": "cow"
+        },
+        {
+          "id": "m0-u5-8",
+          "text": "六",
+          "roman": "liu4",
+          "english": "six"
+        }
+      ]
+    },
+    {
+      "id": "m0-u6",
+      "title": "g k h j q x",
+      "goal": "Back-of-the-mouth sounds, and j q x.",
+      "items": [
+        {
+          "id": "m0-u6-1",
+          "text": "狗",
+          "roman": "gou3",
+          "english": "dog"
+        },
+        {
+          "id": "m0-u6-2",
+          "text": "口",
+          "roman": "kou3",
+          "english": "mouth"
+        },
+        {
+          "id": "m0-u6-3",
+          "text": "喝",
+          "roman": "he1",
+          "english": "to drink"
+        },
+        {
+          "id": "m0-u6-4",
+          "text": "家",
+          "roman": "jia1",
+          "english": "home; family"
+        },
+        {
+          "id": "m0-u6-5",
+          "text": "七",
+          "roman": "qi1",
+          "english": "seven"
+        },
+        {
+          "id": "m0-u6-6",
+          "text": "小",
+          "roman": "xiao3",
+          "english": "small"
+        },
+        {
+          "id": "m0-u6-7",
+          "text": "去",
+          "roman": "qu4",
+          "english": "to go"
+        },
+        {
+          "id": "m0-u6-8",
+          "text": "学",
+          "roman": "xue2",
+          "english": "to study"
+        }
+      ]
+    },
+    {
+      "id": "m0-u7",
+      "title": "zh ch sh r vs z c s",
+      "goal": "Tongue curled back versus flat: the hardest pairs for Cantonese speakers.",
+      "items": [
+        {
+          "id": "m0-u7-1",
+          "text": "是",
+          "roman": "shi4",
+          "english": "to be"
+        },
+        {
+          "id": "m0-u7-2",
+          "text": "四",
+          "roman": "si4",
+          "english": "four"
+        },
+        {
+          "id": "m0-u7-3",
+          "text": "纸",
+          "roman": "zhi3",
+          "english": "paper"
+        },
+        {
+          "id": "m0-u7-4",
+          "text": "字",
+          "roman": "zi4",
+          "english": "character; word"
+        },
+        {
+          "id": "m0-u7-5",
+          "text": "吃",
+          "roman": "chi1",
+          "english": "to eat"
+        },
+        {
+          "id": "m0-u7-6",
+          "text": "次",
+          "roman": "ci4",
+          "english": "time (occurrence)"
+        },
+        {
+          "id": "m0-u7-7",
+          "text": "热",
+          "roman": "re4",
+          "english": "hot"
+        },
+        {
+          "id": "m0-u7-8",
+          "text": "三",
+          "roman": "san1",
+          "english": "three"
+        }
+      ]
+    },
+    {
+      "id": "m0-u8",
+      "title": "ü, -n and -ng",
+      "goal": "The rounded ü, and endings -n versus -ng.",
+      "items": [
+        {
+          "id": "m0-u8-1",
+          "text": "女",
+          "roman": "nü3",
+          "english": "woman"
+        },
+        {
+          "id": "m0-u8-2",
+          "text": "绿",
+          "roman": "lü4",
+          "english": "green"
+        },
+        {
+          "id": "m0-u8-3",
+          "text": "很",
+          "roman": "hen3",
+          "english": "very"
+        },
+        {
+          "id": "m0-u8-4",
+          "text": "冷",
+          "roman": "leng3",
+          "english": "cold"
+        },
+        {
+          "id": "m0-u8-5",
+          "text": "门",
+          "roman": "men2",
+          "english": "door"
+        },
+        {
+          "id": "m0-u8-6",
+          "text": "忙",
+          "roman": "mang2",
+          "english": "busy"
+        },
+        {
+          "id": "m0-u8-7",
+          "text": "新",
+          "roman": "xin1",
+          "english": "new"
+        },
+        {
+          "id": "m0-u8-8",
+          "text": "星",
+          "roman": "xing1",
+          "english": "star"
+        }
+      ]
+    },
+    {
+      "id": "m0-u9",
+      "title": "Tone pairs",
+      "goal": "Two tones in a row, as in real words.",
+      "items": [
+        {
+          "id": "m0-u9-1",
+          "text": "中国",
+          "roman": "zhong1 guo2",
+          "english": "China"
+        },
+        {
+          "id": "m0-u9-2",
+          "text": "飞机",
+          "roman": "fei1 ji1",
+          "english": "plane"
+        },
+        {
+          "id": "m0-u9-3",
+          "text": "电话",
+          "roman": "dian4 hua4",
+          "english": "phone"
+        },
+        {
+          "id": "m0-u9-4",
+          "text": "老师",
+          "roman": "lao3 shi1",
+          "english": "teacher"
+        },
+        {
+          "id": "m0-u9-5",
+          "text": "学生",
+          "roman": "xue2 sheng1",
+          "english": "student"
+        },
+        {
+          "id": "m0-u9-6",
+          "text": "米饭",
+          "roman": "mi3 fan4",
+          "english": "cooked rice"
+        },
+        {
+          "id": "m0-u9-7",
+          "text": "喝水",
+          "roman": "he1 shui3",
+          "english": "drink water"
+        },
+        {
+          "id": "m0-u9-8",
+          "text": "汉语",
+          "roman": "han4 yu3",
+          "english": "Chinese language"
+        }
+      ]
+    },
+    {
+      "id": "m0-u10",
+      "title": "Tone changes",
+      "goal": "3+3 becomes 2+3, and 一 and 不 change before other tones.",
+      "items": [
+        {
+          "id": "m0-u10-1",
+          "text": "你好",
+          "roman": "ni3 hao3",
+          "english": "hello"
+        },
+        {
+          "id": "m0-u10-2",
+          "text": "很好",
+          "roman": "hen3 hao3",
+          "english": "very good"
+        },
+        {
+          "id": "m0-u10-3",
+          "text": "一个",
+          "roman": "yi1 ge4",
+          "english": "one (of something)"
+        },
+        {
+          "id": "m0-u10-4",
+          "text": "一起",
+          "roman": "yi1 qi3",
+          "english": "together"
+        },
+        {
+          "id": "m0-u10-5",
+          "text": "一天",
+          "roman": "yi1 tian1",
+          "english": "one day"
+        },
+        {
+          "id": "m0-u10-6",
+          "text": "不是",
+          "roman": "bu4 shi4",
+          "english": "is not"
+        },
+        {
+          "id": "m0-u10-7",
+          "text": "不要",
+          "roman": "bu4 yao4",
+          "english": "don't want"
+        },
+        {
+          "id": "m0-u10-8",
+          "text": "不好",
+          "roman": "bu4 hao3",
+          "english": "not good"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "m0-u10-p1",
+          "text": "你好吗",
+          "roman": "ni3 hao3 ma5",
+          "english": "how are you?"
+        }
       ]
     }
   ]

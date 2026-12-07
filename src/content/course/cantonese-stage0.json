@@ -6,14 +6,459 @@
       "id": "c0-u1",
       "title": "Six tones",
       "goal": "Hear and say all six Cantonese tones on si.",
-      "placementTags": ["tones-1", "tones-2", "tones-3", "tones-4", "tones-5", "tones-6"],
+      "placementTags": [
+        "tones-1",
+        "tones-2",
+        "tones-3",
+        "tones-4",
+        "tones-5",
+        "tones-6"
+      ],
       "items": [
-        { "id": "c0-u1-si1", "text": "詩", "roman": "si1", "english": "poem" },
-        { "id": "c0-u1-si2", "text": "史", "roman": "si2", "english": "history" },
-        { "id": "c0-u1-si3", "text": "試", "roman": "si3", "english": "to try" },
-        { "id": "c0-u1-si4", "text": "時", "roman": "si4", "english": "time" },
-        { "id": "c0-u1-si5", "text": "市", "roman": "si5", "english": "market; city" },
-        { "id": "c0-u1-si6", "text": "事", "roman": "si6", "english": "matter; thing" }
+        {
+          "id": "c0-u1-1",
+          "text": "詩",
+          "roman": "si1",
+          "english": "poem"
+        },
+        {
+          "id": "c0-u1-2",
+          "text": "史",
+          "roman": "si2",
+          "english": "history"
+        },
+        {
+          "id": "c0-u1-3",
+          "text": "試",
+          "roman": "si3",
+          "english": "to try"
+        },
+        {
+          "id": "c0-u1-4",
+          "text": "時",
+          "roman": "si4",
+          "english": "time"
+        },
+        {
+          "id": "c0-u1-5",
+          "text": "市",
+          "roman": "si5",
+          "english": "market; city"
+        },
+        {
+          "id": "c0-u1-6",
+          "text": "事",
+          "roman": "si6",
+          "english": "matter; thing"
+        }
+      ]
+    },
+    {
+      "id": "c0-u2",
+      "title": "Flat tones 1, 3, 6",
+      "goal": "High, mid and low: the same shape at three heights.",
+      "placementTags": [
+        "tones-136"
+      ],
+      "items": [
+        {
+          "id": "c0-u2-1",
+          "text": "三",
+          "roman": "saam1",
+          "english": "three"
+        },
+        {
+          "id": "c0-u2-2",
+          "text": "四",
+          "roman": "sei3",
+          "english": "four"
+        },
+        {
+          "id": "c0-u2-3",
+          "text": "二",
+          "roman": "ji6",
+          "english": "two"
+        },
+        {
+          "id": "c0-u2-4",
+          "text": "家",
+          "roman": "gaa1",
+          "english": "home; family"
+        },
+        {
+          "id": "c0-u2-5",
+          "text": "嫁",
+          "roman": "gaa3",
+          "english": "to marry"
+        },
+        {
+          "id": "c0-u2-6",
+          "text": "夜",
+          "roman": "je6",
+          "english": "night"
+        },
+        {
+          "id": "c0-u2-7",
+          "text": "天",
+          "roman": "tin1",
+          "english": "sky; day"
+        },
+        {
+          "id": "c0-u2-8",
+          "text": "去",
+          "roman": "heoi3",
+          "english": "to go"
+        }
+      ]
+    },
+    {
+      "id": "c0-u3",
+      "title": "Rising tones 2 and 5",
+      "goal": "High rise versus low rise.",
+      "placementTags": [
+        "tones-25"
+      ],
+      "items": [
+        {
+          "id": "c0-u3-1",
+          "text": "好",
+          "roman": "hou2",
+          "english": "good"
+        },
+        {
+          "id": "c0-u3-2",
+          "text": "你",
+          "roman": "nei5",
+          "english": "you"
+        },
+        {
+          "id": "c0-u3-3",
+          "text": "九",
+          "roman": "gau2",
+          "english": "nine"
+        },
+        {
+          "id": "c0-u3-4",
+          "text": "五",
+          "roman": "ng5",
+          "english": "five"
+        },
+        {
+          "id": "c0-u3-5",
+          "text": "水",
+          "roman": "seoi2",
+          "english": "water"
+        },
+        {
+          "id": "c0-u3-6",
+          "text": "有",
+          "roman": "jau5",
+          "english": "to have"
+        },
+        {
+          "id": "c0-u3-7",
+          "text": "手",
+          "roman": "sau2",
+          "english": "hand"
+        },
+        {
+          "id": "c0-u3-8",
+          "text": "女",
+          "roman": "neoi5",
+          "english": "woman"
+        }
+      ]
+    },
+    {
+      "id": "c0-u4",
+      "title": "Low falling tone 4",
+      "goal": "The lowest tone, falling a little.",
+      "placementTags": [
+        "tone-4"
+      ],
+      "items": [
+        {
+          "id": "c0-u4-1",
+          "text": "人",
+          "roman": "jan4",
+          "english": "person"
+        },
+        {
+          "id": "c0-u4-2",
+          "text": "來",
+          "roman": "loi4",
+          "english": "to come"
+        },
+        {
+          "id": "c0-u4-3",
+          "text": "茶",
+          "roman": "caa4",
+          "english": "tea"
+        },
+        {
+          "id": "c0-u4-4",
+          "text": "文",
+          "roman": "man4",
+          "english": "writing; language"
+        },
+        {
+          "id": "c0-u4-5",
+          "text": "魚",
+          "roman": "jyu4",
+          "english": "fish"
+        },
+        {
+          "id": "c0-u4-6",
+          "text": "唔",
+          "roman": "m4",
+          "english": "not"
+        },
+        {
+          "id": "c0-u4-7",
+          "text": "門",
+          "roman": "mun4",
+          "english": "door"
+        },
+        {
+          "id": "c0-u4-8",
+          "text": "年",
+          "roman": "nin4",
+          "english": "year"
+        }
+      ]
+    },
+    {
+      "id": "c0-u5",
+      "title": "Clipped endings -p -t -k",
+      "goal": "Short syllables that stop sharply.",
+      "placementTags": [
+        "entering"
+      ],
+      "items": [
+        {
+          "id": "c0-u5-1",
+          "text": "十",
+          "roman": "sap6",
+          "english": "ten"
+        },
+        {
+          "id": "c0-u5-2",
+          "text": "一",
+          "roman": "jat1",
+          "english": "one"
+        },
+        {
+          "id": "c0-u5-3",
+          "text": "八",
+          "roman": "baat3",
+          "english": "eight"
+        },
+        {
+          "id": "c0-u5-4",
+          "text": "食",
+          "roman": "sik6",
+          "english": "to eat"
+        },
+        {
+          "id": "c0-u5-5",
+          "text": "七",
+          "roman": "cat1",
+          "english": "seven"
+        },
+        {
+          "id": "c0-u5-6",
+          "text": "六",
+          "roman": "luk6",
+          "english": "six"
+        },
+        {
+          "id": "c0-u5-7",
+          "text": "白",
+          "roman": "baak6",
+          "english": "white"
+        },
+        {
+          "id": "c0-u5-8",
+          "text": "熱",
+          "roman": "jit6",
+          "english": "hot"
+        }
+      ]
+    },
+    {
+      "id": "c0-u6",
+      "title": "n vs l, and ng-",
+      "goal": "Keep n and l apart, and start words with ng.",
+      "placementTags": [
+        "nl-ng"
+      ],
+      "items": [
+        {
+          "id": "c0-u6-1",
+          "text": "你",
+          "roman": "nei5",
+          "english": "you"
+        },
+        {
+          "id": "c0-u6-2",
+          "text": "李",
+          "roman": "lei5",
+          "english": "plum; Lee"
+        },
+        {
+          "id": "c0-u6-3",
+          "text": "我",
+          "roman": "ngo5",
+          "english": "I; me"
+        },
+        {
+          "id": "c0-u6-4",
+          "text": "牛",
+          "roman": "ngau4",
+          "english": "cow"
+        },
+        {
+          "id": "c0-u6-5",
+          "text": "男",
+          "roman": "naam4",
+          "english": "male"
+        },
+        {
+          "id": "c0-u6-6",
+          "text": "藍",
+          "roman": "laam4",
+          "english": "blue"
+        },
+        {
+          "id": "c0-u6-7",
+          "text": "眼",
+          "roman": "ngaan5",
+          "english": "eye"
+        },
+        {
+          "id": "c0-u6-8",
+          "text": "難",
+          "roman": "naan4",
+          "english": "difficult"
+        }
+      ]
+    },
+    {
+      "id": "c0-u7",
+      "title": "gw and kw",
+      "goal": "Rounded starts: gw and kw.",
+      "placementTags": [
+        "gw-kw"
+      ],
+      "items": [
+        {
+          "id": "c0-u7-1",
+          "text": "國",
+          "roman": "gwok3",
+          "english": "country"
+        },
+        {
+          "id": "c0-u7-2",
+          "text": "過",
+          "roman": "gwo3",
+          "english": "to pass"
+        },
+        {
+          "id": "c0-u7-3",
+          "text": "瓜",
+          "roman": "gwaa1",
+          "english": "melon"
+        },
+        {
+          "id": "c0-u7-4",
+          "text": "鬼",
+          "roman": "gwai2",
+          "english": "ghost"
+        },
+        {
+          "id": "c0-u7-5",
+          "text": "貴",
+          "roman": "gwai3",
+          "english": "expensive"
+        },
+        {
+          "id": "c0-u7-6",
+          "text": "裙",
+          "roman": "kwan4",
+          "english": "skirt"
+        },
+        {
+          "id": "c0-u7-7",
+          "text": "規",
+          "roman": "kwai1",
+          "english": "rule"
+        }
+      ]
+    },
+    {
+      "id": "c0-u8",
+      "title": "Tone pairs",
+      "goal": "Two tones in a row, as in real words.",
+      "placementTags": [
+        "pairs"
+      ],
+      "items": [
+        {
+          "id": "c0-u8-1",
+          "text": "你好",
+          "roman": "nei5 hou2",
+          "english": "hello"
+        },
+        {
+          "id": "c0-u8-2",
+          "text": "早晨",
+          "roman": "zou2 san4",
+          "english": "good morning"
+        },
+        {
+          "id": "c0-u8-3",
+          "text": "多謝",
+          "roman": "do1 ze6",
+          "english": "thank you (for a gift)"
+        },
+        {
+          "id": "c0-u8-4",
+          "text": "唔該",
+          "roman": "m4 goi1",
+          "english": "thank you (for help); excuse me"
+        },
+        {
+          "id": "c0-u8-5",
+          "text": "中國",
+          "roman": "zung1 gwok3",
+          "english": "China"
+        },
+        {
+          "id": "c0-u8-6",
+          "text": "老師",
+          "roman": "lou5 si1",
+          "english": "teacher"
+        },
+        {
+          "id": "c0-u8-7",
+          "text": "學生",
+          "roman": "hok6 saang1",
+          "english": "student"
+        },
+        {
+          "id": "c0-u8-8",
+          "text": "電話",
+          "roman": "din6 waa2",
+          "english": "phone"
+        }
+      ],
+      "phrases": [
+        {
+          "id": "c0-u8-p1",
+          "text": "食咗飯未",
+          "roman": "sik6 zo2 faan6 mei6",
+          "english": "have you eaten? (a common greeting)"
+        }
       ]
     }
   ]
