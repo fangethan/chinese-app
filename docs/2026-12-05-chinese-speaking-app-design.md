@@ -236,15 +236,54 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 
 **Builder's calls:** item choice per unit, unit wording, stage test length (~20 items), exercise layouts.
 
+## 7h. Look it up (decided 2026-12-08; replaces 6.7 Translate)
+
+**Why:** in real life the learner needs a word or phrase on the spot ("what's porridge?") or has to read Chinese in front of them (a menu). Free, no account, works offline as far as possible.
+
+**Approach (C, chosen by the user):** built-in dictionaries for words, Apple's on-device translator for anything longer.
+- **Dictionaries (offline):** CC-CEDICT for Mandarin (CC BY-SA 4.0, ~125k entries); CC-Canto and its CEDICT Jyutping readings for Cantonese (CC BY-SA 3.0). Credited in Settings. words.hk is excluded (non-commercial licence). Readings missing from CC-Canto fall back to `to-jyutping`.
+- **Translator:** Apple Translation framework (on-device, free; iOS 18+; models download once on request, then offline). Via `expo-translate-text` (MIT); if it can't be used on SDK 58, a small local Expo module doing the same. Not available in the simulator. The user's iPhone runs **iOS 27**, so sentence translation is available; minimum supported iOS 18 (older: word lookup and photo reading still work, sentence translation hidden). iOS 27 adds Cantonese to Apple Translate: the app asks the framework at runtime whether Cantonese is available and uses it for the Cantonese side of sentences; otherwise it shows Traditional written Chinese labelled **written**. Spoken Cantonese words always come from CC-Canto.
+- **Photo text (OCR):** Apple Vision text recognition with Chinese (Simplified + Traditional) and English, on-device, through a small local Expo module. Photo from camera or library via `expo-image-picker`.
+
+**The page** (reachable from the home screen and a header button on every screen):
+- **Search box.** English in → dictionary results, best first: an exact gloss match first, common words before rare ones, short before long. Each result shows both languages side by side with the English:
+  - **Mandarin:** the CC-CEDICT word (Simplified) with pinyin.
+  - **Cantonese (user's choice, 2026-12-08): the spoken word** from CC-Canto's English glosses (e.g. "what" → 乜嘢 mat1 je5). If CC-Canto has no match, the Mandarin word in Traditional characters with its Jyutping, labelled **written**.
+- **Several words or no dictionary hit** → Apple translation into Chinese, plus a word-by-word breakdown of the Chinese.
+- **Chinese typed in** → breakdown + English translation.
+- **📷 Photo** → recognised lines listed; tap a line → breakdown (characters, pinyin, Jyutping, meaning per word) + full English translation. Built for menus.
+- **On every result:** ▶ Mandarin, ▶ Cantonese, 🐢 slow, **Practise saying it** (the scored Speak panel), ⭐ **save to My words** (a saved list on the page; feeding lessons and review comes later).
+- **Offline:** dictionary and photo reading always work; translation works once its language model is downloaded, otherwise the page says so and still shows the dictionary breakdown.
+- **Practise saying it (builder's call, 2026-12-08):** offered on dictionary words and short phrases (up to 6 characters) only; longer translations and photo lines are listen-only, because the scorer can't split long free text reliably. Cantonese practice only on words with a Cantonese dictionary entry (real spoken words), never on written-Chinese translations. Practises the language the result is shown in.
+
+## 7i. Weak-spot drills (decided 2026-12-08)
+
+**Why:** practise exactly what the learner gets wrong, instead of what a fixed course assumes.
+- **Tracking:** every graded attempt (lessons, tests, free practice, Look it up) records mistakes per language: **tone confusions** (expected tone → tone heard, e.g. "3 → 2") and **sound confusions** (initial or final expected vs heard, worked out by comparing the readings of the expected and recognised characters, e.g. "zh → z", "n → l"). A correct attempt on the same target slowly reduces its count, so fixed habits fade out.
+- **Counting (builder's call):** per confusion type, not per word. Each mistake adds 1; a correct attempt that contains the target (e.g. any tone 3 said correctly) takes off 0.5; the card shows while a confusion's current count is 2 or more.
+- **Words (builder's call):** drills use course items only (preferring units already reached); the card appears only when at least 3 items contain the weak spot. More drill material arrives with Stage 1.
+- **Drill:** a **Practise my weak spots** card on the home screen when a confusion has happened at least twice. It builds a ~5-minute unit (Hear it, Say it, Recall it with the normal repetition rules) from words containing the top 1–2 weak spots, preferring words from units already reached, plus minimal pairs where the course has them. The card shows the weak spots in plain words ("tone 3 often comes out as tone 2").
+
+## 7j. Slow voice (decided 2026-12-08)
+
+A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) plays it at about 0.6× speed with the same built-in voice.
+
+## Backlog
+
+- **Hear your progress:** keep one recording per word per week; play your first attempt next to your latest.
+- Add your own words to lessons and review (the ⭐ list is the start).
+- Cantonese → Mandarin bridge tips; hide-romanisation toggle; gentle daily reminder.
+
 ## 7e. Build order
 
 1. Plan 1: speaking core (done).
 2. Plan 1b: strict checking (7d), done.
 3. Plan 1c: replace Azure with Apple built-in speech (7f).
 4. Plan 2a: lesson engine (unit player, repetition, progress, stage test) + Stage 0 for both languages + Cantonese placement (7g).
-5. Plan 2b: Stage 1 content for both languages, dialogues, test-out.
-6. Plan 3: spaced review (FSRS + SQLite).
-7. Plan 4: shadowing, translate, compare.
+5. Plan 2c: Look it up (7h), weak-spot drills (7i), slow voice (7j).
+6. Plan 2b: Stage 1 content for both languages, dialogues, test-out.
+7. Plan 3: spaced review (FSRS + SQLite).
+8. Plan 4: shadowing mode, compare view.
 
 ## 8. Risks
 
