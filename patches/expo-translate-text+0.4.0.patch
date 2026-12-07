@@ -1,0 +1,49 @@
+diff --git a/node_modules/expo-translate-text/ios/TranslationHelpers.swift b/node_modules/expo-translate-text/ios/TranslationHelpers.swift
+index 177241f..561707a 100644
+--- a/node_modules/expo-translate-text/ios/TranslationHelpers.swift
++++ b/node_modules/expo-translate-text/ios/TranslationHelpers.swift
+@@ -82,14 +82,8 @@ func makeConfiguration(
+   let source = sourceLanguage.map { Locale.Language(identifier: $0) }
+   let target = targetLanguage.map { Locale.Language(identifier: $0) }
+ 
+-  if #available(iOS 26.4, *), let preferredStrategy {
+-    return TranslationSession.Configuration(
+-      source: source,
+-      target: target,
+-      preferredStrategy: makePreferredStrategy(preferredStrategy)
+-    )
+-  }
+-
++  // Sheng patch: preferredStrategy (iOS 26.4 SDK) removed so it builds with Xcode 26.3; Sheng never sets it.
++  _ = preferredStrategy
+   return TranslationSession.Configuration(source: source, target: target)
+ }
+ 
+@@ -119,10 +113,9 @@ func languageStatus(
+   targetLanguage: String,
+   preferredStrategy: String?
+ ) async -> String {
+-  var availability = LanguageAvailability()
+-  if #available(iOS 26.4, *), let preferredStrategy {
+-    availability = LanguageAvailability(preferredStrategy: makePreferredStrategy(preferredStrategy))
+-  }
++  // Sheng patch: preferredStrategy (iOS 26.4 SDK) removed so it builds with Xcode 26.3.
++  _ = preferredStrategy
++  let availability = LanguageAvailability()
+ 
+   let status = await availability.status(
+     from: Locale.Language(identifier: sourceLanguage),
+@@ -137,13 +130,3 @@ func languageStatus(
+     return "unsupported"
+   }
+ }
+-
+-@available(iOS 26.4, *)
+-private func makePreferredStrategy(_ preferredStrategy: String) -> TranslationSession.Strategy {
+-  switch preferredStrategy {
+-  case "highFidelity":
+-    return .highFidelity
+-  default:
+-    return .lowLatency
+-  }
+-}
