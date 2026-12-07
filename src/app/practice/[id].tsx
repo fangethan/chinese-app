@@ -5,10 +5,10 @@ import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { getPracticeItem } from '../../content/practice';
 import { useRecorder, MicDenied } from '../../audio/useRecorder';
 import { playUri } from '../../audio/play';
-import { assessPronunciation } from '../../azure/pronunciation';
-import { synthesize, TtsUnavailable } from '../../azure/tts';
+import { checkSounds } from '../../speech/recognize';
+import { speakModel, speakParts, VoiceUnavailable } from '../../speech/voice';
 import { analyzeAttempt } from '../../feedback/analyze';
-import { buildCorrection, modelSsml } from '../../feedback/correction';
+import { buildCorrection } from '../../feedback/correction';
 import { loadProfile } from '../../state/calibration';
 import { useIsCalibrated } from '../../state/useIsCalibrated';
 import { romanizeWithTone } from '../../tones/describe';
@@ -16,7 +16,7 @@ import { SyllableRow } from '../../components/SyllableRow';
 import { PitchChart } from '../../components/PitchChart';
 import { useTheme } from '../../ui/theme';
 import type { Evaluation, SoundOutcome, SpeakerProfile } from '../../types';
-import { FALSE_PASS_SUFFIX, heardAsCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
+import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../../feedback/copy';
 import { takeUncheckedWarning } from '../../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../../dev/strictnessCapture';
 
@@ -45,11 +45,9 @@ export default function SpeakScreen() {
     setModelBusy(true);
     setModelError(null);
     try {
-      playUri(await synthesize(modelSsml(lang, item.text)));
+      await speakModel(item.text, lang);
     } catch (e) {
-      setModelError(e instanceof TtsUnavailable && e.reason === 'no-config'
-        ? 'Add your Azure key in Settings to hear the native voice.'
-        : 'Native voice unavailable right now (offline?).');
+      setModelError(e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The native voice couldn’t play. Try again.');
     } finally {
       setModelBusy(false);
     }
@@ -62,7 +60,7 @@ export default function SpeakScreen() {
         const uri = await rec.stop();
         const bytes = await new File(uri).bytes();
         const [sound, profile] = await Promise.all([
-          assessPronunciation(bytes, item.text, lang),
+          checkSounds(uri, item.text, lang),
           loadProfile(lang),
         ]);
         const { evaluation } = analyzeAttempt(bytes, item, profile, sound);
@@ -72,8 +70,8 @@ export default function SpeakScreen() {
           Alert.alert('Sounds not checked', `${SOUND_UNAVAILABLE_COPY[sound.reason]} ${FALSE_PASS_SUFFIX}`);
         }
         if (correction) {
-          try { playUri(await synthesize(correction.ssml)); }
-          catch { await playModel(); }
+          // If speaking fails, the written correction is still on screen.
+          speakParts(correction.spoken).catch(() => {});
         }
       } catch (e) {
         setPhase({ kind: 'error', message: e instanceof Error ? e.message : 'Something went wrong' });

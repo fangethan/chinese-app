@@ -13,13 +13,20 @@ jest.mock('../../src/audio/useRecorder', () => ({
   useRecorder: () => ({ start: async () => {}, stop: async () => 'file:///rec.wav', recording: false, permission: 'granted' }),
 }));
 jest.mock('../../src/audio/play', () => ({ playUri: jest.fn(), stopPlayback: jest.fn() }));
-jest.mock('../../src/azure/tts', () => ({
-  TtsUnavailable: class extends Error { reason = 'offline'; },
-  synthesize: jest.fn(async () => { throw new Error('offline'); }),
-}));
+const mockSpeakParts = jest.fn(async (..._a: unknown[]) => {});
+const mockSpeakModel = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/speech/voice', () => {
+  class VoiceUnavailable extends Error { mockLang: string; constructor(l: string) { super("no voice"); this.mockLang = l; } }
+  return {
+    VoiceUnavailable,
+    speakParts: (...a: unknown[]) => mockSpeakParts(...a),
+    speakModel: (...a: unknown[]) => mockSpeakModel(...a),
+    stopSpeaking: jest.fn(),
+  };
+});
 let mockSound: SoundOutcome = { ok: false, reason: 'offline' };
 let mockEvaluation: Evaluation;
-jest.mock('../../src/azure/pronunciation', () => ({ assessPronunciation: jest.fn(async () => mockSound) }));
+jest.mock('../../src/speech/recognize', () => ({ checkSounds: jest.fn(async () => mockSound) }));
 jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => ({ evaluation: mockEvaluation })) }));
 
 const mockSave = jest.fn(async (..._a: unknown[]) => {});
@@ -39,7 +46,7 @@ const passing = (soundChecked: boolean): Extract<Evaluation, { kind: 'graded' }>
 });
 
 const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-beforeEach(() => { alertSpy.mockClear(); resetUncheckedWarningForTests(); });
+beforeEach(() => { alertSpy.mockClear(); mockSpeakParts.mockClear(); mockSpeakModel.mockReset(); resetUncheckedWarningForTests(); });
 
 async function attempt(view: Awaited<ReturnType<typeof renderRouter>>) {
   await fireEvent.press(view.getByLabelText('Record'));
@@ -86,7 +93,7 @@ test('dev: save buttons keep the recording for the strictness test', async () =>
   promptSpy.mockRestore();
 });
 
-test('transcript-checked result that failed shows what Azure heard', async () => {
+test('a failed result shows what the recognizer heard', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '是' };
   mockEvaluation = { ...passing(true), worst: 0, score: 50,
     verdicts: [{ ...passing(true).verdicts[0], sound: { accuracy: 0, errorType: 'Mispronunciation' }, pass: false }] };
@@ -95,11 +102,40 @@ test('transcript-checked result that failed shows what Azure heard', async () =>
   expect(await view.findByText(/Heard as 是/)).toBeTruthy();
 });
 
-test('Azure-scored result shows no "Heard as" line', async () => {
+test('a passing result shows no "Heard as" line', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
   mockEvaluation = passing(true);
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
   await view.findByText(/✓/);
   expect(view.queryByText(/Heard as/)).toBeNull();
+});
+
+test('a wrong attempt speaks the correction with built-in voices', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  const wrong = passing(true);
+  mockEvaluation = { ...wrong, score: 50, worst: 0,
+    verdicts: [{ ...wrong.verdicts[0], pass: false,
+      tone: { ...wrong.verdicts[0].tone, detected: 3, status: 'wrong' } }] };
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  await view.findByText(/Not quite/);
+  expect(mockSpeakParts).toHaveBeenCalledWith(expect.arrayContaining([{ text: 'Not quite.', lang: 'en' }]));
+});
+
+test('no Cantonese voice on the phone shows how to add one', async () => {
+  const { VoiceUnavailable } = jest.requireMock('../../src/speech/voice');
+  mockSpeakModel.mockRejectedValue(new VoiceUnavailable('mandarin'));
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await fireEvent.press(view.getByText('▶ Native'));
+  expect(await view.findByText(/No Mandarin voice on this iPhone/)).toBeTruthy();
+});
+
+test('speech recognition not allowed: tones-only result explains how to allow it', async () => {
+  mockSound = { ok: false, reason: 'not-allowed' };
+  mockEvaluation = passing(false);
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  expect(await view.findByText('Tones only · sounds not checked')).toBeTruthy();
+  expect(view.getByText(/Allow Speech Recognition for Sheng/)).toBeTruthy();
 });

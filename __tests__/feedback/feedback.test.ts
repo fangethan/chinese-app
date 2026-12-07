@@ -117,10 +117,4 @@ describe('buildCorrection', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
     expect(buildCorrection('mandarin', e)).toBeNull();
   });
-  test('SSML is XML-escaped', () => {
-    const e = graded(evaluate([syl('&', 'ma', 1)], segOk(1), [tr(1, 3, 'wrong')], noSound));
-    const ssml = buildCorrection('mandarin', e)!.ssml;
-    expect(ssml).toContain('&amp;');
-    expect(ssml).not.toMatch(/>&</);
-  });
 });

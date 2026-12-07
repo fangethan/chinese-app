@@ -17,6 +17,8 @@ jest.mock('expo-audio', () => ({
 }));
 const mockStopPlayback = jest.fn();
 jest.mock('../../src/audio/play', () => ({ stopPlayback: () => mockStopPlayback() }));
+const mockStopSpeaking = jest.fn();
+jest.mock('../../src/speech/voice', () => ({ stopSpeaking: () => mockStopSpeaking() }));
 
 import { useRecorder } from '../../src/audio/useRecorder';
 
@@ -34,6 +36,12 @@ test('starting a recording stops any audio that is playing', async () => {
   const { result } = await renderHook(() => useRecorder());
   await act(async () => { await result.current.start(); });
   expect(mockStopPlayback).toHaveBeenCalled();
+});
+
+test('starting a recording stops any voice that is speaking', async () => {
+  const { result } = await renderHook(() => useRecorder());
+  await act(async () => { await result.current.start(); });
+  expect(mockStopSpeaking).toHaveBeenCalled();
 });
 
 test('double tap on start only prepares once', async () => {

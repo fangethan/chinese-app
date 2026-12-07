@@ -18,7 +18,6 @@
           "microphonePermission": "Sheng listens to your pronunciation."
         }
       ],
-      "expo-secure-store",
       "expo-router",
       "expo-asset",
       [

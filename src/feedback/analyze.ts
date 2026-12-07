@@ -9,7 +9,7 @@ import { evaluate } from './evaluate';
 
 export interface AttemptAnalysis { evaluation: Evaluation; frames: PitchFrame[]; segments: Segment[] }
 
-/** Recording bytes + (optional) Azure result -> graded evaluation. Pure; runs offline. */
+/** Recording bytes + (optional) sound-check result -> graded evaluation. Pure; runs offline. */
 export function analyzeAttempt(
   wav: Uint8Array, item: PracticeItem, calibrated: SpeakerProfile | null,
   sound: SoundOutcome & { timestamps?: Segment[] },

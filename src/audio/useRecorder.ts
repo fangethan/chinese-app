@@ -5,6 +5,7 @@ import {
   type RecordingOptions,
 } from 'expo-audio';
 import { stopPlayback } from './play';
+import { stopSpeaking } from '../speech/voice';
 
 /** 16 kHz mono 16-bit linear PCM in a WAV container (iOS picks the container from the extension). */
 export const WAV_OPTIONS: RecordingOptions = {
@@ -56,6 +57,7 @@ export function useRecorder() {
       if (!p.granted) { setPermission('denied'); throw new MicDenied(); }
       setPermission('granted');
       stopPlayback();
+      stopSpeaking();
       await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
       await recorder.prepareToRecordAsync();
       recorder.record();

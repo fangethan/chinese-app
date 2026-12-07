@@ -15,7 +15,7 @@ export function evaluate(
   }
   const verdicts: SyllableVerdict[] = syllables.map((syllable, i) => {
     const tone = tones[i];
-    // Online, a syllable Azure returned nothing for counts as missing. Offline, only tones are judged.
+    // When sounds were checked, a syllable with no result counts as missing. Offline, only tones are judged.
     const s = sound.ok ? sound.perSyllable[i] ?? MISSING : null;
     const soundOk = !s || (s.accuracy >= SOUND_PASS && s.errorType === 'None');
     return { syllable, tone, sound: s, pass: tone.status === 'correct' && soundOk };

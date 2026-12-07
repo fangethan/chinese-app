@@ -10,17 +10,13 @@ Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese
 - Node 22 (`nvm use` in this folder picks it up from `.nvmrc`)
 - An iPhone and a free Apple ID
 
-## 1. Azure (free tier only — never billed)
+## 1. Speech: free, built into the iPhone
 
-1. Create a free Azure account at https://azure.microsoft.com/free (a card is required to verify identity).
-2. In the portal, create a **Speech** resource:
-   - **Pricing tier: Free F0** ← check this carefully. *Standard S0 is billed.*
-   - Region: `eastasia` (or any region; note it down).
-3. (Later plans) Create a **Translator** resource, also **Free F0**.
-4. In **Cost Management → Budgets**, set a budget of **$1** with an email alert, as a safety net.
-5. After 30 days Azure asks you to "upgrade" to pay-as-you-go to keep using free services. F0 resources stay free after the upgrade; just don't create anything that isn't F0.
+Sheng needs no account, key or card. Everything it uses is part of iOS:
 
-Keys are entered inside the app (Settings) and stored in the iPhone keychain. **Never** put them in this repo.
+- **Native voice and spoken corrections:** the iPhone's own Mandarin and Cantonese voices (work offline). For a more natural voice, download one in **Settings → Accessibility → Spoken Content → Voices → Chinese**.
+- **Sound checking:** Apple speech recognition. It needs internet unless Chinese dictation is downloaded on the iPhone; without it Sheng checks tones only and says so. The first time, iOS asks to allow **Speech Recognition**.
+- **Tone checking:** Sheng's own, fully on the phone.
 
 ## 2. Install on your iPhone
 
@@ -54,9 +50,9 @@ Sheng should never pass a mispronunciation. The strictness test proves it with y
 3. Run it:
 
    ```bash
-   AZURE_SPEECH_KEY=<your key> AZURE_REGION=eastasia npx jest __tests__/strictness
+   npx jest __tests__/strictness
    ```
 
-   Without the two variables it checks tones only. Each failing case is a mistake that slipped through, or a careful attempt that was wrongly failed.
+   This checks tones. Sounds are checked by Apple speech recognition, which only runs on the phone. Each failing case is a mistake that slipped through, or a careful attempt that was wrongly failed.
 
-Recordings stay in `strictness-fixtures/`, which is gitignored. Type the key on the command line only; never save it in a file here.
+Recordings stay in `strictness-fixtures/`, which is gitignored.

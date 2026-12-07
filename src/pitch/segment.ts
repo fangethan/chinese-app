@@ -41,7 +41,7 @@ function splitRun(frames: PitchFrame[], [a, b]: [number, number]): [[number, num
 
 /**
  * Split a recording's pitch frames into exactly `expectedCount` syllable segments.
- * Uses `hint` (e.g. Azure timestamps) when it has the right length.
+ * Uses `hint` (e.g. recognizer timestamps) when it has the right length.
  */
 export function segmentSyllables(frames: PitchFrame[], expectedCount: number, hint?: Segment[]): SegmentResult {
   const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
