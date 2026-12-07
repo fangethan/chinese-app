@@ -23,9 +23,8 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const tones: Tone[] = lang === 'cantonese'
-    ? [1, 2, 3, 4, 5, 6]
-    : item.spoken.some((s) => s.tone === 5) ? [1, 2, 3, 4, 5] : [1, 2, 3, 4];
+  // Mandarin always offers the neutral tone, so its presence never gives the answer away.
+  const tones: Tone[] = lang === 'cantonese' ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5];
 
   const check = () => {
     if (picks.some((p) => p === null) || checked !== null) return;
@@ -39,14 +38,15 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
   return (
     <View style={styles.page}>
       <Text style={{ color: t.muted, textAlign: 'center' }}>Listen, then pick the tone{item.spoken.length > 1 ? 's' : ''}</Text>
-      <Text style={[styles.hanzi, { color: t.text }]}>{item.text}</Text>
+      {/* An ear test: the characters (which a reader may know) appear only after Check. */}
+      <Text style={[styles.hanzi, { color: t.text }]}>{checked === null ? '？' : item.text}</Text>
       <Pressable accessibilityRole="button" onPress={() => speakModel(item.text, lang).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
         <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear it again</Text>
       </Pressable>
 
       {item.spoken.map((s, i) => (
         <View key={i} style={{ gap: 8 }}>
-          {item.spoken.length > 1 && <Text style={{ color: t.text, textAlign: 'center', fontSize: 18 }}>{s.char}</Text>}
+          {item.spoken.length > 1 && <Text style={{ color: t.muted, textAlign: 'center', fontSize: 16 }}>Syllable {i + 1}</Text>}
           <View style={styles.row}>
             {tones.map((tone) => {
               const picked = picks[i] === tone;

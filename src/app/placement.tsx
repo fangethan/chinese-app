@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { Link, router, Stack } from 'expo-router';
+import { Link, router, Stack, useFocusEffect } from 'expo-router';
 import { getStage } from '../content/course';
 import { fastTrackFrom, placementPlan } from '../lessons/stageTest';
-import { ExerciseRun, type RunResult } from '../components/ExerciseRun';
+import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../components/ExerciseRun';
 import { loadProfile } from '../state/calibration';
 import { fastTrackUnits } from '../state/progress';
 import { useTheme } from '../ui/theme';
@@ -16,11 +16,13 @@ export default function Placement() {
   const [skipped, setSkipped] = useState<string[] | null>(null);
   const [plan] = useState(() => (stage ? placementPlan(stage) : null));
 
-  useEffect(() => {
+  const [unchecked, setUnchecked] = useState(false);
+  // Re-checked when the screen regains focus, e.g. after calibrating.
+  useFocusEffect(useCallback(() => {
     let alive = true;
     loadProfile('cantonese').then((p) => { if (alive) setCalibrated(!!p); });
     return () => { alive = false; };
-  }, []);
+  }, []));
 
   if (!stage || !plan) return <Text style={{ padding: 24, color: t.text }}>No placement check available.</Text>;
   const items = stage.units.flatMap((u) => u.items);
@@ -31,6 +33,7 @@ export default function Placement() {
       results.filter((r) => plan.tagOf[r.exercise.itemId] === tag).every((r) => r.outcome === 'correct'));
     const units = fastTrackFrom(stage, passed);
     await fastTrackUnits('cantonese', units);
+    setUnchecked(results.some((r) => r.tonesOnly));
     setSkipped(units);
   };
 
@@ -63,6 +66,7 @@ export default function Placement() {
               {stage.units.filter((u) => skipped.includes(u.id)).map((u) => u.title).join(' · ')}
             </Text>
           )}
+          {unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
           <Text style={{ color: t.muted, textAlign: 'center' }}>The rest are waiting for you in Stage 0.</Text>
           <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
             <Text style={styles.primaryText}>Back to course</Text>

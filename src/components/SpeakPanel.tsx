@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { File } from 'expo-file-system';
 import { Link } from 'expo-router';
@@ -7,7 +7,7 @@ import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
 import { playUri } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
-import { speakModel, speakParts, VoiceUnavailable } from '../speech/voice';
+import { speakModel, speakParts, stopSpeaking, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
 import { buildCorrection } from '../feedback/correction';
 import { loadProfile } from '../state/calibration';
@@ -37,7 +37,11 @@ export interface SpeakResult { outcome: Outcome; tonesOnly: boolean }
  * - recall: English only until the first graded attempt (say it from memory).
  * - shadow: the native voice plays once by itself; repeat straight away.
  */
-export function SpeakPanel({ item, mode = 'say', onResult }: { item: PracticeItem; mode?: SpeakMode; onResult?: (r: SpeakResult) => void }) {
+export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
+  item: PracticeItem; mode?: SpeakMode; onResult?: (r: SpeakResult) => void;
+  /** Lessons and tests: one graded answer per exercise (no re-recording over it). */
+  once?: boolean;
+}) {
   const t = useTheme();
   const { width } = useWindowDimensions();
   const rec = useRecorder();
@@ -47,6 +51,12 @@ export function SpeakPanel({ item, mode = 'say', onResult }: { item: PracticeIte
   const [revealed, setRevealed] = useState(mode !== 'recall');
   const calibrated = useIsCalibrated(item.lang);
   const lang = item.lang;
+  const alive = useRef(true);
+  useEffect(() => () => {
+    // Leaving the exercise: ignore any result still being analysed, and stop the voice.
+    alive.current = false;
+    stopSpeaking();
+  }, []);
 
 
   const playModel = async () => {
@@ -78,6 +88,7 @@ export function SpeakPanel({ item, mode = 'say', onResult }: { item: PracticeIte
           checkSounds(uri, item.text, lang),
           loadProfile(lang),
         ]);
+        if (!alive.current) return;
         const { evaluation } = analyzeAttempt(bytes, item, profile, sound);
         const correction = evaluation.kind === 'graded' ? buildCorrection(lang, evaluation) : null;
         setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile });
@@ -96,6 +107,7 @@ export function SpeakPanel({ item, mode = 'say', onResult }: { item: PracticeIte
           speakParts(correction.spoken).catch(() => {});
         }
       } catch (e) {
+        if (!alive.current) return;
         setPhase({ kind: 'error', message: e instanceof Error ? e.message : 'Something went wrong' });
       }
       return;
@@ -123,7 +135,7 @@ export function SpeakPanel({ item, mode = 'say', onResult }: { item: PracticeIte
       </View>
       {modelError && <Text style={{ color: t.muted, textAlign: 'center' }}>{modelError}</Text>}
 
-      {rec.permission === 'denied' ? (
+      {once && phase.kind === 'result' && phase.evaluation.kind === 'graded' ? null : rec.permission === 'denied' ? (
         <View style={[styles.notice, { backgroundColor: t.card, borderColor: t.bad }]}>
           <Text style={{ color: t.text }}>Sheng needs the microphone to hear you.</Text>
           <Btn label="Open Settings" onPress={() => Linking.openSettings()} />

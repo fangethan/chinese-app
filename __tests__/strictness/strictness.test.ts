@@ -6,7 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { analyzeAttempt } from '../../src/feedback/analyze';
-import { getPracticeItem } from '../../src/content/practice';
+import { getCourseItem } from '../../src/content/course';
 import type { SoundOutcome, SpeakerProfile } from '../../src/types';
 
 type Entry = { file: string; itemId: string; expect: 'pass' | 'fail'; note: string; profile?: SpeakerProfile };
@@ -23,7 +23,7 @@ if (entries.length === 0) {
 
 for (const e of entries) describe(`${e.itemId}: ${e.expect} — ${e.note}`, () => {
   test('tones only', async () => {
-    const item = getPracticeItem(e.itemId);
+    const item = getCourseItem(e.itemId);
     if (!item) throw new Error(`unknown item ${e.itemId}`);
     const wav = new Uint8Array(fs.readFileSync(path.join(dir, e.file)));
     const sound: SoundOutcome = { ok: false, reason: 'offline' };

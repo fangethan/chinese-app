@@ -6,7 +6,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
 /** Fake exercises: buttons that report a result, labelled with the exercise. */
-let mockOutcomeFor: (kind: string, itemId: string) => 'correct' | 'wrong' = () => 'correct';
+let mockOutcomeFor: (kind: string, itemId: string) => 'correct' | 'wrong' | 'retry' = () => 'correct';
 jest.mock('../../src/components/SpeakPanel', () => ({
   SpeakPanel: ({ item, mode, onResult }: any) => {
     const { Pressable: P, Text: T } = require('react-native');
@@ -71,6 +71,19 @@ test('a wrong answer brings the item back later', async () => {
 test('unknown unit shows a message', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/nope' });
   expect(await view.findByText('Unit not found.')).toBeTruthy();
+});
+
+test('three "try again" results on one exercise count as wrong, so an unjudgeable item cannot block the unit', async () => {
+  mockOutcomeFor = (kind, id) => (id === 'b' && kind !== 'tone-id' ? 'retry' : 'correct');
+  const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/tu' });
+  for (let i = 0; i < 80 && !view.queryByText(/Unit complete/); i++) {
+    const btn = view.queryByText(/^answer /);
+    if (btn) await fireEvent.press(btn);
+    const cont = view.queryByText('Continue');
+    if (cont) await fireEvent.press(cont);
+  }
+  expect(view.getByText(/Unit complete/)).toBeTruthy();
+  expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a'], struggling: ['b'], tonesOnly: [] });
 });
 
 void Pressable;

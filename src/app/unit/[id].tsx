@@ -4,6 +4,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { getUnit, type CourseUnit } from '../../content/course';
 import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSummary, type Session } from '../../lessons/session';
 import { SpeakPanel, type SpeakResult } from '../../components/SpeakPanel';
+import { MAX_RETRIES } from '../../components/ExerciseRun';
 import { ToneIdExercise } from '../../components/ToneIdExercise';
 import { markUnitDone } from '../../state/progress';
 import { useTheme } from '../../ui/theme';
@@ -23,6 +24,7 @@ function UnitPlayer({ unit }: { unit: CourseUnit }) {
   const t = useTheme();
   const [session, setSession] = useState<Session>(() => createSession(unit));
   const [answer, setAnswer] = useState<SpeakResult | null>(null);
+  const [retries, setRetries] = useState(0);
   const [finished, setFinished] = useState(false);
   const exercise = nextExercise(session);
   const progress = sessionProgress(session);
@@ -30,8 +32,11 @@ function UnitPlayer({ unit }: { unit: CourseUnit }) {
 
   const onResult = (r: SpeakResult) => {
     if (!exercise) return;
-    if (r.outcome === 'retry') { setSession((s) => recordOutcome(s, exercise, 'retry')); return; }
-    setAnswer(r);
+    if (r.outcome !== 'retry') { setAnswer(r); return; }
+    // Unclear attempts don't count, but an item the checker can never judge mustn't block the unit.
+    const n = retries + 1;
+    setRetries(n);
+    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
   };
 
   const onContinue = () => {
@@ -39,6 +44,7 @@ function UnitPlayer({ unit }: { unit: CourseUnit }) {
     const next = recordOutcome(session, exercise, answer.outcome, answer.tonesOnly);
     setSession(next);
     setAnswer(null);
+    setRetries(0);
     if (!nextExercise(next)) {
       setFinished(true);
       void markUnitDone(unit.lang, unit.id, sessionSummary(next));
@@ -81,7 +87,7 @@ function UnitPlayer({ unit }: { unit: CourseUnit }) {
 
       {exercise.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} />}
+        : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} once />}
 
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>

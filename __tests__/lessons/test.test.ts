@@ -45,3 +45,11 @@ test('placement: one Say it per tagged item; units fast-tracked only when every 
   expect(fastTrackFrom(s, ['t1', 't2', 't3'])).toEqual(['tones']);
   expect(fastTrackFrom(s, ['t1', 't3', 'entering'])).toEqual(['enter']);
 });
+
+test('placement: one tag per item checks up to 2 items for each distinct sound', () => {
+  const s = stage([unit('flat', 0, 6, ['t1', 't3', 't6', 't1', 't3', 't6'])]);
+  const plan = placementPlan(s);
+  expect(plan.exercises.map((e) => e.itemId)).toEqual(['flat-0', 'flat-3', 'flat-1', 'flat-4', 'flat-2', 'flat-5']);
+  expect(fastTrackFrom(s, ['t1', 't3'])).toEqual([]);
+  expect(fastTrackFrom(s, ['t1', 't3', 't6'])).toEqual(['flat']);
+});

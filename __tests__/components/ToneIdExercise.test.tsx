@@ -14,12 +14,11 @@ const [si3] = buildItems('cantonese', [{ id: 'y', text: '試', roman: 'si3', eng
 
 beforeEach(() => mockSpeakModel.mockClear());
 
-test('plays the word by itself and offers Mandarin tones 1-4 per syllable', async () => {
+test('plays the word by itself and offers Mandarin tones 1-4 plus neutral per syllable', async () => {
   const view = await render(<ToneIdExercise item={nihao} onResult={jest.fn()} />);
   expect(mockSpeakModel).toHaveBeenCalledWith('你好', 'mandarin');
-  expect(view.getAllByLabelText(/^Syllable 1 tone [1-4]$/)).toHaveLength(4);
-  expect(view.getAllByLabelText(/^Syllable 2 tone [1-4]$/)).toHaveLength(4);
-  expect(view.queryByLabelText('Syllable 1 tone 5')).toBeNull();
+  expect(view.getAllByLabelText(/^Syllable 1 tone [1-5]$/)).toHaveLength(5);
+  expect(view.getAllByLabelText(/^Syllable 2 tone [1-5]$/)).toHaveLength(5);
 });
 
 test('grades against the tones as spoken (3+3 is said 2+3): correct', async () => {
@@ -50,4 +49,12 @@ test('Cantonese offers six tones; Check waits until every syllable has a pick', 
   await fireEvent.press(view.getByLabelText('Syllable 1 tone 3'));
   await fireEvent.press(view.getByText('Check'));
   expect(onResult).toHaveBeenCalledWith({ outcome: 'correct', tonesOnly: false });
+});
+
+test('the characters stay hidden until the answer is checked (it is an ear test)', async () => {
+  const view = await render(<ToneIdExercise item={si3} onResult={jest.fn()} />);
+  expect(view.queryByText('試')).toBeNull();
+  await fireEvent.press(view.getByLabelText('Syllable 1 tone 3'));
+  await fireEvent.press(view.getByText('Check'));
+  expect(view.getByText('試')).toBeTruthy();
 });

@@ -1,8 +1,19 @@
 import type { SoundOutcome, SoundResult } from '../types';
 
-/** Strip whitespace and punctuation (CJK and ASCII) from a recognised transcript. */
+const DIGITS = '零一二三四五六七八九';
+
+/** 0–99 as Chinese numerals (the recognizer may write 八 as "8"); larger numbers digit by digit. */
+function numerals(n: string): string {
+  const v = Number(n);
+  if (n.length > 2 || !Number.isFinite(v)) return [...n].map((d) => DIGITS[Number(d)]).join('');
+  if (v < 10) return DIGITS[v];
+  const tens = Math.floor(v / 10), ones = v % 10;
+  return `${tens === 1 ? '' : DIGITS[tens]}十${ones === 0 ? '' : DIGITS[ones]}`;
+}
+
+/** Strip whitespace and punctuation (CJK and ASCII) and turn digits into numerals. */
 export function cleanTranscript(t: string): string {
-  return t.replace(/[\s\p{P}\p{S}]/gu, '');
+  return t.replace(/[\s\p{P}\p{S}]/gu, '').replace(/[0-9]+/g, numerals);
 }
 
 /**

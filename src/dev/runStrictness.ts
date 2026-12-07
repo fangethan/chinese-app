@@ -1,7 +1,7 @@
 import { File, Paths } from 'expo-file-system';
 import { analyzeAttempt as realAnalyze } from '../feedback/analyze';
 import { checkSounds as realCheck } from '../speech/recognize';
-import { getPracticeItem } from '../content/practice';
+import { getCourseItem } from '../content/course';
 import type { StrictnessEntry } from './strictnessCapture';
 
 export type StrictnessOutcome = 'ok' | 'slipped-through' | 'wrongly-failed' | 'not-judged';
@@ -32,7 +32,7 @@ const isToneMistake = (note: string) => /tone|said \S+\d/i.test(note);
 export async function runStrictness(entries: StrictnessEntry[], deps: StrictnessDeps = defaultDeps): Promise<StrictnessReport[]> {
   const out: StrictnessReport[] = [];
   for (const entry of entries) {
-    const item = getPracticeItem(entry.itemId);
+    const item = getCourseItem(entry.itemId);
     if (!item) { out.push({ entry, outcome: 'wrongly-failed', detail: `unknown item ${entry.itemId}` }); continue; }
     const sound = await deps.checkSounds(deps.wavUri(entry.file), item.text, item.lang);
     const wav = await deps.readWav(entry.file);

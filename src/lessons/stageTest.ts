@@ -32,21 +32,27 @@ export const scoreTest = (results: Outcome[]): number =>
 const ITEMS_PER_TAG = 2;
 
 /**
- * Cantonese placement: a Say it for items covering each unit's placement tags.
- * A unit with one tag per item checks every item; otherwise each tag is checked on up to 2 items.
+ * Cantonese placement: Say it on items covering each unit's placement tags.
+ * `placementTags` is either one tag per item, or a shorter list spread over the items.
+ * Each distinct tag is checked on up to 2 of its items.
  */
 export function placementPlan(stage: CourseStage): { exercises: Exercise[]; tagOf: Record<string, string> } {
   const exercises: Exercise[] = [];
   const tagOf: Record<string, string> = {};
   for (const u of stage.units) {
     const tags = u.placementTags ?? [];
-    tags.forEach((tag, k) => {
-      const mine = u.items.filter((_, i) => i % tags.length === k).slice(0, ITEMS_PER_TAG);
-      for (const it of mine) {
-        exercises.push({ kind: 'say', itemId: it.id });
-        tagOf[it.id] = tag;
-      }
+    if (tags.length === 0) continue;
+    const byTag = new Map<string, string[]>();
+    u.items.forEach((it, i) => {
+      const tag = tags.length === u.items.length ? tags[i] : tags[i % tags.length];
+      byTag.set(tag, [...(byTag.get(tag) ?? []), it.id]);
     });
+    for (const [tag, ids] of byTag) {
+      for (const id of ids.slice(0, ITEMS_PER_TAG)) {
+        exercises.push({ kind: 'say', itemId: id });
+        tagOf[id] = tag;
+      }
+    }
   }
   return { exercises, tagOf };
 }

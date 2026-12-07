@@ -8,7 +8,11 @@ import { useTheme } from '../ui/theme';
 
 /** "Try again" this many times on one exercise counts as wrong (tests, placement). */
 export const MAX_RETRIES = 3;
-export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retry'> }
+/** `tonesOnly`: the sounds weren't checked, so it can't count as a pass in a test or placement (§7b). */
+export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retry'>; tonesOnly: boolean }
+
+/** Shown when some answers were tones only: a test or placement can't count them. */
+export const NEEDS_INTERNET_COPY = 'Some answers were checked for tones only (sounds weren’t checked), so they didn’t count. This check needs internet.';
 
 /** Runs a fixed list of exercises once each (no repetition), e.g. a stage test or placement check. */
 export function ExerciseRun({ exercises, findItem, onFinish }: {
@@ -33,7 +37,9 @@ export function ExerciseRun({ exercises, findItem, onFinish }: {
 
   const onContinue = () => {
     if (!ex || !answer) return;
-    const next = [...results, { exercise: ex, outcome: answer.outcome as RunResult['outcome'] }];
+    const unchecked = answer.outcome === 'correct' && answer.tonesOnly;
+    const outcome: RunResult['outcome'] = unchecked ? 'wrong' : (answer.outcome as RunResult['outcome']);
+    const next = [...results, { exercise: ex, outcome, tonesOnly: answer.tonesOnly }];
     setResults(next);
     setAnswer(null);
     setRetries(0);
@@ -48,7 +54,7 @@ export function ExerciseRun({ exercises, findItem, onFinish }: {
       <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {exercises.length}</Text>
       {ex.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} mode="say" onResult={onResult} />}
+        : <SpeakPanel key={key} item={item} mode="say" onResult={onResult} once />}
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
           <Text style={styles.primaryText}>Continue</Text>

@@ -50,8 +50,8 @@ const item = getPracticeItem('m-ma1')!;
 const onResult = jest.fn();
 beforeEach(() => { onResult.mockClear(); mockSpeakModel.mockReset(); mockSpeakModel.mockResolvedValue(undefined); resetUncheckedWarningForTests(); jest.spyOn(Alert, 'alert').mockImplementation(() => {}); });
 
-function screen(mode: 'say' | 'recall' | 'shadow') {
-  const Host = () => <SpeakPanel item={item} mode={mode} onResult={onResult} />;
+function screen(mode: 'say' | 'recall' | 'shadow', once = false) {
+  const Host = () => <SpeakPanel item={item} mode={mode} onResult={onResult} once={once} />;
   return renderRouter({ index: Host }, { initialUrl: '/' });
 }
 
@@ -113,4 +113,32 @@ test('shadow: plays the native voice once by itself', async () => {
   await view.findByLabelText('Record');
   expect(mockSpeakModel).toHaveBeenCalledTimes(1);
   expect(mockSpeakModel).toHaveBeenCalledWith('妈', 'mandarin');
+});
+
+test('once (lessons, tests): after a graded answer the learner cannot re-record over it', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(false);
+  const view = await screen('say', true);
+  await fireEvent.press(view.getByLabelText('Record'));
+  await fireEvent.press(await view.findByLabelText('Stop recording'));
+  await view.findByText(/^0$/);
+  expect(view.queryByLabelText('Record')).toBeNull();
+  expect(view.queryByText(/Try again/)).toBeNull();
+  expect(onResult).toHaveBeenCalledTimes(1);
+});
+
+test('once: "try again" (unclear) still lets the learner record again', async () => {
+  mockSound = { ok: false, reason: 'offline' };
+  mockEvaluation = { kind: 'retry', reason: 'silence' };
+  const view = await screen('say', true);
+  await attempt(view);
+  expect(view.getByLabelText('Record')).toBeTruthy();
+});
+
+
+test('leaving the panel stops any voice still speaking', async () => {
+  const voice = jest.requireMock('../../src/speech/voice');
+  const view = await screen('say');
+  await view.unmount();
+  expect(voice.stopSpeaking).toHaveBeenCalled();
 });

@@ -64,3 +64,8 @@ test('unknown item is reported, not thrown', async () => {
   expect(r.outcome).toBe('wrongly-failed');
   expect(r.detail).toMatch(/unknown item/);
 });
+
+test('recordings saved inside a lesson (course item ids) are checked, not reported unknown', async () => {
+  const [r] = await runStrictness([{ file: 'a.wav', itemId: 'm0-u2-1', expect: 'pass', note: 'n' }], deps(graded(true)));
+  expect(r.outcome).toBe('ok');
+});

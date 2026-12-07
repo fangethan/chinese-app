@@ -15,3 +15,13 @@ test('different length fails every char', () => {
 test('empty transcript fails every char', () => {
   expect(transcriptOutcome('', '事')).toEqual({ ok: true, perSyllable: [miss], heard: '' });
 });
+
+const per = (o: ReturnType<typeof transcriptOutcome>) => { if (!o.ok) throw new Error('not ok'); return o.perSyllable; };
+
+test('digits from the recognizer count as the Chinese numerals they stand for', () => {
+  expect(per(transcriptOutcome('8', '八'))[0].errorType).toBe('None');
+  expect(per(transcriptOutcome('10', '十'))[0].errorType).toBe('None');
+  expect(per(transcriptOutcome('23', '二十三')).every((r) => r.errorType === 'None')).toBe(true);
+  expect(per(transcriptOutcome('1个', '一个')).every((r) => r.errorType === 'None')).toBe(true);
+  expect(per(transcriptOutcome('9', '八'))[0].errorType).toBe('Mispronunciation');
+});

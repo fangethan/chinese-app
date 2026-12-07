@@ -58,7 +58,14 @@
       "title": "Flat tones 1, 3, 6",
       "goal": "High, mid and low: the same shape at three heights.",
       "placementTags": [
-        "tones-136"
+        "tone-1",
+        "tone-3",
+        "tone-6",
+        "tone-1",
+        "tone-3",
+        "tone-6",
+        "tone-1",
+        "tone-3"
       ],
       "items": [
         {
@@ -116,7 +123,14 @@
       "title": "Rising tones 2 and 5",
       "goal": "High rise versus low rise.",
       "placementTags": [
-        "tones-25"
+        "tone-2",
+        "tone-5",
+        "tone-2",
+        "tone-5",
+        "tone-2",
+        "tone-5",
+        "tone-2",
+        "tone-5"
       ],
       "items": [
         {
@@ -232,7 +246,14 @@
       "title": "Clipped endings -p -t -k",
       "goal": "Short syllables that stop sharply.",
       "placementTags": [
-        "entering"
+        "final-p",
+        "final-t",
+        "final-t",
+        "final-k",
+        "final-t",
+        "final-k",
+        "final-k",
+        "final-t"
       ],
       "items": [
         {
@@ -290,7 +311,14 @@
       "title": "n vs l, and ng-",
       "goal": "Keep n and l apart, and start words with ng.",
       "placementTags": [
-        "nl-ng"
+        "n",
+        "l",
+        "ng",
+        "ng",
+        "n",
+        "l",
+        "ng",
+        "n"
       ],
       "items": [
         {
@@ -348,7 +376,13 @@
       "title": "gw and kw",
       "goal": "Rounded starts: gw and kw.",
       "placementTags": [
-        "gw-kw"
+        "gw",
+        "gw",
+        "gw",
+        "gw",
+        "gw",
+        "kw",
+        "kw"
       ],
       "items": [
         {
