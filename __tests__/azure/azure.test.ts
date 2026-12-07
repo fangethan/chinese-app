@@ -1,5 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
-import { assessPronunciation, parseAssessment } from '../../src/azure/pronunciation';
+import { assessPronunciation, parseAssessment, transcriptOutcome } from '../../src/azure/pronunciation';
 import { synthesize, TtsUnavailable } from '../../src/azure/tts';
 import { getAzureConfig, saveAzureConfig } from '../../src/azure/keys';
 import { base64FromUtf8 } from '../../src/util/base64';
@@ -104,7 +104,7 @@ test.each([[401, 'auth'], [403, 'auth'], [429, 'quota'], [500, 'error']])('HTTP 
   expect(await assessPronunciation(new Uint8Array([1]), '你', 'mandarin')).toEqual({ ok: false, reason });
 });
 
-test('400 for Cantonese -> unsupported', async () => {
+test('400 for Cantonese and fallback also 400 -> unsupported', async () => {
   fetchMock.mockResolvedValue(status(400));
   expect(await assessPronunciation(new Uint8Array([1]), '你', 'cantonese')).toEqual({ ok: false, reason: 'unsupported' });
 });
@@ -114,9 +114,9 @@ test('network failure -> offline', async () => {
   expect(await assessPronunciation(new Uint8Array([1]), '你', 'mandarin')).toEqual({ ok: false, reason: 'offline' });
 });
 
-test('no config -> offline', async () => {
+test('no config -> no-key', async () => {
   await saveAzureConfig({ speechKey: '', region: '' });
-  expect(await assessPronunciation(new Uint8Array([1]), '你', 'mandarin')).toEqual({ ok: false, reason: 'offline' });
+  expect(await assessPronunciation(new Uint8Array([1]), '你', 'mandarin')).toEqual({ ok: false, reason: 'no-key' });
   expect(fetchMock).not.toHaveBeenCalled();
 });
 
@@ -165,4 +165,39 @@ test('I5: a failed cache write is not left behind as a cached file', async () =>
   fetchMock.mockResolvedValue(ok({}));
   await synthesize('<speak>broken</speak>');
   expect(fetchMock).toHaveBeenCalledTimes(1); // fetched again, not served from a broken cache
+});
+
+const pass = { accuracy: 100, errorType: 'None' };
+const miss = { accuracy: 0, errorType: 'Mispronunciation' };
+
+test('transcriptOutcome exact match (punctuation ignored) passes every char', () => {
+  expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass] });
+});
+test('transcriptOutcome same length marks only the wrong char', () => {
+  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss] });
+});
+test('transcriptOutcome different length fails every char', () => {
+  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss] });
+});
+
+test('Cantonese 400 falls back to plain speech-to-text without the assessment header', async () => {
+  fetchMock
+    .mockResolvedValueOnce(status(400))
+    .mockResolvedValueOnce(ok({ RecognitionStatus: 'Success', DisplayText: '你好。' }));
+  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [pass, pass] });
+  const [url, init] = fetchMock.mock.calls[1];
+  expect(url).toContain('language=zh-HK');
+  expect(init.headers['Pronunciation-Assessment']).toBeUndefined();
+});
+
+test('Cantonese fallback that recognises nothing fails every char', async () => {
+  fetchMock
+    .mockResolvedValueOnce(status(400))
+    .mockResolvedValueOnce(ok({ RecognitionStatus: 'NoMatch' }));
+  expect(await assessPronunciation(new Uint8Array([1]), '你好', 'cantonese')).toEqual({ ok: true, perSyllable: [miss, miss] });
+});
+
+test('Cantonese fallback network failure -> offline', async () => {
+  fetchMock.mockResolvedValueOnce(status(400)).mockRejectedValueOnce(new TypeError('Network request failed'));
+  expect(await assessPronunciation(new Uint8Array([1]), '你', 'cantonese')).toEqual({ ok: false, reason: 'offline' });
 });
