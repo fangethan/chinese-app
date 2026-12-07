@@ -158,6 +158,37 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - No native-speaker reviewer is available by default. Every item's characters, romanisation and tones are checked by script against open dictionaries — **CC-CEDICT** (Mandarin) and **words.hk / CC-Canto** (Cantonese). Any mismatch or item missing from the dictionary is flagged in a review list rather than shipped silently.
 - Mandarin Stage 1 vocab is drawn from the official HSK 1 list.
 
+## 7d. Strict checking and repetition (decided 2026-12-07)
+
+**Why:** feedback from another learner on HelloChinese and Duolingo: repetition across days is what works; their voice recognition is "too lenient with mispronunciation, so might as well get rid of it". Sheng must be the app whose checking can be trusted, and it must make repetition the core.
+
+**Online = strict.**
+- A syllable passes only if the tone is correct **and** its sound accuracy is at least `SOUND_PASS` (starts at **80**, up from 60) **and** Azure reports no error (no omission, insertion or mispronunciation).
+- Any syllable that can't be judged → "try again", never a pass.
+- **Cantonese:** if Azure pronunciation assessment rejects `zh-HK`, fall back to Azure speech-to-text: transcribe the attempt and require the recognised characters to match the item exactly. That's still a sound check, just not per syllable. If neither works, Cantonese is treated as "sounds not checked" (below).
+
+**Offline (or sounds otherwise not checked) = lenient, with a warning.**
+- Only tones are judged. A result is never shown as a full pass (✓); it is labelled **"Tones only · sounds not checked"**.
+- **Pop-up warning** the first time in a session that an attempt is graded without a sound check: "No internet, so Sheng can only check your tones, not your sounds. This could be a false pass." After that, the label alone, so the pop-up doesn't repeat every attempt.
+- Offline passes count as lower grades in spaced review (already in 7b), so those items return sooner.
+- Missing Azure key gets its own message ("add your key in Settings"), not "offline".
+
+**Strictness test (how we prove it).**
+- A set of the user's own recordings of deliberate mistakes (wrong tone, wrong initial such as z/zh, wrong final, dropped syllable) plus careful correct attempts, kept outside the public repo (they are the user's voice).
+- A test runs every recording through the same scoring: every mistake must fail, every correct attempt must pass. `SOUND_PASS` and tone thresholds are tuned against it. Tests that need Azure skip when no key is present.
+
+**Repetition** (Plans 2 and 3, moved ahead of shadowing/translate).
+- Inside a lesson a word is done only after it's said correctly several times, spread through the lesson (not back to back).
+- Across days, FSRS review (6.6); failures come back sooner.
+
+## 7e. Build order
+
+1. Plan 1: speaking core (done).
+2. Plan 1b: strict checking (7d).
+3. Plan 2: course content, unit player with in-lesson repetition, stage tests, placement.
+4. Plan 3: spaced review (FSRS + SQLite).
+5. Plan 4: shadowing, translate, compare.
+
 ## 8. Risks
 
 1. **Cantonese tone detection is hard** (three level tones differ only by pitch height). Mitigation: calibration step + speaker-relative normalisation; treat low-confidence results as "unsure" rather than "wrong".
