@@ -29,6 +29,7 @@
     "@types/jest": "30.0.0",
     "@types/node": "^26.6.11",
     "@types/react": "~19.3.0",
+    "cedict-json": "^1.3.20251213",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",

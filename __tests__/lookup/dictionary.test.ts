@@ -1,0 +1,40 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import { loadDictionary, searchEnglish, lookupChinese, segment } from '../../src/lookup/dictionary';
+
+beforeAll(async () => { await loadDictionary(); });
+
+const first = (q: string) => searchEnglish(q)[0]?.simplified;
+
+test('everyday words come first', () => {
+  expect(first('chopsticks')).toBe('筷子');
+  expect(first('what')).toBe('什么');
+  expect(first('thank you')).toBe('谢谢');
+  expect(first('hello')).toBe('你好');
+  expect(searchEnglish('porridge').slice(0, 3).map((e) => e.simplified)).toContain('粥');
+});
+
+test('a result has Simplified, Traditional, numbered pinyin and readable English', () => {
+  const e = searchEnglish('porridge').find((x) => x.simplified === '粥')!;
+  expect(e).toMatchObject({ simplified: '粥', traditional: '粥', pinyin: 'zhou1' });
+  expect(e.english).toContain('porridge');
+  expect(e.english.some((g) => g.startsWith('CL:'))).toBe(false);
+});
+
+test('case and spacing do not matter; nonsense finds nothing', () => {
+  expect(searchEnglish('  Chopsticks ')[0]?.simplified).toBe('筷子');
+  expect(searchEnglish('zzqxv')).toEqual([]);
+});
+
+test('Chinese lookup and longest-match breakdown (Simplified and Traditional)', () => {
+  expect(lookupChinese('粥').some((e) => e.pinyin === 'zhou1')).toBe(true);
+  expect(segment('我想喝粥').map((s) => s.word)).toEqual(['我', '想', '喝', '粥']);
+  expect(segment('多謝你').map((s) => s.word)).toEqual(['多謝', '你']);
+  expect(segment('A餐').map((s) => s.word)).toEqual(['A', '餐']);
+});
+
+test('dictionary assets stay small enough to ship', () => {
+  const dir = path.join(__dirname, '../../assets/dict');
+  const total = fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
+  expect(total).toBeLessThan(15 * 1024 * 1024);
+});
