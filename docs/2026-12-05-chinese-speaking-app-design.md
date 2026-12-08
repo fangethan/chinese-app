@@ -268,6 +268,29 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 
 A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) plays it at about 0.6× speed with the same built-in voice.
 
+## 7k. Answer it your way (decided 2026-12-08)
+
+**Why:** survey of a Duolingo learner: speaking and listening around everyday conversation helps most, and answering a question is best "because I have to think"; repeating is good too. Sheng's Use it step told the learner what to say in English, which is translation, not thinking.
+
+**What:** in Use it conversations (Stage 1 on), some "you" lines are open: the other person asks, and the learner answers truthfully in their own way.
+- **The app never judges whether an answer makes sense.** Each open line has a fixed list of accepted answers, written as patterns with slots filled from word lists (我是{country}人, 我喜欢{activity}, 有 / 没有 …). Every generated answer is dictionary-checked like any other item.
+- **Checking:** the recognizer transcribes without being told the answers (as 7f). An exact match with an accepted answer (spelling variants as 7f/transcript rules) is then graded strictly on tones against that answer. An attempt that is clearly one of the answers but has wrong characters (same length, at least half the characters right) is graded against that answer and fails as usual. Anything else is "not an answer I can check", shows what was heard and example answers, and counts as try-again (three try-agains = wrong, as everywhere).
+- **Risk accepted:** a correct answer not on the list is a false fail, never a false pass. Lists are kept generous; questions are chosen with naturally limited answers.
+- **Offline:** without a transcript the app can't tell which answer was chosen, so the line switches to the example answer (tones only, with the usual warning).
+- **Screen:** the question (▶ 🐢), "Answer your way", a 💡 Ideas button showing a pattern and a few examples, then "You said: …".
+- Stage tests keep guided lines only.
+
+## 7l. Storytime (decided 2026-12-08)
+
+**Why:** the same learner liked "storytime" listening exercises.
+- One or two short stories per stage from Stage 1, using that stage's words (a few new words allowed, with English). Unlocked when the stage's units are done, next to the stage test.
+- **Listen:** the story plays sentence by sentence in the built-in voice (▶, 🐢), characters hidden until "Show words", English per sentence on tap.
+- **Questions:** spoken comprehension questions answered aloud, checked exactly like 7k (the accepted list holds the correct facts: 他住在北京 / 住在北京 / 在北京 / 北京). Score shown; finishing marks the story done.
+
+## Dropped
+
+- Streaks / daily goals: dropped by the user for now (2026-12-08).
+
 ## Backlog
 
 - **Hear your progress:** keep one recording per word per week; play your first attempt next to your latest.
@@ -282,8 +305,9 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 4. Plan 2a: lesson engine (unit player, repetition, progress, stage test) + Stage 0 for both languages + Cantonese placement (7g).
 5. Plan 2c: Look it up (7h), weak-spot drills (7i), slow voice (7j) (done).
 6. Plan 2b: Stage 1 content for both languages, dialogues, test-out (done 2026-12-08: 15 units each, a Use it conversation per unit, Stage 1 test ends with introducing yourself, Cantonese test-out per unit; builder's calls: 哪里 not 哪儿 and no 儿 in checked lines because the recognizer drops it; a fixed persona 王明 for introductions since a learner's own name can't be checked).
-7. Plan 3: spaced review (FSRS + SQLite).
-8. Plan 4: shadowing mode, compare view.
+7. Plan 2d: Answer it your way (7k) + Storytime (7l) for Stage 1.
+8. Plan 3: spaced review (FSRS + SQLite).
+9. Plan 4: shadowing mode, compare view.
 
 ## 8. Risks
 
