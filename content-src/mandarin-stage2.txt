@@ -1,0 +1,425 @@
+# Mandarin Stage 2 · Everyday (design §5). Build: npm run content:build
+H|2|Everyday|m2|15
+S|colour|红色|hong2 se4|red
+S|colour|白色|bai2 se4|white
+S|colour|黑色|hei1 se4|black
+S|colour|蓝色|lan2 se4|blue
+S|colour|绿色|lü4 se4|green
+S|colour|黄色|huang2 se4|yellow
+S|colour|粉色|fen3 se4|pink
+S|colour|灰色|hui1 se4|grey
+S|colour|紫色|zi3 se4|purple
+S|colour|橙色|cheng2 se4|orange
+S|colour|咖啡色|ka1 fei1 se4|brown
+S|colour|粉红色|fen3 hong2 se4|pink
+S|people|一|yi1|one
+S|people|两|liang3|two
+S|people|三|san1|three
+S|people|四|si4|four
+S|people|五|wu3|five
+S|dish|炒饭|chao3 fan4|fried rice
+S|dish|面条|mian4 tiao2|noodles
+S|dish|饺子|jiao3 zi5|dumplings
+S|dish|鸡蛋汤|ji1 dan4 tang1|egg soup
+S|dish|包子|bao1 zi5|steamed buns
+S|vehicle|地铁|di4 tie3|metro
+S|vehicle|公交车|gong1 jiao1 che1|bus
+S|vehicle|出租车|chu1 zu1 che1|taxi
+S|vehicle|火车|huo3 che1|train
+S|vehicle|飞机|fei1 ji1|plane
+S|weather|很热|hen3 re4|hot
+S|weather|很冷|hen3 leng3|cold
+S|weather|不热|bu4 re4|not hot
+S|weather|不冷|bu4 leng3|not cold
+S|weather|下雨|xia4 yu3|raining
+S|weather|下雪|xia4 xue3|snowing
+S|weather|刮风|gua1 feng1|windy
+S|symptom|头疼|tou2 teng2|a headache
+S|symptom|发烧|fa1 shao1|a fever
+S|symptom|感冒了|gan3 mao4 le5|a cold
+S|symptom|肚子疼|du4 zi5 teng2|a stomach ache
+S|symptom|不舒服|bu4 shu1 fu5|unwell
+S|symptom|咳嗽|ke2 sou5|a cough
+S|hour|五|wu3|five
+S|hour|六|liu4|six
+S|hour|七|qi1|seven
+S|hour|八|ba1|eight
+S|hour|九|jiu3|nine
+S|hour|十|shi2|ten
+S|hour|十一|shi2 yi1|eleven
+S|hour|十二|shi2 er4|twelve
+S|nights|一|yi1|one
+S|nights|两|liang3|two
+S|nights|三|san1|three
+S|nights|四|si4|four
+S|nights|五|wu3|five
+S|count|一|yi1|one
+S|count|两|liang3|two
+S|count|三|san1|three
+S|count|四|si4|four
+S|count|五|wu3|five
+U|Shopping and paying|Buy things, bargain a little, pay.
+I|买东西|mai3 dong1 xi5|to go shopping
+I|便宜|pian2 yi5|cheap
+I|便宜一点|pian2 yi5 yi1 dian3|a bit cheaper
+I|付钱|fu4 qian2|to pay
+I|刷卡|shua1 ka3|to pay by card
+I|现金|xian4 jin1|cash
+I|可以|ke3 yi3|can; may
+I|找钱|zhao3 qian2|to give change
+P|可以刷卡吗|ke3 yi3 shua1 ka3 ma5|can I pay by card?
+P|能便宜一点吗|neng2 pian2 yi5 yi1 dian3 ma5|can it be a bit cheaper?
+T|你要买什么|ni3 yao4 mai3 shen2 me5|What would you like to buy?
+Y|我想买这个|wo3 xiang3 mai3 zhe4 ge5|I'd like to buy this.
+T|三十块|san1 shi2 kuai4|30 yuan.
+Y|可以刷卡吗|ke3 yi3 shua1 ka3 ma5|Can I pay by card?
+T|可以|ke3 yi3|Yes, you can.
+U|Clothes and colours|Clothes, colours and sizes.
+I|衣服|yi1 fu5|clothes
+I|裤子|ku4 zi5|trousers
+I|鞋子|xie2 zi5|shoes
+I|红色|hong2 se4|red
+I|白色|bai2 se4|white
+I|黑色|hei1 se4|black
+I|大号|da4 hao4|large (size)
+I|小号|xiao3 hao4|small (size)
+P|有没有大号|you3 mei2 you3 da4 hao4|do you have a large?
+P|我喜欢红色|wo3 xi3 huan5 hong2 se4|I like red
+T|你喜欢什么颜色|ni3 xi3 huan5 shen2 me5 yan2 se4|What colour do you like?
+Y|我喜欢红色|wo3 xi3 huan5 hong2 se4|Say which colour you like.
+O|我喜欢{colour}|wo3 xi3 huan5 {colour}
+O|{colour}|{colour}
+T|这件怎么样|zhe4 jian4 zen3 me5 yang4|How about this one?
+Y|有没有大号|you3 mei2 you3 da4 hao4|Do you have a large?
+U|At a restaurant|Order, say no chilli, take it away.
+I|点菜|dian3 cai4|to order food
+I|很辣|hen3 la4|very spicy
+I|不要辣|bu4 yao4 la4|no chilli
+I|筷子|kuai4 zi5|chopsticks
+I|打包|da3 bao1|to take away
+I|我饿了|wo3 e4 le5|I'm hungry
+I|吃饱了|chi1 bao3 le5|I'm full
+P|我们要点菜|wo3 men5 yao4 dian3 cai4|we'd like to order
+P|请给我菜单|qing3 gei3 wo3 cai4 dan1|the menu, please
+T|你们几位|ni3 men5 ji3 wei4|How many of you?
+Y|两个人|liang3 ge4 ren2|Say how many of you there are.
+O|{people}个人|{people} ge4 ren2
+O|{people}位|{people} wei4
+O|{people}个|{people} ge4
+T|要辣的吗|yao4 la4 de5 ma5|Do you want it spicy?
+Y|不要辣|bu4 yao4 la4|Answer for you: spicy or not?
+O|不要辣|bu4 yao4 la4
+O|要辣的|yao4 la4 de5
+O|一点点|yi1 dian3 dian3
+O|不要|bu4 yao4
+T|还要别的吗|hai2 yao4 bie2 de5 ma5|Anything else?
+Y|打包|da3 bao1|To take away, please.
+U|Cooking and ingredients|Food you eat and dishes you can make.
+I|鸡蛋|ji1 dan4|egg
+I|牛肉|niu2 rou4|beef
+I|猪肉|zhu1 rou4|pork
+I|鸡肉|ji1 rou4|chicken
+I|蔬菜|shu1 cai4|vegetables
+I|炒饭|chao3 fan4|fried rice
+I|好香|hao3 xiang1|smells good
+I|放盐|fang4 yan2|to add salt
+P|我会做炒饭|wo3 hui4 zuo4 chao3 fan4|I can make fried rice
+P|你吃猪肉吗|ni3 chi1 zhu1 rou4 ma5|do you eat pork?
+T|你吃牛肉吗|ni3 chi1 niu2 rou4 ma5|Do you eat beef?
+Y|我吃牛肉|wo3 chi1 niu2 rou4|Answer for you: do you eat beef?
+O|吃|chi1
+O|不吃|bu4 chi1
+O|我吃|wo3 chi1
+O|我不吃|wo3 bu4 chi1
+O|我吃牛肉|wo3 chi1 niu2 rou4
+O|我不吃牛肉|wo3 bu4 chi1 niu2 rou4
+T|你会做饭吗|ni3 hui4 zuo4 fan4 ma5|Can you cook?
+Y|我会做炒饭|wo3 hui4 zuo4 chao3 fan4|Say a dish you can make.
+O|我会做{dish}|wo3 hui4 zuo4 {dish}
+O|会做|hui4 zuo4
+O|不会|bu4 hui4
+O|我不会做饭|wo3 bu4 hui4 zuo4 fan4
+O|会|hui4
+O|我会|wo3 hui4
+O|我会做饭|wo3 hui4 zuo4 fan4
+U|Directions|Left, right, straight on.
+I|左边|zuo3 bian1|on the left
+I|右边|you4 bian1|on the right
+I|前面|qian2 mian4|in front
+I|后面|hou4 mian4|behind
+I|一直走|yi1 zhi2 zou3|go straight on
+I|往左拐|wang3 zuo3 guai3|turn left
+I|往右拐|wang3 you4 guai3|turn right
+I|附近|fu4 jin4|nearby
+P|一直走然后往右拐|yi1 zhi2 zou3 ran2 hou4 wang3 you4 guai3|go straight on, then turn right
+P|就在左边|jiu4 zai4 zuo3 bian1|it's right there on the left
+T|请问酒店在哪里|qing3 wen4 jiu3 dian4 zai4 na3 li5|Excuse me, where's the hotel?|qing3 wen4 jiu3 dian4 zai4 na2 li5
+Y|一直走然后往右拐|yi1 zhi2 zou3 ran2 hou4 wang3 you4 guai3|Tell them: straight on, then turn right.
+T|远吗|yuan3 ma5|Is it far?
+Y|不远就在附近|bu4 yuan3 jiu4 zai4 fu4 jin4|Not far, it's nearby.
+U|Getting around|Bus, taxi, metro, train and plane.
+I|坐车|zuo4 che1|to take a bus or car
+I|公交车|gong1 jiao1 che1|bus
+I|出租车|chu1 zu1 che1|taxi
+I|地铁|di4 tie3|metro
+I|火车|huo3 che1|train
+I|飞机|fei1 ji1|plane
+I|机场|ji1 chang3|airport
+I|走路|zou3 lu4|to walk
+P|我坐地铁去|wo3 zuo4 di4 tie3 qu4|I'm going by metro
+P|去机场多少钱|qu4 ji1 chang3 duo1 shao3 qian2|how much to the airport?
+T|你怎么去|ni3 zen3 me5 qu4|How are you getting there?
+Y|我坐地铁去|wo3 zuo4 di4 tie3 qu4|Say how you're getting there.
+O|我坐{vehicle}去|wo3 zuo4 {vehicle} qu4
+O|坐{vehicle}|zuo4 {vehicle}
+O|坐{vehicle}去|zuo4 {vehicle} qu4
+O|我走路去|wo3 zou3 lu4 qu4
+O|走路|zou3 lu4
+O|打车|da3 che1
+O|我打车去|wo3 da3 che1 qu4
+T|去哪里|qu4 na3 li5|Where to?|qu4 na2 li5
+Y|去机场多少钱|qu4 ji1 chang3 duo1 shao3 qian2|Ask the taxi driver: how much to the airport?
+T|八十块|ba1 shi2 kuai4|80 yuan.
+Y|好的|hao3 de5|OK.
+U|Weather|Hot, cold, rain and snow.
+I|天气|tian1 qi4|weather
+I|很热|hen3 re4|hot
+I|很冷|hen3 leng3|cold
+I|下雨|xia4 yu3|to rain
+I|下雪|xia4 xue3|to snow
+I|晴天|qing2 tian1|a sunny day
+I|刮风|gua1 feng1|windy
+I|雨伞|yu3 san3|umbrella
+P|今天天气怎么样|jin1 tian1 tian1 qi4 zen3 me5 yang4|what's the weather like today?
+P|明天会下雨|ming2 tian1 hui4 xia4 yu3|it'll rain tomorrow
+T|今天天气怎么样|jin1 tian1 tian1 qi4 zen3 me5 yang4|What's the weather like today?
+Y|今天很热|jin1 tian1 hen3 re4|Say what the weather is like today.
+O|今天{weather}|jin1 tian1 {weather}
+O|{weather}|{weather}
+O|今天是晴天|jin1 tian1 shi4 qing2 tian1
+O|晴天|qing2 tian1
+O|很好|hen3 hao3
+O|天气很好|tian1 qi4 hen3 hao3
+O|今天天气很好|jin1 tian1 tian1 qi4 hen3 hao3
+T|明天会下雨|ming2 tian1 hui4 xia4 yu3|It'll rain tomorrow.
+Y|好的谢谢|hao3 de5 xie4 xie5|OK, thanks.
+U|At the doctor|Say what's wrong.
+I|医生|yi1 sheng1|doctor
+I|医院|yi1 yuan4|hospital
+I|生病|sheng1 bing4|to be ill
+I|头疼|tou2 teng2|a headache
+I|发烧|fa1 shao1|to have a fever
+I|感冒|gan3 mao4|a cold
+I|吃药|chi1 yao4|to take medicine
+I|不舒服|bu4 shu1 fu5|unwell
+P|我不舒服|wo3 bu4 shu1 fu5|I don't feel well
+P|我头疼|wo3 tou2 teng2|I have a headache
+T|你哪里不舒服|ni3 na3 li5 bu4 shu1 fu5|What's wrong?
+Y|我头疼|wo3 tou2 teng2|Say what's wrong.
+O|我{symptom}|wo3 {symptom}
+O|{symptom}|{symptom}
+T|要吃药|yao4 chi1 yao4|You need to take some medicine.
+Y|谢谢医生|xie4 xie5 yi1 sheng1|Thank you, doctor.
+U|Daily routine|Your day, from getting up to bed.
+I|起床|qi3 chuang2|to get up
+I|睡觉|shui4 jiao4|to go to bed
+I|上班|shang4 ban1|to go to work
+I|下班|xia4 ban1|to finish work
+I|早饭|zao3 fan4|breakfast
+I|洗澡|xi3 zao3|to shower
+I|每天|mei3 tian1|every day
+I|上课|shang4 ke4|to go to class
+P|我每天七点起床|wo3 mei3 tian1 qi1 dian3 qi3 chuang2|I get up at seven every day
+P|你几点睡觉|ni3 ji3 dian3 shui4 jiao4|what time do you go to bed?
+T|你几点起床|ni3 ji3 dian3 qi3 chuang2|What time do you get up?
+Y|七点起床|qi1 dian3 qi3 chuang2|Say what time you get up.
+O|{hour}点起床|{hour} dian3 qi3 chuang2
+O|{hour}点|{hour} dian3
+O|我{hour}点起床|wo3 {hour} dian3 qi3 chuang2
+T|你每天上班吗|ni3 mei3 tian1 shang4 ban1 ma5|Do you work every day?
+Y|我每天上班|wo3 mei3 tian1 shang4 ban1|Answer for you: do you work every day?
+O|我每天上班|wo3 mei3 tian1 shang4 ban1
+O|上班|shang4 ban1
+O|不上班|bu4 shang4 ban1
+O|我每天上课|wo3 mei3 tian1 shang4 ke4
+O|我是学生|wo3 shi4 xue2 sheng5
+U|Phone and messages|Calls, numbers and messages.
+I|手机|shou3 ji1|mobile phone
+I|打电话|da3 dian4 hua4|to make a call
+I|号码|hao4 ma3|number
+I|发信息|fa1 xin4 xi1|to send a message
+I|等一下|deng3 yi1 xia4|wait a moment
+I|没有电了|mei2 you3 dian4 le5|the battery's dead
+I|再说一遍|zai4 shuo1 yi1 bian4|say it again
+P|你的电话号码是多少|ni3 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao3|what's your phone number?
+P|我给你发信息|wo3 gei3 ni3 fa1 xin4 xi1|I'll send you a message
+T|你的电话号码是多少|ni3 de5 dian4 hua4 hao4 ma3 shi4 duo1 shao3|What's your phone number?
+Y|等一下|deng3 yi1 xia4|Wait a moment.
+T|我给你发信息|wo3 gei3 ni3 fa1 xin4 xi1|I'll send you a message.
+Y|好的谢谢|hao3 de5 xie4 xie5|OK, thanks.
+U|Hotels and bookings|Check in, nights, breakfast, check out.
+I|房间|fang2 jian1|room
+I|预订|yu4 ding4|to book
+I|住几晚|zhu4 ji3 wan3|how many nights
+I|一晚|yi1 wan3|one night
+I|钥匙|yao4 shi5|key
+I|退房|tui4 fang2|to check out
+I|早餐|zao3 can1|breakfast
+I|免费|mian3 fei4|free of charge
+P|我预订了房间|wo3 yu4 ding4 le5 fang2 jian1|I've booked a room
+P|早餐免费吗|zao3 can1 mian3 fei4 ma5|is breakfast free?
+T|你好有预订吗|ni3 hao3 you3 yu4 ding4 ma5|Hello, do you have a booking?
+Y|我预订了房间|wo3 yu4 ding4 le5 fang2 jian1|Say you've booked a room.
+T|住几晚|zhu4 ji3 wan3|How many nights?
+Y|两晚|liang3 wan3|Say how many nights.
+O|{nights}晚|{nights} wan3
+O|住{nights}晚|zhu4 {nights} wan3
+T|早餐免费|zao3 can1 mian3 fei4|Breakfast is free.
+Y|太好了|tai4 hao3 le5|Great!
+U|Measure words|Counting things the Chinese way.
+I|一本书|yi1 ben3 shu1|a book
+I|一张票|yi1 zhang1 piao4|a ticket
+I|一件衣服|yi1 jian4 yi1 fu5|a piece of clothing
+I|一双鞋|yi1 shuang1 xie2|a pair of shoes
+I|一条鱼|yi1 tiao2 yu2|a fish
+I|一只猫|yi1 zhi1 mao1|a cat
+I|一瓶水|yi1 ping2 shui3|a bottle of water
+I|两杯咖啡|liang3 bei1 ka1 fei1|two cups of coffee
+P|我要两张票|wo3 yao4 liang3 zhang1 piao4|two tickets, please
+P|你有几本书|ni3 you3 ji3 ben3 shu1|how many books do you have?|ni2 you3 ji2 ben3 shu1
+T|你要几张票|ni3 yao4 ji3 zhang1 piao4|How many tickets?
+Y|我要两张票|wo3 yao4 liang3 zhang1 piao4|Say how many tickets you need.
+O|我要{count}张票|wo3 yao4 {count} zhang1 piao4
+O|{count}张票|{count} zhang1 piao4
+O|{count}张|{count} zhang1
+T|要一瓶水吗|yao4 yi1 ping2 shui3 ma5|Would you like a bottle of water?
+Y|不要谢谢|bu4 yao4 xie4 xie5|Answer for you: water or not?
+O|不要谢谢|bu4 yao4 xie4 xie5
+O|不要|bu4 yao4
+O|好的|hao3 de5
+O|要一瓶|yao4 yi1 ping2
+O|好的谢谢|hao3 de5 xie4 xie5
+O|要|yao4
+O|要谢谢|yao4 xie4 xie5
+U|Comparisons|Cheaper, nicer, the best.
+I|比较|bi3 jiao4|quite; rather
+I|更好|geng4 hao3|better
+I|最好|zui4 hao3|the best
+I|一样|yi1 yang4|the same
+I|好看|hao3 kan4|good-looking
+I|贵一点|gui4 yi1 dian3|a bit dearer
+I|最喜欢|zui4 xi3 huan5|to like most
+I|比较便宜|bi3 jiao4 pian2 yi5|cheaper
+P|这个比那个便宜|zhe4 ge5 bi3 na4 ge5 pian2 yi5|this one is cheaper than that one
+P|你最喜欢什么|ni3 zui4 xi3 huan5 shen2 me5|what do you like most?
+T|你最喜欢什么颜色|ni3 zui4 xi3 huan5 shen2 me5 yan2 se4|What's your favourite colour?
+Y|我最喜欢红色|wo3 zui4 xi3 huan5 hong2 se4|Say your favourite colour.
+O|我最喜欢{colour}|wo3 zui4 xi3 huan5 {colour}
+O|{colour}|{colour}
+T|哪个好看|na3 ge5 hao3 kan4|Which one looks nicer?
+Y|这个比较好看|zhe4 ge5 bi3 jiao4 hao3 kan4|Answer for you: which one?
+O|这个好看|zhe4 ge5 hao3 kan4
+O|这个比较好看|zhe4 ge5 bi3 jiao4 hao3 kan4
+O|那个好看|na4 ge5 hao3 kan4
+O|那个比较好看|na4 ge5 bi3 jiao4 hao3 kan4
+O|一样好看|yi1 yang4 hao3 kan4
+U|What you did|Talk about the past with 了 and 过.
+I|去过|qu4 guo4|have been to
+I|吃过|chi1 guo4|have eaten (before)
+I|已经|yi3 jing1|already
+I|还没|hai2 mei2|not yet
+I|以前|yi3 qian2|before; in the past
+I|第一次|di4 yi1 ci4|the first time
+I|昨天去了|zuo2 tian1 qu4 le5|went yesterday
+I|吃了吗|chi1 le5 ma5|have you eaten?
+P|我去过北京|wo3 qu4 guo4 bei3 jing1|I've been to Beijing
+P|这是我第一次来|zhe4 shi4 wo3 di4 yi1 ci4 lai2|this is my first time here
+T|你去过中国吗|ni3 qu4 guo4 zhong1 guo2 ma5|Have you been to China?
+Y|我去过|wo3 qu4 guo4|Answer for you: have you been to China?
+O|我去过|wo3 qu4 guo4
+O|去过|qu4 guo4
+O|没去过|mei2 qu4 guo4
+O|我没去过|wo3 mei2 qu4 guo4
+O|我去过中国|wo3 qu4 guo4 zhong1 guo2
+O|还没去过|hai2 mei2 qu4 guo4
+O|没有|mei2 you3
+O|没有去过|mei2 you3 qu4 guo4
+T|你吃了吗|ni3 chi1 le5 ma5|Have you eaten?
+Y|吃了|chi1 le5|Answer for you: have you eaten?
+O|吃了|chi1 le5
+O|我吃了|wo3 chi1 le5
+O|还没|hai2 mei2
+O|还没吃|hai2 mei2 chi1
+O|我已经吃了|wo3 yi3 jing1 chi1 le5
+O|吃过了|chi1 guo4 le5
+O|我吃过了|wo3 chi1 guo4 le5
+O|还没有|hai2 mei2 you3
+U|A day out|A whole conversation: planning a day out together.
+I|有空|you3 kong4|to be free
+I|一起|yi1 qi3|together
+I|公园|gong1 yuan2|park
+I|见面|jian4 mian4|to meet
+I|门口|men2 kou3|entrance
+I|好主意|hao3 zhu3 yi5|good idea
+I|不见不散|bu4 jian4 bu4 san4|see you there
+P|周末你有空吗|zhou1 mo4 ni3 you3 kong4 ma5|are you free at the weekend?
+T|周末你有空吗|zhou1 mo4 ni3 you3 kong4 ma5|Are you free at the weekend?
+Y|有空|you3 kong4|Yes, I'm free.
+T|我们一起去公园吧|wo3 men5 yi1 qi3 qu4 gong1 yuan2 ba5|Let's go to the park together.
+Y|好主意|hao3 zhu3 yi5|Good idea!
+T|几点见面|ji3 dian3 jian4 mian4|What time shall we meet?
+Y|十点在门口见面|shi2 dian3 zai4 men2 kou3 jian4 mian4|Ten o'clock, at the entrance.
+T|好的不见不散|hao3 de5 bu4 jian4 bu4 san4|OK, see you there!
+Y|不见不散|bu4 jian4 bu4 san4|See you there!
+ST|Wang Ming's Saturday|A day in Beijing, from getting up to bed.
+SS|王明今天七点起床|wang2 ming2 jin1 tian1 qi1 dian3 qi3 chuang2|Wang Ming got up at seven today.
+SS|他吃了早饭|ta1 chi1 le5 zao3 fan4|He had breakfast.
+SS|然后坐地铁去公园|ran2 hou4 zuo4 di4 tie3 qu4 gong1 yuan2|Then he took the metro to the park.
+SS|今天天气很好|jin1 tian1 tian1 qi4 hen3 hao3|The weather was lovely.
+SS|中午他吃了炒饭|zhong1 wu3 ta1 chi1 le5 chao3 fan4|At noon he had fried rice.
+SS|晚上他头疼|wan3 shang5 ta1 tou2 teng2|In the evening he had a headache.
+SS|他十点睡觉了|ta1 shi2 dian3 shui4 jiao4 le5|He went to bed at ten.
+SQ|王明几点起床|wang2 ming2 ji3 dian3 qi3 chuang2|What time did Wang Ming get up?
+SA|七点|qi1 dian3
+SA|七点起床|qi1 dian3 qi3 chuang2
+SA|他七点起床|ta1 qi1 dian3 qi3 chuang2
+SA|他今天七点起床|ta1 jin1 tian1 qi1 dian3 qi3 chuang2
+SQ|他怎么去公园|ta1 zen3 me5 qu4 gong1 yuan2|How did he get to the park?
+SA|坐地铁|zuo4 di4 tie3
+SA|坐地铁去|zuo4 di4 tie3 qu4
+SA|他坐地铁去|ta1 zuo4 di4 tie3 qu4
+SA|地铁|di4 tie3
+SA|他坐地铁去公园|ta1 zuo4 di4 tie3 qu4 gong1 yuan2
+SQ|他中午吃了什么|ta1 zhong1 wu3 chi1 le5 shen2 me5|What did he eat at noon?
+SA|炒饭|chao3 fan4
+SA|吃了炒饭|chi1 le5 chao3 fan4
+SA|他吃了炒饭|ta1 chi1 le5 chao3 fan4
+SQ|他晚上怎么了|ta1 wan3 shang5 zen3 me5 le5|What was wrong in the evening?
+SA|头疼|tou2 teng2
+SA|他头疼|ta1 tou2 teng2
+SA|他晚上头疼|ta1 wan3 shang5 tou2 teng2
+ST|Buying shoes|Xiaomei chooses between two pairs.
+SS|小美想买鞋子|xiao3 mei3 xiang3 mai3 xie2 zi5|Xiaomei wants to buy shoes.
+SS|她喜欢白色的|ta1 xi3 huan5 bai2 se4 de5|She likes the white ones.
+SS|白色的八十块|bai2 se4 de5 ba1 shi2 kuai4|The white ones are 80 yuan.
+SS|黑色的五十块|hei1 se4 de5 wu3 shi2 kuai4|The black ones are 50 yuan.
+SS|黑色的比较便宜|hei1 se4 de5 bi3 jiao4 pian2 yi5|The black ones are cheaper.
+SS|可是她买了白色的|ke3 shi4 ta1 mai3 le5 bai2 se4 de5|But she bought the white ones.
+SS|她用手机付钱|ta1 yong4 shou3 ji1 fu4 qian2|She paid with her phone.
+SQ|小美想买什么|xiao3 mei3 xiang3 mai3 shen2 me5|What does Xiaomei want to buy?
+SA|鞋子|xie2 zi5
+SA|买鞋子|mai3 xie2 zi5
+SA|她想买鞋子|ta1 xiang3 mai3 xie2 zi5
+SQ|白色的多少钱|bai2 se4 de5 duo1 shao3 qian2|How much are the white ones?
+SA|八十块|ba1 shi2 kuai4
+SA|八十|ba1 shi2
+SA|八十块钱|ba1 shi2 kuai4 qian2
+SA|白色的八十块|bai2 se4 de5 ba1 shi2 kuai4
+SQ|哪个比较便宜|na3 ge5 bi3 jiao4 pian2 yi5|Which ones are cheaper?
+SA|黑色的|hei1 se4 de5
+SA|黑色|hei1 se4
+SA|黑色的比较便宜|hei1 se4 de5 bi3 jiao4 pian2 yi5
+SQ|她买了哪个|ta1 mai3 le5 na3 ge5|Which ones did she buy?
+SA|白色的|bai2 se4 de5
+SA|白色|bai2 se4
+SA|她买了白色的|ta1 mai3 le5 bai2 se4 de5

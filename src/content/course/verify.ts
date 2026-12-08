@@ -17,13 +17,35 @@ function expected(lang: Language, text: string): string[] {
 }
 
 /**
- * Everyday readings the dictionary lists under another spelling, per character
- * (谁 is shuí in the dictionary but almost always said shéi; 嗎 maa3, 呢 ni1).
+ * Everyday readings the dictionary lists differently. Single characters apply everywhere
+ * (谁 is shuí in the dictionary but almost always said shéi; 嗎 maa3; 呢 ni1 as "this");
+ * the rest apply only inside the word given, so they can't hide a mistake elsewhere
+ * (位 is wai2 in 幾位 but wai6 in 位置).
  */
-const VARIANTS: Record<Language, Record<string, string[]>> = {
-  mandarin: { 谁: ['shei2'] },
-  cantonese: { 嗎: ['maa3'], 呢: ['ni1'] },
+const VARIANTS: Record<Language, Record<string, string>> = {
+  mandarin: { 谁: 'shei2', 有空: 'you3 kong4' },
+  cantonese: {
+    嗎: 'maa3', 呢: 'ni1', 坐: 'co5', // 坐 co5: "to sit, to ride" in everyday speech (zo6 is formal)
+    // Hong Kong colloquial readings.
+    訂房: 'deng6 fong2', 訂咗房: 'deng6 zo2 fong2', 訂咗: 'deng6 zo2', 間房: 'gaan1 fong2', 退房: 'teoi3 fong2',
+    幾位: 'gei2 wai2', 一位: 'jat1 wai2', 兩位: 'loeng5 wai2', 三位: 'saam1 wai2', 四位: 'sei3 wai2', 五位: 'ng5 wai2',
+    轉左: 'zyun3 zo2', 轉右: 'zyun3 jau6',
+  },
 };
+
+/** For each syllable of `text`, the variant readings allowed there (from every variant word it contains). */
+function variantsAt(lang: Language, text: string): Set<string>[] {
+  const chars = [...text];
+  const allowed = chars.map(() => new Set<string>());
+  for (const [word, reading] of Object.entries(VARIANTS[lang])) {
+    const w = [...word];
+    const r = reading.split(' ');
+    for (let i = 0; i + w.length <= chars.length; i++) {
+      if (w.every((c, k) => chars[i + k] === c)) r.forEach((x, k) => allowed[i + k].add(x));
+    }
+  }
+  return allowed;
+}
 
 /**
  * Compare an item's romanisation with the dictionary reading (dictionary tones,
@@ -34,10 +56,10 @@ export function checkRomanisation(lang: Language, raw: { id: string; text: strin
   const got = raw.roman.trim().split(/\s+/).map((p) => (lang === 'mandarin' ? normMandarin(p) : p));
   // Mandarin: a light neutral tone (5) after the first syllable is standard even where the
   // dictionary lists a full tone (谢谢 xièxie). Any other difference is an error.
-  const chars = [...raw.text];
+  const allowed = variantsAt(lang, raw.text);
   const same = want.length === got.length && want.every((w, i) =>
     w === got[i]
-    || (VARIANTS[lang][chars[i]] ?? []).includes(got[i])
+    || allowed[i].has(got[i])
     || (lang === 'mandarin' && i > 0 && got[i] === w.replace(/[1-5]$/, '5')));
   return same ? [] : [{ id: raw.id, text: raw.text, expected: want.join(' '), actual: got.join(' ') }];
 }

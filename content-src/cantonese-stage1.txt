@@ -1,0 +1,379 @@
+H|1|Survival|c1|14
+S|country|美國|mei5 gwok3|America
+S|country|英國|jing1 gwok3|Britain
+S|country|中國|zung1 gwok3|China
+S|country|加拿大|gaa1 naa4 daai6|Canada
+S|country|澳洲|ou3 zau1|Australia
+S|country|日本|jat6 bun2|Japan
+S|country|韓國|hon4 gwok3|Korea
+S|country|法國|faat3 gwok3|France
+S|country|德國|dak1 gwok3|Germany
+S|country|新加坡|san1 gaa3 bo1|Singapore
+S|country|香港|hoeng1 gong2|Hong Kong
+S|place|洗手間|sai2 sau2 gaan1|toilet
+S|place|廁所|ci3 so2|toilet
+S|place|地鐵站|dei6 tit3 zaam6|MTR station
+S|place|酒店|zau2 dim3|hotel
+S|food|麵|min6|noodles
+S|food|飯|faan6|rice
+S|food|叉燒包|caa1 siu1 baau1|barbecue pork buns
+S|food|餃子|gaau2 zi2|dumplings
+S|food|點心|dim2 sam1|dim sum
+S|drink|茶|caa4|tea
+S|drink|咖啡|gaa3 fe1|coffee
+S|drink|水|seoi2|water
+S|drink|奶茶|naai5 caa4|milk tea
+S|drink|可樂|ho2 lok6|cola
+S|drink|啤酒|be1 zau2|beer
+S|weekday|星期一|sing1 kei4 jat1|Monday
+S|weekday|星期二|sing1 kei4 ji6|Tuesday
+S|weekday|星期三|sing1 kei4 saam1|Wednesday
+S|weekday|星期四|sing1 kei4 sei3|Thursday
+S|weekday|星期五|sing1 kei4 ng5|Friday
+S|weekday|星期六|sing1 kei4 luk6|Saturday
+S|weekday|星期日|sing1 kei4 jat6|Sunday
+S|activity|睇書|tai2 syu1|reading
+S|activity|聽音樂|teng1 jam1 ngok6|listening to music
+S|activity|睇戲|tai2 hei3|watching films
+S|activity|煮飯|zyu2 faan6|cooking
+S|activity|飲茶|jam2 caa4|yum cha
+S|activity|唱歌|coeng3 go1|singing
+S|activity|跑步|paau2 bou6|running
+S|activity|游水|jau4 seoi2|swimming
+U|Greetings|Say hello, thank you, sorry and goodbye.
+I|你好|nei5 hou2|hello
+I|早晨|zou2 san4|good morning
+I|多謝|do1 ze6|thank you (for a gift or favour)
+I|唔該|m4 goi1|thank you (for a service); excuse me
+I|唔使客氣|m4 sai2 haak3 hei3|you're welcome
+I|對唔住|deoi3 m4 zyu6|sorry
+I|冇問題|mou5 man6 tai4|no problem
+I|再見|zoi3 gin3|goodbye
+P|你好嗎|nei5 hou2 maa3|how are you?
+P|我好好|ngo5 hou2 hou2|I'm very well
+T|早晨|zou2 san4|Good morning!
+Y|早晨|zou2 san4|Good morning!
+T|你好嗎|nei5 hou2 maa3|How are you?
+Y|我好好多謝|ngo5 hou2 hou2 do1 ze6|Say how you are.
+O|我好好多謝|ngo5 hou2 hou2 do1 ze6
+O|我好好|ngo5 hou2 hou2
+O|好好|hou2 hou2
+O|幾好|gei2 hou2
+O|幾好多謝|gei2 hou2 do1 ze6
+O|我幾好|ngo5 gei2 hou2
+O|唔係幾好|m4 hai6 gei2 hou2
+O|好好多謝|hou2 hou2 do1 ze6
+O|幾好呀|gei2 hou2 aa3
+O|麻麻哋|maa4 maa2 dei2
+U|Me and you|Say who you are and what you're called.
+I|我|ngo5|I; me
+I|你|nei5|you
+I|佢|keoi5|he; she
+I|係|hai6|to be (am, is, are)
+I|叫|giu3|to be called
+I|學生|hok6 saang1|student
+I|老師|lou5 si1|teacher
+I|我哋|ngo5 dei6|we; us
+P|我係學生|ngo5 hai6 hok6 saang1|I'm a student
+P|你叫乜嘢名|nei5 giu3 mat1 je5 meng2|what's your name?
+T|你叫乜嘢名|nei5 giu3 mat1 je5 meng2|What's your name?
+Y|我叫王明|ngo5 giu3 wong4 ming4|I'm called Wong Ming.
+T|你係唔係老師|nei5 hai6 m4 hai6 lou5 si1|Are you a teacher?
+Y|唔係我係學生|m4 hai6 ngo5 hai6 hok6 saang1|No, I'm a student.
+U|Numbers 1–10|Count to ten, and say "two of something".
+I|第二|dai6 ji6|second (2nd)
+I|三|saam1|three
+I|四|sei3|four
+I|六|luk6|six
+I|七|cat1|seven
+I|九|gau2|nine
+I|十個|sap6 go3|ten (of something)
+I|兩個|loeng5 go3|two (of something)
+P|一二三四五|jat1 ji6 saam1 sei3 ng5|one, two, three, four, five
+P|六七八九|luk6 cat1 baat3 gau2|six, seven, eight, nine
+T|一二三四五|jat1 ji6 saam1 sei3 ng5|One, two, three, four, five…
+Y|六七八九|luk6 cat1 baat3 gau2|Six, seven, eight, nine…
+T|十|sap6|Ten!
+U|Numbers and prices|Numbers to 99 and asking what things cost.
+I|十一|sap6 jat1|eleven
+I|二十|ji6 sap6|twenty
+I|三十五|saam1 sap6 ng5|thirty-five
+I|九十九|gau2 sap6 gau2|ninety-nine
+I|一蚊|jat1 man1|one dollar
+I|錢|cin2|money
+I|幾多|gei2 do1|how much; how many
+I|貴|gwai3|expensive
+P|幾多錢|gei2 do1 cin2|how much is it?
+P|太貴喇|taai3 gwai3 laa3|too expensive!
+Y|幾多錢|gei2 do1 cin2|How much is it?
+T|二十五蚊|ji6 sap6 ng5 man1|25 dollars.
+Y|太貴喇|taai3 gwai3 laa3|Too expensive!
+T|二十蚊|ji6 sap6 man1|20 dollars, then.
+Y|好呀|hou2 aa3|OK.
+U|Questions|Ask what, who, why, how and how many.
+I|乜嘢|mat1 je5|what
+I|邊個|bin1 go3|who
+I|點解|dim2 gaai2|why
+I|點樣|dim2 joeng2|how
+I|幾個|gei2 go3|how many
+I|係咪|hai6 mai6|is it? (yes or no)
+I|啱|ngaam1|right; correct
+P|呢個係乜嘢|ni1 go3 hai6 mat1 je5|what's this?
+P|佢係邊個|keoi5 hai6 bin1 go3|who is he?
+Y|呢個係乜嘢|ni1 go3 hai6 mat1 je5|What's this?
+T|呢個係茶|ni1 go3 hai6 caa4|This is tea.
+Y|係咪呀|hai6 mai6 aa3|Really?
+T|係呀|hai6 aa3|Yes.
+U|Family|Talk about your family.
+I|爸爸|baa4 baa1|dad
+I|媽媽|maa4 maa1|mum
+I|哥哥|go4 go1|older brother
+I|家姐|gaa1 ze1|older sister
+I|細佬|sai3 lou2|younger brother
+I|妹妹|mui4 mui2|younger sister
+I|屋企|uk1 kei2|home; family
+I|朋友|pang4 jau5|friend
+P|我屋企有四個人|ngo5 uk1 kei2 jau5 sei3 go3 jan4|there are four people in my family
+P|呢個係我媽媽|ni1 go3 hai6 ngo5 maa4 maa1|this is my mum
+T|你有冇哥哥|nei5 jau5 mou5 go4 go1|Do you have an older brother?
+Y|我有一個哥哥|ngo5 jau5 jat1 go3 go4 go1|Answer for you: do you have an older brother?
+O|有|jau5
+O|冇|mou5
+O|冇呀|mou5 aa3
+O|我有哥哥|ngo5 jau5 go4 go1
+O|我冇哥哥|ngo5 mou5 go4 go1
+O|我有一個哥哥|ngo5 jau5 jat1 go3 go4 go1
+O|我有兩個哥哥|ngo5 jau5 loeng5 go3 go4 go1
+O|我有三個哥哥|ngo5 jau5 saam1 go3 go4 go1
+O|有呀|jau5 aa3
+O|我有|ngo5 jau5
+O|我冇|ngo5 mou5
+T|你有冇家姐|nei5 jau5 mou5 gaa1 ze1|Do you have an older sister?
+Y|冇呀|mou5 aa3|Answer for you: do you have an older sister?
+O|有|jau5
+O|冇|mou5
+O|冇呀|mou5 aa3
+O|我有家姐|ngo5 jau5 gaa1 ze1
+O|我冇家姐|ngo5 mou5 gaa1 ze1
+O|我有一個家姐|ngo5 jau5 jat1 go3 gaa1 ze1
+O|我有兩個家姐|ngo5 jau5 loeng5 go3 gaa1 ze1
+O|我有三個家姐|ngo5 jau5 saam1 go3 gaa1 ze1
+O|有呀|jau5 aa3
+O|我有|ngo5 jau5
+O|我冇|ngo5 mou5
+U|Countries and languages|Say where you're from and what you speak.
+I|中國|zung1 gwok3|China
+I|美國|mei5 gwok3|America
+I|英國|jing1 gwok3|Britain
+I|香港|hoeng1 gong2|Hong Kong
+I|廣東話|gwong2 dung1 waa2|Cantonese
+I|普通話|pou2 tung1 waa2|Mandarin
+I|講|gong2|to speak; to say
+I|識|sik1|can (know how to)
+P|你係邊度人|nei5 hai6 bin1 dou6 jan4|where are you from?
+P|我識講少少廣東話|ngo5 sik1 gong2 siu2 siu2 gwong2 dung1 waa2|I can speak a little Cantonese
+T|你係邊度人|nei5 hai6 bin1 dou6 jan4|Where are you from?
+Y|我係美國人|ngo5 hai6 mei5 gwok3 jan4|Say where you're from.
+O|我係{country}人|ngo5 hai6 {country} jan4
+O|{country}人|{country} jan4
+T|你識唔識講廣東話|nei5 sik1 m4 sik1 gong2 gwong2 dung1 waa2|Can you speak Cantonese?
+Y|識少少|sik1 siu2 siu2|A little.
+U|Want and have|Say what you want and ask if they have it.
+I|要|jiu3|to want
+I|有|jau5|to have; there is
+I|冇錢|mou5 cin2|have no money
+I|想|soeng2|would like to
+I|呢個|ni1 go3|this one
+I|嗰個|go2 go3|that one
+I|買|maai5|to buy
+I|唔要|m4 jiu3|don't want
+P|我要呢個|ngo5 jiu3 ni1 go3|I want this one
+P|你有冇水|nei5 jau5 mou5 seoi2|do you have water?
+Y|你有冇水|nei5 jau5 mou5 seoi2|Do you have water?
+T|有|jau5|Yes, we do.
+Y|我要兩個|ngo5 jiu3 loeng5 go3|I'd like two.
+T|好|hou2|OK.
+U|Food and drink|Say what you'd like to eat and drink.
+I|水|seoi2|water
+I|茶|caa4|tea
+I|咖啡|gaa3 fe1|coffee
+I|飯|faan6|rice; a meal
+I|麵|min6|noodles
+I|叉燒包|caa1 siu1 baau1|barbecue pork bun
+I|食|sik6|to eat
+I|飲|jam2|to drink
+P|我想飲茶|ngo5 soeng2 jam2 caa4|I'd like to have tea (or yum cha)
+P|好好食|hou2 hou2 sik6|it's delicious
+T|你想食乜嘢|nei5 soeng2 sik6 mat1 je5|What would you like to eat?
+Y|我想食麵|ngo5 soeng2 sik6 min6|Say what you'd like to eat.
+O|我想食{food}|ngo5 soeng2 sik6 {food}
+O|我要{food}|ngo5 jiu3 {food}
+O|{food}|{food}
+T|飲乜嘢|jam2 mat1 je5|And to drink?
+Y|我想飲茶|ngo5 soeng2 jam2 caa4|Say what you'd like to drink.
+O|我想飲{drink}|ngo5 soeng2 jam2 {drink}
+O|我要{drink}|ngo5 jiu3 {drink}
+O|飲{drink}|jam2 {drink}
+O|{drink}|{drink}
+U|Time|Ask and tell the time; today, tomorrow, yesterday.
+I|而家|ji4 gaa1|now
+I|點|dim2|o'clock
+I|半|bun3|half
+I|今日|gam1 jat6|today
+I|聽日|ting1 jat6|tomorrow
+I|琴日|kam4 jat6|yesterday
+I|朝早|ziu1 zou2|morning
+I|夜晚|je6 maan5|evening
+P|而家幾點|ji4 gaa1 gei2 dim2|what time is it?
+P|三點半|saam1 dim2 bun3|half past three
+Y|而家幾點|ji4 gaa1 gei2 dim2|What time is it?
+T|三點半|saam1 dim2 bun3|Half past three.
+Y|唔該|m4 goi1|Thanks.
+U|Days and dates|Days of the week, dates and birthdays.
+I|星期一|sing1 kei4 jat1|Monday
+I|星期五|sing1 kei4 ng5|Friday
+I|星期日|sing1 kei4 jat6|Sunday
+I|月|jyut6|month
+I|號|hou6|day of the month
+I|年|nin4|year
+I|生日|saang1 jat6|birthday
+I|週末|zau1 mut6|weekend
+P|今日星期幾|gam1 jat6 sing1 kei4 gei2|what day is it today?
+P|今日幾號|gam1 jat6 gei2 hou6|what's the date today?
+T|今日星期幾|gam1 jat6 sing1 kei4 gei2|What day is it today?
+Y|今日星期五|gam1 jat6 sing1 kei4 ng5|Say what day it is today.
+O|今日{weekday}|gam1 jat6 {weekday}
+O|今日係{weekday}|gam1 jat6 hai6 {weekday}
+O|{weekday}|{weekday}
+O|係{weekday}|hai6 {weekday}
+T|你幾時生日|nei5 gei2 si4 saang1 jat6|When is your birthday?
+Y|十月一號|sap6 jyut6 jat1 hou6|October the 1st.
+U|Where is…?|Ask where places are.
+I|喺屋企|hai2 uk1 kei2|at home
+I|邊度|bin1 dou6|where
+I|呢度|ni1 dou6|here
+I|嗰度|go2 dou6|there
+I|洗手間|sai2 sau2 gaan1|toilet; restroom
+I|地鐵站|dei6 tit3 zaam6|MTR station
+I|酒店|zau2 dim3|hotel
+I|請問|ceng2 man6|excuse me (to ask)
+P|洗手間喺邊度|sai2 sau2 gaan1 hai2 bin1 dou6|where's the toilet?
+P|就喺嗰度|zau6 hai2 go2 dou6|it's right there
+Y|請問地鐵站喺邊度|ceng2 man6 dei6 tit3 zaam6 hai2 bin1 dou6|Ask where a place is.
+O|請問{place}喺邊度|ceng2 man6 {place} hai2 bin1 dou6
+O|唔該{place}喺邊度|m4 goi1 {place} hai2 bin1 dou6
+O|{place}喺邊度|{place} hai2 bin1 dou6
+T|喺嗰度|hai2 go2 dou6|Over there.
+Y|唔該|m4 goi1|Thank you.
+U|Likes|Say what you like doing.
+I|鍾意|zung1 ji3|to like
+I|愛|oi3|to love
+I|睇|tai2|to look; to watch; to read
+I|書|syu1|book
+I|睇戲|tai2 hei3|to watch a film
+I|音樂|jam1 ngok6|music
+I|聽|teng1|to listen
+I|煮飯|zyu2 faan6|to cook
+P|我鍾意睇書|ngo5 zung1 ji3 tai2 syu1|I like reading
+P|你鍾意乜嘢|nei5 zung1 ji3 mat1 je5|what do you like?
+T|你鍾意乜嘢|nei5 zung1 ji3 mat1 je5|What do you like?
+Y|我鍾意聽音樂|ngo5 zung1 ji3 teng1 jam1 ngok6|Say what you like doing.
+O|我鍾意{activity}|ngo5 zung1 ji3 {activity}
+O|{activity}|{activity}
+T|你鍾唔鍾意睇戲|nei5 zung1 m4 zung1 ji3 tai2 hei3|Do you like watching films?
+Y|好鍾意|hou2 zung1 ji3|Answer for you: do you like films?
+O|好鍾意|hou2 zung1 ji3
+O|鍾意|zung1 ji3
+O|我好鍾意|ngo5 hou2 zung1 ji3
+O|我鍾意|ngo5 zung1 ji3
+O|唔鍾意|m4 zung1 ji3
+O|我唔鍾意|ngo5 m4 zung1 ji3
+O|唔係好鍾意|m4 hai6 hou2 zung1 ji3
+U|Introduce yourself|A whole conversation: meeting someone new.
+I|認識|jing6 sik1|to know (someone); to meet
+I|高興|gou1 hing3|happy; glad
+I|做嘢|zou6 je5|to work
+I|住|zyu6|to live (somewhere)
+I|九龍|gau2 lung4|Kowloon
+I|好高興認識你|hou2 gou1 hing3 jing6 sik1 nei5|nice to meet you
+P|我都好高興|ngo5 dou1 hou2 gou1 hing3|I'm glad too
+T|你好你叫乜嘢名|nei5 hou2 nei5 giu3 mat1 je5 meng2|Hi! What's your name?
+Y|你好我叫王明|nei5 hou2 ngo5 giu3 wong4 ming4|Hi, I'm Wong Ming.
+T|你係邊度人|nei5 hai6 bin1 dou6 jan4|Where are you from?
+Y|我係美國人|ngo5 hai6 mei5 gwok3 jan4|I'm American.
+T|你住喺邊度|nei5 zyu6 hai2 bin1 dou6|Where do you live?
+Y|我住喺九龍|ngo5 zyu6 hai2 gau2 lung4|I live in Kowloon.
+T|好高興認識你|hou2 gou1 hing3 jing6 sik1 nei5|Nice to meet you.
+Y|我都好高興認識你|ngo5 dou1 hou2 gou1 hing3 jing6 sik1 nei5|Nice to meet you too.
+U|Order a drink|A whole conversation: ordering at a cha chaan teng.
+I|伙記|fo2 gei3|waiter
+I|餐牌|caan1 paai2|menu
+I|一杯|jat1 bui1|a cup (of)
+I|一樽|jat1 zeon1|a bottle (of)
+I|埋單|maai4 daan1|the bill, please
+I|一共|jat1 gung6|altogether
+I|凍檸茶|dung3 ning2 caa4|iced lemon tea
+P|一杯凍檸茶|jat1 bui1 dung3 ning2 caa4|an iced lemon tea
+P|一共幾多錢|jat1 gung6 gei2 do1 cin2|how much altogether?
+Y|唔該|m4 goi1|Excuse me! (to the waiter)
+T|食乜嘢呀|sik6 mat1 je5 aa3|What would you like?
+Y|我要一杯凍檸茶|ngo5 jiu3 jat1 bui1 dung3 ning2 caa4|An iced lemon tea, please.
+T|仲要唔要其他嘢|zung6 jiu3 m4 jiu3 kei4 taa1 je5|Anything else?
+Y|唔使喇唔該|m4 sai2 laa3 m4 goi1|No, thanks.
+T|一共二十八蚊|jat1 gung6 ji6 sap6 baat3 man1|That's 28 dollars altogether.
+Y|好呀埋單|hou2 aa3 maai4 daan1|OK, the bill please.
+ST|Wong Ming|Meet Wong Ming: where he's from, where he lives, what he likes.
+SS|王明係美國人|wong4 ming4 hai6 mei5 gwok3 jan4|Wong Ming is American.
+SS|佢住喺九龍|keoi5 zyu6 hai2 gau2 lung4|He lives in Kowloon.
+SS|佢係學生|keoi5 hai6 hok6 saang1|He's a student.
+SS|佢識講普通話|keoi5 sik1 gong2 pou2 tung1 waa2|He can speak Mandarin.
+SS|佢都識講少少廣東話|keoi5 dou1 sik1 gong2 siu2 siu2 gwong2 dung1 waa2|He can also speak a little Cantonese.
+SS|佢鍾意飲茶|keoi5 zung1 ji3 jam2 caa4|He likes drinking tea.
+SS|佢唔鍾意咖啡|keoi5 m4 zung1 ji3 gaa3 fe1|He doesn't like coffee.
+SQ|王明係邊度人|wong4 ming4 hai6 bin1 dou6 jan4|Where is Wong Ming from?
+SA|佢係美國人|keoi5 hai6 mei5 gwok3 jan4
+SA|王明係美國人|wong4 ming4 hai6 mei5 gwok3 jan4
+SA|係美國人|hai6 mei5 gwok3 jan4
+SA|美國人|mei5 gwok3 jan4
+SA|美國|mei5 gwok3
+SQ|佢住喺邊度|keoi5 zyu6 hai2 bin1 dou6|Where does he live?
+SA|佢住喺九龍|keoi5 zyu6 hai2 gau2 lung4
+SA|住喺九龍|zyu6 hai2 gau2 lung4
+SA|喺九龍|hai2 gau2 lung4
+SA|九龍|gau2 lung4
+SQ|佢鍾意飲乜嘢|keoi5 zung1 ji3 jam2 mat1 je5|What does he like to drink?
+SA|佢鍾意飲茶|keoi5 zung1 ji3 jam2 caa4
+SA|鍾意飲茶|zung1 ji3 jam2 caa4
+SA|飲茶|jam2 caa4
+SA|茶|caa4
+SQ|佢係唔係老師|keoi5 hai6 m4 hai6 lou5 si1|Is he a teacher?
+SA|唔係|m4 hai6
+SA|佢唔係老師|keoi5 m4 hai6 lou5 si1
+SA|佢係學生|keoi5 hai6 hok6 saang1
+SA|唔係佢係學生|m4 hai6 keoi5 hai6 hok6 saang1
+SA|係學生|hai6 hok6 saang1
+ST|At the cha chaan teng|Wong Ming and a friend order at a Hong Kong café.
+SS|今日係星期六|gam1 jat6 hai6 sing1 kei4 luk6|Today is Saturday.
+SS|王明同朋友喺茶餐廳|wong4 ming4 tung4 pang4 jau5 hai2 caa4 caan1 teng1|Wong Ming and a friend are at a cha chaan teng.
+SS|王明要一杯凍檸茶|wong4 ming4 jiu3 jat1 bui1 dung3 ning2 caa4|Wong Ming wants an iced lemon tea.
+SS|佢朋友要一個叉燒包|keoi5 pang4 jau5 jiu3 jat1 go3 caa1 siu1 baau1|His friend wants a barbecue pork bun.
+SS|一共三十蚊|jat1 gung6 saam1 sap6 man1|It's 30 dollars altogether.
+SS|唔貴|m4 gwai3|Not expensive.
+SQ|今日星期幾|gam1 jat6 sing1 kei4 gei2|What day is it today?
+SA|今日星期六|gam1 jat6 sing1 kei4 luk6
+SA|今日係星期六|gam1 jat6 hai6 sing1 kei4 luk6
+SA|星期六|sing1 kei4 luk6
+SA|係星期六|hai6 sing1 kei4 luk6
+SQ|王明要乜嘢|wong4 ming4 jiu3 mat1 je5|What does Wong Ming want?
+SA|佢要一杯凍檸茶|keoi5 jiu3 jat1 bui1 dung3 ning2 caa4
+SA|要一杯凍檸茶|jiu3 jat1 bui1 dung3 ning2 caa4
+SA|一杯凍檸茶|jat1 bui1 dung3 ning2 caa4
+SA|凍檸茶|dung3 ning2 caa4
+SQ|一共幾多錢|jat1 gung6 gei2 do1 cin2|How much is it altogether?
+SA|一共三十蚊|jat1 gung6 saam1 sap6 man1
+SA|三十蚊|saam1 sap6 man1
+SA|三十|saam1 sap6
+SQ|貴唔貴|gwai3 m4 gwai3|Is it expensive?
+SA|唔貴|m4 gwai3
+SA|唔係好貴|m4 hai6 hou2 gwai3
+SA|唔係幾貴|m4 hai6 gei2 gwai3

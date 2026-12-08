@@ -68,6 +68,15 @@ describe('checkRomanisation', () => {
     expect(checkRomanisation('mandarin', { id: 'x', text: '谁', roman: 'shei3' })).toHaveLength(1);
     expect(checkRomanisation('cantonese', { id: 'x', text: '你好嗎', roman: 'nei5 hou2 maa3' })).toEqual([]);
     expect(checkRomanisation('cantonese', { id: 'x', text: '呢度', roman: 'ni1 dou6' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '我訂咗房', roman: 'ngo5 deng6 zo2 fong2' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '轉左', roman: 'zyun3 zo2' })).toEqual([]);
+  });
+  test('word-level readings apply only inside those words (位 is wai2 in 幾位, not in 位置)', () => {
+    expect(checkRomanisation('cantonese', { id: 'x', text: '幾位', roman: 'gei2 wai2' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '位置', roman: 'wai2 zi3' })).toHaveLength(1);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '房間', roman: 'fong2 gaan1' })).toHaveLength(1);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '有空', roman: 'you3 kong4' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '空气', roman: 'kong4 qi4' })).toHaveLength(1);
   });
   test('reports a wrong Cantonese reading', () => {
     expect(checkRomanisation('cantonese', { id: 'x', text: '十', roman: 'sap1' })).toEqual([
@@ -102,11 +111,14 @@ describe('dialogues and stage test lines', () => {
   });
 });
 
-describe.each(LANGS)('%s Stage 1 · Survival', (lang) => {
-  const stage = getStages(lang).find((s) => s.stage === 1)!;
+const TITLES: Record<number, string> = { 1: 'Survival', 2: 'Everyday' };
+const LATER = LANGS.flatMap((l) => [1, 2].map((n) => [l, n] as [Language, number]));
+
+describe.each(LATER)('%s Stage %i', (lang, n) => {
+  const stage = getStages(lang).find((s) => s.stage === n)!;
   const spoken = () => stage.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]);
   test('has 15 units in order', () => {
-    expect(stage.title).toBe('Survival');
+    expect(stage.title).toBe(TITLES[n]);
     expect(stage.units).toHaveLength(15);
     stage.units.forEach((u, i) => expect(u.index).toBe(i));
   });
@@ -118,8 +130,15 @@ describe.each(LANGS)('%s Stage 1 · Survival', (lang) => {
   test('every unit has a conversation with at least one line for you', () => {
     for (const u of stage.units) expect(u.dialogue.some((l) => l.speaker === 'you')).toBe(true);
   });
-  test('the stage test ends with introducing yourself (4 lines)', () => {
-    expect(stage.testLines).toHaveLength(4);
+  test('the stage test ends with one conversation’s guided lines (3–5)', () => {
+    expect(stage.testLines.length).toBeGreaterThanOrEqual(3);
+    expect(stage.testLines.length).toBeLessThanOrEqual(5);
+    const unit = stage.units.find((u) => u.dialogue.some((l) => l.item.id === stage.testLines[0]))!;
+    for (const id of stage.testLines) {
+      const line = unit.dialogue.find((l) => l.item.id === id);
+      expect(line?.speaker).toBe('you');
+      expect(line?.answers).toBeUndefined();
+    }
   });
   test('no 廿 and no numbers of 100 or more (the recognizer writes those as digits)', () => {
     for (const it of spoken()) expect(it.text).not.toMatch(/[廿百千万萬]/);

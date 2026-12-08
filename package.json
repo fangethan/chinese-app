@@ -44,6 +44,7 @@
   "scripts": {
     "start": "expo start",
     "start:tailscale": "bash scripts/start-tailscale.sh",
+    "content:build": "for f in content-src/*.txt; do node scripts/build-stage.mjs \"$f\" \"src/content/course/$(basename \"$f\" .txt).json\"; done",
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
