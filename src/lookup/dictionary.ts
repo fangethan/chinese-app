@@ -1,4 +1,4 @@
-import { CORE_WORDS, EVERYDAY_ANSWERS } from './coreWords';
+import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -161,10 +161,15 @@ function rank(q: string): { e: DictEntry; s: number }[] {
     .filter((x) => x.s > -Infinity);
 }
 
-/** All entries for a Simplified or Traditional headword. */
+/** All entries for a Simplified or Traditional headword, everyday reading first. */
 export function lookupChinese(word: string): DictEntry[] {
   if (!entries) return [];
-  return (byHead.get(word) ?? []).map((i) => entries![i]);
+  const all = (byHead.get(word) ?? []).map((i) => entries![i]);
+  const rank = (e: DictEntry) =>
+    (PREFERRED_READING[word] === e.pinyin ? 0 : 10)
+    + (/^[a-zü]/.test(e.pinyin) ? 0 : 5) // proper nouns (capitalised pinyin) last
+    + (e.simplified === word ? 0 : 1);
+  return all.sort((a, b) => rank(a) - rank(b) || b.english.length - a.english.length);
 }
 
 const CJK = /\p{Script=Han}/u;

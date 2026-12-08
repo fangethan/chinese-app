@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../lookup/dictionary';
 import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../lookup/translate';
@@ -17,7 +17,12 @@ type View_ =
   | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; hits: DictEntry[] }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
+  | { kind: 'camera-denied' }
   | { kind: 'message'; text: string };
+
+/** A language pair whose translation model isn't downloaded yet. */
+type Download = { from: string; to: string; label: string };
+const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
 
 const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
@@ -38,62 +43,95 @@ export default function Lookup() {
   const [view, setView] = useState<View_>({ kind: 'idle' });
   const [open, setOpen] = useState<DictEntry | null>(null);
   const [myWords, setMyWords] = useState<MyWord[]>([]);
-  const [pending, setPending] = useState<{ from: string; to: string } | null>(null);
+  const [downloads, setDownloads] = useState<Download[]>([]);
+  const [dictReady, setDictReady] = useState(false);
+  /** Only the newest search may update the screen. */
+  const request = useRef(0);
 
-  useEffect(() => { loadMyWords().then(setMyWords).catch(() => {}); }, []);
+  useEffect(() => {
+    loadMyWords().then(setMyWords).catch(() => {});
+    // Start loading the dictionary as soon as the page opens.
+    loadDictionary().then(() => setDictReady(true)).catch(() => setDictReady(true));
+  }, []);
+
+  const needs = (r: TranslateResult, from: string, to: string): Download[] =>
+    !r.ok && r.reason === 'needs-download' ? [{ from, to, label: labelFor(to) }] : [];
 
   const isSaved = (e: DictEntry) => myWords.some((w) => w.simplified === e.simplified && w.pinyin === e.pinyin);
   const toggle = async (e: DictEntry) => setMyWords(await toggleMyWord(asWord(e)));
 
-  const showChinese = async (text: string) => {
-    await loadDictionary();
-    const hasTrad = segment(text).some((s) => s.entry && s.entry.traditional === s.word && s.entry.simplified !== s.word);
-    const from = hasTrad ? 'zh-Hant' : 'zh-Hans';
-    const english = await translate(text, from, 'en');
-    if (!english.ok && english.reason === 'needs-download') setPending({ from, to: 'en' });
-    setOpen(null);
-    setView({ kind: 'chinese', text, english });
+  const showChinese = async (text: string, id = ++request.current) => {
+    setBusy(true);
+    setDownloads([]);
+    try {
+      await loadDictionary();
+      const hasTrad = segment(text).some((x) => x.entry && x.entry.traditional === x.word && x.entry.simplified !== x.word);
+      const from = hasTrad ? 'zh-Hant' : 'zh-Hans';
+      const english = await translate(text, from, 'en');
+      if (id !== request.current) return;
+      setDownloads(needs(english, from, 'en'));
+      setOpen(null);
+      setView({ kind: 'chinese', text, english });
+    } catch {
+      if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
+    } finally {
+      if (id === request.current) setBusy(false);
+    }
   };
 
   const run = async (q: string) => {
     const text = q.trim();
-    if (!text) { setView({ kind: 'idle' }); return; }
+    const id = ++request.current;
+    setDownloads([]);
+    if (!text) { setView({ kind: 'idle' }); setBusy(false); return; }
+    if (HAN.test(text)) { await showChinese(text, id); return; }
     setBusy(true);
     try {
       await loadDictionary();
-      if (HAN.test(text)) { await showChinese(text); return; }
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
-      if (hits.length > 0 && wordsCount <= 2) { setOpen(null); setView({ kind: 'words', results: hits }); return; }
+      if (hits.length > 0 && wordsCount <= 2) {
+        if (id !== request.current) return;
+        setOpen(null);
+        setView({ kind: 'words', results: hits });
+        return;
+      }
       const mandarin = await translate(text, 'en', 'zh-Hans');
       const yue = await cantoneseCode();
-      const cantonese = yue
-        ? await translate(text, 'en', yue)
-        : { ...(await translate(text, 'en', 'zh-Hant')), written: true };
-      if (!mandarin.ok && mandarin.reason === 'needs-download') setPending({ from: 'en', to: 'zh-Hans' });
+      const cantoTo = yue ?? 'zh-Hant';
+      const cantonese = { ...(await translate(text, 'en', cantoTo)), written: !yue };
+      if (id !== request.current) return;
+      setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
       setView({ kind: 'sentence', source: text, mandarin, cantonese, hits });
+    } catch {
+      if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
     } finally {
-      setBusy(false);
+      if (id === request.current) setBusy(false);
     }
   };
 
   const fromPhoto = async (source: 'camera' | 'library') => {
     const uri = await pickPhoto(source);
+    if (uri === 'denied') { setView({ kind: 'camera-denied' }); return; }
     if (!uri) return;
+    const id = ++request.current;
     setBusy(true);
     try {
       const lines = await readChineseLines(uri);
+      if (id !== request.current) return;
       setView(lines.length ? { kind: 'lines', lines } : { kind: 'message', text: 'No Chinese text found in that photo.' });
     } finally {
-      setBusy(false);
+      if (id === request.current) setBusy(false);
     }
   };
 
-  const download = async () => {
-    if (!pending) return;
-    const ok = await prepareTranslation(pending.from, pending.to);
-    if (ok) { setPending(null); void run(query); }
+  const download = async (d: Download) => {
+    setBusy(true);
+    const ok = await prepareTranslation(d.from, d.to);
+    setBusy(false);
+    if (ok) void run(query);
+    else setView({ kind: 'message', text: `The ${d.label} download didn’t finish. Try again when you’re online.` });
   };
 
   const breakdown = (text: string) => (
@@ -128,7 +166,10 @@ export default function Lookup() {
       <TextInput
         accessibilityLabel="Search"
         value={query}
-        onChangeText={(q) => { setQuery(q); if (!q.trim()) { setView({ kind: 'idle' }); setOpen(null); } }}
+        onChangeText={(q) => {
+          setQuery(q);
+          if (!q.trim()) { request.current++; setBusy(false); setDownloads([]); setView({ kind: 'idle' }); setOpen(null); }
+        }}
         onSubmitEditing={() => run(query)}
         placeholder="Type English or Chinese, e.g. porridge"
         placeholderTextColor={t.muted}
@@ -144,12 +185,13 @@ export default function Lookup() {
           <Text style={{ color: t.text, fontWeight: '600' }}>🖼 Choose photo</Text>
         </Pressable>
       </View>
+      {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
-      {pending && (
-        <Pressable accessibilityRole="button" onPress={download} style={[styles.download, { borderColor: t.accent }]}>
-          <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download this language for translation (free)</Text>
+      {downloads.map((d) => (
+        <Pressable key={`${d.from}>${d.to}`} accessibilityRole="button" onPress={() => download(d)} style={[styles.download, { borderColor: t.accent }]}>
+          <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download {d.label} for translation (free, once)</Text>
         </Pressable>
-      )}
+      ))}
 
       {open && <LookupResult entry={open} saved={isSaved(open)} onToggleSave={() => toggle(open)} />}
 
@@ -172,9 +214,9 @@ export default function Lookup() {
         <View style={{ gap: 12 }}>
           {breakdown(view.text)}
           {translation('English', view.english)}
-          {!open && segment(view.text).length === 1 && lookupChinese(view.text)[0] && (
-            <LookupResult entry={lookupChinese(view.text)[0]} saved={isSaved(lookupChinese(view.text)[0])} onToggleSave={() => toggle(lookupChinese(view.text)[0])} />
-          )}
+          {!open && segment(view.text).length === 1 && lookupChinese(view.text).map((e) => (
+            <LookupResult key={`${e.simplified}|${e.pinyin}`} entry={e} saved={isSaved(e)} onToggleSave={() => toggle(e)} />
+          ))}
         </View>
       )}
 
@@ -190,6 +232,14 @@ export default function Lookup() {
       )}
 
       {view.kind === 'message' && <Text style={{ color: t.text, textAlign: 'center' }}>{view.text}</Text>}
+      {view.kind === 'camera-denied' && (
+        <View style={{ gap: 8, alignItems: 'center' }}>
+          <Text style={{ color: t.text, textAlign: 'center' }}>Allow camera access for Sheng to read text from a photo.</Text>
+          <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()}>
+            <Text style={{ color: t.accent, fontWeight: '700' }}>Open Settings</Text>
+          </Pressable>
+        </View>
+      )}
 
       {view.kind === 'idle' && !open && myWords.length > 0 && (
         <View style={{ gap: 8 }}>

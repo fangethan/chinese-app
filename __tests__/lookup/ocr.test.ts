@@ -30,6 +30,9 @@ test('camera asks permission; cancelled or denied gives null', async () => {
   mockCamera.mockResolvedValue({ canceled: true, assets: null });
   expect(await pickPhoto('camera')).toBeNull();
   mockCamPerm.mockResolvedValue({ granted: false });
+  expect(await pickPhoto('camera')).toBe('denied');
+  mockCamera.mockRejectedValue(new Error('no camera on this device'));
+  mockCamPerm.mockResolvedValue({ granted: true });
   expect(await pickPhoto('camera')).toBeNull();
   mockLibrary.mockResolvedValue({ canceled: false, assets: [{ uri: 'file:///lib.jpg' }] });
   expect(await pickPhoto('library')).toBe('file:///lib.jpg');

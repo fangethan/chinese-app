@@ -21,16 +21,22 @@ jest.mock('../../src/lookup/translate', () => ({
   cantoneseCode: async () => null,
 }));
 let mockLines: string[] = [];
+let mockPhoto: string | null | 'denied' = 'file:///menu.jpg';
 jest.mock('../../src/lookup/ocr', () => ({
-  pickPhoto: async () => 'file:///menu.jpg',
+  pickPhoto: async () => mockPhoto,
   readChineseLines: async () => mockLines,
 }));
 
 import Lookup from '../../src/app/lookup';
+import { loadDictionary } from '../../src/lookup/dictionary';
+
+// The page preloads the dictionary on open; do it once up front so taps don't wait on it.
+beforeAll(() => loadDictionary());
 
 const Stub = () => <Text>stub</Text>;
 const routes = { lookup: Lookup, 'practice/custom': Stub };
 beforeEach(async () => {
+  mockPhoto = 'file:///menu.jpg';
   await AsyncStorage.clear();
   mockSpeakModel.mockClear();
   mockTranslate = async () => ({ ok: false, reason: 'needs-download' });
@@ -72,8 +78,9 @@ test('a sentence is translated, with a word-by-word breakdown', async () => {
 test('translator not downloaded: offers the free download and still shows what it can', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'I would like some porridge please');
-  expect(await view.findByText(/Download/)).toBeTruthy();
-  await fireEvent.press(view.getByText(/Download/));
+  expect(await view.findByText(/Download Mandarin/)).toBeTruthy();
+  expect(view.getByText(/Download Cantonese/)).toBeTruthy();
+  await fireEvent.press(view.getByText(/Download Mandarin/));
   expect(mockPrepare).toHaveBeenCalled();
 });
 
@@ -115,4 +122,30 @@ test('Practise saying it: shown for short dictionary words, hidden for long ones
   await search(view, 'chopsticks');
   await view.findAllByText('筷子');
   expect(view.getAllByText('Practise saying it').length).toBeGreaterThan(0);
+});
+
+test('typed Chinese with several readings shows each one (行: xíng and háng)', async () => {
+  mockTranslate = async () => ({ ok: true, text: 'OK' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '行');
+  expect((await view.findAllByText('xíng')).length).toBeGreaterThan(0);
+  expect(view.getAllByText('háng').length).toBeGreaterThan(0);
+});
+
+
+test('each language that needs a download gets its own button; a new search clears them', async () => {
+  mockTranslate = async (_t, _f, to) => (to === 'zh-Hans' ? { ok: true, text: '我想喝粥' } : { ok: false, reason: 'needs-download' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I would like some porridge please');
+  expect(await view.findByText(/Download Cantonese/)).toBeTruthy();
+  await search(view, 'chopsticks');
+  await view.findAllByText('筷子');
+  expect(view.queryByText(/Download/)).toBeNull();
+});
+
+test('camera not allowed: says how to allow it', async () => {
+  mockPhoto = 'denied';
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await fireEvent.press(await view.findByText(/Take photo/));
+  expect(await view.findByText(/Allow camera access/)).toBeTruthy();
 });

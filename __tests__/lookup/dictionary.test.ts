@@ -48,6 +48,10 @@ test('Chinese lookup and longest-match breakdown (Simplified and Traditional)', 
   expect(segment('A餐').map((s) => s.word)).toEqual(['A', '餐']);
 });
 
+test('breakdown prefers the everyday reading of a word', () => {
+  expect(segment('我们走行不行').find((s) => s.word === '行')?.entry?.pinyin).toBe('xing2');
+});
+
 test('dictionary assets stay small enough to ship', () => {
   const dir = path.join(__dirname, '../../assets/dict');
   const total = fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);

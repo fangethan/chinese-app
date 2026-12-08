@@ -21,3 +21,11 @@ export const EVERYDAY_ANSWERS: Record<string, { word: string; pinyin: string }[]
   bye: [{ word: '再见', pinyin: 'zai4 jian4' }, { word: '拜拜', pinyin: 'bai2 bai2' }],
   sorry: [{ word: '对不起', pinyin: 'dui4 bu5 qi3' }],
 };
+
+/** The everyday reading of common characters that have several (CC-CEDICT lists the rarer one first for some). */
+export const PREFERRED_READING: Record<string, string> = {
+  行: 'xing2', 着: 'zhe5', 了: 'le5', 的: 'de5', 得: 'de5', 地: 'di4', 还: 'hai2', 都: 'dou1', 为: 'wei4',
+  和: 'he2', 要: 'yao4', 会: 'hui4', 只: 'zhi3', 重: 'zhong4', 便: 'bian4', 乐: 'le4', 中: 'zhong1',
+  种: 'zhong3', 发: 'fa1', 少: 'shao3', 看: 'kan4', 教: 'jiao1', 没: 'mei2', 长: 'chang2', 好: 'hao3',
+  大: 'da4', 觉: 'jue2', 数: 'shu4', 空: 'kong1', 干: 'gan4', 台: 'tai2', 差: 'cha4', 相: 'xiang1', 当: 'dang1',
+};
