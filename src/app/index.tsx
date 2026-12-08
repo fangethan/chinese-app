@@ -96,21 +96,29 @@ function StageSection({ stage, progress, lang }: { stage: CourseStage; progress:
         const done = isUnitDone(progress, u.id);
         const unlocked = isUnitUnlocked(progress, stage, u);
         const state = done ? 'done' : unlocked ? 'open' : 'locked';
+        // Cantonese learners may know Stage 1+ words already: they can skip a unit by saying them all (§7a).
+        const canTestOut = lang === 'cantonese' && stage.stage >= 1 && open && !done;
         return (
-          <Pressable
-            key={u.id}
-            accessibilityRole="button"
-            accessibilityLabel={`${u.title}, ${state}`}
-            disabled={!unlocked && !done}
-            onPress={() => router.push(`/unit/${u.id}`)}
-            style={({ pressed }) => [styles.row, { backgroundColor: t.card, borderColor: state === 'open' ? t.accent : t.line, opacity: state === 'locked' ? 0.5 : pressed ? 0.7 : 1 }]}
-          >
-            <Text style={[styles.icon, { color: done ? t.good : t.text }]}>{done ? '✓' : unlocked ? '▶' : '🔒'}</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>{u.index + 1}. {u.title}</Text>
-              <Text style={{ color: t.muted, marginTop: 2 }}>{u.goal}</Text>
-            </View>
-          </Pressable>
+          <View key={u.id} style={{ gap: 4 }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${u.title}, ${state}`}
+              disabled={!unlocked && !done}
+              onPress={() => router.push(`/unit/${u.id}`)}
+              style={({ pressed }) => [styles.row, { backgroundColor: t.card, borderColor: state === 'open' ? t.accent : t.line, opacity: state === 'locked' ? 0.5 : pressed ? 0.7 : 1 }]}
+            >
+              <Text style={[styles.icon, { color: done ? t.good : t.text }]}>{done ? '✓' : unlocked ? '▶' : '🔒'}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>{u.index + 1}. {u.title}</Text>
+                <Text style={{ color: t.muted, marginTop: 2 }}>{u.goal}</Text>
+              </View>
+            </Pressable>
+            {canTestOut && (
+              <Pressable accessibilityRole="button" accessibilityLabel={`Test out of ${u.title}`} onPress={() => router.push(`/testout/${u.id}`)} style={styles.testOut}>
+                <Text style={{ color: t.accent }}>Know these? Test out</Text>
+              </Pressable>
+            )}
+          </View>
         );
       })}
       <Pressable
@@ -140,4 +148,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 14, borderWidth: 1 },
   icon: { fontSize: 20, width: 28, textAlign: 'center' },
   coming: { textAlign: 'center', marginTop: 12 },
+  testOut: { alignSelf: 'flex-end', paddingHorizontal: 8, paddingVertical: 2 },
 });
