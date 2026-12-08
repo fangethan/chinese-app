@@ -294,6 +294,16 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 - **Lesson page:** tapping a lesson shows its parts first: Continue / Start (again), its words and phrases (tap one to practise it alone, as often as you like), and "Practise the conversation" (Use it only). Practising a part never changes a finished lesson.
 - **Previous:** during a lesson, ◀ Previous shows the last exercise's word again to hear and try once more, for practice only; its result stays as it was.
 
+## 7o. Daily review (decided 2026-12-09; builder's calls on top of 6.6)
+
+- **Library:** `ts-fsrs` (MIT), day-based (short-term learning steps off), fuzz on.
+- **Storage:** AsyncStorage per language (`review.<lang>`), not SQLite: a few hundred cards; SQLite would add a native module for no gain now.
+- **Deck:** words and phrases of done units (finished, or skipped by placement or test-out), plus items set aside as struggling, stage-test misses, and ⭐ My words of up to 6 characters. Conversation lines and story sentences aren't cards.
+- **First sight:** a newly learned item is scheduled as if answered "Good" that day; struggling and test-missed items are due now.
+- **Grades from speaking:** wrong (or three try-agains) → Again; pass with sounds not checked (offline) → Hard; pass with sounds checked → Good; first-try score 100 → Easy.
+- **Session:** up to 20 due cards, oldest first, each asked once as Recall it (English → say it); a miss is graded once. "Review more" while more are due.
+- **Home:** "Daily review · N due" per language; "All caught up" when nothing is due.
+
 ## Dropped
 
 - Streaks / daily goals: dropped by the user for now (2026-12-08).
@@ -314,7 +324,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 6. Plan 2b: Stage 1 content for both languages, dialogues, test-out (done 2026-12-08: 15 units each, a Use it conversation per unit, Stage 1 test ends with introducing yourself, Cantonese test-out per unit; builder's calls: 哪里 not 哪儿 and no 儿 in checked lines because the recognizer drops it; a fixed persona 王明 for introductions since a learner's own name can't be checked).
 7. Plan 2d: Answer it your way (7k) + Storytime (7l) for Stage 1 (done 2026-12-08: 7 open lines per language, 2 stories per language).
 8. Plan 2e: resume, lesson page, repeat a part, previous (7m) (done 2026-12-08).
-9. Plan 3: spaced review (FSRS + SQLite).
+9. Plan 3: daily review (FSRS, 7o).
 10. Plan 4: shadowing mode, compare view.
 
 ## 8. Risks
