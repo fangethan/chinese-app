@@ -15,7 +15,6 @@ jest.mock('../../src/components/ExerciseRun', () => ({
       </>
     );
   },
-  MAX_RETRIES: 3,
 }));
 
 import StageTest from '../../src/app/test/[lang]/[stage]';

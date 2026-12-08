@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 import { Link, router, Stack, useFocusEffect } from 'expo-router';
 import { getStage } from '../content/course';
 import { fastTrackFrom, placementPlan } from '../lessons/stageTest';
@@ -7,6 +7,7 @@ import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../components/
 import { loadProfile } from '../state/calibration';
 import { fastTrackUnits } from '../state/progress';
 import { useTheme } from '../ui/theme';
+import { PrimaryButton } from '../ui/PrimaryButton';
 
 /** Cantonese placement: skip Stage 0 units whose sounds the learner already says right (design §7a). */
 export default function Placement() {
@@ -68,9 +69,7 @@ export default function Placement() {
           )}
           {unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
           <Text style={{ color: t.muted, textAlign: 'center' }}>The rest are waiting for you in Stage 0.</Text>
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back to course</Text>
-          </Pressable>
+          <PrimaryButton label="Back to course" onPress={() => router.back()} />
         </>
       )}
     </ScrollView>
@@ -81,6 +80,4 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   message: { fontSize: 17, textAlign: 'center', lineHeight: 24, marginTop: 24 },
   done: { fontSize: 28, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

@@ -8,6 +8,7 @@ import { sessionProgress, type Session } from '../../../lessons/session';
 import { isUnitDone, useProgress } from '../../../state/progress';
 import { romanizeWithTone } from '../../../tones/describe';
 import { useTheme } from '../../../ui/theme';
+import { PrimaryButton } from '../../../ui/PrimaryButton';
 
 /** The lesson page: continue or start, and practise any part on its own (design §7m). */
 export default function LessonPage() {
@@ -57,18 +58,14 @@ export default function LessonPage() {
 
       {saved === undefined ? null : saved && p ? (
         <>
-          <Pressable accessibilityRole="button" onPress={() => play()} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Continue where you left off</Text>
-          </Pressable>
+          <PrimaryButton label="Continue where you left off" onPress={() => play()} />
           <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words through</Text>
           <Pressable accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 16 }}>Start again</Text>
           </Pressable>
         </>
       ) : (
-        <Pressable accessibilityRole="button" onPress={() => play('?fresh=1')} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>{done ? 'Do it again' : 'Start'}</Text>
-        </Pressable>
+        <PrimaryButton label={done ? 'Do it again' : 'Start'} onPress={() => play('?fresh=1')} />
       )}
 
       {hasConversation && (
@@ -94,7 +91,5 @@ const styles = StyleSheet.create({
   word: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 12 },
   han: { fontSize: 24, fontWeight: '600', minWidth: 56 },
   part: { borderWidth: 1.5, borderRadius: 14, padding: 14 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
   secondary: { alignSelf: 'center', padding: 8 },
 });
