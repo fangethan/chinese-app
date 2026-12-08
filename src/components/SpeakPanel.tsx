@@ -29,7 +29,7 @@ type Phase =
   | { kind: 'idle' }
   | { kind: 'recording' }
   | { kind: 'analyzing' }
-  | { kind: 'result'; evaluation: Evaluation; sound: SoundOutcome; correction: string | null; recordingUri: string; profile: SpeakerProfile | null; target: PracticeItem }
+  | { kind: 'result'; evaluation: Evaluation; sound: SoundOutcome; correction: string | null; recordingUri: string; profile: SpeakerProfile | null; target: PracticeItem; matched: 'match' | 'attempt' | null; heard: string }
   | { kind: 'error'; message: string };
 
 export type SpeakMode = 'say' | 'recall' | 'shadow';
@@ -41,7 +41,7 @@ export interface SpeakResult { outcome: Outcome; tonesOnly: boolean }
  * - recall: English only until the first graded attempt (say it from memory).
  * - shadow: the native voice plays once by itself; repeat straight away.
  */
-export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers }: {
+export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers, hints = true }: {
   item: PracticeItem; mode?: SpeakMode; onResult?: (r: SpeakResult) => void;
   /** Lessons and tests: one graded answer per exercise (no re-recording over it). */
   once?: boolean;
@@ -50,6 +50,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
    * The learner's answer is graded against whichever accepted answer they said.
    */
   answers?: PracticeItem[];
+  /** Answer your way: offer 💡 Ideas and example answers. Off for story questions, where they'd give the answer away. */
+  hints?: boolean;
 }) {
   const t = useTheme();
   const { width } = useWindowDimensions();
@@ -108,30 +110,40 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         if (!alive.current) return;
         let target = item;
         let sound = heardSound;
+        let matched: 'match' | 'attempt' | null = null;
+        let heardText = '';
         if (answers && !guided) {
           // Answer your way: find which accepted answer was said, then grade that one. Never judge meaning.
           if (!heardSound.ok) {
             setGuided(true);
             setRevealed(true);
-            setOpenMessage(`Answering your own way needs internet, so Sheng can hear which answer you chose. Say the example instead: ${item.text}`);
+            setOpenMessage(heardSound.reason === 'offline'
+              ? `Answering your own way needs internet, so Sheng can hear which answer you chose. Say the example instead: ${item.text}`
+              : `${SOUND_UNAVAILABLE_COPY[heardSound.reason]} Sheng can’t tell which answer you chose. Say the example instead: ${item.text}`);
             setPhase({ kind: 'idle' });
             onResult?.({ outcome: 'retry', tonesOnly: false });
             return;
           }
+          // The raw transcript: checkSounds has already cleaned it against the example (e.g. "2" → 二, not 两).
+          const raw = heardSound.raw ?? heardSound.heard ?? '';
           const heard = heardSound.heard ?? '';
-          const m = matchAnswer(heard, answers);
+          const m = matchAnswer(raw, answers);
           if (m.kind === 'none') {
-            setOpenMessage(`I heard ${heard || 'nothing'}. That’s not an answer I can check. Try one like ${m.closest.text}.`);
+            setOpenMessage(hints
+              ? `I heard ${heard || 'nothing'}. That’s not an answer I can check. Try one like ${m.closest.text}.`
+              : `I heard ${heard || 'nothing'}. That’s not one of the answers. Listen again and try once more.`);
             setPhase({ kind: 'idle' });
             onResult?.({ outcome: 'retry', tonesOnly: false });
             return;
           }
           target = m.item;
-          sound = transcriptOutcome(heard, target.text);
+          matched = m.kind;
+          heardText = heard;
+          sound = transcriptOutcome(raw, target.text);
         }
         const { evaluation } = analyzeAttempt(bytes, target, profile, sound);
         const correction = evaluation.kind === 'graded' ? buildCorrection(lang, evaluation) : null;
-        setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile, target });
+        setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile, target, matched, heard: heardText });
         if (evaluation.kind === 'graded') {
           setRevealed(true);
           recordAttempt(lang, confusionsFrom(target, evaluation, sound)).catch(() => {});
@@ -181,8 +193,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {!revealed && !openMode && <Text style={{ color: t.muted, textAlign: 'center' }}>Say it in {lang === 'mandarin' ? 'Mandarin' : 'Cantonese'}</Text>}
       {openMode && phase.kind !== 'result' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
-          <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>Answer your way</Text>
-          <Btn label="💡 Ideas" onPress={() => setIdeas((v) => !v)} />
+          <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>{hints ? 'Answer your way' : 'Answer aloud'}</Text>
+          {hints && <Btn label="💡 Ideas" onPress={() => setIdeas((v) => !v)} />}
           {ideas && ideaList.map((a) => (
             <Text key={a.id} style={{ color: t.muted, textAlign: 'center' }}>
               {a.text}  {a.spoken.map((x) => romanizeWithTone(lang, x.base, x.tone)).join(' ')}
@@ -190,8 +202,14 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           ))}
         </View>
       )}
-      {answers && phase.kind === 'result' && phase.evaluation.kind === 'graded' && (
+      {phase.kind === 'result' && phase.evaluation.kind === 'graded' && phase.matched === 'match' && (
         <Text style={{ color: t.text, textAlign: 'center', fontWeight: '600' }}>You said: {phase.target.text}</Text>
+      )}
+      {phase.kind === 'result' && phase.evaluation.kind === 'graded' && phase.matched === 'attempt' && (
+        <View style={{ gap: 4 }}>
+          <Text style={{ color: t.text, textAlign: 'center', fontWeight: '600' }}>I heard: {phase.heard}</Text>
+          <Text style={{ color: t.muted, textAlign: 'center' }}>Checked against: {phase.target.text}</Text>
+        </View>
       )}
       {openMessage && <Text style={[styles.message, { color: t.text }]}>{openMessage}</Text>}
 

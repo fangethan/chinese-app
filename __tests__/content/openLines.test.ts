@@ -29,3 +29,33 @@ describe.each(['mandarin', 'cantonese'] as Language[])('%s Answer it your way li
     }
   });
 });
+
+describe('natural answers are accepted', () => {
+  const { matchAnswer } = jest.requireActual('../../src/lessons/openAnswer');
+  const { getCourseItem, getStory } = jest.requireActual('../../src/content/course');
+  const line = (lang: Language, id: string) =>
+    getStages(lang).flatMap((s) => s.units.flatMap((u) => u.dialogue)).find((l) => l.item.id === id)!;
+  test.each([
+    ['mandarin', 'm1-u1-d4', ['我还好', '不错', '我很好你呢', '还不错']],
+    ['mandarin', 'm1-u6-d2', ['我有', '我没有', '我有三个哥哥', '我有2个哥哥']],
+    ['mandarin', 'm1-u6-d4', ['我有', '我有三个姐姐']],
+    ['mandarin', 'm1-u13-d4', ['不太喜欢', '我不太喜欢']],
+    ['cantonese', 'c1-u1-d4', ['好好多謝', '幾好呀', '麻麻哋']],
+    ['cantonese', 'c1-u6-d2', ['有呀', '我有', '我冇', '我有三個哥哥', '我有2個哥哥']],
+    ['cantonese', 'c1-u6-d4', ['有呀', '我有三個家姐']],
+    ['cantonese', 'c1-u13-d4', ['唔係好鍾意', '我中意']],
+  ] as [Language, string, string[]][])('%s %s', (lang, id, said) => {
+    const answers = line(lang, id).answers!;
+    for (const s of said) expect([s, matchAnswer(s, answers).kind]).toEqual([s, 'match']);
+  });
+  test('请问洗手间在哪里 is graded as said: qǐng wèn xí shǒujiān zài ná li', () => {
+    const a = line('mandarin', 'm1-u12-d1').answers!.find((x) => x.text === '请问洗手间在哪里')!;
+    expect(a.spoken.map((s) => s.tone)).toEqual([3, 4, 2, 3, 1, 4, 2, 5]);
+    expect(getCourseItem('m1-u12-d1')).toBeTruthy();
+  });
+  test('the Mandarin stories agree: Wang Ming orders tea, not coffee (he doesn’t like coffee)', () => {
+    const s2 = getStory('m1-s2')!;
+    expect(s2.sentences.map((x: { text: string }) => x.text)).toContain('王明要一杯茶');
+    expect(s2.questions[1].answers.map((x: { text: string }) => x.text)).toContain('他要一杯茶');
+  });
+});

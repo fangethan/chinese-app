@@ -203,6 +203,9 @@ describe('Answer it your way (answers)', () => {
     mockEvaluation = graded(false);
     const view = await open();
     await attempt(view);
+    expect(view.getByText('I heard: 我是英过人')).toBeTruthy();
+    expect(view.getByText('Checked against: 我是英国人')).toBeTruthy();
+    expect(view.queryByText(/^You said: /)).toBeNull();
     const [, gradedItem, , sound] = (analyzeAttempt as jest.Mock).mock.calls[0];
     expect(gradedItem.text).toBe('我是英国人');
     expect(sound.perSyllable[3].errorType).toBe('Mispronunciation');
@@ -216,6 +219,37 @@ describe('Answer it your way (answers)', () => {
     expect(analyzeAttempt).not.toHaveBeenCalled();
     expect(view.getByText(/I heard 我喜欢喝茶/)).toBeTruthy();
     expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+  });
+
+  test('"2" in the raw transcript matches 两 (checkSounds has already turned it into 二)', async () => {
+    const [one, two] = buildItems('mandarin', [
+      { id: 'b1', text: '我有一个哥哥', roman: 'wo3 you3 yi1 ge4 ge1 ge5', english: 'Answer for you' },
+      { id: 'b2', text: '我有两个哥哥', roman: 'wo3 you3 liang3 ge4 ge1 ge5', english: '' },
+    ]);
+    mockSound = { ...okSound('我有二个哥哥'), raw: '我有2个哥哥' } as SoundOutcome;
+    mockEvaluation = graded(true);
+    const Host = () => <SpeakPanel item={one} answers={[one, two]} mode="recall" onResult={onResult} />;
+    const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+    await attempt(view);
+    expect((analyzeAttempt as jest.Mock).mock.calls[0][1].text).toBe('我有两个哥哥');
+  });
+
+  test('story questions (hints off): no Ideas, and a miss never shows a correct answer', async () => {
+    mockSound = okSound('上海');
+    const Host = () => <SpeakPanel item={example} answers={[example, britain]} hints={false} mode="recall" onResult={onResult} />;
+    const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+    expect(view.queryByText('💡 Ideas')).toBeNull();
+    await attempt(view);
+    expect(view.getByText(/I heard 上海/)).toBeTruthy();
+    expect(view.queryByText(/我是/)).toBeNull();
+  });
+
+  test('sounds unavailable for another reason (e.g. dictation off) says so, not "needs internet"', async () => {
+    mockSound = { ok: false, reason: 'not-allowed' };
+    const view = await open();
+    await attempt(view);
+    expect(view.queryByText(/needs internet/)).toBeNull();
+    expect(view.getByText(/Say the example instead/)).toBeTruthy();
   });
 
   test('offline: can’t tell which answer, so it switches to the example (never a full pass)', async () => {

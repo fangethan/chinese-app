@@ -15,7 +15,7 @@ export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retr
 export const NEEDS_INTERNET_COPY = 'Some answers were checked for tones only (sounds weren’t checked), so they didn’t count. This check needs internet.';
 
 /** Runs a fixed list of exercises once each (no repetition), e.g. a stage test or placement check. */
-export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header }: {
+export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header, hints }: {
   exercises: Exercise[];
   findItem: (id: string) => PracticeItem | undefined;
   onFinish: (results: RunResult[]) => void;
@@ -23,6 +23,8 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header 
   answersFor?: (id: string) => PracticeItem[] | undefined;
   /** Shown above each exercise, remounted per exercise (e.g. a story question). */
   header?: (ex: Exercise) => ReactNode;
+  /** Answer your way hints (💡 Ideas, example answers); off for story questions. */
+  hints?: boolean;
 }) {
   const t = useTheme();
   const [index, setIndex] = useState(0);
@@ -59,7 +61,7 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header 
       {header && <View key={`h-${key}`}>{header(ex)}</View>}
       {ex.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} answers={answersFor?.(ex.itemId)} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />}
+        : <SpeakPanel key={key} item={item} answers={answersFor?.(ex.itemId)} hints={hints} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />}
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
           <Text style={styles.primaryText}>Continue</Text>

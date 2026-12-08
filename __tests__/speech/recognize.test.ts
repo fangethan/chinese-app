@@ -66,11 +66,11 @@ test('Mandarin uses zh-CN', async () => {
 });
 
 test('exact transcript passes every char', async () => {
-  expect(await run(() => final('你好。'))).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(await run(() => final('你好。'))).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: '你好。' });
 });
 
 test('homophone fails, and what was heard is kept', async () => {
-  expect(await run(() => final('是'), '事', 'cantonese')).toEqual({ ok: true, perSyllable: [miss], heard: '是' });
+  expect(await run(() => final('是'), '事', 'cantonese')).toEqual({ ok: true, perSyllable: [miss], heard: '是', raw: expect.any(String) });
 });
 
 test('partial results are ignored until the final one', async () => {
@@ -78,7 +78,7 @@ test('partial results are ignored until the final one', async () => {
   await started(1);
   rec.__emit('result', { isFinal: false, results: [{ transcript: '你', confidence: 0, segments: [] }] });
   final('你好');
-  expect(await p).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(await p).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: expect.any(String) });
 });
 
 test('several final segments (a pause mid-phrase) are joined before checking', async () => {
@@ -87,7 +87,7 @@ test('several final segments (a pause mid-phrase) are joined before checking', a
   finalOnly('我');
   finalOnly(' 很好');
   rec.__emit('end');
-  expect(await p).toEqual({ ok: true, perSyllable: [pass, pass, pass], heard: '我很好' });
+  expect(await p).toEqual({ ok: true, perSyllable: [pass, pass, pass], heard: '我很好', raw: expect.any(String) });
 });
 
 test('a late end from the previous run cannot resolve the next run', async () => {
@@ -99,7 +99,7 @@ test('a late end from the previous run cannot resolve the next run', async () =>
   await started(2);
   expect(mod.start).toHaveBeenCalledTimes(2);
   final('你好');
-  expect(await second).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(await second).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: expect.any(String) });
 });
 
 test('start throwing resolves error and leaves no listeners', async () => {
@@ -110,11 +110,11 @@ test('start throwing resolves error and leaves no listeners', async () => {
 });
 
 test('nomatch fails every char', async () => {
-  expect(await run(() => rec.__emit('nomatch'))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '' });
+  expect(await run(() => rec.__emit('nomatch'))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '', raw: expect.any(String) });
 });
 
 test('end without any result fails every char', async () => {
-  expect(await run(() => rec.__emit('end'))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '' });
+  expect(await run(() => rec.__emit('end'))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '', raw: expect.any(String) });
 });
 
 test.each([
@@ -129,7 +129,7 @@ test.each([
 });
 
 test.each(['no-speech', 'speech-timeout'])('error %s = nothing heard, fails every char', async (code) => {
-  expect(await run(() => rec.__emit('error', { error: code, message: '' }))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '' });
+  expect(await run(() => rec.__emit('error', { error: code, message: '' }))).toEqual({ ok: true, perSyllable: [miss, miss], heard: '', raw: expect.any(String) });
 });
 
 test('speech permission denied -> not-allowed, recognition never starts', async () => {
@@ -152,6 +152,6 @@ test('after a timeout, the run waits for the native end before the next run star
   const next = checkSounds('file:///b.wav', '你好', 'mandarin');
   await started(2);
   final('你好');
-  expect(await next).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(await next).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: expect.any(String) });
 });
 

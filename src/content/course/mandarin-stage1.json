@@ -69,7 +69,8 @@
    {
     "text": "洗手间",
     "roman": "xi3 shou3 jian1",
-    "english": "toilet"
+    "english": "toilet",
+    "spoken": "xi2 shou3 jian1"
    },
    {
     "text": "厕所",
@@ -401,15 +402,15 @@
     },
     {
      "id": "m1-s2-3",
-     "text": "王明要一杯咖啡",
-     "roman": "wang2 ming2 yao4 yi1 bei1 ka1 fei1",
-     "english": "Wang Ming wants a cup of coffee."
+     "text": "王明要一杯茶",
+     "roman": "wang2 ming2 yao4 yi1 bei1 cha2",
+     "english": "Wang Ming wants a cup of tea."
     },
     {
      "id": "m1-s2-4",
-     "text": "他的朋友要一杯茶",
-     "roman": "ta1 de5 peng2 you5 yao4 yi1 bei1 cha2",
-     "english": "His friend wants a cup of tea."
+     "text": "他的朋友要一杯咖啡",
+     "roman": "ta1 de5 peng2 you5 yao4 yi1 bei1 ka1 fei1",
+     "english": "His friend wants a cup of coffee."
     },
     {
      "id": "m1-s2-5",
@@ -456,24 +457,24 @@
      "english": "What does Wang Ming want?",
      "answers": [
       {
-       "text": "他要一杯咖啡",
-       "roman": "ta1 yao4 yi1 bei1 ka1 fei1"
+       "text": "他要一杯茶",
+       "roman": "ta1 yao4 yi1 bei1 cha2"
       },
       {
-       "text": "要一杯咖啡",
-       "roman": "yao4 yi1 bei1 ka1 fei1"
+       "text": "要一杯茶",
+       "roman": "yao4 yi1 bei1 cha2"
       },
       {
-       "text": "一杯咖啡",
-       "roman": "yi1 bei1 ka1 fei1"
+       "text": "一杯茶",
+       "roman": "yi1 bei1 cha2"
       },
       {
-       "text": "他要咖啡",
-       "roman": "ta1 yao4 ka1 fei1"
+       "text": "他要茶",
+       "roman": "ta1 yao4 cha2"
       },
       {
-       "text": "咖啡",
-       "roman": "ka1 fei1"
+       "text": "茶",
+       "roman": "cha2"
       }
      ]
     },
@@ -653,6 +654,22 @@
       {
        "text": "我不太好",
        "roman": "wo3 bu4 tai4 hao3"
+      },
+      {
+       "text": "我还好",
+       "roman": "wo3 hai2 hao3"
+      },
+      {
+       "text": "不错",
+       "roman": "bu4 cuo4"
+      },
+      {
+       "text": "还不错",
+       "roman": "hai2 bu4 cuo4"
+      },
+      {
+       "text": "我很好你呢",
+       "roman": "wo3 hen3 hao3 ni3 ne5"
       }
      ]
     }
@@ -1154,6 +1171,18 @@
       {
        "text": "我有两个哥哥",
        "roman": "wo3 you3 liang3 ge4 ge1 ge5"
+      },
+      {
+       "text": "我有三个哥哥",
+       "roman": "wo3 you3 san1 ge4 ge1 ge5"
+      },
+      {
+       "text": "我有",
+       "roman": "wo3 you3"
+      },
+      {
+       "text": "我没有",
+       "roman": "wo3 mei2 you3"
       }
      ]
     },
@@ -1194,6 +1223,18 @@
       {
        "text": "我有两个姐姐",
        "roman": "wo3 you3 liang3 ge4 jie3 jie5"
+      },
+      {
+       "text": "我有三个姐姐",
+       "roman": "wo3 you3 san1 ge4 jie3 jie5"
+      },
+      {
+       "text": "我有",
+       "roman": "wo3 you3"
+      },
+      {
+       "text": "我没有",
+       "roman": "wo3 mei2 you3"
       }
      ]
     }
@@ -1994,6 +2035,14 @@
       {
        "text": "还好",
        "roman": "hai2 hao3"
+      },
+      {
+       "text": "不太喜欢",
+       "roman": "bu4 tai4 xi3 huan5"
+      },
+      {
+       "text": "我不太喜欢",
+       "roman": "wo3 bu4 tai4 xi3 huan5"
       }
      ]
     }

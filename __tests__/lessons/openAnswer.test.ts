@@ -28,6 +28,13 @@ test('a near miss of a listed answer is an attempt at it (graded, and fails)', (
   expect(matchAnswer('我是没国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
 });
 
+test('a near miss is at most one character off, on answers of 3+ characters (no meaning-reversing guesses)', () => {
+  const yesNo = expandAnswers('mandarin', 'Y', [{ text: '有', roman: 'you3' }, { text: '没有', roman: 'mei2 you3' }], {});
+  expect(matchAnswer('我有', yesNo).kind).toBe('none'); // not "没有"
+  expect(matchAnswer('我是印度人', answers).kind).toBe('none'); // two characters off: not "我是美国人"
+  expect(matchAnswer('我是没国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
+});
+
 test('anything else is not an answer the app can check, with the closest one to show', () => {
   const r = matchAnswer('我喜欢喝茶', answers);
   expect(r.kind).toBe('none');
@@ -45,4 +52,12 @@ test('a pattern can give its spoken tones (哪里 is ná li), with slot words fi
   ], places);
   expect(a.text).toBe('酒店在哪里');
   expect(a.spoken.map((s) => s.tone)).toEqual([3, 4, 4, 2, 5]);
+});
+
+test('a slot word can carry its own spoken tones (洗手间 is xí shǒujiān)', () => {
+  const places = { place: [{ id: 'p', text: '洗手间', roman: 'xi3 shou3 jian1', spoken: 'xi2 shou3 jian1', english: 'toilet' }] };
+  const [a] = expandAnswers('mandarin', 'W', [
+    { text: '{place}在哪里', roman: '{place} zai4 na3 li5', spoken: '{place} zai4 na2 li5' },
+  ], places);
+  expect(a.spoken.map((s) => s.tone)).toEqual([2, 3, 1, 4, 2, 5]);
 });

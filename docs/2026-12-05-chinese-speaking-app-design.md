@@ -274,7 +274,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 
 **What:** in Use it conversations (Stage 1 on), some "you" lines are open: the other person asks, and the learner answers truthfully in their own way.
 - **The app never judges whether an answer makes sense.** Each open line has a fixed list of accepted answers, written as patterns with slots filled from word lists (我是{country}人, 我喜欢{activity}, 有 / 没有 …). Every generated answer is dictionary-checked like any other item.
-- **Checking:** the recognizer transcribes without being told the answers (as 7f). An exact match with an accepted answer (spelling variants as 7f/transcript rules) is then graded strictly on tones against that answer. An attempt that is clearly one of the answers but has wrong characters (same length, at least half the characters right) is graded against that answer and fails as usual. Anything else is "not an answer I can check", shows what was heard and example answers, and counts as try-again (three try-agains = wrong, as everywhere).
+- **Checking:** the recognizer transcribes without being told the answers (as 7f). An exact match with an accepted answer (spelling variants as 7f/transcript rules) is then graded strictly on tones against that answer. An attempt that is clearly one of the answers but has one wrong character (answers of 3+ characters only) is graded against that answer and fails as usual; the screen shows "I heard …" and "Checked against …", never "You said" for an answer that wasn't said. (Tightened after review: a looser rule turned 我有 into an attempt at 没有.) Anything else is "not an answer I can check", shows what was heard and example answers, and counts as try-again (three try-agains = wrong, as everywhere).
 - **Risk accepted:** a correct answer not on the list is a false fail, never a false pass. Lists are kept generous; questions are chosen with naturally limited answers.
 - **Offline:** without a transcript the app can't tell which answer was chosen, so the line switches to the example answer (tones only, with the usual warning).
 - **Screen:** the question (▶ 🐢), "Answer your way", a 💡 Ideas button showing a pattern and a few examples, then "You said: …".
@@ -285,7 +285,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 **Why:** the same learner liked "storytime" listening exercises.
 - One or two short stories per stage from Stage 1, using that stage's words (a few new words allowed, with English). Unlocked when the stage's units are done, next to the stage test.
 - **Listen:** the story plays sentence by sentence in the built-in voice (▶, 🐢), characters hidden until "Show words", English per sentence on tap.
-- **Questions:** spoken comprehension questions answered aloud, checked exactly like 7k (the accepted list holds the correct facts: 他住在北京 / 住在北京 / 在北京 / 北京). Score shown; finishing marks the story done.
+- **Questions:** spoken comprehension questions answered aloud, checked exactly like 7k (the accepted list holds the correct facts: 他住在北京 / 住在北京 / 在北京 / 北京). Score shown; finishing marks the story done. No 💡 Ideas or example answers on story questions: they would give the answer away.
 
 ## Dropped
 

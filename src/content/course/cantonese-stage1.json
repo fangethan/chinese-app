@@ -641,6 +641,18 @@
       {
        "text": "唔係幾好",
        "roman": "m4 hai6 gei2 hou2"
+      },
+      {
+       "text": "好好多謝",
+       "roman": "hou2 hou2 do1 ze6"
+      },
+      {
+       "text": "幾好呀",
+       "roman": "gei2 hou2 aa3"
+      },
+      {
+       "text": "麻麻哋",
+       "roman": "maa4 maa2 dei2"
       }
      ]
     }
@@ -1146,6 +1158,22 @@
       {
        "text": "我有兩個哥哥",
        "roman": "ngo5 jau5 loeng5 go3 go4 go1"
+      },
+      {
+       "text": "我有三個哥哥",
+       "roman": "ngo5 jau5 saam1 go3 go4 go1"
+      },
+      {
+       "text": "有呀",
+       "roman": "jau5 aa3"
+      },
+      {
+       "text": "我有",
+       "roman": "ngo5 jau5"
+      },
+      {
+       "text": "我冇",
+       "roman": "ngo5 mou5"
       }
      ]
     },
@@ -1190,6 +1218,22 @@
       {
        "text": "我有兩個家姐",
        "roman": "ngo5 jau5 loeng5 go3 gaa1 ze1"
+      },
+      {
+       "text": "我有三個家姐",
+       "roman": "ngo5 jau5 saam1 go3 gaa1 ze1"
+      },
+      {
+       "text": "有呀",
+       "roman": "jau5 aa3"
+      },
+      {
+       "text": "我有",
+       "roman": "ngo5 jau5"
+      },
+      {
+       "text": "我冇",
+       "roman": "ngo5 mou5"
       }
      ]
     }
@@ -1979,6 +2023,10 @@
       {
        "text": "我唔鍾意",
        "roman": "ngo5 m4 zung1 ji3"
+      },
+      {
+       "text": "唔係好鍾意",
+       "roman": "m4 hai6 hou2 zung1 ji3"
       }
      ]
     }

@@ -22,7 +22,7 @@ export function expandAnswers(lang: Language, lineId: string, patterns: AnswerPa
       combos = combos.flatMap((c) => slots[n].map((w) => ({
         text: c.text.split(`{${n}}`).join(w.text),
         roman: c.roman.split(`{${n}}`).join(w.roman),
-        spoken: c.spoken?.split(`{${n}}`).join(w.roman),
+        spoken: c.spoken?.split(`{${n}}`).join(w.spoken ?? w.roman),
       })));
     }
     out.push(...combos);
@@ -39,7 +39,8 @@ export type AnswerMatch =
 /**
  * Which accepted answer the learner said. Never judges meaning:
  * - match: the transcript is exactly one of the answers (spelling variants allowed);
- * - attempt: same length as an answer with at least half its characters right (a mispronounced answer, graded and failed);
+ * - attempt: one character off an answer of 3+ characters (a mispronounced answer, graded and failed) —
+ *   never a guess between answers that mean different things (我有 is not 没有);
  * - none: not an answer the app can check.
  */
 export function matchAnswer(transcript: string, answers: PracticeItem[]): AnswerMatch {
@@ -60,9 +61,11 @@ export function matchAnswer(transcript: string, answers: PracticeItem[]): Answer
     const s = same(a);
     if (s > bestScore) { best = a; bestScore = s; }
   }
-  if (bestScore >= Math.ceil([...best.text].length / 2) && bestScore > 0) return { kind: 'attempt', item: best };
+  const len = [...best.text].length;
+  if (len >= 3 && bestScore === len - 1) return { kind: 'attempt', item: best };
   // Closest for the hint: most characters in common, regardless of length.
-  const common = (a: PracticeItem) => [...a.text].filter((c) => transcript.includes(c)).length;
+  const cleaned = cleanTranscript(transcript);
+  const common = (a: PracticeItem) => [...a.text].filter((c) => cleaned.includes(c)).length;
   const closest = [...answers].sort((x, y) => common(y) - common(x))[0];
   return { kind: 'none', closest };
 }
