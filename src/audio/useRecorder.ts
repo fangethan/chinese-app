@@ -5,6 +5,7 @@ import {
   type RecordingOptions,
 } from 'expo-audio';
 import { stopPlayback } from './play';
+import { PLAYBACK_MODE } from './session';
 import { stopSpeaking } from '../speech/voice';
 
 /** 16 kHz mono 16-bit linear PCM in a WAV container (iOS picks the container from the extension). */
@@ -28,7 +29,6 @@ export type MicPermission = 'granted' | 'denied' | 'undetermined';
 
 export class MicDenied extends Error {}
 
-const PLAYBACK_MODE = { allowsRecording: false, playsInSilentMode: true } as const;
 
 export function useRecorder() {
   const recorder = useAudioRecorder(WAV_OPTIONS);

@@ -5,8 +5,11 @@ jest.mock('expo-speech', () => ({
   VoiceQuality: { Default: 'Default', Enhanced: 'Enhanced' },
 }));
 
+const mockSetAudioMode = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('expo-audio', () => ({ setAudioModeAsync: (...a: unknown[]) => mockSetAudioMode(...a) }));
+
 import * as Speech from 'expo-speech';
-import { pickVoice, speakParts, speakModel, stopSpeaking, VoiceUnavailable, resetVoicesForTests } from '../../src/speech/voice';
+import { pickVoice, speakParts, speakModel, stopSpeaking, VoiceUnavailable, VoiceDidNotStart, resetVoicesForTests } from '../../src/speech/voice';
 
 const v = (identifier: string, language: string, quality = 'Default') => ({ identifier, name: identifier, language, quality } as any);
 const VOICES = [
@@ -87,4 +90,38 @@ test('slow plays at 0.6x; normal speed passes no rate', async () => {
   expect(speak.mock.calls[0][1].rate).toBe(0.6);
   await speakModel('妈', 'mandarin');
   expect(speak.mock.calls[1][1].rate).toBeUndefined();
+});
+
+test('the voice plays even with the iPhone on silent (playback audio mode set before speaking)', async () => {
+  await speakModel('妈', 'mandarin');
+  expect(mockSetAudioMode).toHaveBeenCalledWith({ allowsRecording: false, playsInSilentMode: true });
+  expect(mockSetAudioMode.mock.invocationCallOrder[0]).toBeLessThan(speak.mock.invocationCallOrder[0]);
+});
+
+test('a voice that never starts gives up after 4 s with a clear error (no endless "Loading…")', async () => {
+  jest.useFakeTimers();
+  try {
+    speak.mockImplementation(() => {}); // iOS never calls back
+    const p = speakModel('妈', 'mandarin');
+    const caught = p.catch((e) => e);
+    await jest.advanceTimersByTimeAsync(4000);
+    expect(await caught).toBeInstanceOf(VoiceDidNotStart);
+    expect(Speech.stop).toHaveBeenCalled();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test('once the voice has started, a long phrase is not cut off by the start timeout', async () => {
+  jest.useFakeTimers();
+  try {
+    let done: () => void = () => {};
+    speak.mockImplementation((_t: string, o: any) => { o.onStart?.(); done = o.onDone; });
+    const p = speakModel('我也很高兴认识你', 'mandarin');
+    await jest.advanceTimersByTimeAsync(6000);
+    done();
+    await expect(p).resolves.toBeUndefined();
+  } finally {
+    jest.useRealTimers();
+  }
 });

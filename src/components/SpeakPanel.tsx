@@ -7,7 +7,7 @@ import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
 import { playUri } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
-import { speakModel, speakParts, stopSpeaking, VoiceUnavailable } from '../speech/voice';
+import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
 import { buildCorrection } from '../feedback/correction';
 import { loadProfile } from '../state/calibration';
@@ -82,7 +82,9 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     try {
       await speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang);
     } catch (e) {
-      setModelError(e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The native voice couldn’t play. Try again.');
+      setModelError(e instanceof VoiceUnavailable ? noVoiceCopy(lang)
+        : e instanceof VoiceDidNotStart ? 'The voice didn’t play. Turn the volume up and try again.'
+        : 'The native voice couldn’t play. Try again.');
     } finally {
       setModelBusy(false);
     }

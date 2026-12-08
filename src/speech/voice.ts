@@ -1,6 +1,7 @@
 import * as Speech from 'expo-speech';
 import type { Voice } from 'expo-speech';
 import type { Language } from '../types';
+import { setPlaybackMode } from '../audio/session';
 
 /** One piece of a spoken message, in English or a Chinese language. */
 /** One piece of a spoken message. `slow` plays it at SLOW_RATE. */
@@ -25,6 +26,13 @@ export function pickVoice(voices: Voice[], lang: 'en' | Language): Voice | null 
   return [...pool].sort((a, b) => rank(b) - rank(a))[0] ?? null;
 }
 
+/** The voice didn't start (iOS sometimes stays silent without reporting an error). */
+export class VoiceDidNotStart extends Error {
+  constructor() { super('The voice did not start'); }
+}
+/** How long to wait for iOS to start speaking before giving up. */
+const START_TIMEOUT_MS = 4000;
+
 let voices: Promise<Voice[]> | null = null;
 const loadVoices = () => (voices ??= Speech.getAvailableVoicesAsync());
 export function resetVoicesForTests(): void { voices = null; }
@@ -36,15 +44,23 @@ const pending = new Set<() => void>();
 
 function sayOne(text: string, voice: Voice | null, lang: 'en' | Language, slow = false): Promise<void> {
   return new Promise((resolve, reject) => {
-    const release = () => { pending.delete(release); resolve(); };
+    let started = false;
+    const timer = setTimeout(() => {
+      if (started) return;
+      pending.delete(release);
+      void Speech.stop();
+      reject(new VoiceDidNotStart());
+    }, START_TIMEOUT_MS);
+    const release = () => { clearTimeout(timer); pending.delete(release); resolve(); };
     pending.add(release);
     Speech.speak(text, {
       language: LOCALE[lang],
       voice: voice?.identifier,
       rate: slow ? SLOW_RATE : undefined,
+      onStart: () => { started = true; clearTimeout(timer); },
       onDone: release,
       onStopped: release,
-      onError: (e) => { pending.delete(release); reject(e); },
+      onError: (e) => { clearTimeout(timer); pending.delete(release); reject(e); },
     });
   });
 }
@@ -55,6 +71,8 @@ export async function speakParts(parts: SpokenPart[]): Promise<void> {
   const chosen = parts.map((p) => pickVoice(all, p.lang));
   parts.forEach((p, i) => { if (p.lang !== 'en' && !chosen[i]) throw new VoiceUnavailable(p.lang); });
   const gen = ++generation;
+  // Play through the loudspeaker even when the phone is on silent.
+  await Promise.resolve().then(setPlaybackMode).catch(() => {});
   for (let i = 0; i < parts.length; i++) {
     if (gen !== generation) return;
     await sayOne(parts[i].text, chosen[i], parts[i].lang, parts[i].slow);

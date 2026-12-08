@@ -17,8 +17,10 @@ const mockSpeakParts = jest.fn(async (..._a: unknown[]) => {});
 const mockSpeakModel = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/speech/voice', () => {
   class VoiceUnavailable extends Error { mockLang: string; constructor(l: string) { super("no voice"); this.mockLang = l; } }
+  class VoiceDidNotStart extends Error {}
   return {
     VoiceUnavailable,
+    VoiceDidNotStart,
     speakParts: (...a: unknown[]) => mockSpeakParts(...a),
     speakModel: (...a: unknown[]) => mockSpeakModel(...a),
     stopSpeaking: jest.fn(),
@@ -144,6 +146,15 @@ test('leaving the panel stops any voice still speaking', async () => {
   const view = await screen('say');
   await view.unmount();
   expect(voice.stopSpeaking).toHaveBeenCalled();
+});
+
+test('a voice that never starts explains silent mode and volume instead of loading forever', async () => {
+  const { VoiceDidNotStart } = jest.requireMock('../../src/speech/voice');
+  mockSpeakModel.mockRejectedValueOnce(new VoiceDidNotStart());
+  const view = await screen('say');
+  await fireEvent.press(view.getByText('▶ Native'));
+  expect(await view.findByText(/volume/)).toBeTruthy();
+  expect(view.getByText('▶ Native')).toBeTruthy();
 });
 
 test('🐢 plays the native voice slowly', async () => {
