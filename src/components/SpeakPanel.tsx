@@ -41,7 +41,7 @@ export interface SpeakResult { outcome: Outcome; tonesOnly: boolean }
  * - recall: English only until the first graded attempt (say it from memory).
  * - shadow: the native voice plays once by itself; repeat straight away.
  */
-export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers, hints = true }: {
+export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers, hints = true, onBusyChange }: {
   item: PracticeItem; mode?: SpeakMode; onResult?: (r: SpeakResult) => void;
   /** Lessons and tests: one graded answer per exercise (no re-recording over it). */
   once?: boolean;
@@ -52,6 +52,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   answers?: PracticeItem[];
   /** Answer your way: offer 💡 Ideas and example answers. Off for story questions, where they'd give the answer away. */
   hints?: boolean;
+  /** Told when recording or checking starts and stops (so nothing else uses the microphone meanwhile). */
+  onBusyChange?: (busy: boolean) => void;
 }) {
   const t = useTheme();
   const { width } = useWindowDimensions();
@@ -75,6 +77,13 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     stopSpeaking();
   }, []);
 
+
+  const busy = phase.kind === 'recording' || phase.kind === 'analyzing';
+  useEffect(() => {
+    onBusyChange?.(busy);
+    // report only when busy changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [busy]);
 
   const playModel = async () => {
     setModelBusy(true);

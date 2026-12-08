@@ -45,7 +45,10 @@ const GAP_AFTER_CORRECT = 3;
 
 const unfinished = (t: Track) => t.status !== 'done' && t.status !== 'struggling';
 
-export function createSession(unit: CourseUnit, rand: () => number = Math.random): Session {
+/** Which part of a unit to run: the whole lesson, or just its conversation (design §7m). */
+export type UnitPart = 'all' | 'conversation';
+
+export function createSession(unit: CourseUnit, rand: () => number = Math.random, opts: { part?: UnitPart } = {}): Session {
   const track = (id: string, isPhrase: boolean, isLine = false): Track => ({
     id, isPhrase, isLine, toneIdDone: isPhrase, availableAt: 0, due: false,
     correct: 0, wrong: 0, tonesOnly: 0, status: 'new',
@@ -53,7 +56,9 @@ export function createSession(unit: CourseUnit, rand: () => number = Math.random
   const lines = unit.dialogue.filter((l) => l.speaker === 'you').map((l) => track(l.item.id, true, true));
   return {
     unitId: unit.id,
-    tracks: [...unit.items.map((i) => track(i.id, false)), ...unit.phrases.map((p) => track(p.id, true)), ...lines],
+    tracks: opts.part === 'conversation'
+      ? lines
+      : [...unit.items.map((i) => track(i.id, false)), ...unit.phrases.map((p) => track(p.id, true)), ...lines],
     step: 0,
     lastItemId: null,
     current: null,
@@ -136,6 +141,8 @@ export function sessionSummary(s: Session): { done: string[]; struggling: string
 
 /** Progress for the bar: items done or set aside, out of all items. */
 export function sessionProgress(s: Session): { finished: number; total: number } {
-  const items = s.tracks.filter((t) => !t.isPhrase);
+  const words = s.tracks.filter((t) => !t.isPhrase);
+  // Conversation practice has no words: count its lines instead.
+  const items = words.length > 0 ? words : s.tracks.filter((t) => t.isLine);
   return { finished: items.filter((t) => !unfinished(t)).length, total: items.length };
 }
