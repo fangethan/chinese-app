@@ -287,6 +287,13 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 - **Listen:** the story plays sentence by sentence in the built-in voice (▶, 🐢), characters hidden until "Show words", English per sentence on tap.
 - **Questions:** spoken comprehension questions answered aloud, checked exactly like 7k (the accepted list holds the correct facts: 他住在北京 / 住在北京 / 在北京 / 北京). Score shown; finishing marks the story done. No 💡 Ideas or example answers on story questions: they would give the answer away.
 
+## 7m. Resume, lesson page, repeat a part (decided 2026-12-08)
+
+**Why:** the user wants progress remembered and to be able to go back or repeat a lesson or a part of it.
+- **Resume:** a lesson in progress is saved on the phone after every answer; reopening offers "Continue where you left off" or "Start again". A saved lesson whose content changed since is discarded.
+- **Lesson page:** tapping a lesson shows its parts first: Continue / Start (again), its words and phrases (tap one to practise it alone, as often as you like), and "Practise the conversation" (Use it only). Practising a part never changes a finished lesson.
+- **Previous:** during a lesson, ◀ Previous shows the last exercise's word again to hear and try once more, for practice only; its result stays as it was.
+
 ## Dropped
 
 - Streaks / daily goals: dropped by the user for now (2026-12-08).
@@ -306,8 +313,9 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 5. Plan 2c: Look it up (7h), weak-spot drills (7i), slow voice (7j) (done).
 6. Plan 2b: Stage 1 content for both languages, dialogues, test-out (done 2026-12-08: 15 units each, a Use it conversation per unit, Stage 1 test ends with introducing yourself, Cantonese test-out per unit; builder's calls: 哪里 not 哪儿 and no 儿 in checked lines because the recognizer drops it; a fixed persona 王明 for introductions since a learner's own name can't be checked).
 7. Plan 2d: Answer it your way (7k) + Storytime (7l) for Stage 1 (done 2026-12-08: 7 open lines per language, 2 stories per language).
-8. Plan 3: spaced review (FSRS + SQLite).
-9. Plan 4: shadowing mode, compare view.
+8. Plan 2e: resume, lesson page, repeat a part, previous (7m).
+9. Plan 3: spaced review (FSRS + SQLite).
+10. Plan 4: shadowing mode, compare view.
 
 ## 8. Risks
 
