@@ -6,10 +6,11 @@ import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSum
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
 import { MAX_RETRIES } from './ExerciseRun';
 import { ToneIdExercise } from './ToneIdExercise';
+import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
 import { useTheme } from '../ui/theme';
 
-const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it' } as const;
+const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
 
 /**
  * Runs one unit: exercises chosen by the session scheduler until every item is learned.
@@ -23,7 +24,9 @@ export function UnitPlayer({ unit, onComplete }: { unit: CourseUnit; onComplete?
   const [finished, setFinished] = useState(false);
   const exercise = nextExercise(session);
   const progress = sessionProgress(session);
-  const item = exercise ? [...unit.items, ...unit.phrases].find((i) => i.id === exercise.itemId) : undefined;
+  const item = exercise
+    ? [...unit.items, ...unit.phrases, ...unit.dialogue.map((l) => l.item)].find((i) => i.id === exercise.itemId)
+    : undefined;
 
   const onResult = (r: SpeakResult) => {
     if (!exercise) return;
@@ -83,7 +86,9 @@ export function UnitPlayer({ unit, onComplete }: { unit: CourseUnit; onComplete?
 
       {exercise.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} once />}
+        : exercise.kind === 'use'
+          ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} />
+          : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} once />}
 
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>

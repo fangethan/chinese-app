@@ -1,7 +1,7 @@
 import type { CourseUnit } from '../content/course';
 
-/** Hear it, Say it, Recall it, Shadow it (design §7g). */
-export type ExerciseKind = 'tone-id' | 'say' | 'recall' | 'shadow';
+/** Hear it, Say it, Recall it, Shadow it, Use it (design §7g). */
+export type ExerciseKind = 'tone-id' | 'say' | 'recall' | 'shadow' | 'use';
 export interface Exercise { kind: ExerciseKind; itemId: string }
 export type Outcome = 'correct' | 'wrong' | 'retry';
 
@@ -14,7 +14,10 @@ export interface ItemState {
 
 interface Track extends ItemState {
   id: string;
+  /** Phrases (Shadow it) and dialogue lines (Use it) are said once, after the items. */
   isPhrase: boolean;
+  /** A "you" line of the unit's dialogue (Use it), served in conversation order. */
+  isLine: boolean;
   toneIdDone: boolean;
   /** Earliest step this track may be served again. */
   availableAt: number;
@@ -43,13 +46,14 @@ const GAP_AFTER_CORRECT = 3;
 const unfinished = (t: Track) => t.status !== 'done' && t.status !== 'struggling';
 
 export function createSession(unit: CourseUnit, rand: () => number = Math.random): Session {
-  const track = (id: string, isPhrase: boolean): Track => ({
-    id, isPhrase, toneIdDone: isPhrase, availableAt: 0, due: false,
+  const track = (id: string, isPhrase: boolean, isLine = false): Track => ({
+    id, isPhrase, isLine, toneIdDone: isPhrase, availableAt: 0, due: false,
     correct: 0, wrong: 0, tonesOnly: 0, status: 'new',
   });
+  const lines = unit.dialogue.filter((l) => l.speaker === 'you').map((l) => track(l.item.id, true, true));
   return {
     unitId: unit.id,
-    tracks: [...unit.items.map((i) => track(i.id, false)), ...unit.phrases.map((p) => track(p.id, true))],
+    tracks: [...unit.items.map((i) => track(i.id, false)), ...unit.phrases.map((p) => track(p.id, true)), ...lines],
     step: 0,
     lastItemId: null,
     current: null,
@@ -58,6 +62,7 @@ export function createSession(unit: CourseUnit, rand: () => number = Math.random
 }
 
 function kindFor(t: Track): ExerciseKind {
+  if (t.isLine) return 'use';
   if (t.isPhrase) return 'shadow';
   if (t.correct === 0) return 'say';
   return t.correct % 2 === 1 ? 'recall' : 'say';
@@ -72,7 +77,9 @@ export function nextExercise(s: Session): Exercise | null {
 
   const items = s.tracks.filter((t) => !t.isPhrase);
   const itemsStarted = items.every((t) => t.correct > 0 || !unfinished(t));
-  const candidates = s.tracks.filter((t) => unfinished(t) && (!t.isPhrase || itemsStarted));
+  // Only the next line of the conversation can be asked.
+  const nextLine = s.tracks.find((t) => t.isLine && unfinished(t));
+  const candidates = s.tracks.filter((t) => unfinished(t) && (!t.isPhrase || itemsStarted) && (!t.isLine || t === nextLine));
   if (candidates.length === 0) return null;
 
   const notLast = candidates.filter((t) => t.id !== s.lastItemId);

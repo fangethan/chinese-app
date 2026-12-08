@@ -118,3 +118,44 @@ test('tones-only passes are counted and reported', () => {
   s = recordOutcome(s, ex, 'correct', true);
   expect(sessionSummary(s).tonesOnly).toEqual(['i0']);
 });
+
+describe('Use it (dialogue)', () => {
+  const withDialogue = (n: number): CourseUnit => ({
+    ...unit(n),
+    dialogue: [
+      { speaker: 'them', item: item('d1') },
+      { speaker: 'you', item: item('d2') },
+      { speaker: 'them', item: item('d3') },
+      { speaker: 'you', item: item('d4') },
+    ],
+  });
+
+  test('each "you" line is said once, in conversation order, after every item has a correct attempt', () => {
+    const { log, finished } = run(createSession(withDialogue(3), rng(5)), () => 'correct');
+    expect(finished).toBe(true);
+    const uses = log.map((e, i) => ({ e, i })).filter(({ e }) => e.kind === 'use');
+    expect(uses.map(({ e }) => e.itemId)).toEqual(['d2', 'd4']);
+    const firstUse = uses[0].i;
+    for (const id of ['i0', 'i1', 'i2']) {
+      const firstSpoken = log.findIndex((e) => e.itemId === id && e.kind !== 'tone-id');
+      expect(firstSpoken).toBeLessThan(firstUse);
+    }
+    expect(log.some((e) => e.itemId === 'd1' || e.itemId === 'd3')).toBe(false);
+  });
+
+  test('a wrong line comes back, and the next line waits for it', () => {
+    let wrongOnce = true;
+    const { log, finished } = run(createSession(withDialogue(3), rng(6)), (ex) => {
+      if (ex.itemId === 'd2' && wrongOnce) { wrongOnce = false; return 'wrong'; }
+      return 'correct';
+    });
+    expect(finished).toBe(true);
+    const lines = log.filter((e) => e.kind === 'use').map((e) => e.itemId);
+    expect(lines).toEqual(['d2', 'd2', 'd4']);
+  });
+
+  test('summary and progress count items only', () => {
+    const { s } = run(createSession(withDialogue(3), rng(7)), () => 'correct');
+    expect(sessionSummary(s).done).toEqual(['i0', 'i1', 'i2']);
+  });
+});

@@ -1,0 +1,61 @@
+import { fireEvent, render } from '@testing-library/react-native';
+
+const mockSpeakModel = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/speech/voice', () => ({
+  speakModel: (...a: unknown[]) => mockSpeakModel(...a),
+  VoiceUnavailable: class extends Error {},
+}));
+jest.mock('../../src/components/SpeakPanel', () => ({
+  SpeakPanel: ({ item, mode, onResult }: { item: { text: string }; mode: string; onResult: (r: unknown) => void }) => {
+    const { Pressable: P, Text: T } = jest.requireActual('react-native');
+    return (
+      <P onPress={() => onResult({ outcome: 'correct', tonesOnly: false })}>
+        <T>{`panel:${mode}:${item.text}`}</T>
+      </P>
+    );
+  },
+}));
+
+import { UseItExercise } from '../../src/components/UseItExercise';
+import { buildStage } from '../../src/content/course';
+
+const stage = buildStage('mandarin', {
+  stage: 9, title: 'x',
+  units: [{
+    id: 'z-u1', title: 't', goal: 'g', items: [{ id: 'z-1', text: '好', roman: 'hao3', english: 'good' }],
+    dialogue: [
+      { id: 'z-d1', speaker: 'them', text: '你好', roman: 'ni3 hao3', english: 'Hello!' },
+      { id: 'z-d2', speaker: 'you', text: '你好', roman: 'ni3 hao3', english: 'Hello back' },
+      { id: 'z-d3', speaker: 'them', text: '你叫什么', roman: 'ni3 jiao4 shen2 me5', english: 'What are you called?' },
+      { id: 'z-d4', speaker: 'you', text: '我叫小明', roman: 'wo3 jiao4 xiao3 ming2', english: 'I’m called Xiaoming' },
+      { id: 'z-d5', speaker: 'them', text: '谢谢', roman: 'xie4 xie5', english: 'Thanks' },
+    ],
+  }],
+});
+const unit = stage.units[0];
+
+beforeEach(() => mockSpeakModel.mockClear());
+
+test('shows the conversation so far, plays their last line, and asks for yours from the English', async () => {
+  const view = await render(<UseItExercise unit={unit} lineId="z-d4" onResult={jest.fn()} />);
+  expect(mockSpeakModel).toHaveBeenCalledWith('你叫什么', 'mandarin');
+  expect(view.getByText('What are you called?')).toBeTruthy();
+  expect(view.getByText('你叫什么')).toBeTruthy();
+  expect(view.getAllByText('你好').length).toBeGreaterThan(0); // earlier lines stay visible
+  expect(view.queryByText('谢谢')).toBeNull(); // nothing after your line
+  expect(view.getByText('panel:recall:我叫小明')).toBeTruthy();
+});
+
+test('passes the graded result on', async () => {
+  const onResult = jest.fn();
+  const view = await render(<UseItExercise unit={unit} lineId="z-d2" onResult={onResult} />);
+  await fireEvent.press(view.getByText('panel:recall:你好'));
+  expect(onResult).toHaveBeenCalledWith({ outcome: 'correct', tonesOnly: false });
+});
+
+test('replay and slow buttons play their line', async () => {
+  const view = await render(<UseItExercise unit={unit} lineId="z-d4" onResult={jest.fn()} />);
+  mockSpeakModel.mockClear();
+  await fireEvent.press(view.getByLabelText('Play their line slowly'));
+  expect(mockSpeakModel).toHaveBeenCalledWith('你叫什么', 'mandarin', { slow: true });
+});
