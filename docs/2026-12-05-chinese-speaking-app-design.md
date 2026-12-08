@@ -304,6 +304,13 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 - **Session:** up to 20 due cards, oldest first, each asked once as Recall it (English → say it); a miss is graded once. "Review more" while more are due.
 - **Home:** "Daily review · N due" per language; "All caught up" when nothing is due.
 
+## 7p. Shadowing mode (decided 2026-12-09; builds on 4 and 97 above)
+
+- **What you shadow:** phrases and conversation lines (both speakers) of lessons you've finished, plus sentences of stories you've finished, in the language you're on. Nothing learned yet → "Finish a lesson first".
+- **Flow per line:** the native voice plays once by itself; you repeat straight away (● Speak), graded exactly like Shadow it; then ▶ Both plays the native line and your recording back to back, with the pitch lines drawn together. Next / Previous move through the lines; 🐢 replays slowly.
+- **Builder's calls:** recording starts on your tap, not automatically (an automatic start could record the voice itself through the speaker); practice only (no course progress), though mistakes feed weak spots like any attempt; lines in lesson order, with a Shuffle button.
+- **Entry:** "Shadowing" next to Free practice on the home screen.
+
 ## Dropped
 
 - Streaks / daily goals: dropped by the user for now (2026-12-08).
@@ -326,7 +333,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 8. Plan 2e: resume, lesson page, repeat a part, previous (7m) (done 2026-12-08).
 9. Plan 3: daily review (FSRS, 7o) (done 2026-12-09).
 10. Plan 4: Stage 2 · Everyday for both languages (done 2026-12-09; lesson sources in content-src/, built with npm run content:build. The stage test ends with the "a day out" conversation from the approved unit outline, rather than the older table's "role-play ordering food"; the Cantonese particles 啦 喎 囉 㗎 are taught as phrases).
-11. Plan 5: shadowing mode, compare view.
+11. Plan 5: shadowing mode (7p) (done 2026-12-09); compare view later.
 
 ## 8. Risks
 
