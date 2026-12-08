@@ -13,13 +13,41 @@ export interface AttemptConfusions {
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
-const MANDARIN_INITIAL = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/;
+const MANDARIN_INITIAL = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])?(.*)$/;
+
+/** y/w are spelling, not sounds: "you" is the final iou, "wei" is uei, "yu" is ü. */
+const Y_W: Record<string, string> = {
+  yu: 'ü', yue: 'üe', yuan: 'üan', yun: 'ün', yi: 'i', yin: 'in', ying: 'ing', ya: 'ia', yao: 'iao', ye: 'ie',
+  you: 'iou', yan: 'ian', yang: 'iang', yong: 'iong', yo: 'io',
+  wu: 'u', wa: 'ua', wo: 'uo', wai: 'uai', wei: 'uei', wan: 'uan', wen: 'uen', wang: 'uang', weng: 'ueng',
+};
+/** Every Mandarin final, as sounds (after the spelling rules are undone). */
+const MANDARIN_FINALS = new Set([
+  'a', 'o', 'e', 'ê', 'i', 'u', 'ü', 'er', 'ai', 'ei', 'ao', 'ou', 'an', 'en', 'ang', 'eng', 'ong',
+  'ia', 'ie', 'iao', 'iou', 'ian', 'in', 'iang', 'ing', 'iong', 'io',
+  'ua', 'uo', 'uai', 'uei', 'uan', 'uen', 'uang', 'ueng', 'üe', 'üan', 'ün',
+]);
+
+function splitMandarin(raw: string): { initial: string; final: string } {
+  const base = raw.replace(/v/g, 'ü');
+  if (Y_W[base]) return { initial: '', final: Y_W[base] };
+  const m = MANDARIN_INITIAL.exec(base)!;
+  const initial = m[1] ?? '';
+  let final = m[2] ?? '';
+  if (/^[jqx]$/.test(initial) && final.startsWith('u')) final = `ü${final.slice(1)}`; // ju = jü
+  if (initial) final = ({ iu: 'iou', ui: 'uei', un: 'uen' } as Record<string, string>)[final] ?? final;
+  return { initial, final };
+}
+
+/** A real Mandarin syllable? (Recognised characters like 嗯 "ng" are not.) */
+export const isMandarinSyllable = (base: string) => MANDARIN_FINALS.has(splitMandarin(base).final);
 const JYUTPING_INITIAL = /^(gw|kw|ng|[bpmfdtnlgkhzcsjw])?(.*)$/;
 
 /** Split a toneless syllable into initial and final ("" = no consonant). Syllabic m / ng are finals. */
 export function splitSyllable(lang: Language, base: string): { initial: string; final: string } {
-  if (lang === 'cantonese' && (base === 'm' || base === 'ng')) return { initial: '', final: base };
-  const m = (lang === 'mandarin' ? MANDARIN_INITIAL : JYUTPING_INITIAL).exec(base)!;
+  if (lang === 'mandarin') return splitMandarin(base);
+  if (base === 'm' || base === 'ng') return { initial: '', final: base };
+  const m = JYUTPING_INITIAL.exec(base)!;
   return { initial: m[1] ?? '', final: m[2] ?? '' };
 }
 
@@ -59,7 +87,7 @@ export function confusionsFrom(item: PracticeItem, ev: Evaluation, sound: SoundO
         return;
       }
       const reading = readingOf(lang, heard[i]);
-      if (!reading) return;
+      if (!reading || (lang === 'mandarin' && !isMandarinSyllable(reading))) return;
       const got = splitSyllable(lang, reading);
       if (got.initial !== want.initial) mistakes.push({ kind: 'initial', expected: want.initial, heard: got.initial });
       else correctTargets.push(`initial:${want.initial}`);
