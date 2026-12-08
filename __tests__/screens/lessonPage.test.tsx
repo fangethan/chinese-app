@@ -1,0 +1,61 @@
+import { Text } from 'react-native';
+import { fireEvent } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+
+let mockSaved: unknown = null;
+const mockClear = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/lessons/savedSession', () => ({
+  loadSession: async () => mockSaved,
+  clearSession: (...a: unknown[]) => mockClear(...a),
+  saveSession: async () => {},
+}));
+let mockProgress: unknown = null;
+jest.mock('../../src/state/progress', () => ({
+  useProgress: () => mockProgress,
+  isUnitDone: (p: { doneUnits: string[] }, id: string) => p.doneUnits.includes(id),
+}));
+
+import LessonPage from '../../src/app/unit/[id]/index';
+import { getUnit } from '../../src/content/course';
+import { createSession, nextExercise, recordOutcome } from '../../src/lessons/session';
+
+const unit = getUnit('m1-u4')!;
+const Play = () => <Text>playing</Text>;
+const Practice = () => <Text>practising</Text>;
+const routes = { 'unit/[id]/index': LessonPage, 'unit/[id]/play': Play, 'practice/[id]': Practice };
+beforeEach(() => { mockSaved = null; mockClear.mockClear(); mockProgress = { doneUnits: [] }; });
+
+test('shows the lesson’s parts: start, every word and phrase, and the conversation', async () => {
+  const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+  expect(await view.findByText(unit.title)).toBeTruthy();
+  expect(view.getByText('Start')).toBeTruthy();
+  expect(view.queryByText(/Continue where you left off/)).toBeNull();
+  for (const i of [...unit.items, ...unit.phrases]) expect(view.getByText(i.text)).toBeTruthy();
+  expect(view.getByText('Practise the conversation')).toBeTruthy();
+});
+
+test('a lesson in progress offers Continue (with how far you got) and Start again, which clears it', async () => {
+  let s = createSession(unit);
+  while (s.tracks.some((t) => !t.toneIdDone)) s = recordOutcome(s, nextExercise(s)!, 'correct');
+  for (let i = 0; i < 3; i++) s = recordOutcome(s, nextExercise(s)!, 'correct');
+  mockSaved = s;
+  const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+  expect(await view.findByText(/Continue where you left off/)).toBeTruthy();
+  expect(view.getByText(/0 of 8 words learned/)).toBeTruthy();
+  await fireEvent.press(view.getByText('Start again'));
+  expect(mockClear).toHaveBeenCalledWith(unit.id);
+  expect(await view.findByText('playing')).toBeTruthy();
+});
+
+test('a finished lesson says so and can be done again', async () => {
+  mockProgress = { doneUnits: [unit.id] };
+  const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+  expect(await view.findByText(/Done ✓/)).toBeTruthy();
+  expect(view.getByText('Do it again')).toBeTruthy();
+});
+
+test('tapping a word opens it on its own to practise', async () => {
+  const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+  await fireEvent.press(await view.findByText(unit.items[0].text));
+  expect(await view.findByText('practising')).toBeTruthy();
+});
