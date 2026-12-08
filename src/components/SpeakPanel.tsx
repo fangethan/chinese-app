@@ -33,7 +33,8 @@ type Phase =
   | { kind: 'error'; message: string };
 
 export type SpeakMode = 'say' | 'recall' | 'shadow';
-export interface SpeakResult { outcome: Outcome; tonesOnly: boolean }
+/** `score`: the graded attempt's score (0–100), when there was one. */
+export interface SpeakResult { outcome: Outcome; tonesOnly: boolean; score?: number }
 
 /**
  * The speak-and-feedback panel shared by free practice and lessons.
@@ -159,7 +160,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           setRevealed(true);
           recordAttempt(lang, confusionsFrom(target, evaluation, sound)).catch(() => {});
           const passed = evaluation.verdicts.every((v) => v.pass);
-          onResult?.({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked });
+          onResult?.({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score });
         } else {
           onResult?.({ outcome: 'retry', tonesOnly: false });
         }
