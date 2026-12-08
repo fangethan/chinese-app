@@ -22,8 +22,12 @@ test('matches initials too (sh comes out as s)', () => {
   for (const it of unit.items) expect(it.spoken.some((s) => splitSyllable('mandarin', s.base).initial === 'sh')).toBe(true);
 });
 
-test('zh has only 2 Stage 0 words, so no drill yet (Stage 1 adds more)', () => {
-  expect(buildWeakSpotUnit('mandarin', ['initial:zh>z'], empty, seq)).toBeNull();
+test('Stage 1 gives zh enough words for a drill', () => {
+  expect(buildWeakSpotUnit('mandarin', ['initial:zh>z'], empty, seq)?.items.length).toBeGreaterThanOrEqual(3);
+});
+
+test('a weak spot with fewer than 3 course words gets no drill', () => {
+  expect(buildWeakSpotUnit('mandarin', ['final:iong>ong'], empty, seq)).toBeNull();
 });
 
 test('prefers words from units already reached', () => {
