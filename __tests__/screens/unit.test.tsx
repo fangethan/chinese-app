@@ -21,22 +21,40 @@ jest.mock('../../src/components/ToneIdExercise', () => ({
 }));
 const mockMarkUnitDone = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/state/progress', () => ({ markUnitDone: (...a: unknown[]) => mockMarkUnitDone(...a) }));
+let mockSaved: unknown = null;
+const mockSave = jest.fn(async (..._a: unknown[]) => {});
+const mockClear = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/lessons/savedSession', () => ({
+  saveSession: (...a: unknown[]) => mockSave(...a),
+  clearSession: (...a: unknown[]) => mockClear(...a),
+  loadSession: async () => mockSaved,
+}));
+jest.mock('../../src/components/UseItExercise', () => ({
+  UseItExercise: ({ lineId, onResult }: any) => {
+    const { Pressable: P, Text: T } = require('react-native');
+    return <P onPress={() => onResult({ outcome: 'correct', tonesOnly: false })}><T>{`answer use ${lineId}`}</T></P>;
+  },
+}));
 jest.mock('../../src/content/course', () => {
   const { buildItems } = require('../../src/content/practice');
-  const unit = {
-    id: 'tu', lang: 'mandarin', stage: 0, index: 0, title: 'Test unit', goal: 'g', phrases: [], dialogue: [],
-    items: buildItems('mandarin', [
-      { id: 'a', text: '妈', roman: 'ma1', english: 'mum' },
-      { id: 'b', text: '马', roman: 'ma3', english: 'horse' },
-    ]),
-  };
-  return { getUnit: (id: string) => (id === 'tu' ? unit : undefined) };
+  const items = buildItems('mandarin', [
+    { id: 'a', text: '妈', roman: 'ma1', english: 'mum' },
+    { id: 'b', text: '马', roman: 'ma3', english: 'horse' },
+  ]);
+  const unit = { id: 'tu', lang: 'mandarin', stage: 0, index: 0, title: 'Test unit', goal: 'g', phrases: [], dialogue: [], items };
+  const [q, l] = buildItems('mandarin', [
+    { id: 'q', text: '你好', roman: 'ni3 hao3', english: 'Hello' },
+    { id: 'l', text: '你好', roman: 'ni3 hao3', english: 'Hello back' },
+  ]);
+  const talk = { ...unit, id: 'tc', dialogue: [{ speaker: 'them', item: q }, { speaker: 'you', item: l }] };
+  return { getUnit: (id: string) => ({ tu: unit, tc: talk } as Record<string, unknown>)[id] };
 });
 
-import UnitScreen from '../../src/app/unit/[id]';
+import UnitScreen from '../../src/app/unit/[id]/play';
+import { createSession, nextExercise, recordOutcome } from '../../src/lessons/session';
 
 const Home = () => <Text>home</Text>;
-beforeEach(() => { mockMarkUnitDone.mockClear(); mockOutcomeFor = () => 'correct'; });
+beforeEach(() => { mockMarkUnitDone.mockClear(); mockSave.mockClear(); mockClear.mockClear(); mockSaved = null; mockOutcomeFor = () => 'correct'; });
 
 async function answerNext(view: Awaited<ReturnType<typeof renderRouter>>) {
   const btn = await view.findByText(/^answer /);
@@ -48,7 +66,7 @@ async function answerNext(view: Awaited<ReturnType<typeof renderRouter>>) {
 }
 
 test('walks a 2-item unit to the end, saves it as done and shows a summary', async () => {
-  const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/tu' });
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   expect(await view.findByText('Hear it')).toBeTruthy();
   const seen: string[] = [];
   for (let i = 0; i < 8; i++) seen.push(await answerNext(view));
@@ -61,7 +79,7 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
 test('a wrong answer brings the item back later', async () => {
   let wrongOnce = true;
   mockOutcomeFor = (_k, id) => { if (id === 'a' && wrongOnce) { wrongOnce = false; return 'wrong'; } return 'correct'; };
-  const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/tu' });
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   const seen: string[] = [];
   for (let i = 0; i < 9; i++) seen.push(await answerNext(view));
   expect(seen.filter((s) => s.endsWith(' a') && !s.includes('tone-id'))).toHaveLength(4); // 1 wrong + 3 correct
@@ -69,13 +87,13 @@ test('a wrong answer brings the item back later', async () => {
 });
 
 test('unknown unit shows a message', async () => {
-  const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/nope' });
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/nope/play' });
   expect(await view.findByText('Unit not found.')).toBeTruthy();
 });
 
 test('three "try again" results on one exercise count as wrong, so an unjudgeable item cannot block the unit', async () => {
   mockOutcomeFor = (kind, id) => (id === 'b' && kind !== 'tone-id' ? 'retry' : 'correct');
-  const view = await renderRouter({ index: Home, 'unit/[id]': UnitScreen }, { initialUrl: '/unit/tu' });
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   for (let i = 0; i < 80 && !view.queryByText(/Unit complete/); i++) {
     const btn = view.queryByText(/^answer /);
     if (btn) await fireEvent.press(btn);
@@ -84,6 +102,47 @@ test('three "try again" results on one exercise count as wrong, so an unjudgeabl
   }
   expect(view.getByText(/Unit complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a'], struggling: ['b'], tonesOnly: [] });
+});
+
+test('progress is saved after every answer and cleared when the lesson is finished', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  await answerNext(view);
+  expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ unitId: 'tu', step: 1 }));
+  for (let i = 0; i < 7; i++) await answerNext(view);
+  expect(await view.findByText(/Unit complete/)).toBeTruthy();
+  expect(mockClear).toHaveBeenCalledWith('tu');
+});
+
+test('a saved lesson resumes where it was left', async () => {
+  const { getUnit } = jest.requireMock('../../src/content/course');
+  let s = createSession(getUnit('tu'));
+  for (let i = 0; i < 2; i++) s = recordOutcome(s, nextExercise(s)!, 'correct'); // both Hear it done
+  mockSaved = s;
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  expect(await view.findByText(/^answer say /)).toBeTruthy();
+  expect(view.queryByText(/^answer tone-id/)).toBeNull();
+});
+
+test('◀ Previous shows the last word again for practice, and coming back keeps the answer you just gave', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  await answerNext(view); // tone-id a
+  await fireEvent.press(await view.findByText('answer tone-id b')); // answered, not continued yet
+  expect(view.getByText('Continue')).toBeTruthy();
+  await fireEvent.press(view.getByText('◀ Previous'));
+  expect(view.getByText('answer say a')).toBeTruthy();
+  expect(view.queryByText('Continue')).toBeNull();
+  await fireEvent.press(view.getByText('Back to the lesson'));
+  await fireEvent.press(view.getByText('Continue'));
+  expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ step: 2 }));
+});
+
+test('practising just the conversation asks only your lines and never changes the lesson', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tc/play?part=conversation' });
+  expect(await view.findByText('answer use l')).toBeTruthy();
+  await answerNext(view);
+  expect(await view.findByText(/Conversation practised/)).toBeTruthy();
+  expect(mockMarkUnitDone).not.toHaveBeenCalled();
+  expect(mockSave).not.toHaveBeenCalled();
 });
 
 void Pressable;
