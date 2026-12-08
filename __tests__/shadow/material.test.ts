@@ -41,3 +41,9 @@ test('shuffling keeps every line exactly once', () => {
   expect([...out].sort((a, b) => a - b)).toEqual(xs);
   expect(out).not.toEqual(xs);
 });
+
+test('Stage 0 lessons (sounds, few phrases) give their words to shadow', () => {
+  const u = getStages('mandarin')[0].units[0];
+  const texts = shadowLines('mandarin', progress({ doneUnits: [u.id] })).map((l) => l.text);
+  expect(texts).toEqual(expect.arrayContaining(u.items.map((i) => i.text)));
+});

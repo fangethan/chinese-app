@@ -5,7 +5,8 @@ import { isUnitDone, type Progress } from '../state/progress';
 
 /**
  * What can be shadowed (design §7p): phrases and conversation lines (both speakers) of finished
- * lessons, and sentences of finished stories, in course order, each text once.
+ * lessons, and sentences of finished stories, in course order, each text once. Stage 0 lessons
+ * (sounds) have few phrases, so their words count too.
  */
 export function shadowLines(lang: Language, progress: Progress): PracticeItem[] {
   const out: PracticeItem[] = [];
@@ -14,6 +15,7 @@ export function shadowLines(lang: Language, progress: Progress): PracticeItem[] 
   for (const stage of getStages(lang)) {
     for (const u of stage.units) {
       if (!isUnitDone(progress, u.id)) continue;
+      if (stage.stage === 0) u.items.forEach(add);
       u.phrases.forEach(add);
       u.dialogue.forEach((l) => add(l.item));
     }
