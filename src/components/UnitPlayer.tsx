@@ -11,6 +11,7 @@ import { ToneIdExercise } from './ToneIdExercise';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
 import { useTheme } from '../ui/theme';
+import { PrimaryButton } from '../ui/PrimaryButton';
 
 const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
 
@@ -69,9 +70,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: unit.title }} />
         <Text style={[styles.done, { color: t.good }]}>Conversation practised ✓</Text>
-        <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Back to the lesson</Text>
-        </Pressable>
+        <PrimaryButton label="Back to the lesson" onPress={() => router.back()} />
       </ScrollView>
     );
   }
@@ -94,9 +93,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         {sum.tonesOnly.length > 0 && (
           <Text style={{ color: t.muted, textAlign: 'center' }}>Some passes were tones only (sounds weren’t checked).</Text>
         )}
-        <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>{onComplete ? 'Back to course' : 'Back to the lesson'}</Text>
-        </Pressable>
+        <PrimaryButton label={onComplete ? 'Back to course' : 'Back to the lesson'} onPress={() => router.back()} />
       </ScrollView>
     );
   }
@@ -112,9 +109,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         <View style={{ gap: 14 }}>
           <Text style={[styles.kind, { color: t.muted }]}>Looking back · practice only</Text>
           <SpeakPanel key={`back-${session.step}`} item={previous} mode="say" />
-          <Pressable accessibilityRole="button" onPress={() => setLookingBack(false)} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back to the lesson</Text>
-          </Pressable>
+          <PrimaryButton label="Back to the lesson" onPress={() => setLookingBack(false)} />
         </View>
       )}
       {/* Hidden, not unmounted, while looking back: an answer already given stays as it was. */}
@@ -134,9 +129,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
           : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
 
       {answer && (
-        <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Continue</Text>
-        </Pressable>
+        <PrimaryButton label="Continue" onPress={onContinue} />
       )}
       </View>
     </ScrollView>
@@ -152,6 +145,4 @@ const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start', paddingVertical: 4 },
   kind: { textAlign: 'center', fontSize: 14, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
   done: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

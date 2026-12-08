@@ -9,6 +9,7 @@ import { loadReview } from '../../review/queue';
 import type { DeckEntry } from '../../review/deck';
 import { useTheme } from '../../ui/theme';
 import type { Language } from '../../types';
+import { PrimaryButton } from '../../ui/PrimaryButton';
 
 /** One sitting of daily review: up to this many due words. */
 const SESSION_SIZE = 20;
@@ -68,9 +69,7 @@ export default function ReviewScreen() {
         <>
           <Text style={[styles.big, { color: t.good }]}>All caught up ✓</Text>
           <Text style={{ color: t.muted, textAlign: 'center' }}>Nothing to review today. Words come back just before you’d forget them.</Text>
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back</Text>
-          </Pressable>
+          <PrimaryButton label="Back" onPress={() => router.back()} />
         </>
       )}
 
@@ -79,9 +78,7 @@ export default function ReviewScreen() {
           <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {queue.length}</Text>
           <SpeakPanel key={`${index}-${entry.item.id}`} item={entry.item} mode="recall" onResult={onResult} once />
           {answer && (
-            <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
-              <Text style={styles.primaryText}>Continue</Text>
-            </Pressable>
+            <PrimaryButton label="Continue" onPress={onContinue} />
           )}
         </>
       )}
@@ -95,9 +92,7 @@ export default function ReviewScreen() {
             </Text>
           )}
           {moreDue > 0 && (
-            <Pressable accessibilityRole="button" onPress={start} style={[styles.primary, { backgroundColor: t.accent }]}>
-              <Text style={styles.primaryText}>Review more ({moreDue} due)</Text>
-            </Pressable>
+            <PrimaryButton label={`Review more (${moreDue} due)`} onPress={start} />
           )}
           <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 17 }}>Done</Text>
@@ -112,7 +107,5 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   count: { textAlign: 'center', fontWeight: '700' },
   big: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
   secondary: { alignSelf: 'center', padding: 12 },
 });

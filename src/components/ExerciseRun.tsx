@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { PracticeItem } from '../content/types';
 import type { Exercise, Outcome } from '../lessons/session';
 import { SpeakPanel } from './SpeakPanel';
 import { useAnswer } from '../lessons/useAnswer';
 import { ToneIdExercise } from './ToneIdExercise';
 import { useTheme } from '../ui/theme';
+import { PrimaryButton } from '../ui/PrimaryButton';
 
 /** `tonesOnly`: the sounds weren't checked, so it can't count as a pass in a test or placement (§7b). */
 export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retry'>; tonesOnly: boolean }
@@ -53,9 +54,7 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header,
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
         : <SpeakPanel key={key} item={item} answers={answersFor?.(ex.itemId)} hints={hints} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />}
       {answer && (
-        <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Continue</Text>
-        </Pressable>
+        <PrimaryButton label="Continue" onPress={onContinue} />
       )}
     </View>
   );
@@ -63,6 +62,4 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header,
 
 const styles = StyleSheet.create({
   count: { textAlign: 'center', fontWeight: '700' },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

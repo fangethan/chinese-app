@@ -141,7 +141,7 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - Offline: fall back to a bundled word dictionary (CC-CEDICT / CC-Canto) for single-word lookups.
 
 ### 6.8 Data
-- All progress on the phone in SQLite: progress per stage/unit, review cards and FSRS state, attempt history (score, per-syllable verdicts, date — recordings kept for the last N attempts so the user can replay), cached audio index, monthly usage counters.
+- (Superseded: everything is stored with AsyncStorage on the phone, see 7o.) All progress on the phone in SQLite: progress per stage/unit, review cards and FSRS state, attempt history (score, per-syllable verdicts, date — recordings kept for the last N attempts so the user can replay), cached audio index, monthly usage counters.
 - Course content lives as versioned JSON files per language in the app bundle (stages → units → exercises → items with characters, romanisation, tones, English, audio file).
 
 ## 7. How-it-gets-made decisions

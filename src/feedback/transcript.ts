@@ -16,6 +16,12 @@ export function cleanTranscript(t: string): string {
   return t.replace(/[\s\p{P}\p{S}]/gu, '').replace(/[0-9]+/g, numerals);
 }
 
+/** "两个" is often written "2个": a lone 2 stands for 两/兩 when the expected text has one. */
+export function withTwo(transcript: string, reference: string): string {
+  const two = [...reference].find((c) => c === '两' || c === '兩');
+  return two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
+}
+
 /**
  * Other ways dictation spells the same spoken word (expected → also accepted). Only spellings,
  * never a different sound: 喇/啦 laa3, 呀/啊 aa3, 嘢/野 je5, 哋/地 dei6, 週/周 zau1,
@@ -34,10 +40,7 @@ export const sameChar = (heard: string, want: string) => heard === want || (SAME
  * screen can show what was recognised (e.g. a same-sounding character).
  */
 export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
-  // "两个" is often written "2个": a lone 2 stands for 两/兩 when the item has one.
-  const two = [...reference].find((c) => c === '两' || c === '兩');
-  const raw = two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
-  const heard = [...cleanTranscript(raw)];
+  const heard = [...cleanTranscript(withTwo(transcript, reference))];
   const want = [...reference];
   const pass: SoundResult = { accuracy: 100, errorType: 'None' };
   const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };
