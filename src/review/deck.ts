@@ -16,6 +16,8 @@ export function myWordItems(lang: Language, words: MyWord[]): PracticeItem[] {
     const text = lang === 'mandarin' ? w.simplified : w.traditional;
     const roman = (lang === 'mandarin' ? w.pinyin : w.jyutping).toLowerCase().replace(/u:/g, 'ü');
     if (!/^\p{Script=Han}{1,6}$/u.test(text) || !roman.trim()) continue;
+    // Erhua (儿 read r5): the speech recognizer usually drops the 儿, so it could never be passed.
+    if (/(^|\s)r5(\s|$)/.test(roman)) continue;
     try {
       out.push(...buildItems(lang, [{ id: `myword-${lang}-${text}`, text, roman, english: w.english }]));
     } catch { /* reading doesn't fit the characters: skip */ }
@@ -35,7 +37,11 @@ export function deckEntries(lang: Language, progress: Progress, words: MyWord[])
       }
     }
   }
-  for (const item of myWordItems(lang, words)) if (!byId.has(item.id)) byId.set(item.id, { item, missed: false });
+  // A saved word that's already in the course keeps its course card only.
+  const texts = new Set([...byId.values()].map((e) => e.item.text));
+  for (const item of myWordItems(lang, words)) {
+    if (!byId.has(item.id) && !texts.has(item.text)) { byId.set(item.id, { item, missed: false }); texts.add(item.text); }
+  }
   return [...byId.values()];
 }
 

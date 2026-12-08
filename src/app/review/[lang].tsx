@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { SpeakPanel, type SpeakResult } from '../../components/SpeakPanel';
@@ -25,6 +25,11 @@ export default function ReviewScreen() {
   const [retries, setRetries] = useState(0);
   const [missed, setMissed] = useState<DeckEntry[]>([]);
   const [done, setDone] = useState(0);
+  const [loadFailed, setLoadFailed] = useState(false);
+  /** This word's answer is settled (graded, or capped as a miss): later results can't change it. */
+  const settled = useRef(false);
+  /** Continue already pressed for this word (guards a quick double tap). */
+  const advancing = useRef(false);
 
   const start = useCallback(() => {
     let alive = true;
@@ -32,38 +37,47 @@ export default function ReviewScreen() {
       if (!alive) return;
       setQueue(due.slice(0, SESSION_SIZE));
       setMoreDue(Math.max(0, due.length - SESSION_SIZE));
-      setIndex(0); setDone(0); setMissed([]); setAnswer(null); setRetries(0);
-    }).catch(() => { if (alive) setQueue([]); });
+      setIndex(0); setDone(0); setMissed([]); setAnswer(null); setRetries(0); setLoadFailed(false);
+      settled.current = false; advancing.current = false;
+    }).catch(() => { if (alive) { setLoadFailed(true); setQueue([]); } });
     return () => { alive = false; };
   }, [lang]);
   useEffect(start, [start]);
+  // A new word on screen: Continue works again.
+  useEffect(() => { advancing.current = false; }, [index]);
 
   if (!queue) return <View style={{ flex: 1, backgroundColor: t.bg, justifyContent: 'center' }}><ActivityIndicator /></View>;
   const entry = queue[index];
 
   const onResult = (r: SpeakResult) => {
-    if (r.outcome !== 'retry') { setAnswer(r); return; }
+    if (settled.current) return;
+    if (r.outcome !== 'retry') { settled.current = true; setAnswer(r); return; }
     const n = retries + 1;
     setRetries(n);
-    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
+    if (n >= MAX_RETRIES) { settled.current = true; setAnswer({ outcome: 'wrong', tonesOnly: false }); }
   };
 
   const onContinue = () => {
-    if (!entry || !answer) return;
+    if (!entry || !answer || advancing.current) return;
+    advancing.current = true;
     const outcome = answer.outcome === 'correct' ? 'correct' : 'wrong';
     const rating = gradeFrom({ outcome, tonesOnly: answer.tonesOnly, score: answer.score ?? 0, firstTry: retries === 0 });
-    void recordReview(lang, entry.item.id, rating, new Date());
+    recordReview(lang, entry.item.id, rating, new Date()).catch(() => {});
     if (outcome === 'wrong') setMissed((m) => [...m, entry]);
     setDone((d) => d + 1);
     setAnswer(null);
     setRetries(0);
     setIndex((i) => i + 1);
+    settled.current = false;
   };
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: 'Daily review' }} />
-      {queue.length === 0 && (
+      {loadFailed && (
+        <Text style={{ color: t.text, textAlign: 'center', marginTop: 24 }}>Couldn’t load your reviews. Go back and try again.</Text>
+      )}
+      {queue.length === 0 && !loadFailed && (
         <>
           <Text style={[styles.big, { color: t.good }]}>All caught up ✓</Text>
           <Text style={{ color: t.muted, textAlign: 'center' }}>Nothing to review today. Words come back just before you’d forget them.</Text>

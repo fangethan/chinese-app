@@ -6,10 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 let mockOutcome: (id: string) => 'correct' | 'wrong' | 'retry' = () => 'correct';
+let mockTonesOnly = false;
 jest.mock('../../src/components/SpeakPanel', () => ({
   SpeakPanel: ({ item, mode, onResult }: any) => {
     const { Pressable: P, Text: T } = require('react-native');
-    return <P onPress={() => onResult({ outcome: mockOutcome(item.id), tonesOnly: false, score: 100 })}><T>{`answer ${mode} ${item.id}`}</T></P>;
+    return <P onPress={() => onResult({ outcome: mockOutcome(item.id), tonesOnly: mockTonesOnly, score: 100 })}><T>{`answer ${mode} ${item.id}`}</T></P>;
   },
 }));
 
@@ -30,7 +31,7 @@ async function learnedLongAgo() {
   return entries;
 }
 
-beforeEach(async () => { await AsyncStorage.clear(); mockOutcome = () => 'correct'; });
+beforeEach(async () => { await AsyncStorage.clear(); mockOutcome = () => 'correct'; mockTonesOnly = false; });
 
 test('each due word is asked once from the English; answers reschedule it (wrong comes back sooner)', async () => {
   const entries = await learnedLongAgo();
@@ -49,17 +50,54 @@ test('each due word is asked once from the English; answers reschedule it (wrong
   expect(cards[missed].due.getTime()).toBeLessThan(cards[entries[0].item.id].due.getTime());
 });
 
-test('three "try again" on one word count as a miss and move on', async () => {
+test('three "try again" on one word count as a miss, and a later pass can’t undo it', async () => {
   const entries = await learnedLongAgo();
   let tries = 0;
   mockOutcome = () => (tries++ < 3 ? 'retry' : 'correct');
   const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
   const btn = await view.findByText(/^answer recall /);
   for (let i = 0; i < 3; i++) await fireEvent.press(btn);
-  expect(await view.findByText('Continue')).toBeTruthy();
+  await fireEvent.press(btn); // records again and "passes": ignored
+  await fireEvent.press(await view.findByText('Continue'));
+  await view.findByText(`2 / ${entries.length}`);
+  const card = (await loadCards('mandarin'))[entries[0].item.id];
+  expect(card.due.getTime()).toBeLessThan(Date.now() + 1.5 * DAY); // graded Again
+});
+
+test('a pass with sounds not checked (offline) is graded Hard, not Good', async () => {
+  const entries = await learnedLongAgo();
+  mockTonesOnly = true;
+  const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
+  await fireEvent.press(await view.findByText(/^answer recall /));
+  await fireEvent.press(await view.findByText('Continue'));
+  await view.findByText(`2 / ${entries.length}`);
+  const hard = (await loadCards('mandarin'))[entries[0].item.id];
+  mockTonesOnly = false;
+  await fireEvent.press(await view.findByText(/^answer recall /));
+  await fireEvent.press(await view.findByText('Continue'));
+  await view.findByText(`3 / ${entries.length}`);
+  const good = (await loadCards('mandarin'))[entries[1].item.id];
+  expect(hard.due.getTime()).toBeLessThan(good.due.getTime());
+});
+
+test('if reviews can’t be loaded, it says so (not "all caught up")', async () => {
+  (AsyncStorage.getItem as jest.Mock).mockRejectedValueOnce(new Error('disk'));
+  const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
+  expect(await view.findByText(/Couldn’t load your reviews/)).toBeTruthy();
+  expect(view.queryByText(/All caught up/)).toBeNull();
 });
 
 test('nothing due: says you are all caught up', async () => {
   const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
   expect(await view.findByText(/All caught up/)).toBeTruthy();
+});
+
+// Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.
+test('a quick double tap on Continue moves on one word, not two', async () => {
+  const entries = await learnedLongAgo();
+  const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
+  await fireEvent.press(await view.findByText(/^answer recall /));
+  const cont = await view.findByText('Continue');
+  await Promise.all([fireEvent.press(cont), fireEvent.press(cont)]);
+  expect(await view.findByText(`2 / ${entries.length}`)).toBeTruthy();
 });

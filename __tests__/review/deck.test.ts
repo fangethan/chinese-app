@@ -84,3 +84,35 @@ test('a corrupt store is treated as empty', async () => {
   await AsyncStorage.setItem('review.mandarin', '{broken');
   expect(await loadCards('mandarin')).toEqual({});
 });
+
+test('a word missed later (e.g. in a stage test) becomes due now even though it already has a card — once', async () => {
+  const u = s0.units[0];
+  const word = u.items[0].id;
+  await syncDeck('mandarin', deckEntries('mandarin', progress({ doneUnits: [u.id] }), []), now);
+  expect((await loadCards('mandarin'))[word].due.getTime()).toBeGreaterThan(now.getTime() + DAY / 2);
+  const later = new Date(now.getTime() + DAY / 4);
+  const flagged = deckEntries('mandarin', progress({ doneUnits: [u.id], flagged: [word] }), []);
+  await syncDeck('mandarin', flagged, later);
+  expect((await loadCards('mandarin'))[word].due.getTime()).toBeLessThanOrEqual(later.getTime());
+  await recordReview('mandarin', word, Rating.Good, later);
+  const afterReview = (await loadCards('mandarin'))[word];
+  await syncDeck('mandarin', flagged, new Date(later.getTime() + DAY));
+  expect((await loadCards('mandarin'))[word]).toEqual(afterReview); // not reset again on every sync
+});
+
+test('a saved card with an unreadable date is dropped and re-created', async () => {
+  const u = s0.units[0];
+  await AsyncStorage.setItem('review.mandarin', JSON.stringify({ cards: { [u.items[0].id]: { due: 'nonsense' } }, missedApplied: [] }));
+  expect(await loadCards('mandarin')).toEqual({});
+  await syncDeck('mandarin', deckEntries('mandarin', progress({ doneUnits: [u.id] }), []), now);
+  expect((await loadCards('mandarin'))[u.items[0].id].due.getTime()).not.toBeNaN();
+});
+
+test('My words: erhua (儿 read r5) is left out, and a word already in the course isn’t added twice', () => {
+  const erhua = { simplified: '一点儿', traditional: '一點兒', pinyin: 'yi1 dian3 r5', jyutping: 'jat1 dim2 ji4', english: 'a little' };
+  expect(myWordItems('mandarin', [erhua])).toEqual([]);
+  const course = s0.units[0].items[0];
+  const same = { simplified: course.text, traditional: course.text, pinyin: course.syllables.map((x) => x.base + x.tone).join(' '), jyutping: '', english: 'x' };
+  const entries = deckEntries('mandarin', progress({ doneUnits: [s0.units[0].id] }), [same]);
+  expect(entries.filter((e) => e.item.text === course.text)).toHaveLength(1);
+});
