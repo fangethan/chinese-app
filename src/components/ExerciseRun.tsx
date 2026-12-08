@@ -2,12 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { PracticeItem } from '../content/types';
 import type { Exercise, Outcome } from '../lessons/session';
-import { SpeakPanel, type SpeakResult } from './SpeakPanel';
+import { SpeakPanel } from './SpeakPanel';
+import { useAnswer } from '../lessons/useAnswer';
 import { ToneIdExercise } from './ToneIdExercise';
 import { useTheme } from '../ui/theme';
 
-/** "Try again" this many times on one exercise counts as wrong (tests, placement). */
-export const MAX_RETRIES = 3;
 /** `tonesOnly`: the sounds weren't checked, so it can't count as a pass in a test or placement (§7b). */
 export interface RunResult { exercise: Exercise; outcome: Exclude<Outcome, 'retry'>; tonesOnly: boolean }
 
@@ -28,18 +27,10 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header,
 }) {
   const t = useTheme();
   const [index, setIndex] = useState(0);
-  const [retries, setRetries] = useState(0);
-  const [answer, setAnswer] = useState<SpeakResult | null>(null);
+  const { answer, onResult, reset } = useAnswer();
   const [results, setResults] = useState<RunResult[]>([]);
   const ex = exercises[index];
   const item = ex ? findItem(ex.itemId) : undefined;
-
-  const onResult = (r: SpeakResult) => {
-    if (r.outcome !== 'retry') { setAnswer(r); return; }
-    const n = retries + 1;
-    setRetries(n);
-    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
-  };
 
   const onContinue = () => {
     if (!ex || !answer) return;
@@ -47,8 +38,7 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header,
     const outcome: RunResult['outcome'] = unchecked ? 'wrong' : (answer.outcome as RunResult['outcome']);
     const next = [...results, { exercise: ex, outcome, tonesOnly: answer.tonesOnly }];
     setResults(next);
-    setAnswer(null);
-    setRetries(0);
+    reset();
     if (index + 1 >= exercises.length) onFinish(next);
     else setIndex(index + 1);
   };

@@ -6,7 +6,7 @@ import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSum
 import { clearSession, saveSession } from '../lessons/savedSession';
 import type { PracticeItem } from '../content/types';
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
-import { MAX_RETRIES } from './ExerciseRun';
+import { useAnswer } from '../lessons/useAnswer';
 import { ToneIdExercise } from './ToneIdExercise';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
@@ -35,8 +35,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   const [busy, setBusy] = useState(false);
   // A course lesson saves its place; weak-spot drills (onComplete given) and conversation practice don't.
   const saves = part === 'all' && !onComplete;
-  const [answer, setAnswer] = useState<SpeakResult | null>(null);
-  const [retries, setRetries] = useState(0);
+  // Unclear attempts don't count, but an item the checker can never judge mustn't block the unit.
+  const { answer, onResult: answerResult, reset } = useAnswer();
   const [finished, setFinished] = useState(false);
   const exercise = nextExercise(session);
   const progress = sessionProgress(session);
@@ -44,21 +44,13 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     ? [...unit.items, ...unit.phrases, ...unit.dialogue.map((l) => l.item)].find((i) => i.id === exercise.itemId)
     : undefined;
 
-  const onResult = (r: SpeakResult) => {
-    if (!exercise) return;
-    if (r.outcome !== 'retry') { setAnswer(r); return; }
-    // Unclear attempts don't count, but an item the checker can never judge mustn't block the unit.
-    const n = retries + 1;
-    setRetries(n);
-    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
-  };
+  const onResult = (r: SpeakResult) => { if (exercise) answerResult(r); };
 
   const onContinue = () => {
     if (!exercise || !answer) return;
     const next = recordOutcome(session, exercise, answer.outcome, answer.tonesOnly);
     setSession(next);
-    setAnswer(null);
-    setRetries(0);
+    reset();
     if (item) setPrevious(item);
     setBusy(false);
     if (!nextExercise(next)) {
