@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import type { Evaluation, SoundOutcome } from '../../src/types';
 
@@ -285,6 +285,31 @@ test('a graded result includes its score (daily review uses it to tell Easy from
   const view = await screen('say');
   await attempt(view);
   expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false, score: 100 });
+});
+
+test('shadow: ▶ Both plays the native line, then your recording (one after the other)', async () => {
+  const play = jest.requireMock('../../src/audio/play');
+  let finishVoice: () => void = () => {};
+  mockSpeakModel.mockImplementation(() => new Promise<void>((r) => { finishVoice = r; }));
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(true);
+  const view = await screen('shadow');
+  finishVoice(); // the automatic first play
+  await attempt(view);
+  play.playUri.mockClear();
+  await fireEvent.press(view.getByText('▶ Both'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('妈', 'mandarin');
+  expect(play.playUri).not.toHaveBeenCalled(); // not while the voice is still speaking
+  await act(async () => finishVoice());
+  expect(play.playUri).toHaveBeenCalledWith('file:///rec.wav');
+});
+
+test('leaving the panel also stops your recording playing', async () => {
+  const play = jest.requireMock('../../src/audio/play');
+  play.stopPlayback.mockClear();
+  const view = await screen('say');
+  await view.unmount();
+  expect(play.stopPlayback).toHaveBeenCalled();
 });
 
 // Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.

@@ -5,7 +5,7 @@ import { Link } from 'expo-router';
 import type { PracticeItem } from '../content/types';
 import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
-import { playUri } from '../audio/play';
+import { playUri, stopPlayback } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
@@ -76,6 +76,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     // Leaving the exercise: ignore any result still being analysed, and stop the voice.
     alive.current = false;
     stopSpeaking();
+    stopPlayback();
   }, []);
 
 
@@ -229,6 +230,13 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         {revealed && <Btn label={modelBusy ? 'Loading…' : '▶ Native'} onPress={playModel} disabled={modelBusy} />}
         {revealed && <Btn label="🐢" accessibilityLabel="Play slowly" onPress={() => { speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
         {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => playUri(phase.recordingUri)} />}
+        {phase.kind === 'result' && mode === 'shadow' && (
+          // Shadowing: the native line, then yours straight after, to compare (design §7p).
+          <Btn label="▶ Both" onPress={() => {
+            const uri = phase.recordingUri;
+            speakModel(phase.target.text, lang).then(() => { if (alive.current) playUri(uri); }).catch(() => {});
+          }} />
+        )}
       </View>
       {modelError && <Text style={{ color: t.muted, textAlign: 'center' }}>{modelError}</Text>}
 
