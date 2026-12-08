@@ -34,32 +34,51 @@ const words = (s: string) => clean(s).split(' ').filter((w) => w.length > 0);
 /** Words written inside brackets, e.g. "hot (spicy)" → "spicy". */
 const bracketed = (g: string) => [...g.matchAll(/\(([^)]*)\)/g)].map((m) => clean(m[1])).filter(Boolean);
 
-function build(raw: Raw[]) {
-  entries = raw.map(([simplified, traditional, pinyin, g]) => ({ simplified, traditional, pinyin, english: g.split('/') }));
-  byWord = new Map(); byHead = new Map(); charCount = new Map(); maxHead = 1;
+const yieldToScreen = () => new Promise<void>((r) => setTimeout(r, 0));
+const CHUNK = 8000;
+
+/** Build the indexes in chunks, yielding between them so the screen stays responsive. */
+async function build(raw: Raw[]) {
+  const list: DictEntry[] = [];
+  const w = new Map<string, number[]>();
+  const h = new Map<string, number[]>();
+  const cc = new Map<string, number>();
+  let longest = 1;
   const add = <K>(m: Map<K, number[]>, k: K, i: number) => {
-    const list = m.get(k);
-    if (!list) m.set(k, [i]); else if (list[list.length - 1] !== i) list.push(i);
+    const l = m.get(k);
+    if (!l) m.set(k, [i]); else if (l[l.length - 1] !== i) l.push(i);
   };
-  entries.forEach((e, i) => {
-    for (const g of e.english) {
-      for (const w of words(g)) add(byWord, w, i);
-      for (const b of bracketed(g)) for (const w of b.split(' ')) add(byWord, w, i);
+  for (let start = 0; start < raw.length; start += CHUNK) {
+    for (let i = start; i < Math.min(start + CHUNK, raw.length); i++) {
+      const [simplified, traditional, pinyin, g] = raw[i];
+      const e: DictEntry = { simplified, traditional, pinyin, english: g.split('/') };
+      list.push(e);
+      for (const gl of e.english) {
+        for (const x of words(gl)) add(w, x, i);
+        for (const b of bracketed(gl)) for (const x of b.split(' ')) add(w, x, i);
+      }
+      add(h, simplified, i);
+      if (traditional !== simplified) add(h, traditional, i);
+      longest = Math.max(longest, [...simplified].length);
+      for (const c of new Set(simplified)) cc.set(c, (cc.get(c) ?? 0) + 1);
     }
-    add(byHead, e.simplified, i);
-    if (e.traditional !== e.simplified) add(byHead, e.traditional, i);
-    maxHead = Math.max(maxHead, [...e.simplified].length);
-    for (const c of new Set(e.simplified)) charCount.set(c, (charCount.get(c) ?? 0) + 1);
-  });
+    await yieldToScreen();
+  }
+  byWord = w; byHead = h; charCount = cc; maxHead = longest;
+  entries = list; // only now is the dictionary "loaded"
 }
 
-/** Load once (about a second on a phone). Safe to call repeatedly. */
+/** Load once, in the background (a few seconds on a phone). Safe to call repeatedly; retried after a failure. */
 export function loadDictionary(): Promise<void> {
   if (entries) return Promise.resolve();
-  loading ??= new Promise<void>((resolve) => {
-    // Lazy: the 10 MB of data is only read when Look it up is first used.
-    build(require('../../assets/dict/cedict.json') as Raw[]);
-    resolve();
+  loading ??= (async () => {
+    await yieldToScreen(); // let the screen show "Loading…" first
+    // Lazy: the dictionary data is only read when Look it up is first used.
+    const raw = require('../../assets/dict/cedict.json') as Raw[];
+    await build(raw);
+  })().catch((e: unknown) => {
+    loading = null; // a later call can try again
+    throw e;
   });
   return loading;
 }
