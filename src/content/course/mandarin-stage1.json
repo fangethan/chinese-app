@@ -226,6 +226,304 @@
    }
   ]
  },
+ "stories": [
+  {
+   "id": "m1-s1",
+   "title": "Wang Ming",
+   "english": "Meet Wang Ming: where he's from, where he lives, what he likes.",
+   "sentences": [
+    {
+     "id": "m1-s1-1",
+     "text": "王明是美国人",
+     "roman": "wang2 ming2 shi4 mei3 guo2 ren2",
+     "english": "Wang Ming is American."
+    },
+    {
+     "id": "m1-s1-2",
+     "text": "他住在北京",
+     "roman": "ta1 zhu4 zai4 bei3 jing1",
+     "english": "He lives in Beijing."
+    },
+    {
+     "id": "m1-s1-3",
+     "text": "他是学生",
+     "roman": "ta1 shi4 xue2 sheng5",
+     "english": "He's a student."
+    },
+    {
+     "id": "m1-s1-4",
+     "text": "他会说中文",
+     "roman": "ta1 hui4 shuo1 zhong1 wen2",
+     "english": "He can speak Chinese."
+    },
+    {
+     "id": "m1-s1-5",
+     "text": "他也会说一点广东话",
+     "roman": "ta1 ye3 hui4 shuo1 yi1 dian3 guang3 dong1 hua4",
+     "english": "He can also speak a little Cantonese."
+    },
+    {
+     "id": "m1-s1-6",
+     "text": "他喜欢喝茶",
+     "roman": "ta1 xi3 huan5 he1 cha2",
+     "english": "He likes drinking tea."
+    },
+    {
+     "id": "m1-s1-7",
+     "text": "他不喜欢咖啡",
+     "roman": "ta1 bu4 xi3 huan5 ka1 fei1",
+     "english": "He doesn't like coffee."
+    }
+   ],
+   "questions": [
+    {
+     "id": "m1-s1-q1",
+     "text": "王明是哪国人",
+     "roman": "wang2 ming2 shi4 na3 guo2 ren2",
+     "english": "Where is Wang Ming from?",
+     "answers": [
+      {
+       "text": "他是美国人",
+       "roman": "ta1 shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "王明是美国人",
+       "roman": "wang2 ming2 shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "是美国人",
+       "roman": "shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "美国人",
+       "roman": "mei3 guo2 ren2"
+      },
+      {
+       "text": "美国",
+       "roman": "mei3 guo2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q2",
+     "text": "他住在哪里",
+     "roman": "ta1 zhu4 zai4 na3 li5",
+     "english": "Where does he live?",
+     "answers": [
+      {
+       "text": "他住在北京",
+       "roman": "ta1 zhu4 zai4 bei3 jing1"
+      },
+      {
+       "text": "住在北京",
+       "roman": "zhu4 zai4 bei3 jing1"
+      },
+      {
+       "text": "在北京",
+       "roman": "zai4 bei3 jing1"
+      },
+      {
+       "text": "北京",
+       "roman": "bei3 jing1"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q3",
+     "text": "他喜欢喝什么",
+     "roman": "ta1 xi3 huan5 he1 shen2 me5",
+     "english": "What does he like to drink?",
+     "answers": [
+      {
+       "text": "他喜欢喝茶",
+       "roman": "ta1 xi3 huan5 he1 cha2"
+      },
+      {
+       "text": "喜欢喝茶",
+       "roman": "xi3 huan5 he1 cha2"
+      },
+      {
+       "text": "喝茶",
+       "roman": "he1 cha2"
+      },
+      {
+       "text": "茶",
+       "roman": "cha2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q4",
+     "text": "他是老师吗",
+     "roman": "ta1 shi4 lao3 shi1 ma5",
+     "english": "Is he a teacher?",
+     "answers": [
+      {
+       "text": "不是",
+       "roman": "bu4 shi4"
+      },
+      {
+       "text": "他不是老师",
+       "roman": "ta1 bu4 shi4 lao3 shi1"
+      },
+      {
+       "text": "他是学生",
+       "roman": "ta1 shi4 xue2 sheng5"
+      },
+      {
+       "text": "不是他是学生",
+       "roman": "bu4 shi4 ta1 shi4 xue2 sheng5"
+      },
+      {
+       "text": "是学生",
+       "roman": "shi4 xue2 sheng5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1-s2",
+   "title": "At the café",
+   "english": "Wang Ming and a friend order drinks.",
+   "sentences": [
+    {
+     "id": "m1-s2-1",
+     "text": "今天是星期六",
+     "roman": "jin1 tian1 shi4 xing1 qi1 liu4",
+     "english": "Today is Saturday."
+    },
+    {
+     "id": "m1-s2-2",
+     "text": "王明和朋友在咖啡店",
+     "roman": "wang2 ming2 he2 peng2 you5 zai4 ka1 fei1 dian4",
+     "english": "Wang Ming and a friend are at a café."
+    },
+    {
+     "id": "m1-s2-3",
+     "text": "王明要一杯咖啡",
+     "roman": "wang2 ming2 yao4 yi1 bei1 ka1 fei1",
+     "english": "Wang Ming wants a cup of coffee."
+    },
+    {
+     "id": "m1-s2-4",
+     "text": "他的朋友要一杯茶",
+     "roman": "ta1 de5 peng2 you5 yao4 yi1 bei1 cha2",
+     "english": "His friend wants a cup of tea."
+    },
+    {
+     "id": "m1-s2-5",
+     "text": "一共三十块",
+     "roman": "yi1 gong4 san1 shi2 kuai4",
+     "english": "It's 30 yuan altogether."
+    },
+    {
+     "id": "m1-s2-6",
+     "text": "太贵了",
+     "roman": "tai4 gui4 le5",
+     "english": "Too expensive!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "m1-s2-q1",
+     "text": "今天星期几",
+     "roman": "jin1 tian1 xing1 qi1 ji3",
+     "english": "What day is it today?",
+     "answers": [
+      {
+       "text": "今天星期六",
+       "roman": "jin1 tian1 xing1 qi1 liu4"
+      },
+      {
+       "text": "今天是星期六",
+       "roman": "jin1 tian1 shi4 xing1 qi1 liu4"
+      },
+      {
+       "text": "星期六",
+       "roman": "xing1 qi1 liu4"
+      },
+      {
+       "text": "是星期六",
+       "roman": "shi4 xing1 qi1 liu4"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q2",
+     "text": "王明要什么",
+     "roman": "wang2 ming2 yao4 shen2 me5",
+     "english": "What does Wang Ming want?",
+     "answers": [
+      {
+       "text": "他要一杯咖啡",
+       "roman": "ta1 yao4 yi1 bei1 ka1 fei1"
+      },
+      {
+       "text": "要一杯咖啡",
+       "roman": "yao4 yi1 bei1 ka1 fei1"
+      },
+      {
+       "text": "一杯咖啡",
+       "roman": "yi1 bei1 ka1 fei1"
+      },
+      {
+       "text": "他要咖啡",
+       "roman": "ta1 yao4 ka1 fei1"
+      },
+      {
+       "text": "咖啡",
+       "roman": "ka1 fei1"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q3",
+     "text": "一共多少钱",
+     "roman": "yi1 gong4 duo1 shao3 qian2",
+     "english": "How much is it altogether?",
+     "answers": [
+      {
+       "text": "一共三十块",
+       "roman": "yi1 gong4 san1 shi2 kuai4"
+      },
+      {
+       "text": "三十块",
+       "roman": "san1 shi2 kuai4"
+      },
+      {
+       "text": "三十",
+       "roman": "san1 shi2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q4",
+     "text": "贵不贵",
+     "roman": "gui4 bu4 gui4",
+     "english": "Is it expensive?",
+     "answers": [
+      {
+       "text": "太贵了",
+       "roman": "tai4 gui4 le5"
+      },
+      {
+       "text": "太贵",
+       "roman": "tai4 gui4"
+      },
+      {
+       "text": "很贵",
+       "roman": "hen3 gui4"
+      },
+      {
+       "text": "贵",
+       "roman": "gui4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "units": [
   {
    "id": "m1-u1",

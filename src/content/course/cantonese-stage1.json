@@ -226,6 +226,296 @@
    }
   ]
  },
+ "stories": [
+  {
+   "id": "c1-s1",
+   "title": "Wong Ming",
+   "english": "Meet Wong Ming: where he's from, where he lives, what he likes.",
+   "sentences": [
+    {
+     "id": "c1-s1-1",
+     "text": "王明係美國人",
+     "roman": "wong4 ming4 hai6 mei5 gwok3 jan4",
+     "english": "Wong Ming is American."
+    },
+    {
+     "id": "c1-s1-2",
+     "text": "佢住喺九龍",
+     "roman": "keoi5 zyu6 hai2 gau2 lung4",
+     "english": "He lives in Kowloon."
+    },
+    {
+     "id": "c1-s1-3",
+     "text": "佢係學生",
+     "roman": "keoi5 hai6 hok6 saang1",
+     "english": "He's a student."
+    },
+    {
+     "id": "c1-s1-4",
+     "text": "佢識講普通話",
+     "roman": "keoi5 sik1 gong2 pou2 tung1 waa2",
+     "english": "He can speak Mandarin."
+    },
+    {
+     "id": "c1-s1-5",
+     "text": "佢都識講少少廣東話",
+     "roman": "keoi5 dou1 sik1 gong2 siu2 siu2 gwong2 dung1 waa2",
+     "english": "He can also speak a little Cantonese."
+    },
+    {
+     "id": "c1-s1-6",
+     "text": "佢鍾意飲茶",
+     "roman": "keoi5 zung1 ji3 jam2 caa4",
+     "english": "He likes drinking tea."
+    },
+    {
+     "id": "c1-s1-7",
+     "text": "佢唔鍾意咖啡",
+     "roman": "keoi5 m4 zung1 ji3 gaa3 fe1",
+     "english": "He doesn't like coffee."
+    }
+   ],
+   "questions": [
+    {
+     "id": "c1-s1-q1",
+     "text": "王明係邊度人",
+     "roman": "wong4 ming4 hai6 bin1 dou6 jan4",
+     "english": "Where is Wong Ming from?",
+     "answers": [
+      {
+       "text": "佢係美國人",
+       "roman": "keoi5 hai6 mei5 gwok3 jan4"
+      },
+      {
+       "text": "王明係美國人",
+       "roman": "wong4 ming4 hai6 mei5 gwok3 jan4"
+      },
+      {
+       "text": "係美國人",
+       "roman": "hai6 mei5 gwok3 jan4"
+      },
+      {
+       "text": "美國人",
+       "roman": "mei5 gwok3 jan4"
+      },
+      {
+       "text": "美國",
+       "roman": "mei5 gwok3"
+      }
+     ]
+    },
+    {
+     "id": "c1-s1-q2",
+     "text": "佢住喺邊度",
+     "roman": "keoi5 zyu6 hai2 bin1 dou6",
+     "english": "Where does he live?",
+     "answers": [
+      {
+       "text": "佢住喺九龍",
+       "roman": "keoi5 zyu6 hai2 gau2 lung4"
+      },
+      {
+       "text": "住喺九龍",
+       "roman": "zyu6 hai2 gau2 lung4"
+      },
+      {
+       "text": "喺九龍",
+       "roman": "hai2 gau2 lung4"
+      },
+      {
+       "text": "九龍",
+       "roman": "gau2 lung4"
+      }
+     ]
+    },
+    {
+     "id": "c1-s1-q3",
+     "text": "佢鍾意飲乜嘢",
+     "roman": "keoi5 zung1 ji3 jam2 mat1 je5",
+     "english": "What does he like to drink?",
+     "answers": [
+      {
+       "text": "佢鍾意飲茶",
+       "roman": "keoi5 zung1 ji3 jam2 caa4"
+      },
+      {
+       "text": "鍾意飲茶",
+       "roman": "zung1 ji3 jam2 caa4"
+      },
+      {
+       "text": "飲茶",
+       "roman": "jam2 caa4"
+      },
+      {
+       "text": "茶",
+       "roman": "caa4"
+      }
+     ]
+    },
+    {
+     "id": "c1-s1-q4",
+     "text": "佢係唔係老師",
+     "roman": "keoi5 hai6 m4 hai6 lou5 si1",
+     "english": "Is he a teacher?",
+     "answers": [
+      {
+       "text": "唔係",
+       "roman": "m4 hai6"
+      },
+      {
+       "text": "佢唔係老師",
+       "roman": "keoi5 m4 hai6 lou5 si1"
+      },
+      {
+       "text": "佢係學生",
+       "roman": "keoi5 hai6 hok6 saang1"
+      },
+      {
+       "text": "唔係佢係學生",
+       "roman": "m4 hai6 keoi5 hai6 hok6 saang1"
+      },
+      {
+       "text": "係學生",
+       "roman": "hai6 hok6 saang1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-s2",
+   "title": "At the cha chaan teng",
+   "english": "Wong Ming and a friend order at a Hong Kong café.",
+   "sentences": [
+    {
+     "id": "c1-s2-1",
+     "text": "今日係星期六",
+     "roman": "gam1 jat6 hai6 sing1 kei4 luk6",
+     "english": "Today is Saturday."
+    },
+    {
+     "id": "c1-s2-2",
+     "text": "王明同朋友喺茶餐廳",
+     "roman": "wong4 ming4 tung4 pang4 jau5 hai2 caa4 caan1 teng1",
+     "english": "Wong Ming and a friend are at a cha chaan teng."
+    },
+    {
+     "id": "c1-s2-3",
+     "text": "王明要一杯凍檸茶",
+     "roman": "wong4 ming4 jiu3 jat1 bui1 dung3 ning2 caa4",
+     "english": "Wong Ming wants an iced lemon tea."
+    },
+    {
+     "id": "c1-s2-4",
+     "text": "佢朋友要一個叉燒包",
+     "roman": "keoi5 pang4 jau5 jiu3 jat1 go3 caa1 siu1 baau1",
+     "english": "His friend wants a barbecue pork bun."
+    },
+    {
+     "id": "c1-s2-5",
+     "text": "一共三十蚊",
+     "roman": "jat1 gung6 saam1 sap6 man1",
+     "english": "It's 30 dollars altogether."
+    },
+    {
+     "id": "c1-s2-6",
+     "text": "唔貴",
+     "roman": "m4 gwai3",
+     "english": "Not expensive."
+    }
+   ],
+   "questions": [
+    {
+     "id": "c1-s2-q1",
+     "text": "今日星期幾",
+     "roman": "gam1 jat6 sing1 kei4 gei2",
+     "english": "What day is it today?",
+     "answers": [
+      {
+       "text": "今日星期六",
+       "roman": "gam1 jat6 sing1 kei4 luk6"
+      },
+      {
+       "text": "今日係星期六",
+       "roman": "gam1 jat6 hai6 sing1 kei4 luk6"
+      },
+      {
+       "text": "星期六",
+       "roman": "sing1 kei4 luk6"
+      },
+      {
+       "text": "係星期六",
+       "roman": "hai6 sing1 kei4 luk6"
+      }
+     ]
+    },
+    {
+     "id": "c1-s2-q2",
+     "text": "王明要乜嘢",
+     "roman": "wong4 ming4 jiu3 mat1 je5",
+     "english": "What does Wong Ming want?",
+     "answers": [
+      {
+       "text": "佢要一杯凍檸茶",
+       "roman": "keoi5 jiu3 jat1 bui1 dung3 ning2 caa4"
+      },
+      {
+       "text": "要一杯凍檸茶",
+       "roman": "jiu3 jat1 bui1 dung3 ning2 caa4"
+      },
+      {
+       "text": "一杯凍檸茶",
+       "roman": "jat1 bui1 dung3 ning2 caa4"
+      },
+      {
+       "text": "凍檸茶",
+       "roman": "dung3 ning2 caa4"
+      }
+     ]
+    },
+    {
+     "id": "c1-s2-q3",
+     "text": "一共幾多錢",
+     "roman": "jat1 gung6 gei2 do1 cin2",
+     "english": "How much is it altogether?",
+     "answers": [
+      {
+       "text": "一共三十蚊",
+       "roman": "jat1 gung6 saam1 sap6 man1"
+      },
+      {
+       "text": "三十蚊",
+       "roman": "saam1 sap6 man1"
+      },
+      {
+       "text": "三十",
+       "roman": "saam1 sap6"
+      }
+     ]
+    },
+    {
+     "id": "c1-s2-q4",
+     "text": "貴唔貴",
+     "roman": "gwai3 m4 gwai3",
+     "english": "Is it expensive?",
+     "answers": [
+      {
+       "text": "唔貴",
+       "roman": "m4 gwai3"
+      },
+      {
+       "text": "唔係好貴",
+       "roman": "m4 hai6 hou2 gwai3"
+      },
+      {
+       "text": "唔係幾貴",
+       "roman": "m4 hai6 gei2 gwai3"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "units": [
   {
    "id": "c1-u1",

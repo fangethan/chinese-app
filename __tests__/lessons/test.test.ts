@@ -7,7 +7,7 @@ const unit = (id: string, index: number, n: number, tags?: string[]): CourseUnit
   id, lang: 'cantonese', stage: 0, index, title: id, goal: '', phrases: [], dialogue: [], placementTags: tags,
   items: Array.from({ length: n }, (_, i) => item(`${id}-${i}`)),
 });
-const stage = (units: CourseUnit[]): CourseStage => ({ lang: 'cantonese', stage: 0, title: 'Sounds', units, testLines: [] });
+const stage = (units: CourseUnit[]): CourseStage => ({ lang: 'cantonese', stage: 0, title: 'Sounds', units, testLines: [], stories: [] });
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
 
 test('stage test: 10 Hear it + 10 Say it, each set on distinct items, interleaved', () => {

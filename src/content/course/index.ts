@@ -2,13 +2,13 @@ import type { Language } from '../../types';
 import type { PracticeItem } from '../types';
 import { buildItems, getPracticeItem, type Raw } from '../practice';
 import { expandAnswers, type AnswerPattern } from '../../lessons/openAnswer';
-import type { CourseStage, CourseUnit } from './types';
+import type { CourseStage, CourseUnit, Story } from './types';
 import mandarin0 from './mandarin-stage0.json';
 import cantonese0 from './cantonese-stage0.json';
 import mandarin1 from './mandarin-stage1.json';
 import cantonese1 from './cantonese-stage1.json';
 
-export type { CourseStage, CourseUnit, DialogueLine } from './types';
+export type { CourseStage, CourseUnit, DialogueLine, Story, StoryQuestion } from './types';
 
 type RawLine = Raw & { speaker: 'them' | 'you'; open?: AnswerPattern[] };
 type RawWord = Omit<Raw, 'id'>;
@@ -18,6 +18,7 @@ export type RawStage = {
   test?: string[];
   /** Word lists for open-answer patterns, e.g. country → 美国, 英国… */
   slots?: Record<string, RawWord[]>;
+  stories?: { id: string; title: string; english: string; sentences: Raw[]; questions: (Raw & { answers: AnswerPattern[] })[] }[];
   units: { id: string; title: string; goal: string; items: Raw[]; phrases?: Raw[]; placementTags?: string[]; dialogue?: RawLine[] }[];
 };
 
@@ -29,6 +30,20 @@ export function buildStage(lang: Language, raw: RawStage): CourseStage {
     stage: raw.stage,
     title: raw.title,
     testLines: raw.test ?? [],
+    stories: (raw.stories ?? []).map((st): Story => ({
+      id: st.id,
+      lang,
+      stage: raw.stage,
+      title: st.title,
+      english: st.english,
+      sentences: buildItems(lang, st.sentences),
+      questions: st.questions.map((q) => {
+        const [item] = buildItems(lang, [{ id: q.id, text: q.text, roman: q.roman, english: q.english, spoken: q.spoken }]);
+        const answers = expandAnswers(lang, q.id, q.answers, slots);
+        answers[0] = { ...answers[0], english: q.english };
+        return { item, answers, example: answers[0] };
+      }),
+    })),
     units: raw.units.map((u, index) => ({
       id: u.id,
       lang,
@@ -61,8 +76,13 @@ const ITEMS = new Map<string, PracticeItem>(
   [...UNITS.values()].flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)].map((i) => [i.id, i] as const)),
 );
 
+const STORIES = new Map<string, Story>(
+  Object.values(STAGES).flat().flatMap((s) => s.stories.map((st) => [st.id, st] as const)),
+);
+
 export const getStages = (lang: Language): CourseStage[] => STAGES[lang];
 export const getStage = (lang: Language, stage: number): CourseStage | undefined => STAGES[lang].find((s) => s.stage === stage);
 export const getUnit = (id: string): CourseUnit | undefined => UNITS.get(id);
+export const getStory = (id: string): Story | undefined => STORIES.get(id);
 /** A course item, or a free-practice item, by id. */
 export const getCourseItem = (id: string): PracticeItem | undefined => ITEMS.get(id) ?? getPracticeItem(id);
