@@ -2,8 +2,9 @@ import { getStages, getStory } from '../../src/content/course';
 import { checkRomanisation } from '../../src/content/course/verify';
 import type { Language } from '../../src/types';
 
-describe.each(['mandarin', 'cantonese'] as Language[])('%s Stage 1 stories', (lang) => {
-  const stage = getStages(lang).find((s) => s.stage === 1)!;
+const LATER = (['mandarin', 'cantonese'] as Language[]).flatMap((l) => [1, 2].map((n) => [l, n] as [Language, number]));
+describe.each(LATER)('%s Stage %i stories', (lang, n) => {
+  const stage = getStages(lang).find((s) => s.stage === n)!;
   const all = stage.stories.flatMap((s) => [...s.sentences, ...s.questions.flatMap((q) => [q.item, ...q.answers])]);
 
   test('two stories, each 5–8 sentences and 3–4 questions with at least 3 accepted answers', () => {

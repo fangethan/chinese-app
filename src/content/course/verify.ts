@@ -18,11 +18,12 @@ function expected(lang: Language, text: string): string[] {
 
 /**
  * Everyday readings the dictionary lists under another spelling, per character
- * (谁 is shuí in the dictionary but almost always said shéi; 嗎 maa3, 呢 ni1).
+ * (谁 is shuí in the dictionary but almost always said shéi; 空 kòng in 有空; 嗎 maa3, 呢 ni1).
  */
 const VARIANTS: Record<Language, Record<string, string[]>> = {
-  mandarin: { 谁: ['shei2'] },
-  cantonese: { 嗎: ['maa3'], 呢: ['ni1'] },
+  mandarin: { 谁: ['shei2'], 空: ['kong4'] },
+  // Hong Kong colloquial readings: 訂房 deng6 fong2, 間房 gaan1, 幾位 wai2, 轉左 zyun3.
+  cantonese: { 嗎: ['maa3'], 呢: ['ni1'], 訂: ['deng6'], 房: ['fong2'], 間: ['gaan1'], 位: ['wai2'], 轉: ['zyun3'] },
 };
 
 /**

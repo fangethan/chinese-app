@@ -57,3 +57,13 @@ test('same-sound Cantonese spellings dictation uses: 中意/鐘意 for 鍾意, �
   expect(ok('鐘意', '鍾意')).toBe(true);
   expect(ok('我想食面', '我想食麵')).toBe(true);
 });
+
+test('same-sound spellings: 他/她 (both tā), and the Cantonese particles 啦 喎 囉 㗎 as dictation writes them', () => {
+  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  expect(ok('他想买鞋子', '她想买鞋子')).toBe(true);
+  expect(ok('要食藥喇', '要食藥啦')).toBe(true);
+  expect(ok('聽日會落雨喔', '聽日會落雨喎')).toBe(true);
+  expect(ok('八十蚊咯', '八十蚊囉')).toBe(true);
+  expect(ok('包早餐架', '包早餐㗎')).toBe(true);
+  expect(ok('她', '你')).toBe(false);
+});

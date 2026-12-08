@@ -2,7 +2,7 @@
 
 A personal iPhone app for speaking Mandarin and Cantonese: record yourself, get per-syllable tone and sound feedback, and hear a spoken correction.
 
-Built so far: Stage 0 (Sounds) and Stage 1 (Survival) for both languages, with short spoken conversations (some you answer your own way), Storytime, lessons that resume where you left off with any part repeatable, daily review, stage tests, a Cantonese placement check and test-out; weak-spot drills; a slow voice; and Look it up (dictionary, translation, menu photos).
+Built so far: Stage 0 (Sounds), Stage 1 (Survival) and Stage 2 (Everyday) for both languages, with short spoken conversations (some you answer your own way), Storytime, lessons that resume where you left off with any part repeatable, daily review, stage tests, a Cantonese placement check and test-out; weak-spot drills; a slow voice; and Look it up (dictionary, translation, menu photos).
 
 Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
 
