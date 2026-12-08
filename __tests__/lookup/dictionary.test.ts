@@ -16,6 +16,19 @@ test('everyday words come first', () => {
   expect(searchEnglish('porridge').slice(0, 3).map((e) => e.simplified)).toContain('粥');
 });
 
+test.each([
+  ['beer', '啤酒'], ['father', '爸爸'], ['fire', '火'], ['spicy', '辣'], ['house', '房子'],
+  ['east', '东'], ['west', '西'], ['like', '喜欢'], ['this', '这'], ['all right', '好'],
+  ['husband', '丈夫'], ['apples', '苹果'], ['eggs', '鸡蛋'], ['shoes', '鞋'],
+  ['when', '什么时候'], ['yes', '是的'], ['okay', '行'], ['sorry', '对不起'], ['bye', '再见'],
+])('everyday word: "%s" → %s first', (q, want) => {
+  expect(first(q)).toBe(want);
+});
+
+test('"old": 老 (people) or 旧 (things) first', () => {
+  expect(['老', '旧']).toContain(first('old'));
+});
+
 test('a result has Simplified, Traditional, numbered pinyin and readable English', () => {
   const e = searchEnglish('porridge').find((x) => x.simplified === '粥')!;
   expect(e).toMatchObject({ simplified: '粥', traditional: '粥', pinyin: 'zhou1' });

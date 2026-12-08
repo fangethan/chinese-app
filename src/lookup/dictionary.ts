@@ -1,4 +1,4 @@
-import { CORE_WORDS } from './coreWords';
+import { CORE_WORDS, EVERYDAY_ANSWERS } from './coreWords';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -26,11 +26,13 @@ let maxHead = 1;
 let loading: Promise<void> | null = null;
 
 /** Labels that mark a word as rare, old or regional: pushed down the results. */
-const RARE = /\((literary|archaic|classical|old|dialect|Tw|obsolete|loanword|onom\.|bound form|coll\.|hon\.|humble|polite|slang|name|idiom|lit\.|fig\.|euphemism|Internet)[^)]*\)/i;
+const RARE = /\((literary|archaic|classical|old|dialect|Tw|obsolete|onom\.|bound form|hon\.|humble|slang|name|idiom|lit\.|fig\.|euphemism|Internet)[^)]*\)/i;
 
 const clean = (g: string) =>
   g.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^to /, '');
 const words = (s: string) => clean(s).split(' ').filter((w) => w.length > 0);
+/** Words written inside brackets, e.g. "hot (spicy)" → "spicy". */
+const bracketed = (g: string) => [...g.matchAll(/\(([^)]*)\)/g)].map((m) => clean(m[1])).filter(Boolean);
 
 function build(raw: Raw[]) {
   entries = raw.map(([simplified, traditional, pinyin, g]) => ({ simplified, traditional, pinyin, english: g.split('/') }));
@@ -40,7 +42,10 @@ function build(raw: Raw[]) {
     if (!list) m.set(k, [i]); else if (list[list.length - 1] !== i) list.push(i);
   };
   entries.forEach((e, i) => {
-    for (const g of e.english) for (const w of words(g)) add(byWord, w, i);
+    for (const g of e.english) {
+      for (const w of words(g)) add(byWord, w, i);
+      for (const b of bracketed(g)) for (const w of b.split(' ')) add(byWord, w, i);
+    }
     add(byHead, e.simplified, i);
     if (e.traditional !== e.simplified) add(byHead, e.traditional, i);
     maxHead = Math.max(maxHead, [...e.simplified].length);
@@ -69,40 +74,54 @@ function commonness(e: DictEntry): number {
 
 function score(e: DictEntry, q: string, qWords: string[]): number {
   let best = -Infinity;
-  // "I; me; my" is three meanings: match each on its own.
-  const senses = e.english.flatMap((g, i) => g.split(/;\s*/).map((part, j) => ({ g: part, i: i + j * 0.5 })));
-  senses.forEach(({ g, i }) => {
+  let bestSense = Infinity;
+  // "I; me; my" is three meanings: match each on its own. Position = how central the meaning is.
+  const senses = e.english.flatMap((g, i) => g.split(/;\s*/).map((part, j) => ({ g: part, pos: i + j * 0.5 })));
+  senses.forEach(({ g, pos }) => {
     const c = clean(g);
     const gw = c.split(' ');
     let s = -Infinity;
     if (c === q) s = 100;
+    else if (bracketed(g).includes(q)) s = 70; // "hot (spicy)" for "spicy"
     else if (` ${c} `.includes(` ${q} `)) s = 60 - Math.min(gw.length, 10);
     else if (qWords.every((w) => gw.includes(w))) s = 30 - Math.min(gw.length, 10);
     if (s === -Infinity) return;
-    s -= i * 3;
-    if (/\(/.test(g)) s -= 15; // the match needed a bracketed note dropped: a narrower meaning
+    s -= pos * 4;
     if (RARE.test(g)) s -= 40;
-    best = Math.max(best, s);
+    if (s > best) { best = s; bestSense = pos; }
   });
-  return best + commonness(e) * 8 + (CORE_WORDS.has(e.simplified) ? 60 : 0);
+  if (best === -Infinity) return best;
+  // An entry marked rare/honorific/literary anywhere is a specialist word: push it down as a whole.
+  if (e.english.some((g) => RARE.test(g))) best -= 25;
+  // Everyday words win only when the query is one of their main meanings ("house" isn't the point of 门).
+  const core = CORE_WORDS.has(e.simplified) ? (bestSense < 1 ? 60 : bestSense < 3 ? 40 : 0) : 0;
+  return best + commonness(e) * 8 + core;
 }
 
-/** English → Chinese, best first. */
+/** "apples" → ["apple"], "dishes" → ["dish", "dishe"]: tried when the plural finds nothing. */
+function singulars(q: string): string[] {
+  const out: string[] = [];
+  if (/[^s]es$/.test(q)) out.push(q.slice(0, -2));
+  if (/[^s]s$/.test(q)) out.push(q.slice(0, -1));
+  return out;
+}
+
+/** English → Chinese, best first. A plural also tries its singular ("eggs" → "egg"). */
 export function searchEnglish(query: string, limit = 10): DictEntry[] {
   if (!entries) return [];
   const q = clean(query);
-  const qWords = q.split(' ').filter(Boolean);
-  if (qWords.length === 0) return [];
-  const lists = qWords.map((w) => byWord.get(w) ?? []);
-  if (lists.some((l) => l.length === 0)) return [];
-  const shortest = [...lists].sort((a, b) => a.length - b.length)[0];
-  const scored = shortest
-    .map((i) => ({ e: entries![i], s: score(entries![i], q, qWords) }))
-    .filter((x) => x.s > -Infinity)
-    .sort((a, b) => b.s - a.s);
+  if (!q) return [];
+  const pool = [...rank(q)];
+  // Conversational words the dictionary glosses poorly ("yes", "okay"): everyday answers first.
+  (EVERYDAY_ANSWERS[q] ?? []).forEach((a, k) => {
+    const e = lookupChinese(a.word).find((x) => x.pinyin === a.pinyin);
+    if (e) pool.push({ e, s: 10_000 - k });
+  });
+  if (!q.includes(' ')) for (const one of singulars(q)) pool.push(...rank(one));
+  pool.sort((a, b) => b.s - a.s);
   const seen = new Set<string>();
   const out: DictEntry[] = [];
-  for (const { e } of scored) {
+  for (const { e } of pool) {
     const k = `${e.simplified}|${e.pinyin}`;
     if (seen.has(k)) continue;
     seen.add(k);
@@ -110,6 +129,17 @@ export function searchEnglish(query: string, limit = 10): DictEntry[] {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/** Scored candidates for one query (all its words must appear in a gloss). */
+function rank(q: string): { e: DictEntry; s: number }[] {
+  const qWords = q.split(' ').filter(Boolean);
+  const lists = qWords.map((w) => byWord.get(w) ?? []);
+  if (lists.some((l) => l.length === 0)) return [];
+  const shortest = [...lists].sort((a, b) => a.length - b.length)[0];
+  return shortest
+    .map((i) => ({ e: entries![i], s: score(entries![i], q, qWords) }))
+    .filter((x) => x.s > -Infinity);
 }
 
 /** All entries for a Simplified or Traditional headword. */
