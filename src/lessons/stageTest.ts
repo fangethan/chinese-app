@@ -12,7 +12,10 @@ function shuffle<T>(xs: T[], rand: () => number): T[] {
   return a;
 }
 
-/** Stage test: up to 10 Hear it + 10 Say it on distinct items, alternating (design §7g). */
+/**
+ * Stage test: up to 10 Hear it + 10 Say it on distinct items, alternating (design §7g),
+ * then the stage's conversation lines from memory (Stage 1: introduce yourself aloud).
+ */
 export function buildStageTest(stage: CourseStage, rand: () => number = Math.random): Exercise[] {
   const ids = stage.units.flatMap((u) => u.items.map((i) => i.id));
   const hear = shuffle(ids, rand).slice(0, TEST_PER_KIND);
@@ -22,6 +25,7 @@ export function buildStageTest(stage: CourseStage, rand: () => number = Math.ran
     if (hear[i]) out.push({ kind: 'tone-id', itemId: hear[i] });
     if (say[i]) out.push({ kind: 'say', itemId: say[i] });
   }
+  for (const id of stage.testLines) out.push({ kind: 'recall', itemId: id });
   return out;
 }
 

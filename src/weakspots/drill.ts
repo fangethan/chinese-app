@@ -52,5 +52,6 @@ export function buildWeakSpotUnit(lang: Language, keys: string[], progress: Prog
     goal: keys.map((k) => describeWeakSpot(k, lang)).join('; '),
     items: picked,
     phrases: [],
+    dialogue: [],
   };
 }

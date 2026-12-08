@@ -17,6 +17,15 @@ function expected(lang: Language, text: string): string[] {
 }
 
 /**
+ * Everyday readings the dictionary lists under another spelling, per character
+ * (谁 is shuí in the dictionary but almost always said shéi; 嗎 maa3, 呢 ni1).
+ */
+const VARIANTS: Record<Language, Record<string, string[]>> = {
+  mandarin: { 谁: ['shei2'] },
+  cantonese: { 嗎: ['maa3'], 呢: ['ni1'] },
+};
+
+/**
  * Compare an item's romanisation with the dictionary reading (dictionary tones,
  * before Mandarin tone sandhi). Used by tests so wrong content can't ship.
  */
@@ -25,7 +34,10 @@ export function checkRomanisation(lang: Language, raw: { id: string; text: strin
   const got = raw.roman.trim().split(/\s+/).map((p) => (lang === 'mandarin' ? normMandarin(p) : p));
   // Mandarin: a light neutral tone (5) after the first syllable is standard even where the
   // dictionary lists a full tone (谢谢 xièxie). Any other difference is an error.
+  const chars = [...raw.text];
   const same = want.length === got.length && want.every((w, i) =>
-    w === got[i] || (lang === 'mandarin' && i > 0 && got[i] === w.replace(/[1-5]$/, '5')));
+    w === got[i]
+    || (VARIANTS[lang][chars[i]] ?? []).includes(got[i])
+    || (lang === 'mandarin' && i > 0 && got[i] === w.replace(/[1-5]$/, '5')));
   return same ? [] : [{ id: raw.id, text: raw.text, expected: want.join(' '), actual: got.join(' ') }];
 }

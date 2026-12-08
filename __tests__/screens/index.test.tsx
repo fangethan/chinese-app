@@ -22,7 +22,9 @@ test('shows Stage 0 with the first unit open and the rest locked, plus Free prac
   expect(await view.findByText(/Stage 0/)).toBeTruthy();
   expect(view.getByLabelText(`${units[0].title}, open`)).toBeTruthy();
   for (const u of units.slice(1)) expect(view.getByLabelText(`${u.title}, locked`)).toBeTruthy();
-  expect(view.getByLabelText('Stage test, locked')).toBeTruthy();
+  expect(view.getAllByLabelText('Stage test, locked')).toHaveLength(2); // Stage 0 and Stage 1
+  expect(view.getByText(/Stage 1 · Survival/)).toBeTruthy();
+  expect(view.getByText(/Stage 2 · Everyday: coming next/)).toBeTruthy();
   expect(view.getByText('Free practice')).toBeTruthy();
 });
 
@@ -46,4 +48,21 @@ test('no weak-spot card without weak spots', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
   await view.findByText(/Stage 0/);
   expect(view.queryByText('Practise my weak spots')).toBeNull();
+});
+
+test('Cantonese: once Stage 1 is open, units not yet done offer a test-out; Mandarin never does', async () => {
+  const s1 = getStages('cantonese')[1].units;
+  await AsyncStorage.setItem('ui.language', 'cantonese');
+  await AsyncStorage.setItem('progress.cantonese', JSON.stringify({ tests: { 0: { score: 90, passed: true } }, doneUnits: [s1[0].id] }));
+  const view = await renderRouter({ ...routes, 'testout/[id]': Stub }, { initialUrl: '/' });
+  expect(await view.findByLabelText(`Test out of ${s1[1].title}`)).toBeTruthy();
+  expect(view.queryByLabelText(`Test out of ${s1[0].title}`)).toBeNull(); // already done
+  expect(view.queryByLabelText(`Test out of ${getStages('cantonese')[0].units[0].title}`)).toBeNull(); // Stage 0: placement instead
+});
+
+test('Mandarin has no test-out', async () => {
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ tests: { 0: { score: 90, passed: true } } }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findByText(/Stage 1/);
+  expect(view.queryByLabelText(/^Test out of/)).toBeNull();
 });

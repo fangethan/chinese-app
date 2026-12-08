@@ -16,7 +16,7 @@ jest.mock('../../src/components/SpeakPanel', () => ({
 jest.mock('../../src/content/course', () => {
   const { buildItems } = require('../../src/content/practice');
   const mk = (id: string, index: number, raw: any[], tags: string[]) =>
-    ({ id, lang: 'cantonese', stage: 0, index, title: id, goal: '', phrases: [], placementTags: tags, items: buildItems('cantonese', raw) });
+    ({ id, lang: 'cantonese', stage: 0, index, title: id, goal: '', phrases: [], dialogue: [], placementTags: tags, items: buildItems('cantonese', raw) });
   const stage = { lang: 'cantonese', stage: 0, title: 'Sounds', units: [
     mk('u1', 0, [{ id: 'x1', text: '詩', roman: 'si1', english: 'poem' }, { id: 'x2', text: '史', roman: 'si2', english: 'history' }], ['t1', 't2']),
     mk('u2', 1, [{ id: 'y1', text: '十', roman: 'sap6', english: 'ten' }, { id: 'y2', text: '八', roman: 'baat3', english: 'eight' }], ['entering']),

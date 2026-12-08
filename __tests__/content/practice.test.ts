@@ -39,3 +39,15 @@ test('lookup by id', () => {
   expect(getPracticeItem(first.id)).toBe(first);
   expect(getPracticeItem('nope')).toBeUndefined();
 });
+
+describe('spoken override', () => {
+  const { buildItems: build } = jest.requireActual('../../src/content/practice');
+  test('content can give the tones as spoken (a pause stops 3-3 changes; 哪里 is ná li)', () => {
+    const [it] = build('mandarin', [{ id: 'x', text: '哪里', roman: 'na3 li5', spoken: 'na2 li5', english: 'where' }]);
+    expect(it.syllables.map((s: { tone: number }) => s.tone)).toEqual([3, 5]);
+    expect(it.spoken.map((s: { tone: number }) => s.tone)).toEqual([2, 5]);
+  });
+  test('a spoken override must match the syllables', () => {
+    expect(() => build('mandarin', [{ id: 'x', text: '哪里', roman: 'na3 li5', spoken: 'ma2 li5', english: 'where' }])).toThrow(/spoken/);
+  });
+});

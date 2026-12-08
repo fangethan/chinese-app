@@ -4,10 +4,10 @@ import type { PracticeItem } from '../../src/content/types';
 
 const item = (id: string): PracticeItem => ({ id, lang: 'cantonese', text: id, english: id, syllables: [], spoken: [] });
 const unit = (id: string, index: number, n: number, tags?: string[]): CourseUnit => ({
-  id, lang: 'cantonese', stage: 0, index, title: id, goal: '', phrases: [], placementTags: tags,
+  id, lang: 'cantonese', stage: 0, index, title: id, goal: '', phrases: [], dialogue: [], placementTags: tags,
   items: Array.from({ length: n }, (_, i) => item(`${id}-${i}`)),
 });
-const stage = (units: CourseUnit[]): CourseStage => ({ lang: 'cantonese', stage: 0, title: 'Sounds', units });
+const stage = (units: CourseUnit[]): CourseStage => ({ lang: 'cantonese', stage: 0, title: 'Sounds', units, testLines: [] });
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
 
 test('stage test: 10 Hear it + 10 Say it, each set on distinct items, interleaved', () => {
@@ -25,6 +25,14 @@ test('stage test: 10 Hear it + 10 Say it, each set on distinct items, interleave
 test('stage test with few items uses each item at most once per kind', () => {
   const ex = buildStageTest(stage([unit('a', 0, 4)]), rng(2));
   expect(ex).toHaveLength(8);
+});
+
+test('a stage with test lines ends with one Recall it per line, in order', () => {
+  const s = { ...stage([unit('a', 0, 8), unit('b', 1, 8)]), testLines: ['intro-1', 'intro-2'] };
+  const ex = buildStageTest(s, rng(3));
+  expect(ex).toHaveLength(22);
+  expect(ex.slice(-2)).toEqual([{ kind: 'recall', itemId: 'intro-1' }, { kind: 'recall', itemId: 'intro-2' }]);
+  expect(ex.slice(0, -2).some((e) => e.kind === 'recall')).toBe(false);
 });
 
 test('score is the percentage correct; 80 passes', () => {

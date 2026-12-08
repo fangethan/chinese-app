@@ -24,7 +24,7 @@ describe.each(LANGS)('%s course', (lang) => {
     }
   });
   test('every romanisation matches the dictionary', () => {
-    const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases]))
+    const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]))
       .flatMap((it) => checkRomanisation(lang, { id: it.id, text: it.text, roman: it.syllables.map((x) => x.base + x.tone).join(' ') }));
     expect(problems).toEqual([]);
   });
@@ -35,7 +35,7 @@ test('unit and item ids are unique across course and practice list', () => {
   const unitIds = units.map((u) => u.id);
   expect(new Set(unitIds).size).toBe(unitIds.length);
   const itemIds = [
-    ...units.flatMap((u) => [...u.items, ...u.phrases].map((i) => i.id)),
+    ...units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)].map((i) => i.id)),
     ...LANGS.flatMap((l) => getPracticeItems(l).map((i) => i.id)),
   ];
   expect(new Set(itemIds).size).toBe(itemIds.length);
@@ -62,10 +62,95 @@ describe('checkRomanisation', () => {
     expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie5 xie4' })).toHaveLength(1);
     expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie4 xie3' })).toHaveLength(1);
   });
+  test('accepts documented everyday variants (谁 shéi) but not other tones', () => {
+    expect(checkRomanisation('mandarin', { id: 'x', text: '他是谁', roman: 'ta1 shi4 shei2' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谁', roman: 'shui2' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谁', roman: 'shei3' })).toHaveLength(1);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '你好嗎', roman: 'nei5 hou2 maa3' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '呢度', roman: 'ni1 dou6' })).toEqual([]);
+  });
   test('reports a wrong Cantonese reading', () => {
     expect(checkRomanisation('cantonese', { id: 'x', text: '十', roman: 'sap1' })).toEqual([
       expect.objectContaining({ expected: 'sap6' }),
     ]);
     expect(checkRomanisation('cantonese', { id: 'x', text: '你好', roman: 'nei5 hou2' })).toEqual([]);
   });
+});
+
+describe('dialogues and stage test lines', () => {
+  const { buildStage } = jest.requireActual('../../src/content/course');
+  test('a raw dialogue becomes lines with speakers', () => {
+    const stage = buildStage('mandarin', {
+      stage: 9, title: 'x', test: ['z-d2'],
+      units: [{
+        id: 'z-u1', title: 't', goal: 'g', items: [{ id: 'z-1', text: '好', roman: 'hao3', english: 'good' }],
+        dialogue: [
+          { id: 'z-d1', speaker: 'them', text: '你好', roman: 'ni3 hao3', english: 'hello' },
+          { id: 'z-d2', speaker: 'you', text: '你好', roman: 'ni3 hao3', english: 'hello' },
+        ],
+      }],
+    });
+    expect(stage.units[0].dialogue.map((l: { speaker: string }) => l.speaker)).toEqual(['them', 'you']);
+    expect(stage.units[0].dialogue[1].item.text).toBe('你好');
+    expect(stage.testLines).toEqual(['z-d2']);
+  });
+  test.each(LANGS)('%s: every stage test line is a "you" line of that stage', (lang) => {
+    for (const s of getStages(lang)) {
+      const you = s.units.flatMap((u) => u.dialogue.filter((l) => l.speaker === 'you').map((l) => l.item.id));
+      for (const id of s.testLines) expect(you).toContain(id);
+    }
+  });
+});
+
+describe.each(LANGS)('%s Stage 1 · Survival', (lang) => {
+  const stage = getStages(lang).find((s) => s.stage === 1)!;
+  const spoken = () => stage.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]);
+  test('has 15 units in order', () => {
+    expect(stage.title).toBe('Survival');
+    expect(stage.units).toHaveLength(15);
+    stage.units.forEach((u, i) => expect(u.index).toBe(i));
+  });
+  test('every spoken text is Chinese characters only, at most 10, so it can be checked character by character', () => {
+    for (const it of spoken()) {
+      expect(it.text).toMatch(/^\p{Script=Han}{1,10}$/u);
+    }
+  });
+  test('every unit has a conversation with at least one line for you', () => {
+    for (const u of stage.units) expect(u.dialogue.some((l) => l.speaker === 'you')).toBe(true);
+  });
+  test('the stage test ends with introducing yourself (4 lines)', () => {
+    expect(stage.testLines).toHaveLength(4);
+  });
+  test('no 廿 and no numbers of 100 or more (the recognizer writes those as digits)', () => {
+    for (const it of spoken()) expect(it.text).not.toMatch(/[廿百千万萬]/);
+  });
+});
+
+describe.each(LANGS)('%s: Use it only asks for what was taught', (lang) => {
+  test('every character in a "you" line appeared earlier (items, phrases or conversation)', () => {
+    const FREE = new Set([...'的呀啊吗嗎了喇啦王明']); // particles and the persona's name
+    const taught = new Set<string>();
+    const add = (text: string) => [...text].forEach((c) => taught.add(c));
+    const problems: string[] = [];
+    for (const s of getStages(lang)) {
+      for (const u of s.units) {
+        [...u.items, ...u.phrases].forEach((i) => add(i.text));
+        for (const l of u.dialogue) {
+          if (l.speaker === 'you') {
+            const missing = [...l.item.text].filter((c) => !taught.has(c) && !FREE.has(c));
+            if (missing.length) problems.push(`${l.item.id} ${l.item.text}: ${missing.join('')}`);
+          }
+          add(l.item.text);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+test('graded tones match how natives say these lines', () => {
+  const tones = (id: string) => getCourseItem(id)!.spoken.map((s) => s.tone);
+  expect(tones('m1-u14-d2')).toEqual([2, 3, 3, 4, 2, 2]); // 你好，我叫王明: pause after 你好
+  expect(tones('m1-u11-d4')).toEqual([2, 4, 1, 4]); // 十月一号: yī in a date
+  expect(tones('m1-u12-2')).toEqual([2, 5]); // 哪里 ná li
 });

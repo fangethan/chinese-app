@@ -2,6 +2,8 @@
 
 A personal iPhone app for speaking Mandarin and Cantonese: record yourself, get per-syllable tone and sound feedback, and hear a spoken correction.
 
+Built so far: Stage 0 (Sounds) and Stage 1 (Survival) for both languages, with short spoken conversations, stage tests, a Cantonese placement check and test-out; weak-spot drills; a slow voice; and Look it up (dictionary, translation, menu photos).
+
 Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
 
 ## Requirements
@@ -38,6 +40,18 @@ npm test            # unit tests
 npx tsc --noEmit    # typecheck
 npx expo start      # dev server for the installed dev build
 ```
+
+### Away from home (Tailscale)
+
+Two ways to use Sheng when the iPhone isn't on the Mac's Wi-Fi:
+
+- **Standalone build (no Mac needed at all):** install once with `CI=1 npx expo run:ios --configuration Release --device`. The app carries its own code, so it runs anywhere. Use this day to day.
+- **Dev build over Tailscale (to try changes from the Mac while away):** Tailscale is a free private network between your own devices (Personal plan, no card).
+  1. Install Tailscale on the Mac (Mac App Store) and the iPhone (App Store); sign in to both with the same account and turn it on.
+  2. On the Mac: `npm run start:tailscale`. It prints `http://<tailscale-ip>:8081` and a QR code.
+  3. On the iPhone: Tailscale on, open the Sheng dev build, enter that URL (or scan the QR code).
+
+Installing or reinstalling the app itself (`expo run:ios --device`) still needs the iPhone plugged in or on the same Wi-Fi; Tailscale only carries the code updates.
 
 ## 4. Strictness test
 

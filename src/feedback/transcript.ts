@@ -17,17 +17,30 @@ export function cleanTranscript(t: string): string {
 }
 
 /**
+ * Other ways dictation spells the same spoken word (expected → also accepted). Only spellings,
+ * never a different sound: 喇/啦 laa3, 呀/啊 aa3, 嘢/野 je5, 哋/地 dei6, 週/周 zau1,
+ * 伙記/夥計 fo2 gei3, 埋單/買單 (dictation's spelling of maai4 daan1).
+ */
+const SAME_WORD: Record<string, string[]> = {
+  喇: ['啦'], 呀: ['啊', '吖'], 嘢: ['野'], 哋: ['地'], 週: ['周'], 伙: ['夥'], 記: ['計'], 埋: ['買'],
+};
+const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
+
+/**
  * Strict sound check from a transcript: the characters heard must equal the item exactly.
  * A transcript of a different length fails every character. `heard` is kept so the
  * screen can show what was recognised (e.g. a same-sounding character).
  */
 export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
-  const heard = [...cleanTranscript(transcript)];
+  // "两个" is often written "2个": a lone 2 stands for 两/兩 when the item has one.
+  const two = [...reference].find((c) => c === '两' || c === '兩');
+  const raw = two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
+  const heard = [...cleanTranscript(raw)];
   const want = [...reference];
   const pass: SoundResult = { accuracy: 100, errorType: 'None' };
   const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };
   const perSyllable = heard.length === want.length
-    ? want.map((c, i) => (heard[i] === c ? { ...pass } : { ...miss }))
+    ? want.map((c, i) => (sameChar(heard[i], c) ? { ...pass } : { ...miss }))
     : want.map(() => ({ ...miss }));
   return { ok: true, perSyllable, heard: heard.join('') };
 }

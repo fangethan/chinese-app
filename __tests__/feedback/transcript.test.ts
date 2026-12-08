@@ -25,3 +25,23 @@ test('digits from the recognizer count as the Chinese numerals they stand for', 
   expect(per(transcriptOutcome('1个', '一个')).every((r) => r.errorType === 'None')).toBe(true);
   expect(per(transcriptOutcome('9', '八'))[0].errorType).toBe('Mispronunciation');
 });
+
+test('a heard "2" matches 两/兩 (two of something), but not inside a bigger number', () => {
+  expect(per(transcriptOutcome('2个', '两个')).every((r) => r.errorType === 'None')).toBe(true);
+  expect(per(transcriptOutcome('2個', '兩個')).every((r) => r.errorType === 'None')).toBe(true);
+  expect(per(transcriptOutcome('2', '二'))[0].errorType).toBe('None');
+  expect(per(transcriptOutcome('12个', '两个')).every((r) => r.errorType === 'None')).toBe(false);
+});
+
+test('everyday spellings of the same word count (喇/啦, 呀/啊, 嘢/野, 哋/地, 週/周, 伙記/夥計, 埋單/買單)', () => {
+  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  expect(ok('太貴啦', '太貴喇')).toBe(true);
+  expect(ok('係咪啊', '係咪呀')).toBe(true);
+  expect(ok('乜野', '乜嘢')).toBe(true);
+  expect(ok('我地', '我哋')).toBe(true);
+  expect(ok('周末', '週末')).toBe(true);
+  expect(ok('夥計', '伙記')).toBe(true);
+  expect(ok('買單', '埋單')).toBe(true);
+  expect(ok('好嗎', '好呀')).toBe(false); // a different word still fails
+  expect(ok('啦', '呀')).toBe(false);
+});

@@ -24,7 +24,7 @@ jest.mock('../../src/state/progress', () => ({ markUnitDone: (...a: unknown[]) =
 jest.mock('../../src/content/course', () => {
   const { buildItems } = require('../../src/content/practice');
   const unit = {
-    id: 'tu', lang: 'mandarin', stage: 0, index: 0, title: 'Test unit', goal: 'g', phrases: [],
+    id: 'tu', lang: 'mandarin', stage: 0, index: 0, title: 'Test unit', goal: 'g', phrases: [], dialogue: [],
     items: buildItems('mandarin', [
       { id: 'a', text: '妈', roman: 'ma1', english: 'mum' },
       { id: 'b', text: '马', roman: 'ma3', english: 'horse' },

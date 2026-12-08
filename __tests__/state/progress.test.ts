@@ -9,9 +9,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
 const unit = (id: string, index: number, stage = 0): CourseUnit =>
-  ({ id, lang: 'mandarin', stage, index, title: id, goal: '', items: [], phrases: [] });
-const stage0: CourseStage = { lang: 'mandarin', stage: 0, title: 'Sounds', units: [unit('a', 0), unit('b', 1), unit('c', 2)] };
-const stage1: CourseStage = { lang: 'mandarin', stage: 1, title: 'Survival', units: [unit('d', 0, 1)] };
+  ({ id, lang: 'mandarin', stage, index, title: id, goal: '', items: [], phrases: [], dialogue: [] });
+const stage0: CourseStage = { lang: 'mandarin', stage: 0, title: 'Sounds', units: [unit('a', 0), unit('b', 1), unit('c', 2)], testLines: [] };
+const stage1: CourseStage = { lang: 'mandarin', stage: 1, title: 'Survival', units: [unit('d', 0, 1)], testLines: [] };
 const p = (over: Partial<Progress> = {}): Progress =>
   ({ doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], ...over });
 
