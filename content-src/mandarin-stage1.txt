@@ -1,0 +1,381 @@
+H|1|Survival|m1|14
+S|country|美国|mei3 guo2|America
+S|country|英国|ying1 guo2|Britain
+S|country|中国|zhong1 guo2|China
+S|country|加拿大|jia1 na2 da4|Canada
+S|country|澳大利亚|ao4 da4 li4 ya4|Australia
+S|country|日本|ri4 ben3|Japan
+S|country|韩国|han2 guo2|Korea
+S|country|法国|fa3 guo2|France
+S|country|德国|de2 guo2|Germany
+S|country|新加坡|xin1 jia1 po1|Singapore
+S|country|新西兰|xin1 xi1 lan2|New Zealand
+S|place|洗手间|xi3 shou3 jian1|toilet|xi2 shou3 jian1
+S|place|厕所|ce4 suo3|toilet
+S|place|地铁站|di4 tie3 zhan4|metro station
+S|place|酒店|jiu3 dian4|hotel
+S|food|面条|mian4 tiao2|noodles
+S|food|米饭|mi3 fan4|rice
+S|food|包子|bao1 zi5|steamed buns
+S|food|饺子|jiao3 zi5|dumplings
+S|drink|茶|cha2|tea
+S|drink|咖啡|ka1 fei1|coffee
+S|drink|水|shui3|water
+S|drink|可乐|ke3 le4|cola
+S|drink|啤酒|pi2 jiu3|beer
+S|weekday|星期一|xing1 qi1 yi1|Monday
+S|weekday|星期二|xing1 qi1 er4|Tuesday
+S|weekday|星期三|xing1 qi1 san1|Wednesday
+S|weekday|星期四|xing1 qi1 si4|Thursday
+S|weekday|星期五|xing1 qi1 wu3|Friday
+S|weekday|星期六|xing1 qi1 liu4|Saturday
+S|weekday|星期天|xing1 qi1 tian1|Sunday
+S|weekday|星期日|xing1 qi1 ri4|Sunday
+S|activity|看书|kan4 shu1|reading
+S|activity|听音乐|ting1 yin1 yue4|listening to music
+S|activity|看电影|kan4 dian4 ying3|watching films
+S|activity|做饭|zuo4 fan4|cooking
+S|activity|喝茶|he1 cha2|drinking tea
+S|activity|喝咖啡|he1 ka1 fei1|drinking coffee
+S|activity|唱歌|chang4 ge1|singing
+S|activity|跑步|pao3 bu4|running
+S|activity|游泳|you2 yong3|swimming
+U|Greetings|Say hello, thank you, sorry and goodbye.
+I|你好|ni3 hao3|hello
+I|您好|nin2 hao3|hello (polite)
+I|早上好|zao3 shang5 hao3|good morning
+I|谢谢|xie4 xie5|thank you
+I|不客气|bu4 ke4 qi5|you're welcome
+I|对不起|dui4 bu5 qi3|sorry
+I|没关系|mei2 guan1 xi5|that's OK
+I|再见|zai4 jian4|goodbye
+P|你好吗|ni3 hao3 ma5|how are you?
+P|我很好|wo3 hen3 hao3|I'm very well
+T|早上好|zao3 shang5 hao3|Good morning!
+Y|早上好|zao3 shang5 hao3|Good morning!
+T|你好吗|ni3 hao3 ma5|How are you?
+Y|我很好谢谢|wo3 hen3 hao3 xie4 xie5|Say how you are.
+O|我很好谢谢|wo3 hen3 hao3 xie4 xie5
+O|我很好|wo3 hen3 hao3
+O|很好|hen3 hao3
+O|很好谢谢|hen3 hao3 xie4 xie5
+O|还好|hai2 hao3
+O|还好谢谢|hai2 hao3 xie4 xie5
+O|不太好|bu4 tai4 hao3
+O|我不太好|wo3 bu4 tai4 hao3
+O|我还好|wo3 hai2 hao3
+O|不错|bu4 cuo4
+O|还不错|hai2 bu4 cuo4
+O|我很好你呢|wo3 hen3 hao3 ni3 ne5
+U|Me and you|Say who you are and what you're called.
+I|我|wo3|I; me
+I|你|ni3|you
+I|是|shi4|to be (am, is, are)
+I|叫|jiao4|to be called
+I|名字|ming2 zi5|name
+I|老师|lao3 shi1|teacher
+I|学生|xue2 sheng5|student
+I|我们|wo3 men5|we; us
+P|我是学生|wo3 shi4 xue2 sheng5|I'm a student
+P|你叫什么名字|ni3 jiao4 shen2 me5 ming2 zi5|what's your name?
+T|你叫什么名字|ni3 jiao4 shen2 me5 ming2 zi5|What's your name?
+Y|我叫王明|wo3 jiao4 wang2 ming2|I'm called Wang Ming.
+T|你是老师吗|ni3 shi4 lao3 shi1 ma5|Are you a teacher?
+Y|不是我是学生|bu4 shi4 wo3 shi4 xue2 sheng5|No, I'm a student.
+U|Numbers 1–10|Count to ten, and say "two of something".
+I|二|er4|two
+I|三|san1|three
+I|四|si4|four
+I|六|liu4|six
+I|七|qi1|seven
+I|九|jiu3|nine
+I|十个|shi2 ge4|ten (of something)
+I|两个|liang3 ge4|two (of something)
+P|一二三四五|yi1 er4 san1 si4 wu3|one, two, three, four, five
+P|六七八九|liu4 qi1 ba1 jiu3|six, seven, eight, nine
+T|一二三四五|yi1 er4 san1 si4 wu3|One, two, three, four, five…
+Y|六七八九|liu4 qi1 ba1 jiu3|Six, seven, eight, nine…
+T|十|shi2|Ten!
+U|Numbers and prices|Numbers to 99 and asking what things cost.
+I|十一|shi2 yi1|eleven
+I|二十|er4 shi2|twenty
+I|三十五|san1 shi2 wu3|thirty-five
+I|九十九|jiu3 shi2 jiu3|ninety-nine
+I|一块|yi1 kuai4|one yuan
+I|零钱|ling2 qian2|small change
+I|多少|duo1 shao3|how much; how many
+I|贵|gui4|expensive
+P|多少钱|duo1 shao3 qian2|how much is it?
+P|太贵了|tai4 gui4 le5|too expensive!
+Y|多少钱|duo1 shao3 qian2|How much is it?
+T|二十五块|er4 shi2 wu3 kuai4|25 yuan.
+Y|太贵了|tai4 gui4 le5|Too expensive!
+T|二十块|er4 shi2 kuai4|20 yuan, then.
+Y|好的|hao3 de5|OK.
+U|Questions|Ask what, who, why, how and how many.
+I|什么|shen2 me5|what
+I|谁|shei2|who
+I|为什么|wei4 shen2 me5|why
+I|怎么|zen3 me5|how
+I|几个|ji3 ge5|how many
+I|是吗|shi4 ma5|really?
+I|对|dui4|right; correct
+P|这是什么|zhe4 shi4 shen2 me5|what's this?
+P|他是谁|ta1 shi4 shei2|who is he?
+Y|这是什么|zhe4 shi4 shen2 me5|What's this?
+T|这是茶|zhe4 shi4 cha2|This is tea.
+Y|是吗|shi4 ma5|Really?
+T|对|dui4|Yes.
+U|Family|Talk about your family.
+I|爸爸|ba4 ba5|dad
+I|妈妈|ma1 ma5|mum
+I|哥哥|ge1 ge5|older brother
+I|姐姐|jie3 jie5|older sister
+I|弟弟|di4 di5|younger brother
+I|妹妹|mei4 mei5|younger sister
+I|家|jia1|home; family
+I|朋友|peng2 you5|friend
+P|我家有四口人|wo3 jia1 you3 si4 kou3 ren2|there are four people in my family
+P|这是我妈妈|zhe4 shi4 wo3 ma1 ma5|this is my mum
+T|你有哥哥吗|ni3 you3 ge1 ge5 ma5|Do you have an older brother?
+Y|我有一个哥哥|wo3 you3 yi1 ge4 ge1 ge5|Answer for you: do you have an older brother?
+O|有|you3
+O|没有|mei2 you3
+O|我有哥哥|wo3 you3 ge1 ge5
+O|我没有哥哥|wo3 mei2 you3 ge1 ge5
+O|我有一个哥哥|wo3 you3 yi1 ge4 ge1 ge5
+O|我有两个哥哥|wo3 you3 liang3 ge4 ge1 ge5
+O|我有三个哥哥|wo3 you3 san1 ge4 ge1 ge5
+O|我有|wo3 you3
+O|我没有|wo3 mei2 you3
+T|你有姐姐吗|ni3 you3 jie3 jie5 ma5|Do you have an older sister?
+Y|没有|mei2 you3|Answer for you: do you have an older sister?
+O|有|you3
+O|没有|mei2 you3
+O|我有姐姐|wo3 you3 jie3 jie5
+O|我没有姐姐|wo3 mei2 you3 jie3 jie5
+O|我有一个姐姐|wo3 you3 yi1 ge4 jie3 jie5
+O|我有两个姐姐|wo3 you3 liang3 ge4 jie3 jie5
+O|我有三个姐姐|wo3 you3 san1 ge4 jie3 jie5
+O|我有|wo3 you3
+O|我没有|wo3 mei2 you3
+U|Countries and languages|Say where you're from and what you speak.
+I|中国|zhong1 guo2|China
+I|美国|mei3 guo2|America
+I|英国|ying1 guo2|Britain
+I|中文|zhong1 wen2|Chinese (language)
+I|英文|ying1 wen2|English (language)
+I|说|shuo1|to speak; to say
+I|我会|wo3 hui4|I can
+I|广东话|guang3 dong1 hua4|Cantonese
+P|你是哪国人|ni3 shi4 na3 guo2 ren2|which country are you from?
+P|我会说广东话|wo3 hui4 shuo1 guang3 dong1 hua4|I can speak Cantonese
+P|一点|yi1 dian3|a little
+T|你是哪国人|ni3 shi4 na3 guo2 ren2|Which country are you from?
+Y|我是美国人|wo3 shi4 mei3 guo2 ren2|Say where you're from.
+O|我是{country}人|wo3 shi4 {country} ren2
+O|{country}人|{country} ren2
+T|你会说中文吗|ni3 hui4 shuo1 zhong1 wen2 ma5|Can you speak Chinese?
+Y|我会说一点|wo3 hui4 shuo1 yi1 dian3|I can speak a little.
+U|Want and have|Say what you want and ask if they have it.
+I|要|yao4|to want
+I|有|you3|to have; there is
+I|没有|mei2 you3|not have; there isn't
+I|想|xiang3|would like to
+I|这个|zhe4 ge5|this one
+I|那个|na4 ge5|that one
+I|买|mai3|to buy
+I|不要|bu4 yao4|don't want
+P|我要这个|wo3 yao4 zhe4 ge5|I want this one
+P|你有没有水|ni3 you3 mei2 you3 shui3|do you have water?
+Y|你有水吗|ni3 you3 shui3 ma5|Do you have water?
+T|有|you3|Yes, we do.
+Y|我要两个|wo3 yao4 liang3 ge5|I'd like two.
+T|好的|hao3 de5|OK.
+U|Food and drink|Say what you'd like to eat and drink.
+I|水|shui3|water
+I|茶|cha2|tea
+I|咖啡|ka1 fei1|coffee
+I|米饭|mi3 fan4|rice
+I|面条|mian4 tiao2|noodles
+I|包子|bao1 zi5|steamed bun
+I|吃|chi1|to eat
+I|喝|he1|to drink
+P|我想喝茶|wo3 xiang3 he1 cha2|I'd like to drink tea
+P|很好吃|hen3 hao3 chi1|it's delicious
+T|你想吃什么|ni3 xiang3 chi1 shen2 me5|What would you like to eat?
+Y|我想吃面条|wo3 xiang3 chi1 mian4 tiao2|Say what you'd like to eat.
+O|我想吃{food}|wo3 xiang3 chi1 {food}
+O|我要{food}|wo3 yao4 {food}
+O|{food}|{food}
+T|喝什么|he1 shen2 me5|And to drink?
+Y|我想喝茶|wo3 xiang3 he1 cha2|Say what you'd like to drink.
+O|我想喝{drink}|wo3 xiang3 he1 {drink}
+O|我要{drink}|wo3 yao4 {drink}
+O|喝{drink}|he1 {drink}
+O|{drink}|{drink}
+U|Time|Ask and tell the time; today, tomorrow, yesterday.
+I|现在|xian4 zai4|now
+I|点|dian3|o'clock
+I|半|ban4|half
+I|今天|jin1 tian1|today
+I|明天|ming2 tian1|tomorrow
+I|昨天|zuo2 tian1|yesterday
+I|早上|zao3 shang5|morning
+I|晚上|wan3 shang5|evening
+P|现在几点|xian4 zai4 ji3 dian3|what time is it?
+P|三点半|san1 dian3 ban4|half past three
+Y|现在几点|xian4 zai4 ji3 dian3|What time is it?
+T|三点半|san1 dian3 ban4|Half past three.
+Y|谢谢|xie4 xie5|Thanks.
+U|Days and dates|Days of the week, dates and birthdays.
+I|星期一|xing1 qi1 yi1|Monday
+I|星期五|xing1 qi1 wu3|Friday
+I|星期天|xing1 qi1 tian1|Sunday
+I|月|yue4|month
+I|几号|ji3 hao4|what date?
+I|年|nian2|year
+I|生日|sheng1 ri4|birthday
+I|周末|zhou1 mo4|weekend
+P|今天星期几|jin1 tian1 xing1 qi1 ji3|what day is it today?
+P|今天几号|jin1 tian1 ji3 hao4|what's the date today?
+T|今天星期几|jin1 tian1 xing1 qi1 ji3|What day is it today?
+Y|今天星期五|jin1 tian1 xing1 qi1 wu3|Say what day it is today.
+O|今天{weekday}|jin1 tian1 {weekday}
+O|今天是{weekday}|jin1 tian1 shi4 {weekday}
+O|{weekday}|{weekday}
+O|是{weekday}|shi4 {weekday}
+T|你的生日是几月几号|ni3 de5 sheng1 ri4 shi4 ji3 yue4 ji3 hao4|When is your birthday?
+Y|十月一号|shi2 yue4 yi1 hao4|October the 1st.
+U|Where is…?|Ask where places are.
+I|在家|zai4 jia1|at home
+I|哪里|na3 li5|where|na2 li5
+I|这里|zhe4 li5|here
+I|那里|na4 li5|there
+I|洗手间|xi3 shou3 jian1|toilet; restroom
+I|地铁站|di4 tie3 zhan4|metro station
+I|酒店|jiu3 dian4|hotel
+I|请问|qing3 wen4|excuse me (to ask)
+P|洗手间在哪里|xi3 shou3 jian1 zai4 na3 li5|where's the toilet?|xi2 shou3 jian1 zai4 na2 li5
+P|就在那里|jiu4 zai4 na4 li5|it's right there
+Y|请问地铁站在哪里|qing3 wen4 di4 tie3 zhan4 zai4 na3 li5|Ask where a place is.|qing3 wen4 di4 tie3 zhan4 zai4 na2 li5
+O|请问{place}在哪里|qing3 wen4 {place} zai4 na3 li5|qing3 wen4 {place} zai4 na2 li5
+O|{place}在哪里|{place} zai4 na3 li5|{place} zai4 na2 li5
+T|在那里|zai4 na4 li5|Over there.
+Y|谢谢|xie4 xie5|Thank you.
+U|Likes|Say what you like doing.
+I|喜欢|xi3 huan5|to like
+I|爱|ai4|to love
+I|看|kan4|to look; to watch; to read
+I|看书|kan4 shu1|to read (a book)
+I|电影|dian4 ying3|film
+I|音乐|yin1 yue4|music
+I|听|ting1|to listen
+I|做饭|zuo4 fan4|to cook
+P|我喜欢看书|wo3 xi3 huan5 kan4 shu1|I like reading
+P|你喜欢什么|ni3 xi3 huan5 shen2 me5|what do you like?
+T|你喜欢什么|ni3 xi3 huan5 shen2 me5|What do you like?
+Y|我喜欢听音乐|wo3 xi3 huan5 ting1 yin1 yue4|Say what you like doing.
+O|我喜欢{activity}|wo3 xi3 huan5 {activity}
+O|{activity}|{activity}
+T|你喜欢看电影吗|ni3 xi3 huan5 kan4 dian4 ying3 ma5|Do you like watching films?
+Y|很喜欢|hen3 xi3 huan5|Answer for you: do you like films?
+O|很喜欢|hen3 xi3 huan5
+O|喜欢|xi3 huan5
+O|我很喜欢|wo3 hen3 xi3 huan5
+O|我喜欢|wo3 xi3 huan5
+O|不喜欢|bu4 xi3 huan5
+O|我不喜欢|wo3 bu4 xi3 huan5
+O|还好|hai2 hao3
+O|不太喜欢|bu4 tai4 xi3 huan5
+O|我不太喜欢|wo3 bu4 tai4 xi3 huan5
+U|Introduce yourself|A whole conversation: meeting someone new.
+I|认识|ren4 shi5|to know (someone); to meet
+I|高兴|gao1 xing4|happy; glad
+I|工作|gong1 zuo4|work; to work
+I|住在|zhu4 zai4|to live in
+I|北京|bei3 jing1|Beijing
+I|很高兴认识你|hen3 gao1 xing4 ren4 shi5 ni3|nice to meet you
+P|我也很高兴|wo3 ye3 hen3 gao1 xing4|I'm glad too
+T|你好你叫什么名字|ni3 hao3 ni3 jiao4 shen2 me5 ming2 zi5|Hi! What's your name?
+Y|你好我叫王明|ni3 hao3 wo3 jiao4 wang2 ming2|Hi, I'm Wang Ming.|ni2 hao3 wo3 jiao4 wang2 ming2
+T|你是哪国人|ni3 shi4 na3 guo2 ren2|Where are you from?
+Y|我是美国人|wo3 shi4 mei3 guo2 ren2|I'm American.
+T|你住在哪里|ni3 zhu4 zai4 na3 li5|Where do you live?|ni3 zhu4 zai4 na2 li5
+Y|我住在北京|wo3 zhu4 zai4 bei3 jing1|I live in Beijing.
+T|很高兴认识你|hen3 gao1 xing4 ren4 shi5 ni3|Nice to meet you.
+Y|我也很高兴认识你|wo3 ye3 hen3 gao1 xing4 ren4 shi5 ni3|Nice to meet you too.
+U|Order a drink|A whole conversation: ordering in a café.
+I|服务员|fu2 wu4 yuan2|waiter
+I|菜单|cai4 dan1|menu
+I|一杯|yi1 bei1|a cup (of)
+I|一瓶|yi1 ping2|a bottle (of)
+I|买单|mai3 dan1|to pay the bill
+I|一共|yi1 gong4|altogether
+I|请给我|qing3 gei3 wo3|please give me
+P|一杯咖啡|yi1 bei1 ka1 fei1|a cup of coffee
+P|一共多少钱|yi1 gong4 duo1 shao3 qian2|how much altogether?
+Y|服务员|fu2 wu4 yuan2|Excuse me! (to the waiter)
+T|你好你要什么|ni3 hao3 ni3 yao4 shen2 me5|Hi, what would you like?
+Y|我要一杯咖啡|wo3 yao4 yi1 bei1 ka1 fei1|A cup of coffee, please.
+T|还要别的吗|hai2 yao4 bie2 de5 ma5|Anything else?
+Y|不要了谢谢|bu4 yao4 le5 xie4 xie5|No, thanks.
+T|一共二十八块|yi1 gong4 er4 shi2 ba1 kuai4|That's 28 yuan altogether.
+Y|好的给你|hao3 de5 gei3 ni3|OK, here you go.
+ST|Wang Ming|Meet Wang Ming: where he's from, where he lives, what he likes.
+SS|王明是美国人|wang2 ming2 shi4 mei3 guo2 ren2|Wang Ming is American.
+SS|他住在北京|ta1 zhu4 zai4 bei3 jing1|He lives in Beijing.
+SS|他是学生|ta1 shi4 xue2 sheng5|He's a student.
+SS|他会说中文|ta1 hui4 shuo1 zhong1 wen2|He can speak Chinese.
+SS|他也会说一点广东话|ta1 ye3 hui4 shuo1 yi1 dian3 guang3 dong1 hua4|He can also speak a little Cantonese.
+SS|他喜欢喝茶|ta1 xi3 huan5 he1 cha2|He likes drinking tea.
+SS|他不喜欢咖啡|ta1 bu4 xi3 huan5 ka1 fei1|He doesn't like coffee.
+SQ|王明是哪国人|wang2 ming2 shi4 na3 guo2 ren2|Where is Wang Ming from?
+SA|他是美国人|ta1 shi4 mei3 guo2 ren2
+SA|王明是美国人|wang2 ming2 shi4 mei3 guo2 ren2
+SA|是美国人|shi4 mei3 guo2 ren2
+SA|美国人|mei3 guo2 ren2
+SA|美国|mei3 guo2
+SQ|他住在哪里|ta1 zhu4 zai4 na3 li5|Where does he live?
+SA|他住在北京|ta1 zhu4 zai4 bei3 jing1
+SA|住在北京|zhu4 zai4 bei3 jing1
+SA|在北京|zai4 bei3 jing1
+SA|北京|bei3 jing1
+SQ|他喜欢喝什么|ta1 xi3 huan5 he1 shen2 me5|What does he like to drink?
+SA|他喜欢喝茶|ta1 xi3 huan5 he1 cha2
+SA|喜欢喝茶|xi3 huan5 he1 cha2
+SA|喝茶|he1 cha2
+SA|茶|cha2
+SQ|他是老师吗|ta1 shi4 lao3 shi1 ma5|Is he a teacher?
+SA|不是|bu4 shi4
+SA|他不是老师|ta1 bu4 shi4 lao3 shi1
+SA|他是学生|ta1 shi4 xue2 sheng5
+SA|不是他是学生|bu4 shi4 ta1 shi4 xue2 sheng5
+SA|是学生|shi4 xue2 sheng5
+ST|At the café|Wang Ming and a friend order drinks.
+SS|今天是星期六|jin1 tian1 shi4 xing1 qi1 liu4|Today is Saturday.
+SS|王明和朋友在咖啡店|wang2 ming2 he2 peng2 you5 zai4 ka1 fei1 dian4|Wang Ming and a friend are at a café.
+SS|王明要一杯茶|wang2 ming2 yao4 yi1 bei1 cha2|Wang Ming wants a cup of tea.
+SS|他的朋友要一杯咖啡|ta1 de5 peng2 you5 yao4 yi1 bei1 ka1 fei1|His friend wants a cup of coffee.
+SS|一共三十块|yi1 gong4 san1 shi2 kuai4|It's 30 yuan altogether.
+SS|太贵了|tai4 gui4 le5|Too expensive!
+SQ|今天星期几|jin1 tian1 xing1 qi1 ji3|What day is it today?
+SA|今天星期六|jin1 tian1 xing1 qi1 liu4
+SA|今天是星期六|jin1 tian1 shi4 xing1 qi1 liu4
+SA|星期六|xing1 qi1 liu4
+SA|是星期六|shi4 xing1 qi1 liu4
+SQ|王明要什么|wang2 ming2 yao4 shen2 me5|What does Wang Ming want?
+SA|他要一杯茶|ta1 yao4 yi1 bei1 cha2
+SA|要一杯茶|yao4 yi1 bei1 cha2
+SA|一杯茶|yi1 bei1 cha2
+SA|他要茶|ta1 yao4 cha2
+SA|茶|cha2
+SQ|一共多少钱|yi1 gong4 duo1 shao3 qian2|How much is it altogether?
+SA|一共三十块|yi1 gong4 san1 shi2 kuai4
+SA|三十块|san1 shi2 kuai4
+SA|三十|san1 shi2
+SQ|贵不贵|gui4 bu4 gui4|Is it expensive?
+SA|太贵了|tai4 gui4 le5
+SA|太贵|tai4 gui4
+SA|很贵|hen3 gui4
+SA|贵|gui4
