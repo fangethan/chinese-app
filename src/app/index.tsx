@@ -51,6 +51,7 @@ export default function Home() {
       </Pressable>
       <View style={styles.links}>
         <Link href="/practice" style={{ color: t.accent, fontSize: 16 }}>Free practice</Link>
+        <Link href={`/shadow/${lang}`} style={{ color: t.accent, fontSize: 16 }}>Shadowing</Link>
         <Link href="/settings" style={{ color: t.accent, fontSize: 16 }}>Settings</Link>
       </View>
       {__DEV__ && (

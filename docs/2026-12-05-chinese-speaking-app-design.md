@@ -333,7 +333,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 8. Plan 2e: resume, lesson page, repeat a part, previous (7m) (done 2026-12-08).
 9. Plan 3: daily review (FSRS, 7o) (done 2026-12-09).
 10. Plan 4: Stage 2 · Everyday for both languages (done 2026-12-09; lesson sources in content-src/, built with npm run content:build. The stage test ends with the "a day out" conversation from the approved unit outline, rather than the older table's "role-play ordering food"; the Cantonese particles 啦 喎 囉 㗎 are taught as phrases).
-11. Plan 5: shadowing mode (7p); compare view later.
+11. Plan 5: shadowing mode (7p) (done 2026-12-09); compare view later.
 
 ## 8. Risks
 
