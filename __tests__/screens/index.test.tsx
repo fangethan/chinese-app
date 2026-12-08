@@ -82,3 +82,21 @@ test('Stage 1 stories are locked until its lessons are done, then open, then sho
   expect(view.getByText(/Best score 75%/)).toBeTruthy();
   expect(view.getByLabelText(`Story: ${second.title}, open`)).toBeTruthy();
 });
+
+test('Daily review card shows how many words are due, and opens the review', async () => {
+  const unit = getStages('mandarin')[0].units[0];
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: [unit.id] }));
+  const { deckEntries } = jest.requireActual('../../src/review/deck');
+  const { syncDeck } = jest.requireActual('../../src/review/store');
+  const { loadProgress } = jest.requireActual('../../src/state/progress');
+  const entries = deckEntries('mandarin', await loadProgress('mandarin'), []);
+  await syncDeck('mandarin', entries, new Date(Date.now() - 30 * 24 * 3600 * 1000));
+  const view = await renderRouter({ ...routes, 'review/[lang]': Stub }, { initialUrl: '/' });
+  expect(await view.findByText(`Daily review · ${entries.length} due`)).toBeTruthy();
+});
+
+test('no Daily review card before anything has been learned', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findByText(/Stage 0/);
+  expect(view.queryByText(/Daily review/)).toBeNull();
+});

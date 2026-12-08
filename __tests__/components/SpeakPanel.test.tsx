@@ -73,7 +73,7 @@ test('say: shows the word and the native voice before speaking; a full pass repo
   expect(view.getByText('妈')).toBeTruthy();
   expect(view.getByText('▶ Native')).toBeTruthy();
   await attempt(view);
-  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false });
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', tonesOnly: false }));
 });
 
 test('a failed syllable reports wrong', async () => {
@@ -81,7 +81,7 @@ test('a failed syllable reports wrong', async () => {
   mockEvaluation = graded(false);
   const view = await screen('say');
   await attempt(view);
-  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'wrong', tonesOnly: false });
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'wrong', tonesOnly: false }));
 });
 
 test('"try again" reports retry', async () => {
@@ -89,7 +89,7 @@ test('"try again" reports retry', async () => {
   mockEvaluation = { kind: 'retry', reason: 'silence' };
   const view = await screen('say');
   await attempt(view);
-  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'retry', tonesOnly: false }));
 });
 
 test('a pass without a sound check reports correct, tones only', async () => {
@@ -97,7 +97,7 @@ test('a pass without a sound check reports correct, tones only', async () => {
   mockEvaluation = graded(true, false);
   const view = await screen('say');
   await attempt(view);
-  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: true });
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', tonesOnly: true }));
 });
 
 test('recall: English only until the first graded attempt, then the answer is revealed', async () => {
@@ -206,7 +206,7 @@ describe('Answer it your way (answers)', () => {
     expect(gradedItem.text).toBe('我是英国人');
     expect(sound.ok && sound.perSyllable.every((r: { errorType: string }) => r.errorType === 'None')).toBe(true);
     expect(view.getByText('You said: 我是英国人')).toBeTruthy();
-    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false });
+    expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', tonesOnly: false }));
   });
 
   test('a near miss is graded against the closest answer, with the wrong character marked', async () => {
@@ -220,7 +220,7 @@ describe('Answer it your way (answers)', () => {
     const [, gradedItem, , sound] = (analyzeAttempt as jest.Mock).mock.calls[0];
     expect(gradedItem.text).toBe('我是英国人');
     expect(sound.perSyllable[3].errorType).toBe('Mispronunciation');
-    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'wrong', tonesOnly: false });
+    expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'wrong', tonesOnly: false }));
   });
 
   test('an answer the app can’t check is "try again", with what it heard and an example', async () => {
@@ -229,7 +229,7 @@ describe('Answer it your way (answers)', () => {
     await attempt(view);
     expect(analyzeAttempt).not.toHaveBeenCalled();
     expect(view.getByText(/I heard 我喜欢喝茶/)).toBeTruthy();
-    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+    expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'retry', tonesOnly: false }));
   });
 
   test('"2" in the raw transcript matches 两 (checkSounds has already turned it into 二)', async () => {
@@ -268,15 +268,23 @@ describe('Answer it your way (answers)', () => {
     const view = await open();
     await attempt(view);
     expect(analyzeAttempt).not.toHaveBeenCalled();
-    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+    expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'retry', tonesOnly: false }));
     expect(view.getByText(/needs internet/)).toBeTruthy();
     expect(view.getAllByText('我是美国人').length).toBeGreaterThan(0); // the example is now shown
     mockEvaluation = graded(true, false);
     await attempt(view);
     const [, gradedItem] = (analyzeAttempt as jest.Mock).mock.calls[0];
     expect(gradedItem.text).toBe('我是美国人');
-    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: true });
+    expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', tonesOnly: true }));
   });
+});
+
+test('a graded result includes its score (daily review uses it to tell Easy from Good)', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(true);
+  const view = await screen('say');
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false, score: 100 });
 });
 
 // Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.
