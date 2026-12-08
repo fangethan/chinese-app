@@ -324,7 +324,7 @@ A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) 
 6. Plan 2b: Stage 1 content for both languages, dialogues, test-out (done 2026-12-08: 15 units each, a Use it conversation per unit, Stage 1 test ends with introducing yourself, Cantonese test-out per unit; builder's calls: 哪里 not 哪儿 and no 儿 in checked lines because the recognizer drops it; a fixed persona 王明 for introductions since a learner's own name can't be checked).
 7. Plan 2d: Answer it your way (7k) + Storytime (7l) for Stage 1 (done 2026-12-08: 7 open lines per language, 2 stories per language).
 8. Plan 2e: resume, lesson page, repeat a part, previous (7m) (done 2026-12-08).
-9. Plan 3: daily review (FSRS, 7o).
+9. Plan 3: daily review (FSRS, 7o) (done 2026-12-09).
 10. Plan 4: shadowing mode, compare view.
 
 ## 8. Risks

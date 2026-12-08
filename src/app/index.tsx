@@ -8,6 +8,7 @@ import {
 } from '../state/progress';
 import { LanguageSwitch } from '../ui/LanguageSwitch';
 import { useWeakSpots } from '../weakspots/useWeakSpots';
+import { useReviewSummary } from '../review/queue';
 import { topWeakSpots } from '../weakspots/store';
 import { buildWeakSpotUnit } from '../weakspots/drill';
 import { describeWeakSpot } from '../weakspots/confusions';
@@ -23,6 +24,7 @@ export default function Home() {
   const calibrated = useIsCalibrated(lang);
   const progress = useProgress(lang);
   const weak = useWeakSpots(lang);
+  const review = useReviewSummary(lang);
   const stages = getStages(lang);
   const weakKeys = weak ? topWeakSpots(weak, 2) : [];
   const showWeak = !!progress && weakKeys.length > 0 && !!buildWeakSpotUnit(lang, weakKeys, progress, () => 0);
@@ -53,6 +55,21 @@ export default function Home() {
       </View>
       {__DEV__ && (
         <Link href="/dev/strictness" style={{ color: t.muted, alignSelf: 'flex-end' }}>Strictness check (dev)</Link>
+      )}
+
+      {review && review.deckSize > 0 && (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push(`/review/${lang}`)}
+          style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: review.due > 0 ? t.accent : t.line }])}
+        >
+          <Text style={{ color: t.text, fontWeight: '700', fontSize: 16 }}>
+            {review.due > 0 ? `Daily review · ${review.due} due` : 'Daily review · all caught up ✓'}
+          </Text>
+          <Text style={{ color: t.muted, marginTop: 2 }}>
+            {review.due > 0 ? 'Words you’ve learned, back just before you’d forget them.' : 'Come back tomorrow.'}
+          </Text>
+        </Pressable>
       )}
 
       {showWeak && (
