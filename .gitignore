@@ -49,4 +49,4 @@ strictness-fixtures/*
 !strictness-fixtures/README.md
 
 # self-hosted updates (built code, served from this Mac)
-updates/
+/updates/
