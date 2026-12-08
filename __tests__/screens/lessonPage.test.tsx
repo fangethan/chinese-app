@@ -3,9 +3,10 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
 let mockSaved: unknown = null;
+let mockLoadPending = false;
 const mockClear = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/lessons/savedSession', () => ({
-  loadSession: async () => mockSaved,
+  loadSession: () => (mockLoadPending ? new Promise(() => {}) : Promise.resolve(mockSaved)),
   clearSession: (...a: unknown[]) => mockClear(...a),
   saveSession: async () => {},
 }));
@@ -23,7 +24,7 @@ const unit = getUnit('m1-u4')!;
 const Play = () => <Text>playing</Text>;
 const Practice = () => <Text>practising</Text>;
 const routes = { 'unit/[id]/index': LessonPage, 'unit/[id]/play': Play, 'practice/[id]': Practice };
-beforeEach(() => { mockSaved = null; mockClear.mockClear(); mockProgress = { doneUnits: [] }; });
+beforeEach(() => { mockLoadPending = false; mockSaved = null; mockClear.mockClear(); mockProgress = { doneUnits: [] }; });
 
 test('shows the lesson’s parts: start, every word and phrase, and the conversation', async () => {
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
@@ -41,7 +42,7 @@ test('a lesson in progress offers Continue (with how far you got) and Start agai
   mockSaved = s;
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
   expect(await view.findByText(/Continue where you left off/)).toBeTruthy();
-  expect(view.getByText(/0 of 8 words learned/)).toBeTruthy();
+  expect(view.getByText(/0 of 8 words through/)).toBeTruthy();
   await fireEvent.press(view.getByText('Start again'));
   expect(mockClear).toHaveBeenCalledWith(unit.id);
   expect(await view.findByText('playing')).toBeTruthy();
@@ -52,6 +53,14 @@ test('a finished lesson says so and can be done again', async () => {
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
   expect(await view.findByText(/Done ✓/)).toBeTruthy();
   expect(view.getByText('Do it again')).toBeTruthy();
+});
+
+test('no Start button until the saved lesson has loaded (a quick tap can’t wipe your place)', async () => {
+  mockLoadPending = true;
+  const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+  expect(await view.findByText(unit.title)).toBeTruthy();
+  expect(view.queryByText('Start')).toBeNull();
+  expect(view.queryByText('Do it again')).toBeNull();
 });
 
 test('tapping a word opens it on its own to practise', async () => {

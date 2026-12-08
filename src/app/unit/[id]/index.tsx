@@ -15,12 +15,13 @@ export default function LessonPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const unit = getUnit(id);
   const progress = useProgress(unit?.lang ?? 'mandarin');
-  const [saved, setSaved] = useState<Session | null>(null);
+  // undefined while loading: no Start button yet, so a quick tap can't wipe a lesson in progress.
+  const [saved, setSaved] = useState<Session | null | undefined>(undefined);
 
   useFocusEffect(useCallback(() => {
     if (!unit) return;
     let alive = true;
-    loadSession(unit).then((s) => { if (alive) setSaved(s); }).catch(() => {});
+    loadSession(unit).then((s) => { if (alive) setSaved(s); }).catch(() => { if (alive) setSaved(null); });
     return () => { alive = false; };
   }, [unit]));
 
@@ -54,12 +55,12 @@ export default function LessonPage() {
       <Text style={{ color: t.muted, textAlign: 'center' }}>{unit.goal}</Text>
       {done && <Text style={{ color: t.good, textAlign: 'center', fontWeight: '700' }}>Done ✓</Text>}
 
-      {saved && p ? (
+      {saved === undefined ? null : saved && p ? (
         <>
           <Pressable accessibilityRole="button" onPress={() => play()} style={[styles.primary, { backgroundColor: t.accent }]}>
             <Text style={styles.primaryText}>Continue where you left off</Text>
           </Pressable>
-          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words learned so far</Text>
+          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words through</Text>
           <Pressable accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 16 }}>Start again</Text>
           </Pressable>

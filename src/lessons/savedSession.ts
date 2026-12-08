@@ -17,12 +17,17 @@ export async function loadSession(unit: CourseUnit): Promise<Session | null> {
   try {
     const data = JSON.parse(raw) as Omit<Session, 'rand'>;
     const fresh = createSession(unit);
-    const ids = (xs: { id: string }[]) => xs.map((t) => t.id).join('|');
-    if (data.unitId !== unit.id || !Array.isArray(data.tracks) || ids(data.tracks) !== ids(fresh.tracks)) return null;
-    return { ...data, rand: Math.random };
+    // Same words, phrases and lines in the same places; anything else means the lesson changed.
+    const shape = (xs: { id: string; isPhrase: boolean; isLine: boolean }[]) =>
+      xs.map((t) => `${t.id}:${t.isPhrase}:${t.isLine}`).join('|');
+    if (data.unitId === unit.id && Array.isArray(data.tracks) && shape(data.tracks) === shape(fresh.tracks)) {
+      return { ...data, rand: Math.random };
+    }
   } catch {
-    return null;
+    // unreadable: dropped below
   }
+  await clearSession(unit.id);
+  return null;
 }
 
 export async function clearSession(unitId: string): Promise<void> {

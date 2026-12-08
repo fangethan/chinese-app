@@ -32,6 +32,13 @@ test('a save from before the lesson changed is thrown away', async () => {
   expect(await loadSession(unit(['a', 'c']))).toBeNull();
 });
 
+test('a save whose words became phrases (same ids, different parts) is thrown away and removed', async () => {
+  await saveSession(createSession(unit(['a', 'b'])));
+  const changed = { ...unit(['a']), phrases: [item('b')] };
+  expect(await loadSession(changed)).toBeNull();
+  expect(await AsyncStorage.getItem('session.u')).toBeNull();
+});
+
 test('clearing forgets the save', async () => {
   const u = unit(['a']);
   await saveSession(createSession(u));

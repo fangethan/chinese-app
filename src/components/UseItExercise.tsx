@@ -9,8 +9,8 @@ import { SpeakPanel, type SpeakResult } from './SpeakPanel';
  * Use it: a mini-conversation. Sheng says the other person's lines; the learner answers
  * their line from the English (scored like Recall it). Design §7g step 5.
  */
-export function UseItExercise({ unit, lineId, onResult }: {
-  unit: CourseUnit; lineId: string; onResult: (r: SpeakResult) => void;
+export function UseItExercise({ unit, lineId, onResult, onBusyChange }: {
+  unit: CourseUnit; lineId: string; onResult: (r: SpeakResult) => void; onBusyChange?: (busy: boolean) => void;
 }) {
   const t = useTheme();
   const at = unit.dialogue.findIndex((l) => l.item.id === lineId);
@@ -53,7 +53,7 @@ export function UseItExercise({ unit, lineId, onResult }: {
       <Text style={{ color: t.muted, textAlign: 'center' }}>
         {line.answers ? 'Your turn: answer for you' : 'Your turn: say it in Chinese'}
       </Text>
-      <SpeakPanel item={line.item} answers={line.answers} mode="recall" onResult={onResult} once />
+      <SpeakPanel item={line.item} answers={line.answers} mode="recall" onResult={onResult} onBusyChange={onBusyChange} once />
     </View>
   );
 }

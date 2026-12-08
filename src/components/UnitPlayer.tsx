@@ -31,6 +31,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   /** The last exercise's item, for ◀ Previous (practice only). */
   const [previous, setPrevious] = useState<PracticeItem | null>(null);
   const [lookingBack, setLookingBack] = useState(false);
+  /** The current exercise is recording or checking: no looking back meanwhile (one microphone at a time). */
+  const [busy, setBusy] = useState(false);
   // A course lesson saves its place; weak-spot drills (onComplete given) and conversation practice don't.
   const saves = part === 'all' && !onComplete;
   const [answer, setAnswer] = useState<SpeakResult | null>(null);
@@ -58,6 +60,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     setAnswer(null);
     setRetries(0);
     if (item) setPrevious(item);
+    setBusy(false);
     if (!nextExercise(next)) {
       setFinished(true);
       const summary = sessionSummary(next);
@@ -100,7 +103,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
           <Text style={{ color: t.muted, textAlign: 'center' }}>Some passes were tones only (sounds weren’t checked).</Text>
         )}
         <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Back to course</Text>
+          <Text style={styles.primaryText}>{onComplete ? 'Back to course' : 'Back to the lesson'}</Text>
         </Pressable>
       </ScrollView>
     );
@@ -124,7 +127,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       )}
       {/* Hidden, not unmounted, while looking back: an answer already given stays as it was. */}
       <View style={lookingBack ? styles.hidden : styles.exercise}>
-      {previous && (
+      {/* Not while recording, and not when it would show the word being asked right now (a peek at the answer). */}
+      {previous && !busy && previous.id !== item.id && (
         <Pressable accessibilityRole="button" onPress={() => setLookingBack(true)} style={styles.back}>
           <Text style={{ color: t.accent, fontSize: 16 }}>◀ Previous</Text>
         </Pressable>
@@ -134,8 +138,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       {exercise.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
         : exercise.kind === 'use'
-          ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} />
-          : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} once />}
+          ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} onBusyChange={setBusy} />
+          : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
 
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>

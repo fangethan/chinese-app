@@ -8,9 +8,14 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 /** Fake exercises: buttons that report a result, labelled with the exercise. */
 let mockOutcomeFor: (kind: string, itemId: string) => 'correct' | 'wrong' | 'retry' = () => 'correct';
 jest.mock('../../src/components/SpeakPanel', () => ({
-  SpeakPanel: ({ item, mode, onResult }: any) => {
-    const { Pressable: P, Text: T } = require('react-native');
-    return <P onPress={() => onResult({ outcome: mockOutcomeFor(mode, item.id), tonesOnly: false })}><T>{`answer ${mode} ${item.id}`}</T></P>;
+  SpeakPanel: ({ item, mode, onResult, onBusyChange }: any) => {
+    const { Pressable: P, Text: T, View: V } = require('react-native');
+    return (
+      <V>
+        <P onPress={() => onResult({ outcome: mockOutcomeFor(mode, item.id), tonesOnly: false })}><T>{`answer ${mode} ${item.id}`}</T></P>
+        <P onPress={() => onBusyChange?.(true)}><T>{`start recording ${item.id}`}</T></P>
+      </V>
+    );
   },
 }));
 jest.mock('../../src/components/ToneIdExercise', () => ({
@@ -73,7 +78,7 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
   expect(seen.slice(0, 2)).toEqual(['answer tone-id a', 'answer tone-id b']);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a', 'b'], struggling: [], tonesOnly: [] });
-  expect(view.getByText('Back to course')).toBeTruthy();
+  expect(view.getByText('Back to the lesson')).toBeTruthy();
 });
 
 test('a wrong answer brings the item back later', async () => {
@@ -134,6 +139,26 @@ test('◀ Previous shows the last word again for practice, and coming back keeps
   await fireEvent.press(view.getByText('Back to the lesson'));
   await fireEvent.press(view.getByText('Continue'));
   expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ step: 2 }));
+});
+
+test('◀ Previous is hidden while you are recording, so only one microphone is ever on', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  await answerNext(view); await answerNext(view); // both Hear it
+  expect(await view.findByText('◀ Previous')).toBeTruthy();
+  await fireEvent.press(await view.findByText(/^start recording /));
+  expect(view.queryByText('◀ Previous')).toBeNull();
+});
+
+test('◀ Previous is hidden when it would show the word you are being asked right now', async () => {
+  const { getUnit } = jest.requireMock('../../src/content/course');
+  const one = { ...getUnit('tu'), items: getUnit('tu').items.slice(0, 1) };
+  const { UnitPlayer } = jest.requireActual('../../src/components/UnitPlayer');
+  const Host = () => <UnitPlayer unit={one} />;
+  const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+  await answerNext(view); // tone-id a
+  await answerNext(view); // say a; next is a again
+  expect(await view.findByText(/^answer (say|recall) a/)).toBeTruthy();
+  expect(view.queryByText('◀ Previous')).toBeNull();
 });
 
 test('practising just the conversation asks only your lines and never changes the lesson', async () => {
