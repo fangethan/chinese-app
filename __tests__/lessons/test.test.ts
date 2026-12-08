@@ -27,6 +27,14 @@ test('stage test with few items uses each item at most once per kind', () => {
   expect(ex).toHaveLength(8);
 });
 
+test('a stage with test lines ends with one Recall it per line, in order', () => {
+  const s = { ...stage([unit('a', 0, 8), unit('b', 1, 8)]), testLines: ['intro-1', 'intro-2'] };
+  const ex = buildStageTest(s, rng(3));
+  expect(ex).toHaveLength(22);
+  expect(ex.slice(-2)).toEqual([{ kind: 'recall', itemId: 'intro-1' }, { kind: 'recall', itemId: 'intro-2' }]);
+  expect(ex.slice(0, -2).some((e) => e.kind === 'recall')).toBe(false);
+});
+
 test('score is the percentage correct; 80 passes', () => {
   expect(scoreTest(['correct', 'correct', 'correct', 'correct', 'wrong'])).toBe(80);
   expect(scoreTest([])).toBe(0);

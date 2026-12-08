@@ -54,7 +54,7 @@ export function ExerciseRun({ exercises, findItem, onFinish }: {
       <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {exercises.length}</Text>
       {ex.kind === 'tone-id'
         ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} mode="say" onResult={onResult} once />}
+        : <SpeakPanel key={key} item={item} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />}
       {answer && (
         <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
           <Text style={styles.primaryText}>Continue</Text>

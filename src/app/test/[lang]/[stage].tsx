@@ -18,7 +18,7 @@ export default function StageTest() {
   const [result, setResult] = useState<{ score: number; missed: string[]; unchecked: boolean } | null>(null);
 
   if (!stage) return <Text style={{ padding: 24, color: t.text }}>Test not found.</Text>;
-  const items = stage.units.flatMap((u) => u.items);
+  const items = stage.units.flatMap((u) => [...u.items, ...u.dialogue.map((l) => l.item)]);
 
   const onFinish = async (results: RunResult[]) => {
     const score = scoreTest(results.map((r) => r.outcome));
