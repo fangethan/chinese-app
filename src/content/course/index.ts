@@ -34,7 +34,7 @@ export function buildStage(lang: Language, raw: RawStage): CourseStage {
       phrases: buildItems(lang, u.phrases ?? []),
       placementTags: u.placementTags,
       dialogue: (u.dialogue ?? []).map((l) => {
-        const [item] = buildItems(lang, [{ id: l.id, text: l.text, roman: l.roman, english: l.english }]);
+        const [item] = buildItems(lang, [{ id: l.id, text: l.text, roman: l.roman, english: l.english, spoken: l.spoken }]);
         return { speaker: l.speaker, item };
       }),
     })),

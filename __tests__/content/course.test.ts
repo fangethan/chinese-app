@@ -125,3 +125,32 @@ describe.each(LANGS)('%s Stage 1 · Survival', (lang) => {
     for (const it of spoken()) expect(it.text).not.toMatch(/[廿百千万萬]/);
   });
 });
+
+describe.each(LANGS)('%s: Use it only asks for what was taught', (lang) => {
+  test('every character in a "you" line appeared earlier (items, phrases or conversation)', () => {
+    const FREE = new Set([...'的呀啊吗嗎了喇啦王明']); // particles and the persona's name
+    const taught = new Set<string>();
+    const add = (text: string) => [...text].forEach((c) => taught.add(c));
+    const problems: string[] = [];
+    for (const s of getStages(lang)) {
+      for (const u of s.units) {
+        [...u.items, ...u.phrases].forEach((i) => add(i.text));
+        for (const l of u.dialogue) {
+          if (l.speaker === 'you') {
+            const missing = [...l.item.text].filter((c) => !taught.has(c) && !FREE.has(c));
+            if (missing.length) problems.push(`${l.item.id} ${l.item.text}: ${missing.join('')}`);
+          }
+          add(l.item.text);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+});
+
+test('graded tones match how natives say these lines', () => {
+  const tones = (id: string) => getCourseItem(id)!.spoken.map((s) => s.tone);
+  expect(tones('m1-u14-d2')).toEqual([2, 3, 3, 4, 2, 2]); // 你好，我叫王明: pause after 你好
+  expect(tones('m1-u11-d4')).toEqual([2, 4, 1, 4]); // 十月一号: yī in a date
+  expect(tones('m1-u12-2')).toEqual([2, 5]); // 哪里 ná li
+});

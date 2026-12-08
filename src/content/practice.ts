@@ -4,7 +4,8 @@ import { applyMandarinSandhi } from '../tones/sandhi';
 import mandarin from './practice-mandarin.json';
 import cantonese from './practice-cantonese.json';
 
-export type Raw = { id: string; text: string; roman: string; english: string };
+/** `spoken`: tones as actually said, when the automatic tone changes get it wrong (e.g. a pause). */
+export type Raw = { id: string; text: string; roman: string; english: string; spoken?: string };
 
 /** Build items from raw content: parse romanisation, apply Mandarin tone sandhi for grading. */
 export function buildItems(lang: Language, raw: Raw[]): PracticeItem[] {
@@ -17,7 +18,16 @@ export function buildItems(lang: Language, raw: Raw[]): PracticeItem[] {
       if (!m) throw new Error(`Content ${r.id}: bad syllable "${p}"`);
       return { char: chars[i], base: m[1], tone: Number(m[2]) as Tone };
     });
-    const spoken = lang === 'mandarin' ? applyMandarinSandhi(syllables) : syllables;
+    let spoken = lang === 'mandarin' ? applyMandarinSandhi(syllables) : syllables;
+    if (r.spoken) {
+      const said = r.spoken.trim().split(/\s+/);
+      if (said.length !== syllables.length) throw new Error(`Content ${r.id}: spoken has ${said.length} syllables`);
+      spoken = syllables.map((x, i) => {
+        const m = /^([a-zü]+)([1-6])$/.exec(said[i]);
+        if (!m || m[1] !== x.base) throw new Error(`Content ${r.id}: spoken "${said[i]}" doesn't match "${x.base}"`);
+        return { ...x, tone: Number(m[2]) as Tone };
+      });
+    }
     return { id: r.id, lang, text: r.text, english: r.english, syllables, spoken };
   });
 }

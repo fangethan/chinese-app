@@ -249,14 +249,14 @@
     },
     {
      "id": "m1-u3-7",
-     "text": "十",
-     "roman": "shi2",
-     "english": "ten"
+     "text": "十个",
+     "roman": "shi2 ge4",
+     "english": "ten (of something)"
     },
     {
      "id": "m1-u3-8",
-     "text": "两",
-     "roman": "liang3",
+     "text": "两个",
+     "roman": "liang3 ge4",
      "english": "two (of something)"
     }
    ],
@@ -269,36 +269,29 @@
     },
     {
      "id": "m1-u3-p2",
-     "text": "六七八九十",
-     "roman": "liu4 qi1 ba1 jiu3 shi2",
-     "english": "six, seven, eight, nine, ten"
+     "text": "六七八九",
+     "roman": "liu4 qi1 ba1 jiu3",
+     "english": "six, seven, eight, nine"
     }
    ],
    "dialogue": [
     {
      "id": "m1-u3-d1",
      "speaker": "them",
-     "text": "一二三",
-     "roman": "yi1 er4 san1",
-     "english": "One, two, three…"
+     "text": "一二三四五",
+     "roman": "yi1 er4 san1 si4 wu3",
+     "english": "One, two, three, four, five…"
     },
     {
      "id": "m1-u3-d2",
      "speaker": "you",
-     "text": "四五六",
-     "roman": "si4 wu3 liu4",
-     "english": "Four, five, six…"
+     "text": "六七八九",
+     "roman": "liu4 qi1 ba1 jiu3",
+     "english": "Six, seven, eight, nine…"
     },
     {
      "id": "m1-u3-d3",
      "speaker": "them",
-     "text": "七八九",
-     "roman": "qi1 ba1 jiu3",
-     "english": "Seven, eight, nine…"
-    },
-    {
-     "id": "m1-u3-d4",
-     "speaker": "you",
      "text": "十",
      "roman": "shi2",
      "english": "Ten!"
@@ -336,15 +329,15 @@
     },
     {
      "id": "m1-u4-5",
-     "text": "块",
-     "roman": "kuai4",
-     "english": "yuan (money, spoken)"
+     "text": "一块",
+     "roman": "yi1 kuai4",
+     "english": "one yuan"
     },
     {
      "id": "m1-u4-6",
-     "text": "钱",
-     "roman": "qian2",
-     "english": "money"
+     "text": "零钱",
+     "roman": "ling2 qian2",
+     "english": "small change"
     },
     {
      "id": "m1-u4-7",
@@ -377,9 +370,9 @@
     {
      "id": "m1-u4-d1",
      "speaker": "you",
-     "text": "这个多少钱",
-     "roman": "zhe4 ge5 duo1 shao3 qian2",
-     "english": "How much is this?"
+     "text": "多少钱",
+     "roman": "duo1 shao3 qian2",
+     "english": "How much is it?"
     },
     {
      "id": "m1-u4-d2",
@@ -646,9 +639,9 @@
     },
     {
      "id": "m1-u7-7",
-     "text": "会",
-     "roman": "hui4",
-     "english": "can (know how to)"
+     "text": "我会",
+     "roman": "wo3 hui4",
+     "english": "I can"
     },
     {
      "id": "m1-u7-8",
@@ -669,6 +662,12 @@
      "text": "我会说广东话",
      "roman": "wo3 hui4 shuo1 guang3 dong1 hua4",
      "english": "I can speak Cantonese"
+    },
+    {
+     "id": "m1-u7-p3",
+     "text": "一点",
+     "roman": "yi1 dian3",
+     "english": "a little"
     }
    ],
    "dialogue": [
@@ -894,9 +893,9 @@
     {
      "id": "m1-u9-d4",
      "speaker": "you",
-     "text": "一杯茶",
-     "roman": "yi1 bei1 cha2",
-     "english": "A cup of tea."
+     "text": "我想喝茶",
+     "roman": "wo3 xiang3 he1 cha2",
+     "english": "I'd like tea."
     }
    ]
   },
@@ -1023,9 +1022,9 @@
     },
     {
      "id": "m1-u11-5",
-     "text": "号",
-     "roman": "hao4",
-     "english": "day of the month"
+     "text": "几号",
+     "roman": "ji3 hao4",
+     "english": "what date?"
     },
     {
      "id": "m1-u11-6",
@@ -1098,26 +1097,27 @@
    "items": [
     {
      "id": "m1-u12-1",
-     "text": "在",
-     "roman": "zai4",
-     "english": "to be at; in"
+     "text": "在家",
+     "roman": "zai4 jia1",
+     "english": "at home"
     },
     {
      "id": "m1-u12-2",
      "text": "哪里",
-     "roman": "na3 li3",
-     "english": "where"
+     "roman": "na3 li5",
+     "english": "where",
+     "spoken": "na2 li5"
     },
     {
      "id": "m1-u12-3",
      "text": "这里",
-     "roman": "zhe4 li3",
+     "roman": "zhe4 li5",
      "english": "here"
     },
     {
      "id": "m1-u12-4",
      "text": "那里",
-     "roman": "na4 li3",
+     "roman": "na4 li5",
      "english": "there"
     },
     {
@@ -1149,13 +1149,14 @@
     {
      "id": "m1-u12-p1",
      "text": "洗手间在哪里",
-     "roman": "xi3 shou3 jian1 zai4 na3 li3",
-     "english": "where's the toilet?"
+     "roman": "xi3 shou3 jian1 zai4 na3 li5",
+     "english": "where's the toilet?",
+     "spoken": "xi2 shou3 jian1 zai4 na2 li5"
     },
     {
      "id": "m1-u12-p2",
      "text": "就在那里",
-     "roman": "jiu4 zai4 na4 li3",
+     "roman": "jiu4 zai4 na4 li5",
      "english": "it's right there"
     }
    ],
@@ -1164,14 +1165,15 @@
      "id": "m1-u12-d1",
      "speaker": "you",
      "text": "请问地铁站在哪里",
-     "roman": "qing3 wen4 di4 tie3 zhan4 zai4 na3 li3",
-     "english": "Excuse me, where's the metro station?"
+     "roman": "qing3 wen4 di4 tie3 zhan4 zai4 na3 li5",
+     "english": "Excuse me, where's the metro station?",
+     "spoken": "qing3 wen4 di4 tie3 zhan4 zai4 na2 li5"
     },
     {
      "id": "m1-u12-d2",
      "speaker": "them",
      "text": "在那里",
-     "roman": "zai4 na4 li3",
+     "roman": "zai4 na4 li5",
      "english": "Over there."
     },
     {
@@ -1208,9 +1210,9 @@
     },
     {
      "id": "m1-u13-4",
-     "text": "书",
-     "roman": "shu1",
-     "english": "book"
+     "text": "看书",
+     "roman": "kan4 shu1",
+     "english": "to read (a book)"
     },
     {
      "id": "m1-u13-5",
@@ -1307,9 +1309,9 @@
     },
     {
      "id": "m1-u14-4",
-     "text": "住",
-     "roman": "zhu4",
-     "english": "to live (somewhere)"
+     "text": "住在",
+     "roman": "zhu4 zai4",
+     "english": "to live in"
     },
     {
      "id": "m1-u14-5",
@@ -1345,7 +1347,8 @@
      "speaker": "you",
      "text": "你好我叫王明",
      "roman": "ni3 hao3 wo3 jiao4 wang2 ming2",
-     "english": "Hi, I'm Wang Ming."
+     "english": "Hi, I'm Wang Ming.",
+     "spoken": "ni2 hao3 wo3 jiao4 wang2 ming2"
     },
     {
      "id": "m1-u14-d3",
@@ -1365,8 +1368,9 @@
      "id": "m1-u14-d5",
      "speaker": "them",
      "text": "你住在哪里",
-     "roman": "ni3 zhu4 zai4 na3 li3",
-     "english": "Where do you live?"
+     "roman": "ni3 zhu4 zai4 na3 li5",
+     "english": "Where do you live?",
+     "spoken": "ni3 zhu4 zai4 na2 li5"
     },
     {
      "id": "m1-u14-d6",
@@ -1410,21 +1414,21 @@
     },
     {
      "id": "m1-u15-3",
-     "text": "杯",
-     "roman": "bei1",
-     "english": "cup (of)"
+     "text": "一杯",
+     "roman": "yi1 bei1",
+     "english": "a cup (of)"
     },
     {
      "id": "m1-u15-4",
-     "text": "瓶",
-     "roman": "ping2",
-     "english": "bottle (of)"
+     "text": "一瓶",
+     "roman": "yi1 ping2",
+     "english": "a bottle (of)"
     },
     {
      "id": "m1-u15-5",
      "text": "买单",
      "roman": "mai3 dan1",
-     "english": "the bill, please"
+     "english": "to pay the bill"
     },
     {
      "id": "m1-u15-6",

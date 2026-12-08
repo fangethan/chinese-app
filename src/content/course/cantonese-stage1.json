@@ -213,9 +213,9 @@
    "items": [
     {
      "id": "c1-u3-1",
-     "text": "二",
-     "roman": "ji6",
-     "english": "two"
+     "text": "第二",
+     "roman": "dai6 ji6",
+     "english": "second (2nd)"
     },
     {
      "id": "c1-u3-2",
@@ -249,14 +249,14 @@
     },
     {
      "id": "c1-u3-7",
-     "text": "十",
-     "roman": "sap6",
-     "english": "ten"
+     "text": "十個",
+     "roman": "sap6 go3",
+     "english": "ten (of something)"
     },
     {
      "id": "c1-u3-8",
-     "text": "兩",
-     "roman": "loeng5",
+     "text": "兩個",
+     "roman": "loeng5 go3",
      "english": "two (of something)"
     }
    ],
@@ -269,36 +269,29 @@
     },
     {
      "id": "c1-u3-p2",
-     "text": "六七八九十",
-     "roman": "luk6 cat1 baat3 gau2 sap6",
-     "english": "six, seven, eight, nine, ten"
+     "text": "六七八九",
+     "roman": "luk6 cat1 baat3 gau2",
+     "english": "six, seven, eight, nine"
     }
    ],
    "dialogue": [
     {
      "id": "c1-u3-d1",
      "speaker": "them",
-     "text": "一二三",
-     "roman": "jat1 ji6 saam1",
-     "english": "One, two, three…"
+     "text": "一二三四五",
+     "roman": "jat1 ji6 saam1 sei3 ng5",
+     "english": "One, two, three, four, five…"
     },
     {
      "id": "c1-u3-d2",
      "speaker": "you",
-     "text": "四五六",
-     "roman": "sei3 ng5 luk6",
-     "english": "Four, five, six…"
+     "text": "六七八九",
+     "roman": "luk6 cat1 baat3 gau2",
+     "english": "Six, seven, eight, nine…"
     },
     {
      "id": "c1-u3-d3",
      "speaker": "them",
-     "text": "七八九",
-     "roman": "cat1 baat3 gau2",
-     "english": "Seven, eight, nine…"
-    },
-    {
-     "id": "c1-u3-d4",
-     "speaker": "you",
      "text": "十",
      "roman": "sap6",
      "english": "Ten!"
@@ -336,9 +329,9 @@
     },
     {
      "id": "c1-u4-5",
-     "text": "蚊",
-     "roman": "man1",
-     "english": "dollar (spoken)"
+     "text": "一蚊",
+     "roman": "jat1 man1",
+     "english": "one dollar"
     },
     {
      "id": "c1-u4-6",
@@ -377,9 +370,9 @@
     {
      "id": "c1-u4-d1",
      "speaker": "you",
-     "text": "呢個幾多錢",
-     "roman": "ni1 go3 gei2 do1 cin2",
-     "english": "How much is this?"
+     "text": "幾多錢",
+     "roman": "gei2 do1 cin2",
+     "english": "How much is it?"
     },
     {
      "id": "c1-u4-d2",
@@ -450,7 +443,7 @@
      "id": "c1-u5-6",
      "text": "係咪",
      "roman": "hai6 mai6",
-     "english": "is it?; really?"
+     "english": "is it? (yes or no)"
     },
     {
      "id": "c1-u5-7",
@@ -721,9 +714,9 @@
     },
     {
      "id": "c1-u8-3",
-     "text": "冇",
-     "roman": "mou5",
-     "english": "not have; there isn't"
+     "text": "冇錢",
+     "roman": "mou5 cin2",
+     "english": "have no money"
     },
     {
      "id": "c1-u8-4",
@@ -788,9 +781,9 @@
     {
      "id": "c1-u8-d3",
      "speaker": "you",
-     "text": "我要兩支",
-     "roman": "ngo5 jiu3 loeng5 zi1",
-     "english": "I'd like two (bottles)."
+     "text": "我要兩個",
+     "roman": "ngo5 jiu3 loeng5 go3",
+     "english": "I'd like two."
     },
     {
      "id": "c1-u8-d4",
@@ -894,9 +887,9 @@
     {
      "id": "c1-u9-d4",
      "speaker": "you",
-     "text": "一杯奶茶",
-     "roman": "jat1 bui1 naai5 caa4",
-     "english": "A milk tea."
+     "text": "我想飲茶",
+     "roman": "ngo5 soeng2 jam2 caa4",
+     "english": "I'd like tea."
     }
    ]
   },
@@ -937,8 +930,8 @@
     },
     {
      "id": "c1-u10-6",
-     "text": "尋日",
-     "roman": "cam4 jat6",
+     "text": "琴日",
+     "roman": "kam4 jat6",
      "english": "yesterday"
     },
     {
@@ -1098,9 +1091,9 @@
    "items": [
     {
      "id": "c1-u12-1",
-     "text": "喺",
-     "roman": "hai2",
-     "english": "to be at; in"
+     "text": "喺屋企",
+     "roman": "hai2 uk1 kei2",
+     "english": "at home"
     },
     {
      "id": "c1-u12-2",
@@ -1214,9 +1207,9 @@
     },
     {
      "id": "c1-u13-5",
-     "text": "戲",
-     "roman": "hei3",
-     "english": "film"
+     "text": "睇戲",
+     "roman": "tai2 hei3",
+     "english": "to watch a film"
     },
     {
      "id": "c1-u13-6",
@@ -1410,15 +1403,15 @@
     },
     {
      "id": "c1-u15-3",
-     "text": "杯",
-     "roman": "bui1",
-     "english": "cup (of)"
+     "text": "一杯",
+     "roman": "jat1 bui1",
+     "english": "a cup (of)"
     },
     {
      "id": "c1-u15-4",
-     "text": "樽",
-     "roman": "zeon1",
-     "english": "bottle (of)"
+     "text": "一樽",
+     "roman": "jat1 zeon1",
+     "english": "a bottle (of)"
     },
     {
      "id": "c1-u15-5",

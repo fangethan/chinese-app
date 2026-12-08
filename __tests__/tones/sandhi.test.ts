@@ -16,3 +16,13 @@ test('does not mutate input', () => {
   applyMandarinSandhi(input);
   expect(input[0].tone).toBe(3);
 });
+
+test('一 keeps tone 1 when counting or in dates (yī èr sān, shí yuè yī hào)', () => {
+  expect(tones([s('一', 'yi', 1), s('二', 'er', 4), s('三', 'san', 1)])).toEqual([1, 4, 1]);
+  expect(tones([s('十', 'shi', 2), s('月', 'yue', 4), s('一', 'yi', 1), s('号', 'hao', 4)])).toEqual([2, 4, 1, 4]);
+  expect(tones([s('星', 'xing', 1), s('期', 'qi', 1), s('一', 'yi', 1)])).toEqual([1, 1, 1]);
+});
+test('but changes in 一个, 一杯, 一点 (a little)', () => {
+  expect(tones([s('一', 'yi', 1), s('杯', 'bei', 1)])).toEqual([4, 1]);
+  expect(tones([s('一', 'yi', 1), s('点', 'dian', 3)])).toEqual([4, 3]);
+});
