@@ -14,11 +14,17 @@ export interface CourseUnit {
   phrases: PracticeItem[];
   /** Cantonese placement: the sounds this unit teaches (fast-tracked when all are already right). */
   placementTags?: string[];
+  /** Use it: a short conversation; the learner says the "you" lines (Stage 1+). */
+  dialogue: DialogueLine[];
 }
+
+export interface DialogueLine { speaker: 'them' | 'you'; item: PracticeItem }
 
 export interface CourseStage {
   lang: Language;
   stage: number;
   title: string;
   units: CourseUnit[];
+  /** Dialogue "you" lines said aloud at the end of the stage test (e.g. introduce yourself). */
+  testLines: string[];
 }

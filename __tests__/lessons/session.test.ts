@@ -6,7 +6,7 @@ const item = (id: string): PracticeItem => ({ id, lang: 'mandarin', text: id, en
 const unit = (n: number, phrases = 0): CourseUnit => ({
   id: 'u', lang: 'mandarin', stage: 0, index: 0, title: 't', goal: 'g',
   items: Array.from({ length: n }, (_, i) => item(`i${i}`)),
-  phrases: Array.from({ length: phrases }, (_, i) => item(`p${i}`)),
+  phrases: Array.from({ length: phrases }, (_, i) => item(`p${i}`)), dialogue: [],
 });
 
 /** Seeded PRNG so runs are repeatable. */

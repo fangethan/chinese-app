@@ -22,7 +22,10 @@ export function cleanTranscript(t: string): string {
  * screen can show what was recognised (e.g. a same-sounding character).
  */
 export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
-  const heard = [...cleanTranscript(transcript)];
+  // "两个" is often written "2个": a lone 2 stands for 两/兩 when the item has one.
+  const two = [...reference].find((c) => c === '两' || c === '兩');
+  const raw = two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
+  const heard = [...cleanTranscript(raw)];
   const want = [...reference];
   const pass: SoundResult = { accuracy: 100, errorType: 'None' };
   const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };

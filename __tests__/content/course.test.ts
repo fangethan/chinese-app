@@ -24,7 +24,7 @@ describe.each(LANGS)('%s course', (lang) => {
     }
   });
   test('every romanisation matches the dictionary', () => {
-    const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases]))
+    const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]))
       .flatMap((it) => checkRomanisation(lang, { id: it.id, text: it.text, roman: it.syllables.map((x) => x.base + x.tone).join(' ') }));
     expect(problems).toEqual([]);
   });
@@ -35,7 +35,7 @@ test('unit and item ids are unique across course and practice list', () => {
   const unitIds = units.map((u) => u.id);
   expect(new Set(unitIds).size).toBe(unitIds.length);
   const itemIds = [
-    ...units.flatMap((u) => [...u.items, ...u.phrases].map((i) => i.id)),
+    ...units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)].map((i) => i.id)),
     ...LANGS.flatMap((l) => getPracticeItems(l).map((i) => i.id)),
   ];
   expect(new Set(itemIds).size).toBe(itemIds.length);
@@ -67,5 +67,30 @@ describe('checkRomanisation', () => {
       expect.objectContaining({ expected: 'sap6' }),
     ]);
     expect(checkRomanisation('cantonese', { id: 'x', text: '你好', roman: 'nei5 hou2' })).toEqual([]);
+  });
+});
+
+describe('dialogues and stage test lines', () => {
+  const { buildStage } = jest.requireActual('../../src/content/course');
+  test('a raw dialogue becomes lines with speakers', () => {
+    const stage = buildStage('mandarin', {
+      stage: 9, title: 'x', test: ['z-d2'],
+      units: [{
+        id: 'z-u1', title: 't', goal: 'g', items: [{ id: 'z-1', text: '好', roman: 'hao3', english: 'good' }],
+        dialogue: [
+          { id: 'z-d1', speaker: 'them', text: '你好', roman: 'ni3 hao3', english: 'hello' },
+          { id: 'z-d2', speaker: 'you', text: '你好', roman: 'ni3 hao3', english: 'hello' },
+        ],
+      }],
+    });
+    expect(stage.units[0].dialogue.map((l: { speaker: string }) => l.speaker)).toEqual(['them', 'you']);
+    expect(stage.units[0].dialogue[1].item.text).toBe('你好');
+    expect(stage.testLines).toEqual(['z-d2']);
+  });
+  test.each(LANGS)('%s: every stage test line is a "you" line of that stage', (lang) => {
+    for (const s of getStages(lang)) {
+      const you = s.units.flatMap((u) => u.dialogue.filter((l) => l.speaker === 'you').map((l) => l.item.id));
+      for (const id of s.testLines) expect(you).toContain(id);
+    }
   });
 });
