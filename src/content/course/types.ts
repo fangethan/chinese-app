@@ -18,7 +18,13 @@ export interface CourseUnit {
   dialogue: DialogueLine[];
 }
 
-export interface DialogueLine { speaker: 'them' | 'you'; item: PracticeItem }
+export interface DialogueLine {
+  speaker: 'them' | 'you';
+  /** The line; for an open line, the example answer. */
+  item: PracticeItem;
+  /** Answer it your way (§7k): every accepted answer. Absent on guided lines. */
+  answers?: PracticeItem[];
+}
 
 export interface CourseStage {
   lang: Language;

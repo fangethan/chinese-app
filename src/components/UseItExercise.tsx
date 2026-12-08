@@ -50,8 +50,10 @@ export function UseItExercise({ unit, lineId, onResult }: {
           </Pressable>
         </View>
       )}
-      <Text style={{ color: t.muted, textAlign: 'center' }}>Your turn: say it in Chinese</Text>
-      <SpeakPanel item={line.item} mode="recall" onResult={onResult} once />
+      <Text style={{ color: t.muted, textAlign: 'center' }}>
+        {line.answers ? 'Your turn: answer for you' : 'Your turn: say it in Chinese'}
+      </Text>
+      <SpeakPanel item={line.item} answers={line.answers} mode="recall" onResult={onResult} once />
     </View>
   );
 }

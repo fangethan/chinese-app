@@ -7,6 +7,225 @@
   "c1-u14-d6",
   "c1-u14-d8"
  ],
+ "slots": {
+  "country": [
+   {
+    "text": "美國",
+    "roman": "mei5 gwok3",
+    "english": "America"
+   },
+   {
+    "text": "英國",
+    "roman": "jing1 gwok3",
+    "english": "Britain"
+   },
+   {
+    "text": "中國",
+    "roman": "zung1 gwok3",
+    "english": "China"
+   },
+   {
+    "text": "加拿大",
+    "roman": "gaa1 naa4 daai6",
+    "english": "Canada"
+   },
+   {
+    "text": "澳洲",
+    "roman": "ou3 zau1",
+    "english": "Australia"
+   },
+   {
+    "text": "日本",
+    "roman": "jat6 bun2",
+    "english": "Japan"
+   },
+   {
+    "text": "韓國",
+    "roman": "hon4 gwok3",
+    "english": "Korea"
+   },
+   {
+    "text": "法國",
+    "roman": "faat3 gwok3",
+    "english": "France"
+   },
+   {
+    "text": "德國",
+    "roman": "dak1 gwok3",
+    "english": "Germany"
+   },
+   {
+    "text": "新加坡",
+    "roman": "san1 gaa3 bo1",
+    "english": "Singapore"
+   },
+   {
+    "text": "香港",
+    "roman": "hoeng1 gong2",
+    "english": "Hong Kong"
+   }
+  ],
+  "place": [
+   {
+    "text": "洗手間",
+    "roman": "sai2 sau2 gaan1",
+    "english": "toilet"
+   },
+   {
+    "text": "廁所",
+    "roman": "ci3 so2",
+    "english": "toilet"
+   },
+   {
+    "text": "地鐵站",
+    "roman": "dei6 tit3 zaam6",
+    "english": "MTR station"
+   },
+   {
+    "text": "酒店",
+    "roman": "zau2 dim3",
+    "english": "hotel"
+   }
+  ],
+  "food": [
+   {
+    "text": "麵",
+    "roman": "min6",
+    "english": "noodles"
+   },
+   {
+    "text": "飯",
+    "roman": "faan6",
+    "english": "rice"
+   },
+   {
+    "text": "叉燒包",
+    "roman": "caa1 siu1 baau1",
+    "english": "barbecue pork buns"
+   },
+   {
+    "text": "餃子",
+    "roman": "gaau2 zi2",
+    "english": "dumplings"
+   },
+   {
+    "text": "點心",
+    "roman": "dim2 sam1",
+    "english": "dim sum"
+   }
+  ],
+  "drink": [
+   {
+    "text": "茶",
+    "roman": "caa4",
+    "english": "tea"
+   },
+   {
+    "text": "咖啡",
+    "roman": "gaa3 fe1",
+    "english": "coffee"
+   },
+   {
+    "text": "水",
+    "roman": "seoi2",
+    "english": "water"
+   },
+   {
+    "text": "奶茶",
+    "roman": "naai5 caa4",
+    "english": "milk tea"
+   },
+   {
+    "text": "可樂",
+    "roman": "ho2 lok6",
+    "english": "cola"
+   },
+   {
+    "text": "啤酒",
+    "roman": "be1 zau2",
+    "english": "beer"
+   }
+  ],
+  "weekday": [
+   {
+    "text": "星期一",
+    "roman": "sing1 kei4 jat1",
+    "english": "Monday"
+   },
+   {
+    "text": "星期二",
+    "roman": "sing1 kei4 ji6",
+    "english": "Tuesday"
+   },
+   {
+    "text": "星期三",
+    "roman": "sing1 kei4 saam1",
+    "english": "Wednesday"
+   },
+   {
+    "text": "星期四",
+    "roman": "sing1 kei4 sei3",
+    "english": "Thursday"
+   },
+   {
+    "text": "星期五",
+    "roman": "sing1 kei4 ng5",
+    "english": "Friday"
+   },
+   {
+    "text": "星期六",
+    "roman": "sing1 kei4 luk6",
+    "english": "Saturday"
+   },
+   {
+    "text": "星期日",
+    "roman": "sing1 kei4 jat6",
+    "english": "Sunday"
+   }
+  ],
+  "activity": [
+   {
+    "text": "睇書",
+    "roman": "tai2 syu1",
+    "english": "reading"
+   },
+   {
+    "text": "聽音樂",
+    "roman": "teng1 jam1 ngok6",
+    "english": "listening to music"
+   },
+   {
+    "text": "睇戲",
+    "roman": "tai2 hei3",
+    "english": "watching films"
+   },
+   {
+    "text": "煮飯",
+    "roman": "zyu2 faan6",
+    "english": "cooking"
+   },
+   {
+    "text": "飲茶",
+    "roman": "jam2 caa4",
+    "english": "yum cha"
+   },
+   {
+    "text": "唱歌",
+    "roman": "coeng3 go1",
+    "english": "singing"
+   },
+   {
+    "text": "跑步",
+    "roman": "paau2 bou6",
+    "english": "running"
+   },
+   {
+    "text": "游水",
+    "roman": "jau4 seoi2",
+    "english": "swimming"
+   }
+  ]
+ },
  "units": [
   {
    "id": "c1-u1",
@@ -103,7 +322,37 @@
      "speaker": "you",
      "text": "我好好多謝",
      "roman": "ngo5 hou2 hou2 do1 ze6",
-     "english": "I'm well, thanks."
+     "english": "Say how you are.",
+     "open": [
+      {
+       "text": "我好好多謝",
+       "roman": "ngo5 hou2 hou2 do1 ze6"
+      },
+      {
+       "text": "我好好",
+       "roman": "ngo5 hou2 hou2"
+      },
+      {
+       "text": "好好",
+       "roman": "hou2 hou2"
+      },
+      {
+       "text": "幾好",
+       "roman": "gei2 hou2"
+      },
+      {
+       "text": "幾好多謝",
+       "roman": "gei2 hou2 do1 ze6"
+      },
+      {
+       "text": "我幾好",
+       "roman": "ngo5 gei2 hou2"
+      },
+      {
+       "text": "唔係幾好",
+       "roman": "m4 hai6 gei2 hou2"
+      }
+     ]
     }
    ]
   },
@@ -578,7 +827,37 @@
      "speaker": "you",
      "text": "我有一個哥哥",
      "roman": "ngo5 jau5 jat1 go3 go4 go1",
-     "english": "I have one older brother."
+     "english": "Answer for you: do you have an older brother?",
+     "open": [
+      {
+       "text": "有",
+       "roman": "jau5"
+      },
+      {
+       "text": "冇",
+       "roman": "mou5"
+      },
+      {
+       "text": "冇呀",
+       "roman": "mou5 aa3"
+      },
+      {
+       "text": "我有哥哥",
+       "roman": "ngo5 jau5 go4 go1"
+      },
+      {
+       "text": "我冇哥哥",
+       "roman": "ngo5 mou5 go4 go1"
+      },
+      {
+       "text": "我有一個哥哥",
+       "roman": "ngo5 jau5 jat1 go3 go4 go1"
+      },
+      {
+       "text": "我有兩個哥哥",
+       "roman": "ngo5 jau5 loeng5 go3 go4 go1"
+      }
+     ]
     },
     {
      "id": "c1-u6-d3",
@@ -592,7 +871,37 @@
      "speaker": "you",
      "text": "冇呀",
      "roman": "mou5 aa3",
-     "english": "No, I don't."
+     "english": "Answer for you: do you have an older sister?",
+     "open": [
+      {
+       "text": "有",
+       "roman": "jau5"
+      },
+      {
+       "text": "冇",
+       "roman": "mou5"
+      },
+      {
+       "text": "冇呀",
+       "roman": "mou5 aa3"
+      },
+      {
+       "text": "我有家姐",
+       "roman": "ngo5 jau5 gaa1 ze1"
+      },
+      {
+       "text": "我冇家姐",
+       "roman": "ngo5 mou5 gaa1 ze1"
+      },
+      {
+       "text": "我有一個家姐",
+       "roman": "ngo5 jau5 jat1 go3 gaa1 ze1"
+      },
+      {
+       "text": "我有兩個家姐",
+       "roman": "ngo5 jau5 loeng5 go3 gaa1 ze1"
+      }
+     ]
     }
    ]
   },
@@ -677,7 +986,17 @@
      "speaker": "you",
      "text": "我係美國人",
      "roman": "ngo5 hai6 mei5 gwok3 jan4",
-     "english": "I'm American."
+     "english": "Say where you're from.",
+     "open": [
+      {
+       "text": "我係{country}人",
+       "roman": "ngo5 hai6 {country} jan4"
+      },
+      {
+       "text": "{country}人",
+       "roman": "{country} jan4"
+      }
+     ]
     },
     {
      "id": "c1-u7-d3",
@@ -875,7 +1194,21 @@
      "speaker": "you",
      "text": "我想食麵",
      "roman": "ngo5 soeng2 sik6 min6",
-     "english": "I'd like noodles."
+     "english": "Say what you'd like to eat.",
+     "open": [
+      {
+       "text": "我想食{food}",
+       "roman": "ngo5 soeng2 sik6 {food}"
+      },
+      {
+       "text": "我要{food}",
+       "roman": "ngo5 jiu3 {food}"
+      },
+      {
+       "text": "{food}",
+       "roman": "{food}"
+      }
+     ]
     },
     {
      "id": "c1-u9-d3",
@@ -889,7 +1222,25 @@
      "speaker": "you",
      "text": "我想飲茶",
      "roman": "ngo5 soeng2 jam2 caa4",
-     "english": "I'd like tea."
+     "english": "Say what you'd like to drink.",
+     "open": [
+      {
+       "text": "我想飲{drink}",
+       "roman": "ngo5 soeng2 jam2 {drink}"
+      },
+      {
+       "text": "我要{drink}",
+       "roman": "ngo5 jiu3 {drink}"
+      },
+      {
+       "text": "飲{drink}",
+       "roman": "jam2 {drink}"
+      },
+      {
+       "text": "{drink}",
+       "roman": "{drink}"
+      }
+     ]
     }
    ]
   },
@@ -1066,7 +1417,25 @@
      "speaker": "you",
      "text": "今日星期五",
      "roman": "gam1 jat6 sing1 kei4 ng5",
-     "english": "Today is Friday."
+     "english": "Say what day it is today.",
+     "open": [
+      {
+       "text": "今日{weekday}",
+       "roman": "gam1 jat6 {weekday}"
+      },
+      {
+       "text": "今日係{weekday}",
+       "roman": "gam1 jat6 hai6 {weekday}"
+      },
+      {
+       "text": "{weekday}",
+       "roman": "{weekday}"
+      },
+      {
+       "text": "係{weekday}",
+       "roman": "hai6 {weekday}"
+      }
+     ]
     },
     {
      "id": "c1-u11-d3",
@@ -1158,7 +1527,21 @@
      "speaker": "you",
      "text": "請問地鐵站喺邊度",
      "roman": "ceng2 man6 dei6 tit3 zaam6 hai2 bin1 dou6",
-     "english": "Excuse me, where's the MTR station?"
+     "english": "Ask where a place is.",
+     "open": [
+      {
+       "text": "請問{place}喺邊度",
+       "roman": "ceng2 man6 {place} hai2 bin1 dou6"
+      },
+      {
+       "text": "唔該{place}喺邊度",
+       "roman": "m4 goi1 {place} hai2 bin1 dou6"
+      },
+      {
+       "text": "{place}喺邊度",
+       "roman": "{place} hai2 bin1 dou6"
+      }
+     ]
     },
     {
      "id": "c1-u12-d2",
@@ -1257,7 +1640,17 @@
      "speaker": "you",
      "text": "我鍾意聽音樂",
      "roman": "ngo5 zung1 ji3 teng1 jam1 ngok6",
-     "english": "I like listening to music."
+     "english": "Say what you like doing.",
+     "open": [
+      {
+       "text": "我鍾意{activity}",
+       "roman": "ngo5 zung1 ji3 {activity}"
+      },
+      {
+       "text": "{activity}",
+       "roman": "{activity}"
+      }
+     ]
     },
     {
      "id": "c1-u13-d3",
@@ -1271,7 +1664,33 @@
      "speaker": "you",
      "text": "好鍾意",
      "roman": "hou2 zung1 ji3",
-     "english": "Very much."
+     "english": "Answer for you: do you like films?",
+     "open": [
+      {
+       "text": "好鍾意",
+       "roman": "hou2 zung1 ji3"
+      },
+      {
+       "text": "鍾意",
+       "roman": "zung1 ji3"
+      },
+      {
+       "text": "我好鍾意",
+       "roman": "ngo5 hou2 zung1 ji3"
+      },
+      {
+       "text": "我鍾意",
+       "roman": "ngo5 zung1 ji3"
+      },
+      {
+       "text": "唔鍾意",
+       "roman": "m4 zung1 ji3"
+      },
+      {
+       "text": "我唔鍾意",
+       "roman": "ngo5 m4 zung1 ji3"
+      }
+     ]
     }
    ]
   },

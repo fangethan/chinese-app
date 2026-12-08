@@ -37,3 +37,12 @@ test('anything else is not an answer the app can check, with the closest one to 
 test('unknown slot names are a content error', () => {
   expect(() => expandAnswers('mandarin', 'L', [{ text: '{nope}', roman: '{nope}' }], slots)).toThrow(/nope/);
 });
+
+test('a pattern can give its spoken tones (哪里 is ná li), with slot words filled in', () => {
+  const places = { place: [{ id: 'p', text: '酒店', roman: 'jiu3 dian4', english: 'hotel' }] };
+  const [a] = expandAnswers('mandarin', 'W', [
+    { text: '{place}在哪里', roman: '{place} zai4 na3 li5', spoken: '{place} zai4 na2 li5' },
+  ], places);
+  expect(a.text).toBe('酒店在哪里');
+  expect(a.spoken.map((s) => s.tone)).toEqual([3, 4, 4, 2, 5]);
+});

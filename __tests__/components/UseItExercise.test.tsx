@@ -6,11 +6,12 @@ jest.mock('../../src/speech/voice', () => ({
   VoiceUnavailable: class extends Error {},
 }));
 jest.mock('../../src/components/SpeakPanel', () => ({
-  SpeakPanel: ({ item, mode, onResult }: { item: { text: string }; mode: string; onResult: (r: unknown) => void }) => {
+  SpeakPanel: ({ item, mode, onResult, answers }: { item: { text: string }; mode: string; onResult: (r: unknown) => void; answers?: unknown[] }) => {
     const { Pressable: P, Text: T } = jest.requireActual('react-native');
     return (
       <P onPress={() => onResult({ outcome: 'correct', tonesOnly: false })}>
         <T>{`panel:${mode}:${item.text}`}</T>
+        {answers && <T>{`answers:${answers.length}`}</T>}
       </P>
     );
   },
@@ -58,4 +59,20 @@ test('replay and slow buttons play their line', async () => {
   mockSpeakModel.mockClear();
   await fireEvent.press(view.getByLabelText('Play their line slowly'));
   expect(mockSpeakModel).toHaveBeenCalledWith('你叫什么', 'mandarin', { slow: true });
+});
+
+test('an open line passes its accepted answers to the panel', async () => {
+  const open = buildStage('mandarin', {
+    stage: 9, title: 'x', slots: { food: [{ text: '面条', roman: 'mian4 tiao2', english: 'noodles' }, { text: '米饭', roman: 'mi3 fan4', english: 'rice' }] },
+    units: [{
+      id: 'o-u1', title: 't', goal: 'g', items: [{ id: 'o-1', text: '好', roman: 'hao3', english: 'good' }],
+      dialogue: [
+        { id: 'o-d1', speaker: 'them', text: '你想吃什么', roman: 'ni3 xiang3 chi1 shen2 me5', english: 'What would you like?' },
+        { id: 'o-d2', speaker: 'you', text: '我想吃面条', roman: 'wo3 xiang3 chi1 mian4 tiao2', english: 'Say what you’d like', open: [{ text: '我想吃{food}', roman: 'wo3 xiang3 chi1 {food}' }] },
+      ],
+    }],
+  }).units[0];
+  const view = await render(<UseItExercise unit={open} lineId="o-d2" onResult={jest.fn()} />);
+  expect(view.getByText('answers:2')).toBeTruthy();
+  expect(view.getByText('Your turn: answer for you')).toBeTruthy();
 });

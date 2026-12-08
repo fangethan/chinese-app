@@ -4,29 +4,32 @@ import { buildItems, type Raw } from '../content/practice';
 import { cleanTranscript, sameChar } from '../feedback/transcript';
 
 /** An accepted-answer pattern: `{slot}` is replaced by each word in that slot's list (design §7k). */
-export interface AnswerPattern { text: string; roman: string }
+/** `spoken`: tones as said, when the automatic tone changes get it wrong (as content `spoken`). */
+export interface AnswerPattern { text: string; roman: string; spoken?: string }
 export type Slots = Record<string, Raw[]>;
 
 const SLOT = /\{(\w+)\}/g;
 
 /** Every accepted answer the patterns allow, as checked items (ids `${lineId}~1`, `~2`, …). */
 export function expandAnswers(lang: Language, lineId: string, patterns: AnswerPattern[], slots: Slots): PracticeItem[] {
-  const out: { text: string; roman: string }[] = [];
+  type Combo = { text: string; roman: string; spoken?: string };
+  const out: Combo[] = [];
   for (const p of patterns) {
     const names = [...new Set([...p.text.matchAll(SLOT)].map((m) => m[1]))];
     for (const n of names) if (!slots[n]) throw new Error(`Content ${lineId}: unknown slot {${n}}`);
-    let combos: { text: string; roman: string }[] = [{ text: p.text, roman: p.roman }];
+    let combos: Combo[] = [{ text: p.text, roman: p.roman, spoken: p.spoken }];
     for (const n of names) {
       combos = combos.flatMap((c) => slots[n].map((w) => ({
         text: c.text.split(`{${n}}`).join(w.text),
         roman: c.roman.split(`{${n}}`).join(w.roman),
+        spoken: c.spoken?.split(`{${n}}`).join(w.roman),
       })));
     }
     out.push(...combos);
   }
   const seen = new Set<string>();
   const unique = out.filter((a) => (seen.has(a.text) ? false : (seen.add(a.text), true)));
-  return buildItems(lang, unique.map((a, i) => ({ id: `${lineId}~${i + 1}`, text: a.text, roman: a.roman, english: '' })));
+  return buildItems(lang, unique.map((a, i) => ({ id: `${lineId}~${i + 1}`, text: a.text, roman: a.roman, spoken: a.spoken, english: '' })));
 }
 
 export type AnswerMatch =
