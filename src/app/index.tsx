@@ -121,6 +121,28 @@ function StageSection({ stage, progress, lang }: { stage: CourseStage; progress:
           </View>
         );
       })}
+      {stage.stories.map((st) => {
+        const best = progress.stories[st.id];
+        const state = best ? 'done' : testOpen ? 'open' : 'locked';
+        return (
+          <Pressable
+            key={st.id}
+            accessibilityRole="button"
+            accessibilityLabel={`Story: ${st.title}, ${state}`}
+            disabled={state === 'locked'}
+            onPress={() => router.push(`/story/${st.id}`)}
+            style={[styles.row, { backgroundColor: t.card, borderColor: state === 'open' ? t.accent : t.line, opacity: state === 'locked' ? 0.5 : 1 }]}
+          >
+            <Text style={[styles.icon, { color: best ? t.good : t.text }]}>{best ? '✓' : state === 'open' ? '📖' : '🔒'}</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>Story: {st.title}</Text>
+              <Text style={{ color: t.muted, marginTop: 2 }}>
+                {best ? `Best score ${best.score}%` : state === 'open' ? st.english : 'Opens when the lessons above are done'}
+              </Text>
+            </View>
+          </Pressable>
+        );
+      })}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Stage test, ${test?.passed ? 'passed' : testOpen ? 'open' : 'locked'}`}

@@ -13,7 +13,7 @@ const unit = (id: string, index: number, stage = 0): CourseUnit =>
 const stage0: CourseStage = { lang: 'mandarin', stage: 0, title: 'Sounds', units: [unit('a', 0), unit('b', 1), unit('c', 2)], testLines: [], stories: [] };
 const stage1: CourseStage = { lang: 'mandarin', stage: 1, title: 'Survival', units: [unit('d', 0, 1)], testLines: [], stories: [] };
 const p = (over: Partial<Progress> = {}): Progress =>
-  ({ doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], ...over });
+  ({ doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], stories: {}, ...over });
 
 beforeEach(() => AsyncStorage.clear());
 
@@ -53,4 +53,12 @@ test('saving: unit done, stage test (pass is kept even after a lower retake), fa
   expect(saved.flagged.sort()).toEqual(['q', 'r']);
   expect(saved.fastTracked).toEqual(['b']);
   expect(await loadProgress('cantonese')).toEqual(p());
+});
+
+test('a finished story keeps its best score', async () => {
+  const { recordStory } = jest.requireActual('../../src/state/progress');
+  expect((await loadProgress('mandarin')).stories).toEqual({});
+  await recordStory('mandarin', 'm1-s1', 75);
+  await recordStory('mandarin', 'm1-s1', 50);
+  expect((await loadProgress('mandarin')).stories).toEqual({ 'm1-s1': { score: 75 } });
 });
