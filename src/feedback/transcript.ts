@@ -24,7 +24,7 @@ export function cleanTranscript(t: string): string {
 const SAME_WORD: Record<string, string[]> = {
   喇: ['啦'], 呀: ['啊', '吖'], 嘢: ['野'], 哋: ['地'], 週: ['周'], 伙: ['夥'], 記: ['計'], 埋: ['買'],
 };
-const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
+export const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
 
 /**
  * Strict sound check from a transcript: the characters heard must equal the item exactly.

@@ -1,0 +1,65 @@
+import type { Language } from '../types';
+import type { PracticeItem } from '../content/types';
+import { buildItems, type Raw } from '../content/practice';
+import { cleanTranscript, sameChar } from '../feedback/transcript';
+
+/** An accepted-answer pattern: `{slot}` is replaced by each word in that slot's list (design §7k). */
+export interface AnswerPattern { text: string; roman: string }
+export type Slots = Record<string, Raw[]>;
+
+const SLOT = /\{(\w+)\}/g;
+
+/** Every accepted answer the patterns allow, as checked items (ids `${lineId}~1`, `~2`, …). */
+export function expandAnswers(lang: Language, lineId: string, patterns: AnswerPattern[], slots: Slots): PracticeItem[] {
+  const out: { text: string; roman: string }[] = [];
+  for (const p of patterns) {
+    const names = [...new Set([...p.text.matchAll(SLOT)].map((m) => m[1]))];
+    for (const n of names) if (!slots[n]) throw new Error(`Content ${lineId}: unknown slot {${n}}`);
+    let combos: { text: string; roman: string }[] = [{ text: p.text, roman: p.roman }];
+    for (const n of names) {
+      combos = combos.flatMap((c) => slots[n].map((w) => ({
+        text: c.text.split(`{${n}}`).join(w.text),
+        roman: c.roman.split(`{${n}}`).join(w.roman),
+      })));
+    }
+    out.push(...combos);
+  }
+  const seen = new Set<string>();
+  const unique = out.filter((a) => (seen.has(a.text) ? false : (seen.add(a.text), true)));
+  return buildItems(lang, unique.map((a, i) => ({ id: `${lineId}~${i + 1}`, text: a.text, roman: a.roman, english: '' })));
+}
+
+export type AnswerMatch =
+  | { kind: 'match' | 'attempt'; item: PracticeItem }
+  | { kind: 'none'; closest: PracticeItem };
+
+/**
+ * Which accepted answer the learner said. Never judges meaning:
+ * - match: the transcript is exactly one of the answers (spelling variants allowed);
+ * - attempt: same length as an answer with at least half its characters right (a mispronounced answer, graded and failed);
+ * - none: not an answer the app can check.
+ */
+export function matchAnswer(transcript: string, answers: PracticeItem[]): AnswerMatch {
+  // Digits and the 2→两 rule are handled per answer, the same way the sound check does.
+  const heardFor = (a: PracticeItem) => {
+    const two = [...a.text].find((c) => c === '两' || c === '兩');
+    return [...cleanTranscript(two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript)];
+  };
+  const same = (a: PracticeItem) => {
+    const h = heardFor(a);
+    const w = [...a.text];
+    return h.length === w.length ? w.filter((c, i) => sameChar(h[i], c)).length : -1;
+  };
+  for (const a of answers) if (same(a) === [...a.text].length) return { kind: 'match', item: a };
+  let best = answers[0];
+  let bestScore = -1;
+  for (const a of answers) {
+    const s = same(a);
+    if (s > bestScore) { best = a; bestScore = s; }
+  }
+  if (bestScore >= Math.ceil([...best.text].length / 2) && bestScore > 0) return { kind: 'attempt', item: best };
+  // Closest for the hint: most characters in common, regardless of length.
+  const common = (a: PracticeItem) => [...a.text].filter((c) => transcript.includes(c)).length;
+  const closest = [...answers].sort((x, y) => common(y) - common(x))[0];
+  return { kind: 'none', closest };
+}
