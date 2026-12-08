@@ -67,3 +67,11 @@ test('same-sound spellings: 他/她 (both tā), and the Cantonese particles 啦 
   expect(ok('包早餐架', '包早餐㗎')).toBe(true);
   expect(ok('她', '你')).toBe(false);
 });
+
+test('Hong Kong spellings dictation also uses: 支 for 枝, 訓 for 瞓, 翻 for 返, 畀 for 俾', () => {
+  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  expect(ok('要一支', '要一枝')).toBe(true);
+  expect(ok('你幾點訓覺', '你幾點瞓覺')).toBe(true);
+  expect(ok('翻工', '返工')).toBe(true);
+  expect(ok('畀錢', '俾錢')).toBe(true);
+});

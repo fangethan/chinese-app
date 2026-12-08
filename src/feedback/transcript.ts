@@ -26,12 +26,15 @@ export function withTwo(transcript: string, reference: string): string {
  * Other ways dictation spells the same spoken word (expected → also accepted). Only spellings,
  * never a different sound: 喇/啦 laa3, 呀/啊 aa3, 嘢/野 je5, 哋/地 dei6, 週/周 zau1,
  * 伙記/夥計 fo2 gei3, 埋單/買單 (dictation's spelling of maai4 daan1),
- * 鍾意/中意/鐘意 zung1 ji3, 麵/面 min6, 他/她 tā, and the Cantonese particles 啦 喎 囉 㗎.
+ * 鍾意/中意/鐘意 zung1 ji3, 麵/面 min6, 他/她 tā, 枝/支 zi1, 瞓/訓 fan3, 返/翻 faan1, 俾/畀 bei2,
+ * and the Cantonese sentence particles.
  */
 const SAME_WORD: Record<string, string[]> = {
   喇: ['啦'], 呀: ['啊', '吖'], 嘢: ['野'], 哋: ['地'], 週: ['周'], 伙: ['夥'], 記: ['計'], 埋: ['買'],
   鍾: ['中', '鐘'], 麵: ['面'],
-  她: ['他'], 他: ['她'], 啦: ['喇'], 喎: ['喔'], 囉: ['咯', '嘍'], 㗎: ['架', '嘎'],
+  她: ['他'], 他: ['她'], 枝: ['支'], 瞓: ['訓'], 返: ['翻'], 俾: ['畀'],
+  // Sentence particles: dictation's usual spellings (the particle's exact tone isn't what's being practised).
+  啦: ['喇'], 喎: ['喔'], 囉: ['咯', '嘍'], 㗎: ['架', '嘎'],
 };
 export const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
 

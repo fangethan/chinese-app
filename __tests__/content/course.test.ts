@@ -71,6 +71,13 @@ describe('checkRomanisation', () => {
     expect(checkRomanisation('cantonese', { id: 'x', text: '我訂咗房', roman: 'ngo5 deng6 zo2 fong2' })).toEqual([]);
     expect(checkRomanisation('cantonese', { id: 'x', text: '轉左', roman: 'zyun3 zo2' })).toEqual([]);
   });
+  test('word-level readings apply only inside those words (位 is wai2 in 幾位, not in 位置)', () => {
+    expect(checkRomanisation('cantonese', { id: 'x', text: '幾位', roman: 'gei2 wai2' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '位置', roman: 'wai2 zi3' })).toHaveLength(1);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '房間', roman: 'fong2 gaan1' })).toHaveLength(1);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '有空', roman: 'you3 kong4' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '空气', roman: 'kong4 qi4' })).toHaveLength(1);
+  });
   test('reports a wrong Cantonese reading', () => {
     expect(checkRomanisation('cantonese', { id: 'x', text: '十', roman: 'sap1' })).toEqual([
       expect.objectContaining({ expected: 'sap6' }),

@@ -8,6 +8,9 @@ S|colour|綠色|luk6 sik1|green
 S|colour|黃色|wong4 sik1|yellow
 S|colour|粉紅色|fan2 hung4 sik1|pink
 S|colour|灰色|fui1 sik1|grey
+S|colour|紫色|zi2 sik1|purple
+S|colour|橙色|caang2 sik1|orange
+S|colour|啡色|fe1 sik1|brown
 S|people|一|jat1|one
 S|people|兩|loeng5|two
 S|people|三|saam1|three
@@ -18,6 +21,8 @@ S|dish|炒麵|caau2 min6|fried noodles
 S|dish|餃子|gaau2 zi2|dumplings
 S|dish|叉燒|caa1 siu1|barbecue pork
 S|dish|粥|zuk1|congee
+S|dish|蝦餃|haa1 gaau2|shrimp dumplings
+S|dish|燒賣|siu1 maai2|siu mai
 S|vehicle|地鐵|dei6 tit3|MTR
 S|vehicle|巴士|baa1 si2|bus
 S|vehicle|的士|dik1 si2|taxi
@@ -97,10 +102,12 @@ I|好肚餓|hou2 tou5 ngo6|very hungry
 I|食飽|sik6 baau2|full
 P|我哋想叫嘢食|ngo5 dei6 soeng2 giu3 je5 sik6|we'd like to order
 P|唔該俾個餐牌我|m4 goi1 bei2 go3 caan1 paai2 ngo5|the menu, please
+P|去飲茶|heoi3 jam2 caa4|to go for yum cha
 T|幾位呀|gei2 wai2 aa3|How many of you?
 Y|兩位|loeng5 wai2|Say how many of you there are.
 O|{people}位|{people} wai2
 O|{people}個人|{people} go3 jan4
+O|{people}個|{people} go3
 T|要唔要辣|jiu3 m4 jiu3 laat6|Spicy or not?
 Y|走辣|zau2 laat6|Answer for you: spicy or not?
 O|走辣|zau2 laat6
@@ -133,6 +140,9 @@ Y|我識整炒飯|ngo5 sik1 zing2 caau2 faan6|Say a dish you can make.
 O|我識整{dish}|ngo5 sik1 zing2 {dish}
 O|唔識|m4 sik1
 O|我唔識煮飯|ngo5 m4 sik1 zyu2 faan6
+O|識|sik1
+O|我識|ngo5 sik1
+O|我識煮飯|ngo5 sik1 zyu2 faan6
 U|Directions|Left, right, straight on.
 I|左邊|zo2 bin6|on the left
 I|右邊|jau6 bin6|on the right
@@ -159,6 +169,7 @@ I|機場|gei1 coeng4|airport
 I|行路|haang4 lou6|to walk
 P|我搭地鐵去|ngo5 daap3 dei6 tit3 heoi3|I'm going by MTR
 P|去機場幾多錢|heoi3 gei1 coeng4 gei2 do1 cin2|how much to the airport?
+P|八十蚊囉|baat3 sap6 man1 lo1|80 dollars, then (囉: so, then)
 T|你點去呀|nei5 dim2 heoi3 aa3|How are you getting there?
 Y|我搭地鐵去|ngo5 daap3 dei6 tit3 heoi3|Say how you're getting there.
 O|我搭{vehicle}去|ngo5 daap3 {vehicle} heoi3
@@ -166,6 +177,9 @@ O|搭{vehicle}|daap3 {vehicle}
 O|搭{vehicle}去|daap3 {vehicle} heoi3
 O|我行路去|ngo5 haang4 lou6 heoi3
 O|行路|haang4 lou6
+O|坐{vehicle}|co5 {vehicle}
+O|我坐{vehicle}去|ngo5 co5 {vehicle} heoi3
+T|去邊度呀|heoi3 bin1 dou6 aa3|Where to?
 Y|去機場幾多錢|heoi3 gei1 coeng4 gei2 do1 cin2|Ask the taxi driver: how much to the airport?
 T|八十蚊囉|baat3 sap6 man1 lo1|80 dollars, then.
 Y|好呀|hou2 aa3|OK.
@@ -180,14 +194,18 @@ I|好大風|hou2 daai6 fung1|very windy
 I|把遮|baa2 ze1|an umbrella
 P|今日天氣點呀|gam1 jat6 tin1 hei3 dim2 aa3|what's the weather like today?
 P|聽日會落雨|ting1 jat6 wui5 lok6 jyu5|it'll rain tomorrow
+P|聽日會落雨喎|ting1 jat6 wui5 lok6 jyu5 wo3|it'll rain tomorrow, you know (喎: passing on news)
 T|今日天氣點呀|gam1 jat6 tin1 hei3 dim2 aa3|What's the weather like today?
 Y|今日好熱|gam1 jat6 hou2 jit6|Say what the weather is like today.
 O|今日{weather}|gam1 jat6 {weather}
 O|{weather}|{weather}
 O|今日天晴|gam1 jat6 tin1 cing4
 O|天晴|tin1 cing4
+O|好好|hou2 hou2
+O|天氣好好|tin1 hei3 hou2 hou2
+O|今日天氣好好|gam1 jat6 tin1 hei3 hou2 hou2
 T|聽日會落雨喎|ting1 jat6 wui5 lok6 jyu5 wo3|It's going to rain tomorrow, you know.
-Y|好呀唔該|hou2 aa3 m4 goi1|OK, thanks.
+Y|唔該|m4 goi1|Thanks.
 U|At the doctor|Say what's wrong.
 I|醫生|ji1 sang1|doctor
 I|醫院|ji1 jyun2|hospital
@@ -199,6 +217,7 @@ I|食藥|sik6 joek6|to take medicine
 I|唔舒服|m4 syu1 fuk6|unwell
 P|我唔舒服|ngo5 m4 syu1 fuk6|I don't feel well
 P|我頭痛|ngo5 tau4 tung3|I have a headache
+P|要食藥啦|jiu3 sik6 joek6 laa1|you'd better take some medicine (啦: advice)
 T|你邊度唔舒服呀|nei5 bin1 dou6 m4 syu1 fuk6 aa3|What's wrong?
 Y|我頭痛|ngo5 tau4 tung3|Say what's wrong.
 O|我{symptom}|ngo5 {symptom}
@@ -254,6 +273,7 @@ I|包早餐|baau1 zou2 caan1|breakfast included
 I|免費|min5 fai3|free of charge
 P|我訂咗房|ngo5 deng6 zo2 fong2|I've booked a room
 P|包唔包早餐|baau1 m4 baau1 zou2 caan1|is breakfast included?
+P|包早餐㗎|baau1 zou2 caan1 gaa3|breakfast is included (㗎: explaining)
 T|你好有冇訂房呀|nei5 hou2 jau5 mou5 deng6 fong2 aa3|Hello, do you have a booking?
 Y|我訂咗房|ngo5 deng6 zo2 fong2|Say you've booked a room.
 T|住幾晚呀|zyu6 gei2 maan5 aa3|How many nights?
@@ -285,6 +305,8 @@ O|唔使|m4 sai2
 O|好呀|hou2 aa3
 O|要一枝|jiu3 jat1 zi1
 O|好呀唔該|hou2 aa3 m4 goi1
+O|唔使唔該|m4 sai2 m4 goi1
+O|要|jiu3
 U|Comparisons|Cheaper, nicer, the best.
 I|比較|bei2 gaau3|quite; rather
 I|好啲|hou2 di1|better
@@ -326,6 +348,10 @@ O|未去過|mei6 heoi3 gwo3
 O|我未去過|ngo5 mei6 heoi3 gwo3
 O|我去過中國|ngo5 heoi3 gwo3 zung1 gwok3
 O|仲未去過|zung6 mei6 heoi3 gwo3
+O|冇去過|mou5 heoi3 gwo3
+O|我冇去過|ngo5 mou5 heoi3 gwo3
+O|未|mei6
+O|未呀|mei6 aa3
 T|食咗飯未呀|sik6 zo2 faan6 mei6 aa3|Have you eaten?
 Y|食咗|sik6 zo2|Answer for you: have you eaten?
 O|食咗|sik6 zo2
@@ -334,6 +360,10 @@ O|食咗喇|sik6 zo2 laa3
 O|仲未|zung6 mei6
 O|未呀|mei6 aa3
 O|我已經食咗|ngo5 ji5 ging1 sik6 zo2
+O|仲未食|zung6 mei6 sik6
+O|未食|mei6 sik6
+O|食咗飯喇|sik6 zo2 faan6 laa3
+O|未|mei6
 U|A day out|A whole conversation: planning a day out together.
 I|得閒|dak1 haan4|to be free
 I|一齊|jat1 cai4|together
@@ -369,11 +399,12 @@ SA|搭地鐵|daap3 dei6 tit3
 SA|搭地鐵去|daap3 dei6 tit3 heoi3
 SA|佢搭地鐵去|keoi5 daap3 dei6 tit3 heoi3
 SA|地鐵|dei6 tit3
+SA|佢搭地鐵去公園|keoi5 daap3 dei6 tit3 heoi3 gung1 jyun2
 SQ|佢中午食咗乜嘢|keoi5 zung1 ng5 sik6 zo2 mat1 je5|What did he eat at noon?
 SA|炒飯|caau2 faan6
 SA|食咗炒飯|sik6 zo2 caau2 faan6
 SA|佢食咗炒飯|keoi5 sik6 zo2 caau2 faan6
-SQ|佢夜晚點呀|keoi5 je6 maan5 dim2 aa3|What was wrong in the evening?
+SQ|佢夜晚有咩事|keoi5 je6 maan5 jau5 me1 si6|What was wrong in the evening?
 SA|頭痛|tau4 tung3
 SA|佢頭痛|keoi5 tau4 tung3
 SA|佢夜晚頭痛|keoi5 je6 maan5 tau4 tung3
@@ -389,6 +420,8 @@ SQ|小美想買乜嘢|siu2 mei5 soeng2 maai5 mat1 je5|What does Siu Mei want to 
 SA|買鞋|maai5 haai4
 SA|佢想買鞋|keoi5 soeng2 maai5 haai4
 SA|一對鞋|jat1 deoi3 haai4
+SA|對鞋|deoi3 haai4
+SA|佢想買對鞋|keoi5 soeng2 maai5 deoi3 haai4
 SQ|白色嗰對幾多錢|baak6 sik1 go2 deoi3 gei2 do1 cin2|How much is the white pair?
 SA|八十蚊|baat3 sap6 man1
 SA|八十|baat3 sap6
@@ -396,8 +429,10 @@ SA|白色嗰對八十蚊|baak6 sik1 go2 deoi3 baat3 sap6 man1
 SQ|邊對平啲|bin1 deoi3 peng4 di1|Which pair is cheaper?
 SA|黑色嗰對|hak1 sik1 go2 deoi3
 SA|黑色|hak1 sik1
+SA|黑色嘅|hak1 sik1 ge3
 SA|黑色嗰對平啲|hak1 sik1 go2 deoi3 peng4 di1
 SQ|佢買咗邊對|keoi5 maai5 zo2 bin1 deoi3|Which pair did she buy?
 SA|白色嗰對|baak6 sik1 go2 deoi3
 SA|白色|baak6 sik1
+SA|白色嘅|baak6 sik1 ge3
 SA|佢買咗白色嗰對|keoi5 maai5 zo2 baak6 sik1 go2 deoi3

@@ -8,6 +8,10 @@ S|colour|绿色|lü4 se4|green
 S|colour|黄色|huang2 se4|yellow
 S|colour|粉色|fen3 se4|pink
 S|colour|灰色|hui1 se4|grey
+S|colour|紫色|zi3 se4|purple
+S|colour|橙色|cheng2 se4|orange
+S|colour|咖啡色|ka1 fei1 se4|brown
+S|colour|粉红色|fen3 hong2 se4|pink
 S|people|一|yi1|one
 S|people|两|liang3|two
 S|people|三|san1|three
@@ -100,7 +104,8 @@ P|请给我菜单|qing3 gei3 wo3 cai4 dan1|the menu, please
 T|你们几位|ni3 men5 ji3 wei4|How many of you?
 Y|两个人|liang3 ge4 ren2|Say how many of you there are.
 O|{people}个人|{people} ge4 ren2
-O|我们{people}个人|wo3 men5 {people} ge4 ren2
+O|{people}位|{people} wei4
+O|{people}个|{people} ge4
 T|要辣的吗|yao4 la4 de5 ma5|Do you want it spicy?
 Y|不要辣|bu4 yao4 la4|Answer for you: spicy or not?
 O|不要辣|bu4 yao4 la4
@@ -134,6 +139,9 @@ O|我会做{dish}|wo3 hui4 zuo4 {dish}
 O|会做|hui4 zuo4
 O|不会|bu4 hui4
 O|我不会做饭|wo3 bu4 hui4 zuo4 fan4
+O|会|hui4
+O|我会|wo3 hui4
+O|我会做饭|wo3 hui4 zuo4 fan4
 U|Directions|Left, right, straight on.
 I|左边|zuo3 bian1|on the left
 I|右边|you4 bian1|on the right
@@ -167,6 +175,9 @@ O|坐{vehicle}|zuo4 {vehicle}
 O|坐{vehicle}去|zuo4 {vehicle} qu4
 O|我走路去|wo3 zou3 lu4 qu4
 O|走路|zou3 lu4
+O|打车|da3 che1
+O|我打车去|wo3 da3 che1 qu4
+T|去哪里|qu4 na3 li5|Where to?|qu4 na2 li5
 Y|去机场多少钱|qu4 ji1 chang3 duo1 shao3 qian2|Ask the taxi driver: how much to the airport?
 T|八十块|ba1 shi2 kuai4|80 yuan.
 Y|好的|hao3 de5|OK.
@@ -187,6 +198,9 @@ O|今天{weather}|jin1 tian1 {weather}
 O|{weather}|{weather}
 O|今天是晴天|jin1 tian1 shi4 qing2 tian1
 O|晴天|qing2 tian1
+O|很好|hen3 hao3
+O|天气很好|tian1 qi4 hen3 hao3
+O|今天天气很好|jin1 tian1 tian1 qi4 hen3 hao3
 T|明天会下雨|ming2 tian1 hui4 xia4 yu3|It'll rain tomorrow.
 Y|好的谢谢|hao3 de5 xie4 xie5|OK, thanks.
 U|At the doctor|Say what's wrong.
@@ -254,7 +268,7 @@ I|早餐|zao3 can1|breakfast
 I|免费|mian3 fei4|free of charge
 P|我预订了房间|wo3 yu4 ding4 le5 fang2 jian1|I've booked a room
 P|早餐免费吗|zao3 can1 mian3 fei4 ma5|is breakfast free?
-T|你好你预订了吗|ni3 hao3 ni3 yu4 ding4 le5 ma5|Hello, do you have a booking?
+T|你好有预订吗|ni3 hao3 you3 yu4 ding4 ma5|Hello, do you have a booking?
 Y|我预订了房间|wo3 yu4 ding4 le5 fang2 jian1|Say you've booked a room.
 T|住几晚|zhu4 ji3 wan3|How many nights?
 Y|两晚|liang3 wan3|Say how many nights.
@@ -272,7 +286,7 @@ I|一只猫|yi1 zhi1 mao1|a cat
 I|一瓶水|yi1 ping2 shui3|a bottle of water
 I|两杯咖啡|liang3 bei1 ka1 fei1|two cups of coffee
 P|我要两张票|wo3 yao4 liang3 zhang1 piao4|two tickets, please
-P|你有几本书|ni3 you3 ji3 ben3 shu1|how many books do you have?
+P|你有几本书|ni3 you3 ji3 ben3 shu1|how many books do you have?|ni2 you3 ji2 ben3 shu1
 T|你要几张票|ni3 yao4 ji3 zhang1 piao4|How many tickets?
 Y|我要两张票|wo3 yao4 liang3 zhang1 piao4|Say how many tickets you need.
 O|我要{count}张票|wo3 yao4 {count} zhang1 piao4
@@ -285,6 +299,8 @@ O|不要|bu4 yao4
 O|好的|hao3 de5
 O|要一瓶|yao4 yi1 ping2
 O|好的谢谢|hao3 de5 xie4 xie5
+O|要|yao4
+O|要谢谢|yao4 xie4 xie5
 U|Comparisons|Cheaper, nicer, the best.
 I|比较|bi3 jiao4|quite; rather
 I|更好|geng4 hao3|better
@@ -326,6 +342,8 @@ O|没去过|mei2 qu4 guo4
 O|我没去过|wo3 mei2 qu4 guo4
 O|我去过中国|wo3 qu4 guo4 zhong1 guo2
 O|还没去过|hai2 mei2 qu4 guo4
+O|没有|mei2 you3
+O|没有去过|mei2 you3 qu4 guo4
 T|你吃了吗|ni3 chi1 le5 ma5|Have you eaten?
 Y|吃了|chi1 le5|Answer for you: have you eaten?
 O|吃了|chi1 le5
@@ -333,6 +351,9 @@ O|我吃了|wo3 chi1 le5
 O|还没|hai2 mei2
 O|还没吃|hai2 mei2 chi1
 O|我已经吃了|wo3 yi3 jing1 chi1 le5
+O|吃过了|chi1 guo4 le5
+O|我吃过了|wo3 chi1 guo4 le5
+O|还没有|hai2 mei2 you3
 U|A day out|A whole conversation: planning a day out together.
 I|有空|you3 kong4|to be free
 I|一起|yi1 qi3|together
@@ -368,6 +389,7 @@ SA|坐地铁|zuo4 di4 tie3
 SA|坐地铁去|zuo4 di4 tie3 qu4
 SA|他坐地铁去|ta1 zuo4 di4 tie3 qu4
 SA|地铁|di4 tie3
+SA|他坐地铁去公园|ta1 zuo4 di4 tie3 qu4 gong1 yuan2
 SQ|他中午吃了什么|ta1 zhong1 wu3 chi1 le5 shen2 me5|What did he eat at noon?
 SA|炒饭|chao3 fan4
 SA|吃了炒饭|chi1 le5 chao3 fan4
@@ -391,6 +413,7 @@ SA|她想买鞋子|ta1 xiang3 mai3 xie2 zi5
 SQ|白色的多少钱|bai2 se4 de5 duo1 shao3 qian2|How much are the white ones?
 SA|八十块|ba1 shi2 kuai4
 SA|八十|ba1 shi2
+SA|八十块钱|ba1 shi2 kuai4 qian2
 SA|白色的八十块|bai2 se4 de5 ba1 shi2 kuai4
 SQ|哪个比较便宜|na3 ge5 bi3 jiao4 pian2 yi5|Which ones are cheaper?
 SA|黑色的|hei1 se4 de5

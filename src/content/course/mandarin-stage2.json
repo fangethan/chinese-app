@@ -48,6 +48,26 @@
     "text": "灰色",
     "roman": "hui1 se4",
     "english": "grey"
+   },
+   {
+    "text": "紫色",
+    "roman": "zi3 se4",
+    "english": "purple"
+   },
+   {
+    "text": "橙色",
+    "roman": "cheng2 se4",
+    "english": "orange"
+   },
+   {
+    "text": "咖啡色",
+    "roman": "ka1 fei1 se4",
+    "english": "brown"
+   },
+   {
+    "text": "粉红色",
+    "roman": "fen3 hong2 se4",
+    "english": "pink"
    }
   ],
   "people": [
@@ -392,6 +412,10 @@
       {
        "text": "地铁",
        "roman": "di4 tie3"
+      },
+      {
+       "text": "他坐地铁去公园",
+       "roman": "ta1 zuo4 di4 tie3 qu4 gong1 yuan2"
       }
      ]
     },
@@ -519,6 +543,10 @@
       {
        "text": "八十",
        "roman": "ba1 shi2"
+      },
+      {
+       "text": "八十块钱",
+       "roman": "ba1 shi2 kuai4 qian2"
       },
       {
        "text": "白色的八十块",
@@ -867,8 +895,12 @@
        "roman": "{people} ge4 ren2"
       },
       {
-       "text": "我们{people}个人",
-       "roman": "wo3 men5 {people} ge4 ren2"
+       "text": "{people}位",
+       "roman": "{people} wei4"
+      },
+      {
+       "text": "{people}个",
+       "roman": "{people} ge4"
       }
      ]
     },
@@ -1058,6 +1090,18 @@
       {
        "text": "我不会做饭",
        "roman": "wo3 bu4 hui4 zuo4 fan4"
+      },
+      {
+       "text": "会",
+       "roman": "hui4"
+      },
+      {
+       "text": "我会",
+       "roman": "wo3 hui4"
+      },
+      {
+       "text": "我会做饭",
+       "roman": "wo3 hui4 zuo4 fan4"
       }
      ]
     }
@@ -1265,25 +1309,41 @@
       {
        "text": "走路",
        "roman": "zou3 lu4"
+      },
+      {
+       "text": "打车",
+       "roman": "da3 che1"
+      },
+      {
+       "text": "我打车去",
+       "roman": "wo3 da3 che1 qu4"
       }
      ]
     },
     {
      "id": "m2-u6-d3",
+     "speaker": "them",
+     "text": "去哪里",
+     "roman": "qu4 na3 li5",
+     "english": "Where to?",
+     "spoken": "qu4 na2 li5"
+    },
+    {
+     "id": "m2-u6-d4",
      "speaker": "you",
      "text": "去机场多少钱",
      "roman": "qu4 ji1 chang3 duo1 shao3 qian2",
      "english": "Ask the taxi driver: how much to the airport?"
     },
     {
-     "id": "m2-u6-d4",
+     "id": "m2-u6-d5",
      "speaker": "them",
      "text": "八十块",
      "roman": "ba1 shi2 kuai4",
      "english": "80 yuan."
     },
     {
-     "id": "m2-u6-d5",
+     "id": "m2-u6-d6",
      "speaker": "you",
      "text": "好的",
      "roman": "hao3 de5",
@@ -1389,6 +1449,18 @@
       {
        "text": "晴天",
        "roman": "qing2 tian1"
+      },
+      {
+       "text": "很好",
+       "roman": "hen3 hao3"
+      },
+      {
+       "text": "天气很好",
+       "roman": "tian1 qi4 hen3 hao3"
+      },
+      {
+       "text": "今天天气很好",
+       "roman": "jin1 tian1 tian1 qi4 hen3 hao3"
       }
      ]
     },
@@ -1817,8 +1889,8 @@
     {
      "id": "m2-u11-d1",
      "speaker": "them",
-     "text": "你好你预订了吗",
-     "roman": "ni3 hao3 ni3 yu4 ding4 le5 ma5",
+     "text": "你好有预订吗",
+     "roman": "ni3 hao3 you3 yu4 ding4 ma5",
      "english": "Hello, do you have a booking?"
     },
     {
@@ -1933,7 +2005,8 @@
      "id": "m2-u12-p2",
      "text": "你有几本书",
      "roman": "ni3 you3 ji3 ben3 shu1",
-     "english": "how many books do you have?"
+     "english": "how many books do you have?",
+     "spoken": "ni2 you3 ji2 ben3 shu1"
     }
    ],
    "dialogue": [
@@ -1998,6 +2071,14 @@
       {
        "text": "好的谢谢",
        "roman": "hao3 de5 xie4 xie5"
+      },
+      {
+       "text": "要",
+       "roman": "yao4"
+      },
+      {
+       "text": "要谢谢",
+       "roman": "yao4 xie4 xie5"
       }
      ]
     }
@@ -2240,6 +2321,14 @@
       {
        "text": "还没去过",
        "roman": "hai2 mei2 qu4 guo4"
+      },
+      {
+       "text": "没有",
+       "roman": "mei2 you3"
+      },
+      {
+       "text": "没有去过",
+       "roman": "mei2 you3 qu4 guo4"
       }
      ]
     },
@@ -2276,6 +2365,18 @@
       {
        "text": "我已经吃了",
        "roman": "wo3 yi3 jing1 chi1 le5"
+      },
+      {
+       "text": "吃过了",
+       "roman": "chi1 guo4 le5"
+      },
+      {
+       "text": "我吃过了",
+       "roman": "wo3 chi1 guo4 le5"
+      },
+      {
+       "text": "还没有",
+       "roman": "hai2 mei2 you3"
       }
      ]
     }

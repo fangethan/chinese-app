@@ -48,6 +48,21 @@
     "text": "灰色",
     "roman": "fui1 sik1",
     "english": "grey"
+   },
+   {
+    "text": "紫色",
+    "roman": "zi2 sik1",
+    "english": "purple"
+   },
+   {
+    "text": "橙色",
+    "roman": "caang2 sik1",
+    "english": "orange"
+   },
+   {
+    "text": "啡色",
+    "roman": "fe1 sik1",
+    "english": "brown"
    }
   ],
   "people": [
@@ -102,6 +117,16 @@
     "text": "粥",
     "roman": "zuk1",
     "english": "congee"
+   },
+   {
+    "text": "蝦餃",
+    "roman": "haa1 gaau2",
+    "english": "shrimp dumplings"
+   },
+   {
+    "text": "燒賣",
+    "roman": "siu1 maai2",
+    "english": "siu mai"
    }
   ],
   "vehicle": [
@@ -392,6 +417,10 @@
       {
        "text": "地鐵",
        "roman": "dei6 tit3"
+      },
+      {
+       "text": "佢搭地鐵去公園",
+       "roman": "keoi5 daap3 dei6 tit3 heoi3 gung1 jyun2"
       }
      ]
     },
@@ -417,8 +446,8 @@
     },
     {
      "id": "c2-s1-q4",
-     "text": "佢夜晚點呀",
-     "roman": "keoi5 je6 maan5 dim2 aa3",
+     "text": "佢夜晚有咩事",
+     "roman": "keoi5 je6 maan5 jau5 me1 si6",
      "english": "What was wrong in the evening?",
      "answers": [
       {
@@ -503,6 +532,14 @@
       {
        "text": "一對鞋",
        "roman": "jat1 deoi3 haai4"
+      },
+      {
+       "text": "對鞋",
+       "roman": "deoi3 haai4"
+      },
+      {
+       "text": "佢想買對鞋",
+       "roman": "keoi5 soeng2 maai5 deoi3 haai4"
       }
      ]
     },
@@ -541,6 +578,10 @@
        "roman": "hak1 sik1"
       },
       {
+       "text": "黑色嘅",
+       "roman": "hak1 sik1 ge3"
+      },
+      {
        "text": "黑色嗰對平啲",
        "roman": "hak1 sik1 go2 deoi3 peng4 di1"
       }
@@ -559,6 +600,10 @@
       {
        "text": "白色",
        "roman": "baak6 sik1"
+      },
+      {
+       "text": "白色嘅",
+       "roman": "baak6 sik1 ge3"
       },
       {
        "text": "佢買咗白色嗰對",
@@ -845,6 +890,12 @@
      "text": "唔該俾個餐牌我",
      "roman": "m4 goi1 bei2 go3 caan1 paai2 ngo5",
      "english": "the menu, please"
+    },
+    {
+     "id": "c2-u3-p3",
+     "text": "去飲茶",
+     "roman": "heoi3 jam2 caa4",
+     "english": "to go for yum cha"
     }
    ],
    "dialogue": [
@@ -869,6 +920,10 @@
       {
        "text": "{people}個人",
        "roman": "{people} go3 jan4"
+      },
+      {
+       "text": "{people}個",
+       "roman": "{people} go3"
       }
      ]
     },
@@ -1054,6 +1109,18 @@
       {
        "text": "我唔識煮飯",
        "roman": "ngo5 m4 sik1 zyu2 faan6"
+      },
+      {
+       "text": "識",
+       "roman": "sik1"
+      },
+      {
+       "text": "我識",
+       "roman": "ngo5 sik1"
+      },
+      {
+       "text": "我識煮飯",
+       "roman": "ngo5 sik1 zyu2 faan6"
       }
      ]
     }
@@ -1224,6 +1291,12 @@
      "text": "去機場幾多錢",
      "roman": "heoi3 gei1 coeng4 gei2 do1 cin2",
      "english": "how much to the airport?"
+    },
+    {
+     "id": "c2-u6-p3",
+     "text": "八十蚊囉",
+     "roman": "baat3 sap6 man1 lo1",
+     "english": "80 dollars, then (囉: so, then)"
     }
    ],
    "dialogue": [
@@ -1260,25 +1333,40 @@
       {
        "text": "行路",
        "roman": "haang4 lou6"
+      },
+      {
+       "text": "坐{vehicle}",
+       "roman": "co5 {vehicle}"
+      },
+      {
+       "text": "我坐{vehicle}去",
+       "roman": "ngo5 co5 {vehicle} heoi3"
       }
      ]
     },
     {
      "id": "c2-u6-d3",
+     "speaker": "them",
+     "text": "去邊度呀",
+     "roman": "heoi3 bin1 dou6 aa3",
+     "english": "Where to?"
+    },
+    {
+     "id": "c2-u6-d4",
      "speaker": "you",
      "text": "去機場幾多錢",
      "roman": "heoi3 gei1 coeng4 gei2 do1 cin2",
      "english": "Ask the taxi driver: how much to the airport?"
     },
     {
-     "id": "c2-u6-d4",
+     "id": "c2-u6-d5",
      "speaker": "them",
      "text": "八十蚊囉",
      "roman": "baat3 sap6 man1 lo1",
      "english": "80 dollars, then."
     },
     {
-     "id": "c2-u6-d5",
+     "id": "c2-u6-d6",
      "speaker": "you",
      "text": "好呀",
      "roman": "hou2 aa3",
@@ -1352,6 +1440,12 @@
      "text": "聽日會落雨",
      "roman": "ting1 jat6 wui5 lok6 jyu5",
      "english": "it'll rain tomorrow"
+    },
+    {
+     "id": "c2-u7-p3",
+     "text": "聽日會落雨喎",
+     "roman": "ting1 jat6 wui5 lok6 jyu5 wo3",
+     "english": "it'll rain tomorrow, you know (喎: passing on news)"
     }
    ],
    "dialogue": [
@@ -1384,6 +1478,18 @@
       {
        "text": "天晴",
        "roman": "tin1 cing4"
+      },
+      {
+       "text": "好好",
+       "roman": "hou2 hou2"
+      },
+      {
+       "text": "天氣好好",
+       "roman": "tin1 hei3 hou2 hou2"
+      },
+      {
+       "text": "今日天氣好好",
+       "roman": "gam1 jat6 tin1 hei3 hou2 hou2"
       }
      ]
     },
@@ -1397,9 +1503,9 @@
     {
      "id": "c2-u7-d4",
      "speaker": "you",
-     "text": "好呀唔該",
-     "roman": "hou2 aa3 m4 goi1",
-     "english": "OK, thanks."
+     "text": "唔該",
+     "roman": "m4 goi1",
+     "english": "Thanks."
     }
    ]
   },
@@ -1469,6 +1575,12 @@
      "text": "我頭痛",
      "roman": "ngo5 tau4 tung3",
      "english": "I have a headache"
+    },
+    {
+     "id": "c2-u8-p3",
+     "text": "要食藥啦",
+     "roman": "jiu3 sik6 joek6 laa1",
+     "english": "you'd better take some medicine (啦: advice)"
     }
    ],
    "dialogue": [
@@ -1810,6 +1922,12 @@
      "text": "包唔包早餐",
      "roman": "baau1 m4 baau1 zou2 caan1",
      "english": "is breakfast included?"
+    },
+    {
+     "id": "c2-u11-p3",
+     "text": "包早餐㗎",
+     "roman": "baau1 zou2 caan1 gaa3",
+     "english": "breakfast is included (㗎: explaining)"
     }
    ],
    "dialogue": [
@@ -1997,6 +2115,14 @@
       {
        "text": "好呀唔該",
        "roman": "hou2 aa3 m4 goi1"
+      },
+      {
+       "text": "唔使唔該",
+       "roman": "m4 sai2 m4 goi1"
+      },
+      {
+       "text": "要",
+       "roman": "jiu3"
       }
      ]
     }
@@ -2239,6 +2365,22 @@
       {
        "text": "仲未去過",
        "roman": "zung6 mei6 heoi3 gwo3"
+      },
+      {
+       "text": "冇去過",
+       "roman": "mou5 heoi3 gwo3"
+      },
+      {
+       "text": "我冇去過",
+       "roman": "ngo5 mou5 heoi3 gwo3"
+      },
+      {
+       "text": "未",
+       "roman": "mei6"
+      },
+      {
+       "text": "未呀",
+       "roman": "mei6 aa3"
       }
      ]
     },
@@ -2279,6 +2421,22 @@
       {
        "text": "我已經食咗",
        "roman": "ngo5 ji5 ging1 sik6 zo2"
+      },
+      {
+       "text": "仲未食",
+       "roman": "zung6 mei6 sik6"
+      },
+      {
+       "text": "未食",
+       "roman": "mei6 sik6"
+      },
+      {
+       "text": "食咗飯喇",
+       "roman": "sik6 zo2 faan6 laa3"
+      },
+      {
+       "text": "未",
+       "roman": "mei6"
       }
      ]
     }
