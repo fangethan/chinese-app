@@ -6,11 +6,12 @@ import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSum
 import { clearSession, saveSession } from '../lessons/savedSession';
 import type { PracticeItem } from '../content/types';
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
-import { MAX_RETRIES } from './ExerciseRun';
+import { useAnswer } from '../lessons/useAnswer';
 import { ToneIdExercise } from './ToneIdExercise';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
 import { useTheme } from '../ui/theme';
+import { PrimaryButton } from '../ui/PrimaryButton';
 
 const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
 
@@ -35,8 +36,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   const [busy, setBusy] = useState(false);
   // A course lesson saves its place; weak-spot drills (onComplete given) and conversation practice don't.
   const saves = part === 'all' && !onComplete;
-  const [answer, setAnswer] = useState<SpeakResult | null>(null);
-  const [retries, setRetries] = useState(0);
+  // Unclear attempts don't count, but an item the checker can never judge mustn't block the unit.
+  const { answer, onResult: answerResult, reset } = useAnswer();
   const [finished, setFinished] = useState(false);
   const exercise = nextExercise(session);
   const progress = sessionProgress(session);
@@ -44,21 +45,13 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     ? [...unit.items, ...unit.phrases, ...unit.dialogue.map((l) => l.item)].find((i) => i.id === exercise.itemId)
     : undefined;
 
-  const onResult = (r: SpeakResult) => {
-    if (!exercise) return;
-    if (r.outcome !== 'retry') { setAnswer(r); return; }
-    // Unclear attempts don't count, but an item the checker can never judge mustn't block the unit.
-    const n = retries + 1;
-    setRetries(n);
-    if (n >= MAX_RETRIES) setAnswer({ outcome: 'wrong', tonesOnly: false });
-  };
+  const onResult = (r: SpeakResult) => { if (exercise) answerResult(r); };
 
   const onContinue = () => {
     if (!exercise || !answer) return;
     const next = recordOutcome(session, exercise, answer.outcome, answer.tonesOnly);
     setSession(next);
-    setAnswer(null);
-    setRetries(0);
+    reset();
     if (item) setPrevious(item);
     setBusy(false);
     if (!nextExercise(next)) {
@@ -77,9 +70,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: unit.title }} />
         <Text style={[styles.done, { color: t.good }]}>Conversation practised ✓</Text>
-        <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Back to the lesson</Text>
-        </Pressable>
+        <PrimaryButton label="Back to the lesson" onPress={() => router.back()} />
       </ScrollView>
     );
   }
@@ -102,9 +93,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         {sum.tonesOnly.length > 0 && (
           <Text style={{ color: t.muted, textAlign: 'center' }}>Some passes were tones only (sounds weren’t checked).</Text>
         )}
-        <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>{onComplete ? 'Back to course' : 'Back to the lesson'}</Text>
-        </Pressable>
+        <PrimaryButton label={onComplete ? 'Back to course' : 'Back to the lesson'} onPress={() => router.back()} />
       </ScrollView>
     );
   }
@@ -120,9 +109,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         <View style={{ gap: 14 }}>
           <Text style={[styles.kind, { color: t.muted }]}>Looking back · practice only</Text>
           <SpeakPanel key={`back-${session.step}`} item={previous} mode="say" />
-          <Pressable accessibilityRole="button" onPress={() => setLookingBack(false)} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back to the lesson</Text>
-          </Pressable>
+          <PrimaryButton label="Back to the lesson" onPress={() => setLookingBack(false)} />
         </View>
       )}
       {/* Hidden, not unmounted, while looking back: an answer already given stays as it was. */}
@@ -142,9 +129,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
           : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
 
       {answer && (
-        <Pressable accessibilityRole="button" onPress={onContinue} style={[styles.primary, { backgroundColor: t.accent }]}>
-          <Text style={styles.primaryText}>Continue</Text>
-        </Pressable>
+        <PrimaryButton label="Continue" onPress={onContinue} />
       )}
       </View>
     </ScrollView>
@@ -160,6 +145,4 @@ const styles = StyleSheet.create({
   back: { alignSelf: 'flex-start', paddingVertical: 4 },
   kind: { textAlign: 'center', fontSize: 14, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
   done: { fontSize: 32, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

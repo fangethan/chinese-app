@@ -8,6 +8,7 @@ import { scoreTest } from '../../lessons/stageTest';
 import { speakModel, speakParts } from '../../speech/voice';
 import { recordStory } from '../../state/progress';
 import { useTheme } from '../../ui/theme';
+import { PrimaryButton } from '../../ui/PrimaryButton';
 
 /** Storytime (design §7l): listen to a short story, then answer questions about it aloud. */
 export default function StoryScreen() {
@@ -63,9 +64,7 @@ export default function StoryScreen() {
               <Btn label="🐢" accessibilityLabel={`Play sentence ${i + 1} slowly`} onPress={() => { speakModel(s.text, lang, { slow: true }).catch(() => {}); }} />
             </View>
           ))}
-          <Pressable accessibilityRole="button" onPress={() => setStep('questions')} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Answer the questions</Text>
-          </Pressable>
+          <PrimaryButton label="Answer the questions" onPress={() => setStep('questions')} />
         </>
       )}
 
@@ -88,9 +87,7 @@ export default function StoryScreen() {
           <Text style={[styles.score, { color: result.score >= 75 ? t.good : t.text }]}>{result.score}%</Text>
           <Text style={{ color: t.text, textAlign: 'center', fontSize: 17 }}>Story done ✓</Text>
           {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back to course</Text>
-          </Pressable>
+          <PrimaryButton label="Back to course" onPress={() => router.back()} />
         </>
       )}
     </ScrollView>
@@ -134,6 +131,4 @@ const styles = StyleSheet.create({
   han: { fontSize: 22, fontWeight: '600' },
   btn: { borderWidth: 1, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 },
   score: { fontSize: 48, fontWeight: '700', textAlign: 'center', marginTop: 16 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

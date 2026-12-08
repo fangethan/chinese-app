@@ -2,11 +2,12 @@ import { getStages } from '../../src/content/course';
 import { checkRomanisation } from '../../src/content/course/verify';
 import type { Language } from '../../src/types';
 
-describe.each(['mandarin', 'cantonese'] as Language[])('%s Answer it your way lines', (lang) => {
-  const stage = getStages(lang).find((s) => s.stage === 1)!;
+const LATER = (['mandarin', 'cantonese'] as Language[]).flatMap((l) => [1, 2].map((n) => [l, n] as [Language, number]));
+describe.each(LATER)('%s Stage %i Answer it your way lines', (lang, n) => {
+  const stage = getStages(lang).find((s) => s.stage === n)!;
   const open = stage.units.flatMap((u) => u.dialogue.filter((l) => l.answers));
 
-  test('Stage 1 has open lines in at least 7 units', () => {
+  test('has open lines in at least 7 units', () => {
     expect(new Set(stage.units.filter((u) => u.dialogue.some((l) => l.answers)).map((u) => u.id)).size).toBeGreaterThanOrEqual(7);
   });
   test('only "you" lines are open, and each example is one of its answers', () => {

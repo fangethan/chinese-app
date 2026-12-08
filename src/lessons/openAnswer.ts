@@ -1,7 +1,7 @@
 import type { Language } from '../types';
 import type { PracticeItem } from '../content/types';
 import { buildItems, type Raw } from '../content/practice';
-import { cleanTranscript, sameChar } from '../feedback/transcript';
+import { cleanTranscript, sameChar, withTwo } from '../feedback/transcript';
 
 /** An accepted-answer pattern: `{slot}` is replaced by each word in that slot's list (design §7k). */
 /** `spoken`: tones as said, when the automatic tone changes get it wrong (as content `spoken`). */
@@ -45,10 +45,7 @@ export type AnswerMatch =
  */
 export function matchAnswer(transcript: string, answers: PracticeItem[]): AnswerMatch {
   // Digits and the 2→两 rule are handled per answer, the same way the sound check does.
-  const heardFor = (a: PracticeItem) => {
-    const two = [...a.text].find((c) => c === '两' || c === '兩');
-    return [...cleanTranscript(two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript)];
-  };
+  const heardFor = (a: PracticeItem) => [...cleanTranscript(withTwo(transcript, a.text))];
   const same = (a: PracticeItem) => {
     const h = heardFor(a);
     const w = [...a.text];

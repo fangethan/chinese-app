@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { getStage } from '../../../content/course';
 import { buildStageTest, scoreTest } from '../../../lessons/stageTest';
@@ -7,6 +7,7 @@ import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../../compo
 import { PASS_MARK, recordStageTest } from '../../../state/progress';
 import { useTheme } from '../../../ui/theme';
 import type { Language } from '../../../types';
+import { PrimaryButton } from '../../../ui/PrimaryButton';
 
 /** Stage test: each exercise once; 80% opens the next stage (design §7g). */
 export default function StageTest() {
@@ -46,9 +47,7 @@ export default function StageTest() {
               To practise: {items.filter((i) => result.missed.includes(i.id)).map((i) => i.text).join('  ')}
             </Text>
           )}
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={[styles.primary, { backgroundColor: t.accent }]}>
-            <Text style={styles.primaryText}>Back to course</Text>
-          </Pressable>
+          <PrimaryButton label="Back to course" onPress={() => router.back()} />
         </>
       )}
     </ScrollView>
@@ -58,6 +57,4 @@ export default function StageTest() {
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   score: { fontSize: 48, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
 });

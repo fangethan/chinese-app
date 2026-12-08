@@ -7,6 +7,7 @@ import type { Exercise } from '../../lessons/session';
 import { loadProfile } from '../../state/calibration';
 import { fastTrackUnits } from '../../state/progress';
 import { useTheme } from '../../ui/theme';
+import { PrimaryButton } from '../../ui/PrimaryButton';
 
 /**
  * Cantonese test-out (design §7a): say every word of a unit once, from the English.
@@ -72,9 +73,7 @@ export default function TestOut() {
             </Text>
           )}
           {!result.passed && (
-            <Pressable accessibilityRole="button" onPress={() => router.replace(`/unit/${unit.id}`)} style={[styles.primary, { backgroundColor: t.accent }]}>
-              <Text style={styles.primaryText}>Do the unit</Text>
-            </Pressable>
+            <PrimaryButton label="Do the unit" onPress={() => router.replace(`/unit/${unit.id}`)} />
           )}
           <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 17 }}>Back to course</Text>
@@ -89,7 +88,5 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   message: { fontSize: 17, textAlign: 'center', lineHeight: 24, marginTop: 24, padding: 16 },
   done: { fontSize: 28, fontWeight: '700', textAlign: 'center', marginTop: 24 },
-  primary: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17 },
   secondary: { alignSelf: 'center', padding: 12 },
 });

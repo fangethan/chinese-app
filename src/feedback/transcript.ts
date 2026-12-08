@@ -16,15 +16,25 @@ export function cleanTranscript(t: string): string {
   return t.replace(/[\s\p{P}\p{S}]/gu, '').replace(/[0-9]+/g, numerals);
 }
 
+/** "两个" is often written "2个": a lone 2 stands for 两/兩 when the expected text has one. */
+export function withTwo(transcript: string, reference: string): string {
+  const two = [...reference].find((c) => c === '两' || c === '兩');
+  return two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
+}
+
 /**
  * Other ways dictation spells the same spoken word (expected → also accepted). Only spellings,
  * never a different sound: 喇/啦 laa3, 呀/啊 aa3, 嘢/野 je5, 哋/地 dei6, 週/周 zau1,
  * 伙記/夥計 fo2 gei3, 埋單/買單 (dictation's spelling of maai4 daan1),
- * 鍾意/中意/鐘意 zung1 ji3, 麵/面 min6.
+ * 鍾意/中意/鐘意 zung1 ji3, 麵/面 min6, 他/她 tā, 枝/支 zi1, 瞓/訓 fan3, 返/翻 faan1, 俾/畀 bei2,
+ * and the Cantonese sentence particles.
  */
 const SAME_WORD: Record<string, string[]> = {
   喇: ['啦'], 呀: ['啊', '吖'], 嘢: ['野'], 哋: ['地'], 週: ['周'], 伙: ['夥'], 記: ['計'], 埋: ['買'],
   鍾: ['中', '鐘'], 麵: ['面'],
+  她: ['他'], 他: ['她'], 枝: ['支'], 瞓: ['訓'], 返: ['翻'], 俾: ['畀'],
+  // Sentence particles: dictation's usual spellings (the particle's exact tone isn't what's being practised).
+  啦: ['喇'], 喎: ['喔'], 囉: ['咯', '嘍'], 㗎: ['架', '嘎'],
 };
 export const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
 
@@ -34,10 +44,7 @@ export const sameChar = (heard: string, want: string) => heard === want || (SAME
  * screen can show what was recognised (e.g. a same-sounding character).
  */
 export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
-  // "两个" is often written "2个": a lone 2 stands for 两/兩 when the item has one.
-  const two = [...reference].find((c) => c === '两' || c === '兩');
-  const raw = two ? transcript.replace(/(?<![0-9])2(?![0-9])/g, two) : transcript;
-  const heard = [...cleanTranscript(raw)];
+  const heard = [...cleanTranscript(withTwo(transcript, reference))];
   const want = [...reference];
   const pass: SoundResult = { accuracy: 100, errorType: 'None' };
   const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };
