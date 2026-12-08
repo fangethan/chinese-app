@@ -22,7 +22,9 @@ test('shows Stage 0 with the first unit open and the rest locked, plus Free prac
   expect(await view.findByText(/Stage 0/)).toBeTruthy();
   expect(view.getByLabelText(`${units[0].title}, open`)).toBeTruthy();
   for (const u of units.slice(1)) expect(view.getByLabelText(`${u.title}, locked`)).toBeTruthy();
-  expect(view.getByLabelText('Stage test, locked')).toBeTruthy();
+  expect(view.getAllByLabelText('Stage test, locked')).toHaveLength(2); // Stage 0 and Stage 1
+  expect(view.getByText(/Stage 1 · Survival/)).toBeTruthy();
+  expect(view.getByText(/Stage 2 · Everyday: coming next/)).toBeTruthy();
   expect(view.getByText('Free practice')).toBeTruthy();
 });
 

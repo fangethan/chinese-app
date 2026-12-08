@@ -62,6 +62,13 @@ describe('checkRomanisation', () => {
     expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie5 xie4' })).toHaveLength(1);
     expect(checkRomanisation('mandarin', { id: 'x', text: '谢谢', roman: 'xie4 xie3' })).toHaveLength(1);
   });
+  test('accepts documented everyday variants (谁 shéi) but not other tones', () => {
+    expect(checkRomanisation('mandarin', { id: 'x', text: '他是谁', roman: 'ta1 shi4 shei2' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谁', roman: 'shui2' })).toEqual([]);
+    expect(checkRomanisation('mandarin', { id: 'x', text: '谁', roman: 'shei3' })).toHaveLength(1);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '你好嗎', roman: 'nei5 hou2 maa3' })).toEqual([]);
+    expect(checkRomanisation('cantonese', { id: 'x', text: '呢度', roman: 'ni1 dou6' })).toEqual([]);
+  });
   test('reports a wrong Cantonese reading', () => {
     expect(checkRomanisation('cantonese', { id: 'x', text: '十', roman: 'sap1' })).toEqual([
       expect.objectContaining({ expected: 'sap6' }),
@@ -92,5 +99,29 @@ describe('dialogues and stage test lines', () => {
       const you = s.units.flatMap((u) => u.dialogue.filter((l) => l.speaker === 'you').map((l) => l.item.id));
       for (const id of s.testLines) expect(you).toContain(id);
     }
+  });
+});
+
+describe.each(LANGS)('%s Stage 1 · Survival', (lang) => {
+  const stage = getStages(lang).find((s) => s.stage === 1)!;
+  const spoken = () => stage.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]);
+  test('has 15 units in order', () => {
+    expect(stage.title).toBe('Survival');
+    expect(stage.units).toHaveLength(15);
+    stage.units.forEach((u, i) => expect(u.index).toBe(i));
+  });
+  test('every spoken text is Chinese characters only, at most 10, so it can be checked character by character', () => {
+    for (const it of spoken()) {
+      expect(it.text).toMatch(/^\p{Script=Han}{1,10}$/u);
+    }
+  });
+  test('every unit has a conversation with at least one line for you', () => {
+    for (const u of stage.units) expect(u.dialogue.some((l) => l.speaker === 'you')).toBe(true);
+  });
+  test('the stage test ends with introducing yourself (4 lines)', () => {
+    expect(stage.testLines).toHaveLength(4);
+  });
+  test('no 廿 and no numbers of 100 or more (the recognizer writes those as digits)', () => {
+    for (const it of spoken()) expect(it.text).not.toMatch(/[廿百千万萬]/);
   });
 });

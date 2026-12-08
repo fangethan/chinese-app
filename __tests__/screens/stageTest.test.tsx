@@ -14,10 +14,17 @@ jest.mock('../../src/components/ExerciseRun', () => ({
 
 import StageTest from '../../src/app/test/[lang]/[stage]';
 
-test('passing Stage 0 says what is next without claiming an unbuilt stage is open', async () => {
+test('passing Stage 0 opens Stage 1', async () => {
   const view = await renderRouter({ 'test/[lang]/[stage]': StageTest, index: () => <Text>home</Text> }, { initialUrl: '/test/mandarin/0' });
   await fireEvent.press(await view.findByText('finish all correct'));
   expect(await view.findByText('100%')).toBeTruthy();
-  expect(view.getByText(/Passed/)).toBeTruthy();
-  expect(view.queryByText(/Stage 1 is open/)).toBeNull();
+  expect(view.getByText(/Stage 1 is open/)).toBeTruthy();
+});
+
+test('passing the last built stage says what is next without claiming an unbuilt stage is open', async () => {
+  const view = await renderRouter({ 'test/[lang]/[stage]': StageTest, index: () => <Text>home</Text> }, { initialUrl: '/test/cantonese/1' });
+  await fireEvent.press(await view.findByText('finish all correct'));
+  expect(await view.findByText('100%')).toBeTruthy();
+  expect(view.getByText(/Stage 2 is coming next/)).toBeTruthy();
+  expect(view.queryByText(/Stage 2 is open/)).toBeNull();
 });
