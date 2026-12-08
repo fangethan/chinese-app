@@ -63,5 +63,8 @@
       "/__tests__/helpers/",
       "/.superpowers/"
     ]
+  },
+  "overrides": {
+    "react-dom": "19.3.0"
   }
 }
