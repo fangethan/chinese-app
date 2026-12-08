@@ -58,3 +58,9 @@ Sheng should never pass a mispronunciation. The strictness test proves it with y
 4. Sounds are checked by Apple speech recognition, which only runs on the phone. In a dev build, tap **Strictness check (dev)** on the home screen, then **Run on saved recordings**: it replays every saved recording through the real checks and lists any mistake that passed or careful attempt that failed (with what the recognizer heard).
 
 Recordings stay in `strictness-fixtures/`, which is gitignored.
+
+## Third-party data
+
+- **CC-CEDICT** (MDBG), the Mandarin dictionary in Look it up: CC BY-SA 4.0. The adapted copy in
+  `assets/dict/` stays under CC BY-SA 4.0, not the app's MIT licence. See `assets/dict/LICENSE.md` for the changes.
+- **to-jyutping** (BSD-2-Clause) for Cantonese readings.

@@ -22,7 +22,8 @@ export default function Settings() {
       <View style={{ height: 16 }} />
       <Text style={[styles.h, { color: t.text }]}>About the dictionaries</Text>
       <Text style={{ color: t.muted, lineHeight: 22 }}>
-        Look it up uses CC-CEDICT (MDBG, CC BY-SA 4.0, mdbg.net/chinese/dictionary?page=cc-cedict) for Mandarin, and
+        Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only
+        entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), and
         to-jyutping (BSD-2-Clause) for Cantonese readings. Translation and photo reading use Apple’s on-device
         Translation and Vision.
       </Text>

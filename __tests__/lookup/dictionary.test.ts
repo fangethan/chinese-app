@@ -57,3 +57,10 @@ test('dictionary assets stay small enough to ship', () => {
   const total = fs.readdirSync(dir).reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
   expect(total).toBeLessThan(15 * 1024 * 1024);
 });
+
+test('the dictionary data carries its licence notice (CC BY-SA 4.0, with the changes made)', () => {
+  const notice = fs.readFileSync(path.join(__dirname, '../../assets/dict/LICENSE.md'), 'utf8');
+  expect(notice).toMatch(/CC BY-SA 4\.0/);
+  expect(notice).toMatch(/creativecommons\.org\/licenses\/by-sa\/4\.0/);
+  expect(notice).toMatch(/Changes/);
+});

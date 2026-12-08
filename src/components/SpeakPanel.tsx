@@ -54,6 +54,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
   const calibrated = useIsCalibrated(item.lang);
   const lang = item.lang;
   const alive = useRef(true);
+  /** Guards Stop against a double tap (two analyses would record the attempt twice). */
+  const stopping = useRef(false);
   useEffect(() => () => {
     // Leaving the exercise: ignore any result still being analysed, and stop the voice.
     alive.current = false;
@@ -82,6 +84,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
 
   const onRecordPress = async () => {
     if (phase.kind === 'recording') {
+      if (stopping.current) return;
+      stopping.current = true;
       setPhase({ kind: 'analyzing' });
       try {
         const uri = await rec.stop();
@@ -112,6 +116,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false }: {
       } catch (e) {
         if (!alive.current) return;
         setPhase({ kind: 'error', message: e instanceof Error ? e.message : 'Something went wrong' });
+      } finally {
+        stopping.current = false;
       }
       return;
     }

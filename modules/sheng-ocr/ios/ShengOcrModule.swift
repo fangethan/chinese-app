@@ -1,4 +1,5 @@
 import ExpoModulesCore
+import ImageIO
 import Vision
 
 /// Reads Chinese (Simplified + Traditional) and English text lines from an image file, on the device.
@@ -7,19 +8,37 @@ public class ShengOcrModule: Module {
     Name("ShengOcr")
 
     AsyncFunction("recognizeChinese") { (uri: URL, promise: Promise) in
+      // Vision can report an error both to the completion handler and by throwing: settle only once.
+      let lock = NSLock()
+      var settled = false
+      func settle(_ block: () -> Void) {
+        lock.lock()
+        defer { lock.unlock() }
+        if settled { return }
+        settled = true
+        block()
+      }
+
       let request = VNRecognizeTextRequest { request, error in
         if let error = error {
-          promise.reject("ERR_OCR", error.localizedDescription)
+          settle { promise.reject("ERR_OCR", error.localizedDescription) }
           return
         }
         let observations = (request.results as? [VNRecognizedTextObservation]) ?? []
-        // Top to bottom, then left to right (Vision's origin is bottom-left).
-        let sorted = observations.sorted {
-          abs($0.boundingBox.midY - $1.boundingBox.midY) > 0.01
-            ? $0.boundingBox.midY > $1.boundingBox.midY
-            : $0.boundingBox.minX < $1.boundingBox.minX
+        // Group into rows (similar height on the page), then read each row left to right.
+        // Vision's origin is bottom-left, so higher midY = nearer the top.
+        let byTop = observations.sorted { $0.boundingBox.midY > $1.boundingBox.midY }
+        var rows: [[VNRecognizedTextObservation]] = []
+        for o in byTop {
+          if let last = rows.last?.first, abs(last.boundingBox.midY - o.boundingBox.midY) < last.boundingBox.height * 0.5 {
+            rows[rows.count - 1].append(o)
+          } else {
+            rows.append([o])
+          }
         }
-        promise.resolve(sorted.compactMap { $0.topCandidates(1).first?.string })
+        let lines = rows.flatMap { $0.sorted { $0.boundingBox.minX < $1.boundingBox.minX } }
+          .compactMap { $0.topCandidates(1).first?.string }
+        settle { promise.resolve(lines) }
       }
       request.recognitionLevel = .accurate
       // Chinese must be listed first; English is the only language that can be paired with it.
@@ -28,11 +47,22 @@ public class ShengOcrModule: Module {
 
       DispatchQueue.global(qos: .userInitiated).async {
         do {
-          try VNImageRequestHandler(url: uri, options: [:]).perform([request])
+          // Camera photos are stored sideways with an EXIF orientation tag: pass it on so text reads upright.
+          try VNImageRequestHandler(url: uri, orientation: Self.orientation(of: uri), options: [:]).perform([request])
         } catch {
-          promise.reject("ERR_OCR", error.localizedDescription)
+          settle { promise.reject("ERR_OCR", error.localizedDescription) }
         }
       }
     }
+  }
+
+  private static func orientation(of url: URL) -> CGImagePropertyOrientation {
+    guard
+      let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+      let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+      let raw = props[kCGImagePropertyOrientation] as? UInt32,
+      let value = CGImagePropertyOrientation(rawValue: raw)
+    else { return .up }
+    return value
   }
 }

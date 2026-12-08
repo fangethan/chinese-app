@@ -162,3 +162,16 @@ test('every graded attempt is recorded for weak-spot tracking', async () => {
     mistakes: [{ kind: 'tone', expected: '1', heard: '3' }],
   }));
 });
+
+test('a double tap on Stop is analysed and recorded once', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(false);
+  mockRecordAttempt.mockClear();
+  const view = await screen('say');
+  await fireEvent.press(view.getByLabelText('Record'));
+  const stop = await view.findByLabelText('Stop recording');
+  await Promise.all([fireEvent.press(stop), fireEvent.press(stop)]);
+  await view.findByLabelText('Record');
+  expect(onResult).toHaveBeenCalledTimes(1);
+  expect(mockRecordAttempt).toHaveBeenCalledTimes(1);
+});
