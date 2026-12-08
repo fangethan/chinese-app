@@ -19,12 +19,14 @@ export function cleanTranscript(t: string): string {
 /**
  * Other ways dictation spells the same spoken word (expected → also accepted). Only spellings,
  * never a different sound: 喇/啦 laa3, 呀/啊 aa3, 嘢/野 je5, 哋/地 dei6, 週/周 zau1,
- * 伙記/夥計 fo2 gei3, 埋單/買單 (dictation's spelling of maai4 daan1).
+ * 伙記/夥計 fo2 gei3, 埋單/買單 (dictation's spelling of maai4 daan1),
+ * 鍾意/中意/鐘意 zung1 ji3, 麵/面 min6.
  */
 const SAME_WORD: Record<string, string[]> = {
   喇: ['啦'], 呀: ['啊', '吖'], 嘢: ['野'], 哋: ['地'], 週: ['周'], 伙: ['夥'], 記: ['計'], 埋: ['買'],
+  鍾: ['中', '鐘'], 麵: ['面'],
 };
-const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
+export const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
 
 /**
  * Strict sound check from a transcript: the characters heard must equal the item exactly.
@@ -42,5 +44,6 @@ export function transcriptOutcome(transcript: string, reference: string): SoundO
   const perSyllable = heard.length === want.length
     ? want.map((c, i) => (sameChar(heard[i], c) ? { ...pass } : { ...miss }))
     : want.map(() => ({ ...miss }));
-  return { ok: true, perSyllable, heard: heard.join('') };
+  // `raw`: the transcript as the recognizer wrote it (open answers match against it, e.g. "2" → 两).
+  return { ok: true, perSyllable, heard: heard.join(''), raw: transcript };
 }

@@ -66,3 +66,19 @@ test('Mandarin has no test-out', async () => {
   await view.findByText(/Stage 1/);
   expect(view.queryByLabelText(/^Test out of/)).toBeNull();
 });
+
+test('Stage 1 stories are locked until its lessons are done, then open, then show your best score', async () => {
+  const s1 = getStages('mandarin')[1];
+  const [first, second] = s1.stories;
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ tests: { 0: { score: 90, passed: true } } }));
+  let view = await renderRouter({ ...routes, 'story/[id]': Stub }, { initialUrl: '/' });
+  expect(await view.findByLabelText(`Story: ${first.title}, locked`)).toBeTruthy();
+  await view.unmount();
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({
+    tests: { 0: { score: 90, passed: true } }, doneUnits: s1.units.map((u) => u.id), stories: { [first.id]: { score: 75 } },
+  }));
+  view = await renderRouter({ ...routes, 'story/[id]': Stub }, { initialUrl: '/' });
+  expect(await view.findByLabelText(`Story: ${first.title}, done`)).toBeTruthy();
+  expect(view.getByText(/Best score 75%/)).toBeTruthy();
+  expect(view.getByLabelText(`Story: ${second.title}, open`)).toBeTruthy();
+});

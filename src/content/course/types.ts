@@ -18,7 +18,13 @@ export interface CourseUnit {
   dialogue: DialogueLine[];
 }
 
-export interface DialogueLine { speaker: 'them' | 'you'; item: PracticeItem }
+export interface DialogueLine {
+  speaker: 'them' | 'you';
+  /** The line; for an open line, the example answer. */
+  item: PracticeItem;
+  /** Answer it your way (§7k): every accepted answer. Absent on guided lines. */
+  answers?: PracticeItem[];
+}
 
 export interface CourseStage {
   lang: Language;
@@ -27,4 +33,25 @@ export interface CourseStage {
   units: CourseUnit[];
   /** Dialogue "you" lines said aloud at the end of the stage test (e.g. introduce yourself). */
   testLines: string[];
+  /** Storytime (§7l): listen, then answer questions aloud. */
+  stories: Story[];
+}
+
+export interface StoryQuestion {
+  /** The question, spoken by the voice. */
+  item: PracticeItem;
+  /** Correct answers (short and full forms). */
+  answers: PracticeItem[];
+  /** The first answer, with the question's English as its prompt. */
+  example: PracticeItem;
+}
+
+export interface Story {
+  id: string;
+  lang: Language;
+  stage: number;
+  title: string;
+  english: string;
+  sentences: PracticeItem[];
+  questions: StoryQuestion[];
 }

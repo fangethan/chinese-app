@@ -6,7 +6,7 @@ import { splitSyllable } from '../../src/weakspots/confusions';
 import { getStages } from '../../src/content/course';
 import type { Progress } from '../../src/state/progress';
 
-const empty: Progress = { doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [] };
+const empty: Progress = { doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], stories: {} };
 const seq = () => 0.42;
 
 test('builds a drill from course words containing the weak tone', () => {

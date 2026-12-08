@@ -7,6 +7,524 @@
   "m1-u14-d6",
   "m1-u14-d8"
  ],
+ "slots": {
+  "country": [
+   {
+    "text": "美国",
+    "roman": "mei3 guo2",
+    "english": "America"
+   },
+   {
+    "text": "英国",
+    "roman": "ying1 guo2",
+    "english": "Britain"
+   },
+   {
+    "text": "中国",
+    "roman": "zhong1 guo2",
+    "english": "China"
+   },
+   {
+    "text": "加拿大",
+    "roman": "jia1 na2 da4",
+    "english": "Canada"
+   },
+   {
+    "text": "澳大利亚",
+    "roman": "ao4 da4 li4 ya4",
+    "english": "Australia"
+   },
+   {
+    "text": "日本",
+    "roman": "ri4 ben3",
+    "english": "Japan"
+   },
+   {
+    "text": "韩国",
+    "roman": "han2 guo2",
+    "english": "Korea"
+   },
+   {
+    "text": "法国",
+    "roman": "fa3 guo2",
+    "english": "France"
+   },
+   {
+    "text": "德国",
+    "roman": "de2 guo2",
+    "english": "Germany"
+   },
+   {
+    "text": "新加坡",
+    "roman": "xin1 jia1 po1",
+    "english": "Singapore"
+   },
+   {
+    "text": "新西兰",
+    "roman": "xin1 xi1 lan2",
+    "english": "New Zealand"
+   }
+  ],
+  "place": [
+   {
+    "text": "洗手间",
+    "roman": "xi3 shou3 jian1",
+    "english": "toilet",
+    "spoken": "xi2 shou3 jian1"
+   },
+   {
+    "text": "厕所",
+    "roman": "ce4 suo3",
+    "english": "toilet"
+   },
+   {
+    "text": "地铁站",
+    "roman": "di4 tie3 zhan4",
+    "english": "metro station"
+   },
+   {
+    "text": "酒店",
+    "roman": "jiu3 dian4",
+    "english": "hotel"
+   }
+  ],
+  "food": [
+   {
+    "text": "面条",
+    "roman": "mian4 tiao2",
+    "english": "noodles"
+   },
+   {
+    "text": "米饭",
+    "roman": "mi3 fan4",
+    "english": "rice"
+   },
+   {
+    "text": "包子",
+    "roman": "bao1 zi5",
+    "english": "steamed buns"
+   },
+   {
+    "text": "饺子",
+    "roman": "jiao3 zi5",
+    "english": "dumplings"
+   }
+  ],
+  "drink": [
+   {
+    "text": "茶",
+    "roman": "cha2",
+    "english": "tea"
+   },
+   {
+    "text": "咖啡",
+    "roman": "ka1 fei1",
+    "english": "coffee"
+   },
+   {
+    "text": "水",
+    "roman": "shui3",
+    "english": "water"
+   },
+   {
+    "text": "可乐",
+    "roman": "ke3 le4",
+    "english": "cola"
+   },
+   {
+    "text": "啤酒",
+    "roman": "pi2 jiu3",
+    "english": "beer"
+   }
+  ],
+  "weekday": [
+   {
+    "text": "星期一",
+    "roman": "xing1 qi1 yi1",
+    "english": "Monday"
+   },
+   {
+    "text": "星期二",
+    "roman": "xing1 qi1 er4",
+    "english": "Tuesday"
+   },
+   {
+    "text": "星期三",
+    "roman": "xing1 qi1 san1",
+    "english": "Wednesday"
+   },
+   {
+    "text": "星期四",
+    "roman": "xing1 qi1 si4",
+    "english": "Thursday"
+   },
+   {
+    "text": "星期五",
+    "roman": "xing1 qi1 wu3",
+    "english": "Friday"
+   },
+   {
+    "text": "星期六",
+    "roman": "xing1 qi1 liu4",
+    "english": "Saturday"
+   },
+   {
+    "text": "星期天",
+    "roman": "xing1 qi1 tian1",
+    "english": "Sunday"
+   },
+   {
+    "text": "星期日",
+    "roman": "xing1 qi1 ri4",
+    "english": "Sunday"
+   }
+  ],
+  "activity": [
+   {
+    "text": "看书",
+    "roman": "kan4 shu1",
+    "english": "reading"
+   },
+   {
+    "text": "听音乐",
+    "roman": "ting1 yin1 yue4",
+    "english": "listening to music"
+   },
+   {
+    "text": "看电影",
+    "roman": "kan4 dian4 ying3",
+    "english": "watching films"
+   },
+   {
+    "text": "做饭",
+    "roman": "zuo4 fan4",
+    "english": "cooking"
+   },
+   {
+    "text": "喝茶",
+    "roman": "he1 cha2",
+    "english": "drinking tea"
+   },
+   {
+    "text": "喝咖啡",
+    "roman": "he1 ka1 fei1",
+    "english": "drinking coffee"
+   },
+   {
+    "text": "唱歌",
+    "roman": "chang4 ge1",
+    "english": "singing"
+   },
+   {
+    "text": "跑步",
+    "roman": "pao3 bu4",
+    "english": "running"
+   },
+   {
+    "text": "游泳",
+    "roman": "you2 yong3",
+    "english": "swimming"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "id": "m1-s1",
+   "title": "Wang Ming",
+   "english": "Meet Wang Ming: where he's from, where he lives, what he likes.",
+   "sentences": [
+    {
+     "id": "m1-s1-1",
+     "text": "王明是美国人",
+     "roman": "wang2 ming2 shi4 mei3 guo2 ren2",
+     "english": "Wang Ming is American."
+    },
+    {
+     "id": "m1-s1-2",
+     "text": "他住在北京",
+     "roman": "ta1 zhu4 zai4 bei3 jing1",
+     "english": "He lives in Beijing."
+    },
+    {
+     "id": "m1-s1-3",
+     "text": "他是学生",
+     "roman": "ta1 shi4 xue2 sheng5",
+     "english": "He's a student."
+    },
+    {
+     "id": "m1-s1-4",
+     "text": "他会说中文",
+     "roman": "ta1 hui4 shuo1 zhong1 wen2",
+     "english": "He can speak Chinese."
+    },
+    {
+     "id": "m1-s1-5",
+     "text": "他也会说一点广东话",
+     "roman": "ta1 ye3 hui4 shuo1 yi1 dian3 guang3 dong1 hua4",
+     "english": "He can also speak a little Cantonese."
+    },
+    {
+     "id": "m1-s1-6",
+     "text": "他喜欢喝茶",
+     "roman": "ta1 xi3 huan5 he1 cha2",
+     "english": "He likes drinking tea."
+    },
+    {
+     "id": "m1-s1-7",
+     "text": "他不喜欢咖啡",
+     "roman": "ta1 bu4 xi3 huan5 ka1 fei1",
+     "english": "He doesn't like coffee."
+    }
+   ],
+   "questions": [
+    {
+     "id": "m1-s1-q1",
+     "text": "王明是哪国人",
+     "roman": "wang2 ming2 shi4 na3 guo2 ren2",
+     "english": "Where is Wang Ming from?",
+     "answers": [
+      {
+       "text": "他是美国人",
+       "roman": "ta1 shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "王明是美国人",
+       "roman": "wang2 ming2 shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "是美国人",
+       "roman": "shi4 mei3 guo2 ren2"
+      },
+      {
+       "text": "美国人",
+       "roman": "mei3 guo2 ren2"
+      },
+      {
+       "text": "美国",
+       "roman": "mei3 guo2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q2",
+     "text": "他住在哪里",
+     "roman": "ta1 zhu4 zai4 na3 li5",
+     "english": "Where does he live?",
+     "answers": [
+      {
+       "text": "他住在北京",
+       "roman": "ta1 zhu4 zai4 bei3 jing1"
+      },
+      {
+       "text": "住在北京",
+       "roman": "zhu4 zai4 bei3 jing1"
+      },
+      {
+       "text": "在北京",
+       "roman": "zai4 bei3 jing1"
+      },
+      {
+       "text": "北京",
+       "roman": "bei3 jing1"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q3",
+     "text": "他喜欢喝什么",
+     "roman": "ta1 xi3 huan5 he1 shen2 me5",
+     "english": "What does he like to drink?",
+     "answers": [
+      {
+       "text": "他喜欢喝茶",
+       "roman": "ta1 xi3 huan5 he1 cha2"
+      },
+      {
+       "text": "喜欢喝茶",
+       "roman": "xi3 huan5 he1 cha2"
+      },
+      {
+       "text": "喝茶",
+       "roman": "he1 cha2"
+      },
+      {
+       "text": "茶",
+       "roman": "cha2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s1-q4",
+     "text": "他是老师吗",
+     "roman": "ta1 shi4 lao3 shi1 ma5",
+     "english": "Is he a teacher?",
+     "answers": [
+      {
+       "text": "不是",
+       "roman": "bu4 shi4"
+      },
+      {
+       "text": "他不是老师",
+       "roman": "ta1 bu4 shi4 lao3 shi1"
+      },
+      {
+       "text": "他是学生",
+       "roman": "ta1 shi4 xue2 sheng5"
+      },
+      {
+       "text": "不是他是学生",
+       "roman": "bu4 shi4 ta1 shi4 xue2 sheng5"
+      },
+      {
+       "text": "是学生",
+       "roman": "shi4 xue2 sheng5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1-s2",
+   "title": "At the café",
+   "english": "Wang Ming and a friend order drinks.",
+   "sentences": [
+    {
+     "id": "m1-s2-1",
+     "text": "今天是星期六",
+     "roman": "jin1 tian1 shi4 xing1 qi1 liu4",
+     "english": "Today is Saturday."
+    },
+    {
+     "id": "m1-s2-2",
+     "text": "王明和朋友在咖啡店",
+     "roman": "wang2 ming2 he2 peng2 you5 zai4 ka1 fei1 dian4",
+     "english": "Wang Ming and a friend are at a café."
+    },
+    {
+     "id": "m1-s2-3",
+     "text": "王明要一杯茶",
+     "roman": "wang2 ming2 yao4 yi1 bei1 cha2",
+     "english": "Wang Ming wants a cup of tea."
+    },
+    {
+     "id": "m1-s2-4",
+     "text": "他的朋友要一杯咖啡",
+     "roman": "ta1 de5 peng2 you5 yao4 yi1 bei1 ka1 fei1",
+     "english": "His friend wants a cup of coffee."
+    },
+    {
+     "id": "m1-s2-5",
+     "text": "一共三十块",
+     "roman": "yi1 gong4 san1 shi2 kuai4",
+     "english": "It's 30 yuan altogether."
+    },
+    {
+     "id": "m1-s2-6",
+     "text": "太贵了",
+     "roman": "tai4 gui4 le5",
+     "english": "Too expensive!"
+    }
+   ],
+   "questions": [
+    {
+     "id": "m1-s2-q1",
+     "text": "今天星期几",
+     "roman": "jin1 tian1 xing1 qi1 ji3",
+     "english": "What day is it today?",
+     "answers": [
+      {
+       "text": "今天星期六",
+       "roman": "jin1 tian1 xing1 qi1 liu4"
+      },
+      {
+       "text": "今天是星期六",
+       "roman": "jin1 tian1 shi4 xing1 qi1 liu4"
+      },
+      {
+       "text": "星期六",
+       "roman": "xing1 qi1 liu4"
+      },
+      {
+       "text": "是星期六",
+       "roman": "shi4 xing1 qi1 liu4"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q2",
+     "text": "王明要什么",
+     "roman": "wang2 ming2 yao4 shen2 me5",
+     "english": "What does Wang Ming want?",
+     "answers": [
+      {
+       "text": "他要一杯茶",
+       "roman": "ta1 yao4 yi1 bei1 cha2"
+      },
+      {
+       "text": "要一杯茶",
+       "roman": "yao4 yi1 bei1 cha2"
+      },
+      {
+       "text": "一杯茶",
+       "roman": "yi1 bei1 cha2"
+      },
+      {
+       "text": "他要茶",
+       "roman": "ta1 yao4 cha2"
+      },
+      {
+       "text": "茶",
+       "roman": "cha2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q3",
+     "text": "一共多少钱",
+     "roman": "yi1 gong4 duo1 shao3 qian2",
+     "english": "How much is it altogether?",
+     "answers": [
+      {
+       "text": "一共三十块",
+       "roman": "yi1 gong4 san1 shi2 kuai4"
+      },
+      {
+       "text": "三十块",
+       "roman": "san1 shi2 kuai4"
+      },
+      {
+       "text": "三十",
+       "roman": "san1 shi2"
+      }
+     ]
+    },
+    {
+     "id": "m1-s2-q4",
+     "text": "贵不贵",
+     "roman": "gui4 bu4 gui4",
+     "english": "Is it expensive?",
+     "answers": [
+      {
+       "text": "太贵了",
+       "roman": "tai4 gui4 le5"
+      },
+      {
+       "text": "太贵",
+       "roman": "tai4 gui4"
+      },
+      {
+       "text": "很贵",
+       "roman": "hen3 gui4"
+      },
+      {
+       "text": "贵",
+       "roman": "gui4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "units": [
   {
    "id": "m1-u1",
@@ -103,7 +621,57 @@
      "speaker": "you",
      "text": "我很好谢谢",
      "roman": "wo3 hen3 hao3 xie4 xie5",
-     "english": "I'm well, thanks."
+     "english": "Say how you are.",
+     "open": [
+      {
+       "text": "我很好谢谢",
+       "roman": "wo3 hen3 hao3 xie4 xie5"
+      },
+      {
+       "text": "我很好",
+       "roman": "wo3 hen3 hao3"
+      },
+      {
+       "text": "很好",
+       "roman": "hen3 hao3"
+      },
+      {
+       "text": "很好谢谢",
+       "roman": "hen3 hao3 xie4 xie5"
+      },
+      {
+       "text": "还好",
+       "roman": "hai2 hao3"
+      },
+      {
+       "text": "还好谢谢",
+       "roman": "hai2 hao3 xie4 xie5"
+      },
+      {
+       "text": "不太好",
+       "roman": "bu4 tai4 hao3"
+      },
+      {
+       "text": "我不太好",
+       "roman": "wo3 bu4 tai4 hao3"
+      },
+      {
+       "text": "我还好",
+       "roman": "wo3 hai2 hao3"
+      },
+      {
+       "text": "不错",
+       "roman": "bu4 cuo4"
+      },
+      {
+       "text": "还不错",
+       "roman": "hai2 bu4 cuo4"
+      },
+      {
+       "text": "我很好你呢",
+       "roman": "wo3 hen3 hao3 ni3 ne5"
+      }
+     ]
     }
    ]
   },
@@ -578,7 +1146,45 @@
      "speaker": "you",
      "text": "我有一个哥哥",
      "roman": "wo3 you3 yi1 ge4 ge1 ge5",
-     "english": "I have one older brother."
+     "english": "Answer for you: do you have an older brother?",
+     "open": [
+      {
+       "text": "有",
+       "roman": "you3"
+      },
+      {
+       "text": "没有",
+       "roman": "mei2 you3"
+      },
+      {
+       "text": "我有哥哥",
+       "roman": "wo3 you3 ge1 ge5"
+      },
+      {
+       "text": "我没有哥哥",
+       "roman": "wo3 mei2 you3 ge1 ge5"
+      },
+      {
+       "text": "我有一个哥哥",
+       "roman": "wo3 you3 yi1 ge4 ge1 ge5"
+      },
+      {
+       "text": "我有两个哥哥",
+       "roman": "wo3 you3 liang3 ge4 ge1 ge5"
+      },
+      {
+       "text": "我有三个哥哥",
+       "roman": "wo3 you3 san1 ge4 ge1 ge5"
+      },
+      {
+       "text": "我有",
+       "roman": "wo3 you3"
+      },
+      {
+       "text": "我没有",
+       "roman": "wo3 mei2 you3"
+      }
+     ]
     },
     {
      "id": "m1-u6-d3",
@@ -592,7 +1198,45 @@
      "speaker": "you",
      "text": "没有",
      "roman": "mei2 you3",
-     "english": "No, I don't."
+     "english": "Answer for you: do you have an older sister?",
+     "open": [
+      {
+       "text": "有",
+       "roman": "you3"
+      },
+      {
+       "text": "没有",
+       "roman": "mei2 you3"
+      },
+      {
+       "text": "我有姐姐",
+       "roman": "wo3 you3 jie3 jie5"
+      },
+      {
+       "text": "我没有姐姐",
+       "roman": "wo3 mei2 you3 jie3 jie5"
+      },
+      {
+       "text": "我有一个姐姐",
+       "roman": "wo3 you3 yi1 ge4 jie3 jie5"
+      },
+      {
+       "text": "我有两个姐姐",
+       "roman": "wo3 you3 liang3 ge4 jie3 jie5"
+      },
+      {
+       "text": "我有三个姐姐",
+       "roman": "wo3 you3 san1 ge4 jie3 jie5"
+      },
+      {
+       "text": "我有",
+       "roman": "wo3 you3"
+      },
+      {
+       "text": "我没有",
+       "roman": "wo3 mei2 you3"
+      }
+     ]
     }
    ]
   },
@@ -683,7 +1327,17 @@
      "speaker": "you",
      "text": "我是美国人",
      "roman": "wo3 shi4 mei3 guo2 ren2",
-     "english": "I'm American."
+     "english": "Say where you're from.",
+     "open": [
+      {
+       "text": "我是{country}人",
+       "roman": "wo3 shi4 {country} ren2"
+      },
+      {
+       "text": "{country}人",
+       "roman": "{country} ren2"
+      }
+     ]
     },
     {
      "id": "m1-u7-d3",
@@ -881,7 +1535,21 @@
      "speaker": "you",
      "text": "我想吃面条",
      "roman": "wo3 xiang3 chi1 mian4 tiao2",
-     "english": "I'd like noodles."
+     "english": "Say what you'd like to eat.",
+     "open": [
+      {
+       "text": "我想吃{food}",
+       "roman": "wo3 xiang3 chi1 {food}"
+      },
+      {
+       "text": "我要{food}",
+       "roman": "wo3 yao4 {food}"
+      },
+      {
+       "text": "{food}",
+       "roman": "{food}"
+      }
+     ]
     },
     {
      "id": "m1-u9-d3",
@@ -895,7 +1563,25 @@
      "speaker": "you",
      "text": "我想喝茶",
      "roman": "wo3 xiang3 he1 cha2",
-     "english": "I'd like tea."
+     "english": "Say what you'd like to drink.",
+     "open": [
+      {
+       "text": "我想喝{drink}",
+       "roman": "wo3 xiang3 he1 {drink}"
+      },
+      {
+       "text": "我要{drink}",
+       "roman": "wo3 yao4 {drink}"
+      },
+      {
+       "text": "喝{drink}",
+       "roman": "he1 {drink}"
+      },
+      {
+       "text": "{drink}",
+       "roman": "{drink}"
+      }
+     ]
     }
    ]
   },
@@ -1072,7 +1758,25 @@
      "speaker": "you",
      "text": "今天星期五",
      "roman": "jin1 tian1 xing1 qi1 wu3",
-     "english": "Today is Friday."
+     "english": "Say what day it is today.",
+     "open": [
+      {
+       "text": "今天{weekday}",
+       "roman": "jin1 tian1 {weekday}"
+      },
+      {
+       "text": "今天是{weekday}",
+       "roman": "jin1 tian1 shi4 {weekday}"
+      },
+      {
+       "text": "{weekday}",
+       "roman": "{weekday}"
+      },
+      {
+       "text": "是{weekday}",
+       "roman": "shi4 {weekday}"
+      }
+     ]
     },
     {
      "id": "m1-u11-d3",
@@ -1166,8 +1870,20 @@
      "speaker": "you",
      "text": "请问地铁站在哪里",
      "roman": "qing3 wen4 di4 tie3 zhan4 zai4 na3 li5",
-     "english": "Excuse me, where's the metro station?",
-     "spoken": "qing3 wen4 di4 tie3 zhan4 zai4 na2 li5"
+     "english": "Ask where a place is.",
+     "spoken": "qing3 wen4 di4 tie3 zhan4 zai4 na2 li5",
+     "open": [
+      {
+       "text": "请问{place}在哪里",
+       "roman": "qing3 wen4 {place} zai4 na3 li5",
+       "spoken": "qing3 wen4 {place} zai4 na2 li5"
+      },
+      {
+       "text": "{place}在哪里",
+       "roman": "{place} zai4 na3 li5",
+       "spoken": "{place} zai4 na2 li5"
+      }
+     ]
     },
     {
      "id": "m1-u12-d2",
@@ -1266,7 +1982,17 @@
      "speaker": "you",
      "text": "我喜欢听音乐",
      "roman": "wo3 xi3 huan5 ting1 yin1 yue4",
-     "english": "I like listening to music."
+     "english": "Say what you like doing.",
+     "open": [
+      {
+       "text": "我喜欢{activity}",
+       "roman": "wo3 xi3 huan5 {activity}"
+      },
+      {
+       "text": "{activity}",
+       "roman": "{activity}"
+      }
+     ]
     },
     {
      "id": "m1-u13-d3",
@@ -1280,7 +2006,45 @@
      "speaker": "you",
      "text": "很喜欢",
      "roman": "hen3 xi3 huan5",
-     "english": "Very much."
+     "english": "Answer for you: do you like films?",
+     "open": [
+      {
+       "text": "很喜欢",
+       "roman": "hen3 xi3 huan5"
+      },
+      {
+       "text": "喜欢",
+       "roman": "xi3 huan5"
+      },
+      {
+       "text": "我很喜欢",
+       "roman": "wo3 hen3 xi3 huan5"
+      },
+      {
+       "text": "我喜欢",
+       "roman": "wo3 xi3 huan5"
+      },
+      {
+       "text": "不喜欢",
+       "roman": "bu4 xi3 huan5"
+      },
+      {
+       "text": "我不喜欢",
+       "roman": "wo3 bu4 xi3 huan5"
+      },
+      {
+       "text": "还好",
+       "roman": "hai2 hao3"
+      },
+      {
+       "text": "不太喜欢",
+       "roman": "bu4 tai4 xi3 huan5"
+      },
+      {
+       "text": "我不太喜欢",
+       "roman": "wo3 bu4 tai4 xi3 huan5"
+      }
+     ]
     }
    ]
   },

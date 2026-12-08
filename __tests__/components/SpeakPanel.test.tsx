@@ -163,6 +163,112 @@ test('every graded attempt is recorded for weak-spot tracking', async () => {
   }));
 });
 
+describe('Answer it your way (answers)', () => {
+  const { buildItems } = jest.requireActual('../../src/content/practice');
+  const { analyzeAttempt } = jest.requireMock('../../src/feedback/analyze');
+  const [example, britain] = buildItems('mandarin', [
+    { id: 'a1', text: '我是美国人', roman: 'wo3 shi4 mei3 guo2 ren2', english: 'Say where you’re from' },
+    { id: 'a2', text: '我是英国人', roman: 'wo3 shi4 ying1 guo2 ren2', english: '' },
+  ]);
+  const okSound = (heard: string): SoundOutcome => ({ ok: true, perSyllable: [...heard].map(() => ({ accuracy: 100, errorType: 'None' })), heard });
+  const open = () => {
+    const Host = () => <SpeakPanel item={example} answers={[example, britain]} mode="recall" onResult={onResult} />;
+    return renderRouter({ index: Host }, { initialUrl: '/' });
+  };
+  beforeEach(() => (analyzeAttempt as jest.Mock).mockClear());
+
+  test('shows the prompt and ideas, not the example answer', async () => {
+    const view = await open();
+    expect(view.getByText('Say where you’re from')).toBeTruthy();
+    expect(view.getByText('Answer your way')).toBeTruthy();
+    expect(view.queryByText('我是美国人')).toBeNull();
+    await fireEvent.press(view.getByText('💡 Ideas'));
+    expect(view.getByText(/我是英国人/)).toBeTruthy();
+  });
+
+  test('your own answer is graded against the answer you chose', async () => {
+    mockSound = okSound('我是英国人');
+    mockEvaluation = graded(true);
+    const view = await open();
+    await attempt(view);
+    const [, gradedItem, , sound] = (analyzeAttempt as jest.Mock).mock.calls[0];
+    expect(gradedItem.text).toBe('我是英国人');
+    expect(sound.ok && sound.perSyllable.every((r: { errorType: string }) => r.errorType === 'None')).toBe(true);
+    expect(view.getByText('You said: 我是英国人')).toBeTruthy();
+    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false });
+  });
+
+  test('a near miss is graded against the closest answer, with the wrong character marked', async () => {
+    mockSound = okSound('我是英过人');
+    mockEvaluation = graded(false);
+    const view = await open();
+    await attempt(view);
+    expect(view.getByText('I heard: 我是英过人')).toBeTruthy();
+    expect(view.getByText('Checked against: 我是英国人')).toBeTruthy();
+    expect(view.queryByText(/^You said: /)).toBeNull();
+    const [, gradedItem, , sound] = (analyzeAttempt as jest.Mock).mock.calls[0];
+    expect(gradedItem.text).toBe('我是英国人');
+    expect(sound.perSyllable[3].errorType).toBe('Mispronunciation');
+    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'wrong', tonesOnly: false });
+  });
+
+  test('an answer the app can’t check is "try again", with what it heard and an example', async () => {
+    mockSound = okSound('我喜欢喝茶');
+    const view = await open();
+    await attempt(view);
+    expect(analyzeAttempt).not.toHaveBeenCalled();
+    expect(view.getByText(/I heard 我喜欢喝茶/)).toBeTruthy();
+    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+  });
+
+  test('"2" in the raw transcript matches 两 (checkSounds has already turned it into 二)', async () => {
+    const [one, two] = buildItems('mandarin', [
+      { id: 'b1', text: '我有一个哥哥', roman: 'wo3 you3 yi1 ge4 ge1 ge5', english: 'Answer for you' },
+      { id: 'b2', text: '我有两个哥哥', roman: 'wo3 you3 liang3 ge4 ge1 ge5', english: '' },
+    ]);
+    mockSound = { ...okSound('我有二个哥哥'), raw: '我有2个哥哥' } as SoundOutcome;
+    mockEvaluation = graded(true);
+    const Host = () => <SpeakPanel item={one} answers={[one, two]} mode="recall" onResult={onResult} />;
+    const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+    await attempt(view);
+    expect((analyzeAttempt as jest.Mock).mock.calls[0][1].text).toBe('我有两个哥哥');
+  });
+
+  test('story questions (hints off): no Ideas, and a miss never shows a correct answer', async () => {
+    mockSound = okSound('上海');
+    const Host = () => <SpeakPanel item={example} answers={[example, britain]} hints={false} mode="recall" onResult={onResult} />;
+    const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+    expect(view.queryByText('💡 Ideas')).toBeNull();
+    await attempt(view);
+    expect(view.getByText(/I heard 上海/)).toBeTruthy();
+    expect(view.queryByText(/我是/)).toBeNull();
+  });
+
+  test('sounds unavailable for another reason (e.g. dictation off) says so, not "needs internet"', async () => {
+    mockSound = { ok: false, reason: 'not-allowed' };
+    const view = await open();
+    await attempt(view);
+    expect(view.queryByText(/needs internet/)).toBeNull();
+    expect(view.getByText(/Say the example instead/)).toBeTruthy();
+  });
+
+  test('offline: can’t tell which answer, so it switches to the example (never a full pass)', async () => {
+    mockSound = { ok: false, reason: 'offline' };
+    const view = await open();
+    await attempt(view);
+    expect(analyzeAttempt).not.toHaveBeenCalled();
+    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'retry', tonesOnly: false });
+    expect(view.getByText(/needs internet/)).toBeTruthy();
+    expect(view.getAllByText('我是美国人').length).toBeGreaterThan(0); // the example is now shown
+    mockEvaluation = graded(true, false);
+    await attempt(view);
+    const [, gradedItem] = (analyzeAttempt as jest.Mock).mock.calls[0];
+    expect(gradedItem.text).toBe('我是美国人');
+    expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: true });
+  });
+});
+
+// Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.
 test('a double tap on Stop is analysed and recorded once', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
   mockEvaluation = graded(false);

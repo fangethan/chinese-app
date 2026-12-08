@@ -16,10 +16,12 @@ export interface Progress {
   flagged: string[];
   /** Units skipped by the placement check. */
   fastTracked: string[];
+  /** Finished stories (§7l), best score. */
+  stories: Record<string, { score: number }>;
 }
 
 const key = (lang: Language) => `progress.${lang}`;
-const empty = (): Progress => ({ doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [] });
+const empty = (): Progress => ({ doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], stories: {} });
 const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
 
 export async function loadProgress(lang: Language): Promise<Progress> {
@@ -77,6 +79,13 @@ export async function recordStageTest(lang: Language, stage: number, score: numb
 export async function fastTrackUnits(lang: Language, unitIds: string[]): Promise<void> {
   const p = await loadProgress(lang);
   await save(lang, { ...p, fastTracked: union(p.fastTracked, unitIds) });
+}
+
+/** Save a finished story, keeping the best score. */
+export async function recordStory(lang: Language, storyId: string, score: number): Promise<void> {
+  const p = await loadProgress(lang);
+  const best = Math.max(score, p.stories[storyId]?.score ?? 0);
+  await save(lang, { ...p, stories: { ...p.stories, [storyId]: { score: best } } });
 }
 
 /** Progress for `lang`, reloaded whenever the screen regains focus. Null while loading. */

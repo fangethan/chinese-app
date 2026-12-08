@@ -4,16 +4,16 @@ const pass = { accuracy: 100, errorType: 'None' };
 const miss = { accuracy: 0, errorType: 'Mispronunciation' };
 
 test('exact match (punctuation ignored) passes every char', () => {
-  expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好' });
+  expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: '你好。' });
 });
 test('same length marks only the wrong char', () => {
-  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你老' });
+  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你老', raw: '你 老' });
 });
 test('different length fails every char', () => {
-  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss], heard: '你' });
+  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss], heard: '你', raw: '你' });
 });
 test('empty transcript fails every char', () => {
-  expect(transcriptOutcome('', '事')).toEqual({ ok: true, perSyllable: [miss], heard: '' });
+  expect(transcriptOutcome('', '事')).toEqual({ ok: true, perSyllable: [miss], heard: '', raw: '' });
 });
 
 const per = (o: ReturnType<typeof transcriptOutcome>) => { if (!o.ok) throw new Error('not ok'); return o.perSyllable; };
@@ -44,4 +44,16 @@ test('everyday spellings of the same word count (喇/啦, 呀/啊, 嘢/野, 哋/
   expect(ok('買單', '埋單')).toBe(true);
   expect(ok('好嗎', '好呀')).toBe(false); // a different word still fails
   expect(ok('啦', '呀')).toBe(false);
+});
+
+test('the raw transcript is kept (open answers match against it, e.g. "2" for 两)', () => {
+  const o = transcriptOutcome('我有2个哥哥。', '我有一个哥哥');
+  expect(o.ok && o.raw).toBe('我有2个哥哥。');
+});
+
+test('same-sound Cantonese spellings dictation uses: 中意/鐘意 for 鍾意, 面 for 麵', () => {
+  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  expect(ok('我中意睇書', '我鍾意睇書')).toBe(true);
+  expect(ok('鐘意', '鍾意')).toBe(true);
+  expect(ok('我想食面', '我想食麵')).toBe(true);
 });
