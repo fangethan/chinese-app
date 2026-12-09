@@ -12,19 +12,25 @@ const { manifestResponse, assetResponse } = require('./manifest');
 const ROOT = process.env.UPDATES_DIR || path.resolve(__dirname, '../../updates');
 const PORT = Number(process.env.PORT || 3100);
 
-function tailscaleIp() {
+function tailscale(args) {
   for (const bin of ['tailscale', '/Applications/Tailscale.app/Contents/MacOS/Tailscale']) {
-    try { return execFileSync(bin, ['ip', '-4'], { encoding: 'utf8' }).trim().split('\n')[0]; } catch { /* next */ }
+    try { return execFileSync(bin, args, { encoding: 'utf8' }); } catch { /* next */ }
   }
   return null;
 }
+const tailscaleIp = () => tailscale(['ip', '-4'])?.trim().split('\n')[0] || null;
+/** This Mac's Tailscale name: asset links use it, because iOS blocks plain http to a bare IP. */
+function tailscaleName() {
+  try { return JSON.parse(tailscale(['status', '--json']) ?? '{}').Self?.DNSName?.replace(/\.$/, '') || null; } catch { return null; }
+}
 
 const HOST = process.env.HOST || tailscaleIp();
+const NAME = process.env.PUBLIC_HOST || tailscaleName() || HOST;
 if (!HOST) {
   console.error('Tailscale is not connected on this Mac. Turn it on, or set HOST.');
   process.exit(1);
 }
-const BASE = `http://${HOST}:${PORT}`;
+const BASE = `http://${NAME}:${PORT}`;
 
 http.createServer((req, res) => {
   const url = new URL(req.url, BASE);

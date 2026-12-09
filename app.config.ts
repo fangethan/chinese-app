@@ -16,5 +16,19 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     updates: url
       ? { url, enabled: true, checkAutomatically: 'ON_LOAD', fallbackToCacheTimeout: 0 }
       : { enabled: false },
+    ios: url
+      ? {
+        ...config.ios,
+        infoPlist: {
+          ...config.ios?.infoPlist,
+          // iOS only allows plain http to named hosts it's told about: allow it for Tailscale names (*.ts.net),
+          // which only devices on your own Tailscale network can reach. Tailscale encrypts the connection itself.
+          NSAppTransportSecurity: {
+            NSAllowsLocalNetworking: true,
+            NSExceptionDomains: { 'ts.net': { NSIncludesSubdomains: true, NSExceptionAllowsInsecureHTTPLoads: true } },
+          },
+        },
+      }
+      : config.ios,
   };
 };

@@ -43,15 +43,18 @@ npx expo start      # dev server for the installed dev build
 
 ### Away from home (Tailscale)
 
-Two ways to use Sheng when the iPhone isn't on the Mac's Wi-Fi:
+Tailscale is a free private network between your own devices (Personal plan, no card). Install it on the Mac (Mac App Store) and the iPhone (App Store), sign in to both with the same account, and turn it on.
 
-- **Standalone build (no Mac needed at all):** install once with `CI=1 npx expo run:ios --configuration Release --device`. The app carries its own code, so it runs anywhere. Use this day to day.
-- **Dev build over Tailscale (to try changes from the Mac while away):** Tailscale is a free private network between your own devices (Personal plan, no card).
-  1. Install Tailscale on the Mac (Mac App Store) and the iPhone (App Store); sign in to both with the same account and turn it on.
-  2. On the Mac: `npm run start:tailscale`. It prints `http://<tailscale-ip>:8081` and a QR code.
-  3. On the iPhone: Tailscale on, open the Sheng dev build, enter that URL (or scan the QR code).
+**Updates without plugging in (recommended).** The standalone app checks your Mac for new code each time it opens, over Tailscale, and uses it the next time it opens.
 
-Installing or reinstalling the app itself (`expo run:ios --device`) still needs the iPhone plugged in or on the same Wi-Fi; Tailscale only carries the code updates.
+1. Once, at home (cable or same Wi-Fi), install the standalone app with updates built in:
+   `SHENG_DEVICE="<your iPhone's name>" npm run install:phone`
+2. Keep the update server running on the Mac: `npm run updates:serve`
+3. After changing the code: `npm run updates:publish`
+
+Settings → App version shows "Updated from your Mac" once an update is running. Updates carry code and content only: a change to native modules, or the 7-day free-signing expiry, still needs step 1 again. When native code changes, raise `version` in app.json so older installs don't receive code they can't run. Needs CocoaPods 1.13 or newer (`brew install cocoapods`).
+
+**Dev build over Tailscale (live changes while away):** `npm run start:tailscale`, then open the Sheng dev build on the iPhone and enter the address it prints.
 
 ## 4. Strictness test
 
