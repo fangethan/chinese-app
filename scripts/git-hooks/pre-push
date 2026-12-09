@@ -1,12 +1,31 @@
 #!/usr/bin/env bash
-# Blocks a push when typecheck, lint, the content check or the tests fail. Skip once with: git push --no-verify
+# Blocks a push when typecheck, lint, the content check or the tests fail, for exactly the commit being pushed
+# (uncommitted work is left out). Skip once with: git push --no-verify
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 [ -s "$HOME/.nvm/nvm.sh" ] && source "$HOME/.nvm/nvm.sh" >/dev/null && nvm use >/dev/null 2>&1 || true
-echo "pre-push: running npm run verify…"
-if ! npm run -s verify > /tmp/sheng-verify.log 2>&1; then
-  tail -40 /tmp/sheng-verify.log
-  echo "pre-push: checks failed, push stopped. Full log: /tmp/sheng-verify.log" >&2
+
+ZERO=0000000000000000000000000000000000000000
+SHA=""
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [ "$local_sha" = "$ZERO" ] || SHA="$local_sha"   # deletions need no checks
+done
+[ -n "$SHA" ] || { echo "pre-push: nothing to check."; exit 0; }
+
+LOG=$(mktemp -t sheng-verify)
+DIR=.
+cleanup() { [ "$DIR" = . ] || { rm -rf "$DIR"; git worktree prune; }; }
+trap cleanup EXIT
+if [ "$SHA" != "$(git rev-parse HEAD)" ] || [ -n "$(git status --porcelain)" ]; then
+  # Uncommitted changes or another commit: check a clean copy of what's being pushed.
+  DIR=$(mktemp -d -t sheng-push)
+  git worktree add --detach --force "$DIR" "$SHA" >/dev/null 2>&1
+  ln -s "$PWD/node_modules" "$DIR/node_modules"
+fi
+echo "pre-push: checking ${SHA:0:7} (npm run verify)…"
+if ! (cd "$DIR" && npm run -s verify) > "$LOG" 2>&1; then
+  tail -40 "$LOG"
+  echo "pre-push: checks failed, push stopped. Full log: $LOG" >&2
   exit 1
 fi
 echo "pre-push: all checks passed."

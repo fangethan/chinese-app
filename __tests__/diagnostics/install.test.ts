@@ -25,3 +25,28 @@ test('days left before the 7-day free signing runs out', () => {
   expect(daysLeft({ installedAt: new Date(now.getTime() - 5.5 * DAY).toISOString(), embeddedId: 'x' }, now)).toBe(2);
   expect(daysLeft({ installedAt: new Date(now.getTime() - 9 * DAY).toISOString(), embeddedId: 'x' }, now)).toBe(0);
 });
+
+import { expiryFromProfile, signingDaysLeft } from '../../src/updates/install';
+
+const profile = (date: string) => {
+  const xml = `<?xml version="1.0"?><plist><dict><key>CreationDate</key><date>2026-12-01T00:00:00Z</date>` +
+    `<key>ExpirationDate</key>\n\t<date>${date}</date><key>Name</key><string>x</string></dict></plist>`;
+  // The real file wraps the plist in binary CMS signing data.
+  return new Uint8Array([0x30, 0x82, 0xff, 0x00, ...Array.from(xml, (c) => c.charCodeAt(0)), 0xa0, 0x00]);
+};
+
+test('reads the signing expiry from the provisioning profile inside the app', () => {
+  expect(expiryFromProfile(profile('2026-12-15T10:00:00Z'))).toBe('2026-12-15T10:00:00Z');
+  expect(expiryFromProfile(new Uint8Array([1, 2, 3]))).toBeNull();
+});
+
+test('days left come from the real expiry when known (a reinstall may reuse an older profile)', () => {
+  const info = { installedAt: now.toISOString(), embeddedId: 'x', expiresAt: new Date(now.getTime() + 2.5 * DAY).toISOString() };
+  expect(signingDaysLeft(info, now)).toBe(2);
+  expect(signingDaysLeft({ installedAt: now.toISOString(), embeddedId: 'x' }, now)).toBe(7);
+});
+
+test('a clock set backwards never shows more than 7 days or negative days', () => {
+  const future = { installedAt: new Date(now.getTime() + 3 * DAY).toISOString(), embeddedId: 'x' };
+  expect(daysLeft(future, now)).toBe(7);
+});

@@ -13,6 +13,8 @@ const KEY = 'diagnostics.log';
 
 let pending: DiagEvent[] = [];
 let queue: Promise<unknown> = Promise.resolve();
+/** Clears waiting in the queue: writes ahead of them leave newer events for after the clear. */
+let clearsQueued = 0;
 
 export async function loadLog(): Promise<DiagEvent[]> {
   try {
@@ -27,7 +29,7 @@ export async function loadLog(): Promise<DiagEvent[]> {
 /** Write what's pending (one write at a time, so events are never lost to a race). */
 export function flushLog(): Promise<void> {
   const run = queue.then(async () => {
-    if (pending.length === 0) return;
+    if (pending.length === 0 || clearsQueued > 0) return;
     const batch = pending;
     pending = [];
     const log = [...(await loadLog()), ...batch].slice(-MAX_EVENTS);
@@ -45,10 +47,13 @@ export function logEvent(kind: DiagKind, data: Record<string, unknown>): void {
   } catch { /* ignore */ }
 }
 
-export async function clearLog(): Promise<void> {
+/** Empty the log. Runs in the same queue as writes, so nothing written before it can come back. */
+export function clearLog(): Promise<void> {
   pending = [];
-  await queue;
-  await AsyncStorage.removeItem(KEY);
+  clearsQueued++;
+  const run = queue.then(() => AsyncStorage.removeItem(KEY)).finally(() => { clearsQueued--; });
+  queue = run.catch(() => {});
+  return run;
 }
 
 export interface DiagSummary {
@@ -57,6 +62,8 @@ export interface DiagSummary {
   mismatches: number;
   /** Sounds couldn't be checked (offline, dictation off…). */
   notChecked: number;
+  /** Answer it your way: a reply that isn't on the list of natural answers yet. */
+  notListed: number;
   errors: number;
   crashes: number;
   recentMismatches: { t: string; lang?: unknown; expected: unknown; heard: unknown }[];
@@ -65,11 +72,14 @@ export interface DiagSummary {
 
 export function summarize(events: DiagEvent[]): DiagSummary {
   const speech = events.filter((e) => e.kind === 'speech');
-  const mismatched = speech.filter((e) => e.data.ok && typeof e.data.heard === 'string' && e.data.heard !== e.data.expected);
+  const plain = (v: unknown) => String(v ?? '').replace(/[\s\p{P}]/gu, '');
+  const mismatched = speech.filter((e) => e.data.ok && e.data.outcome !== 'not-listed'
+    && typeof e.data.heard === 'string' && plain(e.data.heard) !== plain(e.data.expected));
   return {
     speechChecks: speech.length,
     mismatches: mismatched.length,
     notChecked: speech.filter((e) => e.data.ok === false).length,
+    notListed: speech.filter((e) => e.data.outcome === 'not-listed').length,
     errors: events.filter((e) => e.kind === 'error' || e.kind === 'voice').length,
     crashes: events.filter((e) => e.kind === 'crash').length,
     recentMismatches: mismatched.slice(-30).reverse().map((e) => ({ t: e.t, lang: e.data.lang, expected: e.data.expected, heard: e.data.heard })),
@@ -84,7 +94,7 @@ export function formatReport(events: DiagEvent[], info: Record<string, string>):
     'Sheng diagnostics',
     ...Object.entries(info).map(([k, v]) => `${k}: ${v}`),
     '',
-    `Speech checks: ${s.speechChecks} · dictation heard something else: ${s.mismatches} · sounds not checked: ${s.notChecked}`,
+    `Speech checks: ${s.speechChecks} · dictation heard something else: ${s.mismatches} · sounds not checked: ${s.notChecked} · answers not on the list: ${s.notListed}`,
     `Errors: ${s.errors} · crashes: ${s.crashes}`,
     '',
     'Dictation mismatches (expected → heard):',

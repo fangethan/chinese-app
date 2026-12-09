@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, useFocusEffect } from 'expo-router';
-import { daysLeft, loadInstallInfo, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
+import { daysLeft, loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
 import { useTheme } from '../../ui/theme';
 import { appCodeLabel, currentUpdateState } from '../../updates/updateInfo';
 
@@ -15,6 +15,7 @@ export default function Settings() {
   }, []));
   const now = new Date();
   const used = install ? SIGNING_DAYS - daysLeft(install, now) : 0;
+  const left = install ? signingDaysLeft(install, now) : 0;
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Text style={[styles.h, { color: t.text }]}>Speech</Text>
@@ -52,8 +53,8 @@ export default function Settings() {
       <Text style={[styles.h, { color: t.text }]}>App version</Text>
       <Text style={{ color: t.muted, lineHeight: 22 }}>{appCodeLabel(currentUpdateState())}</Text>
       {install && (
-        <Text style={{ color: daysLeft(install, now) <= 2 ? t.bad : t.muted, lineHeight: 22 }}>
-          Installed {used === 0 ? 'today' : `${used} day${used === 1 ? '' : 's'} ago`} · reinstall within {daysLeft(install, now)} day{daysLeft(install, now) === 1 ? '' : 's'} (free Apple ID signing lasts {SIGNING_DAYS})
+        <Text style={{ color: left <= 2 ? t.bad : t.muted, lineHeight: 22 }}>
+          Installed {used === 0 ? 'today' : `${used} day${used === 1 ? '' : 's'} ago`} · reinstall within {left} day{left === 1 ? '' : 's'} (free Apple ID signing lasts {SIGNING_DAYS})
         </Text>
       )}
       <Text style={{ color: t.muted, lineHeight: 22 }}>

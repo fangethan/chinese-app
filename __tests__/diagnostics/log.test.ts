@@ -51,3 +51,26 @@ test('a corrupt log starts afresh', async () => {
   await AsyncStorage.setItem('diagnostics.log', '{nope');
   expect(await loadLog()).toEqual([]);
 });
+
+test('an answer that isn’t on the list is not a dictation mismatch; it is counted on its own', () => {
+  const ev = (data: Record<string, unknown>) => ({ t: '2026-12-10T00:00:00.000Z', kind: 'speech' as const, data });
+  const s = summarize([
+    ev({ expected: '我很好', heard: '还可以', ok: true, outcome: 'not-listed' }),
+    ev({ expected: '你好', heard: '你好。', ok: true, outcome: 'correct' }),
+    ev({ expected: '谢谢', heard: '谢谢！', ok: true, outcome: 'correct' }),
+  ]);
+  expect(s.mismatches).toBe(0);
+  expect(s.notListed).toBe(1);
+});
+
+test('Clear is not undone by an event logged while it runs', async () => {
+  logEvent('error', { message: 'old' });
+  await flushLog();
+  logEvent('error', { message: 'old-2' });
+  const cleared = clearLog();
+  logEvent('error', { message: 'new' });
+  await cleared;
+  await flushLog();
+  const log = await loadLog();
+  expect(log.map((e) => e.data.message)).toEqual(['new']);
+});

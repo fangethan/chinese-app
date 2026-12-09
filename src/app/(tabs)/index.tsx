@@ -11,7 +11,7 @@ import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { useReviewSummary } from '../../review/queue';
 import { useTheme } from '../../ui/theme';
 import { savedSessionIds } from '../../lessons/savedSession';
-import { daysLeft, loadInstallInfo, type InstallInfo } from '../../updates/install';
+import { loadInstallInfo, signingDaysLeft, type InstallInfo } from '../../updates/install';
 import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
 import type { Language } from '../../types';
 
@@ -37,7 +37,7 @@ export default function Home() {
   const next = progress ? upNext(lang, progress, inProgress) : null;
   const current = next && next.kind !== 'done' ? next.stage.stage : null;
   const learned = progress ? wordsLearned(lang, progress) : 0;
-  const left = install ? daysLeft(install, new Date()) : null;
+  const left = install ? signingDaysLeft(install, new Date()) : null;
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>

@@ -8,8 +8,10 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { signingExpiry } from './signing-expiry.mjs';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let failed = false;
 const ok = (msg) => console.log(`✓ ${msg}`);
 const warn = (msg) => console.log(`! ${msg}`);
@@ -57,12 +59,18 @@ const plist = path.join(os.homedir(), 'Library/LaunchAgents/com.sheng.updates.pl
 if (fs.existsSync(plist)) ok('Update server runs as a background service'); else warn('Update server is not a background service (npm run updates:service -- install)');
 
 // Phone build vs current native parts
+const expires = signingExpiry('com.personal.sheng');
+if (expires) {
+  const left = Math.floor((new Date(expires).getTime() - Date.now()) / 86400000);
+  const when = new Date(expires).toLocaleString();
+  if (left < 0) bad(`Free signing expired ${when}: the phone app won't open, reinstall (npm run install:phone)`);
+  else if (left <= 2) warn(`Free signing expires ${when} (${left} day${left === 1 ? '' : 's'}): reinstall soon`);
+  else ok(`Free signing valid until ${when}`);
+} else warn('No Xcode signing profile for Sheng found on this Mac (install once with npm run install:phone)');
 const installed = path.join(root, 'updates/.installed-runtime');
-if (fs.existsSync(installed)) {
-  const days = Math.floor((Date.now() - fs.statSync(installed).mtimeMs) / 86400000);
-  if (days >= 7) bad(`Phone app installed ${days} days ago: free signing has expired, reinstall (npm run install:phone)`);
-  else if (days >= 5) warn(`Phone app installed ${days} days ago: free signing expires at 7, reinstall soon`);
-  else ok(`Phone app installed ${days} day${days === 1 ? '' : 's'} ago`);
+if (fs.existsSync(installed) && !name) {
+  warn('Skipped the phone build check: Tailscale is off, so the update address is unknown');
+} else if (fs.existsSync(installed)) {
   // Worked out exactly as install-phone.sh does (the update address and certificate are part of the app config).
   const env = { ...process.env, SHENG_UPDATE_URL: `http://${name}:3100/api/manifest`, SHENG_UPDATE_CERT: path.join(dir, 'certs/certificate.pem') };
   let out = null;

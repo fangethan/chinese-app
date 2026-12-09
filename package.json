@@ -61,7 +61,8 @@
     "typecheck": "tsc --noEmit",
     "verify": "npm run -s typecheck && npm run -s lint && npm run -s content:check && jest --ci --maxWorkers=50%",
     "hooks:install": "git config core.hooksPath scripts/git-hooks && echo \"Git hooks installed (pre-push runs npm run verify).\"",
-    "postinstall": "patch-package"
+    "postinstall": "patch-package",
+    "prepare": "git config core.hooksPath scripts/git-hooks 2>/dev/null || true"
   },
   "private": true,
   "jest": {
