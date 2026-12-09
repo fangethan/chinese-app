@@ -17,6 +17,7 @@
     "expo-speech-recognition": "^58.2.0",
     "expo-status-bar": "~58.0.5",
     "expo-translate-text": "0.4.0",
+    "expo-updates": "~58.0.23",
     "pinyin-pro": "^3.29.5",
     "react": "19.3.0",
     "react-native": "0.88.1",
@@ -44,6 +45,9 @@
   "scripts": {
     "start": "expo start",
     "start:tailscale": "bash scripts/start-tailscale.sh",
+    "updates:serve": "node scripts/update-server/server.js",
+    "updates:publish": "bash scripts/publish-update.sh",
+    "install:phone": "bash scripts/install-phone.sh",
     "content:build": "for f in content-src/*.txt; do node scripts/build-stage.mjs \"$f\" \"src/content/course/$(basename \"$f\" .txt).json\"; done",
     "android": "expo run:android",
     "ios": "expo run:ios",

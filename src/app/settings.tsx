@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link } from 'expo-router';
 import { useTheme } from '../ui/theme';
+import { appCodeLabel, currentUpdateState } from '../updates/updateInfo';
 
 export default function Settings() {
   const t = useTheme();
@@ -32,6 +33,13 @@ export default function Settings() {
       <Text style={[styles.h, { color: t.text }]}>Your voice</Text>
       <Link href="/calibrate?lang=mandarin" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Mandarin</Link>
       <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Cantonese</Link>
+
+      <View style={{ height: 16 }} />
+      <Text style={[styles.h, { color: t.text }]}>App version</Text>
+      <Text style={{ color: t.muted, lineHeight: 22 }}>{appCodeLabel(currentUpdateState())}</Text>
+      <Text style={{ color: t.muted, lineHeight: 22 }}>
+        New versions come from your Mac over Tailscale when you open Sheng, and are used the next time it opens.
+      </Text>
     </ScrollView>
   );
 }
