@@ -18,19 +18,17 @@ export default function RootLayout() {
         headerTintColor: t.text,
         headerShadowVisible: false,
         contentStyle: { backgroundColor: t.bg },
-        // Look it up from anywhere (design §7h).
+        // Look it up from inside a lesson too (design §7h); the tab bar covers the rest.
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.push('/lookup')} hitSlop={10}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10}>
             <Text style={{ fontSize: 20 }}>🔍</Text>
           </Pressable>
         ),
       }}
     >
-      <Stack.Screen name="index" options={{ title: 'Sheng' }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Sheng' }} />
       <Stack.Screen name="practice/[id]" options={{ title: 'Speak' }} />
-      <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
-      <Stack.Screen name="lookup" options={{ title: 'Look it up', headerRight: () => null }} />
       <Stack.Screen name="diagnostics" options={{ title: 'Diagnostics' }} />
     </Stack>
   );

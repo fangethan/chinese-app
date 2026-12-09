@@ -10,6 +10,7 @@ import { useAnswer } from '../lessons/useAnswer';
 import { ToneIdExercise } from './ToneIdExercise';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
+import { unitAfter } from '../lessons/upNext';
 import { useTheme } from '../ui/theme';
 import { PrimaryButton } from '../ui/PrimaryButton';
 
@@ -78,6 +79,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   if (finished || !exercise || !item) {
     const sum = sessionSummary(session);
     const byId = (ids: string[]) => unit.items.filter((i) => ids.includes(i.id));
+    const after = unitAfter(unit);
     return (
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: unit.title }} />
@@ -93,7 +95,17 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         {sum.tonesOnly.length > 0 && (
           <Text style={{ color: t.muted, textAlign: 'center' }}>Some passes were tones only (sounds weren’t checked).</Text>
         )}
-        <PrimaryButton label={onComplete ? 'Back to course' : 'Back to the lesson'} onPress={() => router.back()} />
+        <Text style={{ color: t.muted, textAlign: 'center' }}>These words now come back in Daily review.</Text>
+        {onComplete ? (
+          <PrimaryButton label="Back to course" onPress={() => router.back()} />
+        ) : (
+          <>
+            {after && <PrimaryButton label={`Next lesson: ${after.title}`} onPress={() => router.replace(`/unit/${after.id}`)} />}
+            <Pressable accessibilityRole="button" onPress={() => router.dismissTo('/')} style={{ alignSelf: 'center', padding: 10 }}>
+              <Text style={{ color: t.accent, fontSize: 16 }}>Back to the course</Text>
+            </Pressable>
+          </>
+        )}
       </ScrollView>
     );
   }

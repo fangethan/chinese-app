@@ -1,19 +1,18 @@
+import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Link, router } from 'expo-router';
-import { getStages, type CourseStage } from '../content/course';
-import { useIsCalibrated } from '../state/useIsCalibrated';
-import { useLanguage } from '../state/language';
+import { Link, router, useFocusEffect } from 'expo-router';
+import { getStages, type CourseStage } from '../../content/course';
+import { useIsCalibrated } from '../../state/useIsCalibrated';
+import { useLanguage } from '../../state/language';
 import {
   isStageTestUnlocked, isStageUnlocked, isUnitDone, isUnitUnlocked, useProgress, type Progress,
-} from '../state/progress';
-import { LanguageSwitch } from '../ui/LanguageSwitch';
-import { useWeakSpots } from '../weakspots/useWeakSpots';
-import { useReviewSummary } from '../review/queue';
-import { topWeakSpots } from '../weakspots/store';
-import { buildWeakSpotUnit } from '../weakspots/drill';
-import { describeWeakSpot } from '../weakspots/confusions';
-import { useTheme } from '../ui/theme';
-import type { Language } from '../types';
+} from '../../state/progress';
+import { LanguageSwitch } from '../../ui/LanguageSwitch';
+import { useReviewSummary } from '../../review/queue';
+import { useTheme } from '../../ui/theme';
+import { savedSessionIds } from '../../lessons/savedSession';
+import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
+import type { Language } from '../../types';
 
 /** The stages after the ones built so far (design §5), shown as what's coming. */
 const COMING: Record<number, string> = { 1: 'Survival', 2: 'Everyday', 3: 'Conversational', 4: 'Independent', 5: 'Fluent', 6: 'Advanced' };
@@ -23,19 +22,42 @@ export default function Home() {
   const [lang, setLang] = useLanguage();
   const calibrated = useIsCalibrated(lang);
   const progress = useProgress(lang);
-  const weak = useWeakSpots(lang);
   const review = useReviewSummary(lang);
+  const [inProgress, setInProgress] = useState<string[]>([]);
+  useFocusEffect(useCallback(() => {
+    let alive = true;
+    savedSessionIds().then((ids) => { if (alive) setInProgress(ids); }).catch(() => {});
+    return () => { alive = false; };
+  }, []));
   const stages = getStages(lang);
-  const weakKeys = weak ? topWeakSpots(weak, 2) : [];
-  const showWeak = !!progress && weakKeys.length > 0 && !!buildWeakSpotUnit(lang, weakKeys, progress, () => 0);
   const nextStage = stages.length;
+  const next = progress ? upNext(lang, progress, inProgress) : null;
+  const current = next && next.kind !== 'done' ? next.stage.stage : null;
+  const learned = progress ? wordsLearned(lang, progress) : 0;
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <LanguageSwitch value={lang} onChange={setLang} />
+      {next && <UpNextCard next={next} lang={lang} />}
+
+      <View style={styles.today}>
+        {learned > 0 && <Text style={{ color: t.muted, flex: 1 }}>{learned} words learned</Text>}
+        {review && review.deckSize > 0 && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push(`/review/${lang}`)}
+            style={[styles.chip, { borderColor: review.due > 0 ? t.accent : t.line, backgroundColor: t.card }]}
+          >
+            <Text style={{ color: review.due > 0 ? t.accent : t.muted, fontWeight: '600' }}>
+              {review.due > 0 ? `Review · ${review.due} due` : 'Review · done ✓'}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+
       {!calibrated && (
         <Link href={`/calibrate?lang=${lang}`} asChild>
-          <Pressable style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: t.accent }])}>
+          <Pressable style={StyleSheet.flatten([styles.tip, { borderColor: t.line }])}>
             <Text style={{ color: t.text, fontWeight: '600' }}>Calibrate your voice</Text>
             <Text style={{ color: t.muted, marginTop: 2 }}>
               {lang === 'cantonese'
@@ -45,49 +67,12 @@ export default function Home() {
           </Pressable>
         </Link>
       )}
-      <Pressable accessibilityRole="button" onPress={() => router.push('/lookup')} style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: t.line }])}>
-        <Text style={{ color: t.text, fontWeight: '600' }}>🔍 Look it up</Text>
-        <Text style={{ color: t.muted, marginTop: 2 }}>Type English or Chinese, or take a photo of a menu.</Text>
-      </Pressable>
-      <View style={styles.links}>
-        <Link href="/practice" style={{ color: t.accent, fontSize: 16 }}>Free practice</Link>
-        <Link href={`/shadow/${lang}`} style={{ color: t.accent, fontSize: 16 }}>Shadowing</Link>
-        <Link href="/settings" style={{ color: t.accent, fontSize: 16 }}>Settings</Link>
-      </View>
       {__DEV__ && (
         <Link href="/dev/strictness" style={{ color: t.muted, alignSelf: 'flex-end' }}>Strictness check (dev)</Link>
       )}
 
-      {review && review.deckSize > 0 && (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push(`/review/${lang}`)}
-          style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: review.due > 0 ? t.accent : t.line }])}
-        >
-          <Text style={{ color: t.text, fontWeight: '700', fontSize: 16 }}>
-            {review.due > 0 ? `Daily review · ${review.due} due` : 'Daily review · all caught up ✓'}
-          </Text>
-          <Text style={{ color: t.muted, marginTop: 2 }}>
-            {review.due > 0 ? 'Words you’ve learned, back just before you’d forget them.' : 'Come back tomorrow.'}
-          </Text>
-        </Pressable>
-      )}
-
-      {showWeak && (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => router.push(`/weak/${lang}`)}
-          style={StyleSheet.flatten([styles.banner, { backgroundColor: t.card, borderColor: t.bad }])}
-        >
-          <Text style={{ color: t.text, fontWeight: '700', fontSize: 16 }}>Practise my weak spots</Text>
-          {weakKeys.map((k) => (
-            <Text key={k} style={{ color: t.muted, marginTop: 2 }}>• {describeWeakSpot(k, lang)}</Text>
-          ))}
-        </Pressable>
-      )}
-
       {progress && stages.map((s) => (
-        <StageSection key={s.stage} stage={s} progress={progress} lang={lang} />
+        <StageSection key={`${lang}-${s.stage}`} stage={s} progress={progress} lang={lang} startOpen={s.stage === current} />
       ))}
       {COMING[nextStage] && (
         <Text style={[styles.coming, { color: t.muted }]}>Stage {nextStage} · {COMING[nextStage]}: coming next</Text>
@@ -96,15 +81,77 @@ export default function Home() {
   );
 }
 
-function StageSection({ stage, progress, lang }: { stage: CourseStage; progress: Progress; lang: Language }) {
+/** The one big thing to do next (UX review §1.2). */
+function UpNextCard({ next, lang }: { next: UpNext; lang: Language }) {
+  const t = useTheme();
+  if (next.kind === 'done') {
+    return (
+      <View style={[styles.hero, { backgroundColor: t.card, borderColor: t.line }]}>
+        <Text style={[styles.heroTitle, { color: t.text }]}>All caught up 🎉</Text>
+        <Text style={{ color: t.muted, marginTop: 4 }}>New stages are on the way. Keep your words fresh with Review and Practice.</Text>
+      </View>
+    );
+  }
+  const { title, sub, verb, href } =
+    next.kind === 'continue' ? { title: next.unit.title, sub: next.unit.goal, verb: 'Continue', href: `/unit/${next.unit.id}` }
+    : next.kind === 'lesson' ? { title: next.unit.title, sub: next.unit.goal, verb: 'Start', href: `/unit/${next.unit.id}` }
+    : next.kind === 'story' ? { title: `Story: ${next.story.title}`, sub: next.story.english, verb: 'Read', href: `/story/${next.story.id}` }
+    : { title: `Stage ${next.stage.stage} test`, sub: 'Score 80% to open the next stage.', verb: 'Take the test', href: `/test/${lang}/${next.stage.stage}` };
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Up next: ${title}. ${verb}`}
+      onPress={() => router.push(href as never)}
+      style={({ pressed }) => [styles.hero, { backgroundColor: t.card, borderColor: t.accent, opacity: pressed ? 0.8 : 1 }]}
+    >
+      <Text style={{ color: t.accent, fontWeight: '700', letterSpacing: 0.5 }}>
+        {next.kind === 'continue' ? 'PICK UP WHERE YOU LEFT OFF' : 'UP NEXT'} · STAGE {next.stage.stage}
+      </Text>
+      <Text style={[styles.heroTitle, { color: t.text }]}>{title}</Text>
+      <Text style={{ color: t.muted, lineHeight: 20 }}>{sub}</Text>
+      <View style={[styles.heroButton, { backgroundColor: t.accent }]}>
+        <Text style={{ color: '#fff', fontWeight: '700', fontSize: 16 }}>{verb}</Text>
+      </View>
+    </Pressable>
+  );
+}
+
+function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage; progress: Progress; lang: Language; startOpen: boolean }) {
   const t = useTheme();
   const open = isStageUnlocked(progress, stage.stage);
   const testOpen = isStageTestUnlocked(progress, stage);
   const test = progress.tests[stage.stage];
   const nothingDone = stage.units.every((u) => !isUnitDone(progress, u.id));
+  const doneCount = stage.units.filter((u) => isUnitDone(progress, u.id)).length;
+  // Folded unless it's the current stage, until the learner taps the header.
+  const [toggled, setToggled] = useState<boolean | null>(null);
+  const expanded = toggled ?? startOpen;
+  const status = test?.passed ? 'passed ✓' : open ? `${doneCount} of ${stage.units.length} lessons` : 'locked 🔒';
+  const header = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Stage ${stage.stage} · ${stage.title}, ${expanded ? 'hide' : 'show'} lessons`}
+      onPress={() => setToggled(!expanded)}
+      style={styles.stageHeader}
+    >
+      <View style={{ flex: 1, gap: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+          <Text style={[styles.stage, { color: open ? t.text : t.muted }]}>Stage {stage.stage} · {stage.title}</Text>
+          <Text style={{ color: t.muted, flex: 1, textAlign: 'right' }}>{status}</Text>
+        </View>
+        {open && !test?.passed && (
+          <View style={[styles.bar, { backgroundColor: t.line }]}>
+            <View style={[styles.barFill, { backgroundColor: t.accent, width: `${Math.round((doneCount / Math.max(1, stage.units.length)) * 100)}%` }]} />
+          </View>
+        )}
+      </View>
+      <Text style={{ color: t.muted, fontSize: 16 }}>{expanded ? '▾' : '▸'}</Text>
+    </Pressable>
+  );
+  if (!expanded) return header;
   return (
     <View style={{ gap: 8 }}>
-      <Text style={[styles.stage, { color: open ? t.text : t.muted }]}>Stage {stage.stage} · {stage.title}</Text>
+      {header}
       {lang === 'cantonese' && stage.stage === 0 && nothingDone && (
         <Link href="/placement" style={{ color: t.accent, fontSize: 16 }}>
           Already know some Cantonese? Take the placement check
@@ -182,9 +229,16 @@ function StageSection({ stage, progress, lang }: { stage: CourseStage; progress:
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
-  banner: { borderWidth: 1.5, borderRadius: 14, padding: 14 },
-  links: { flexDirection: 'row', justifyContent: 'space-between' },
-  stage: { fontSize: 20, fontWeight: '700', marginTop: 12 },
+  hero: { borderWidth: 2, borderRadius: 20, padding: 18, gap: 6 },
+  heroTitle: { fontSize: 24, fontWeight: '800' },
+  heroButton: { alignSelf: 'flex-start', borderRadius: 999, paddingVertical: 10, paddingHorizontal: 22, marginTop: 8 },
+  today: { flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'flex-end' },
+  chip: { borderWidth: 1.5, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 14 },
+  tip: { borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, padding: 12 },
+  stageHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12, paddingVertical: 4 },
+  stage: { fontSize: 20, fontWeight: '700' },
+  bar: { height: 6, borderRadius: 3, overflow: 'hidden' },
+  barFill: { height: 6, borderRadius: 3 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 14, borderWidth: 1 },
   icon: { fontSize: 20, width: 28, textAlign: 'center' },
   coming: { textAlign: 'center', marginTop: 12 },

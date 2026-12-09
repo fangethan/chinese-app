@@ -1,7 +1,7 @@
 import { Text } from 'react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Settings from '../../src/app/settings';
+import Settings from '../../src/app/(tabs)/settings';
 
 const Stub = () => <Text>stub</Text>;
 beforeEach(() => AsyncStorage.clear());

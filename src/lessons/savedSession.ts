@@ -33,3 +33,9 @@ export async function loadSession(unit: CourseUnit): Promise<Session | null> {
 export async function clearSession(unitId: string): Promise<void> {
   await AsyncStorage.removeItem(key(unitId));
 }
+
+/** Ids of units with a lesson in progress. */
+export async function savedSessionIds(): Promise<string[]> {
+  const keys = await AsyncStorage.getAllKeys();
+  return keys.filter((k) => k.startsWith('session.')).map((k) => k.slice('session.'.length));
+}

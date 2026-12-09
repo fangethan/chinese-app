@@ -52,7 +52,11 @@ jest.mock('../../src/content/course', () => {
     { id: 'l', text: '你好', roman: 'ni3 hao3', english: 'Hello back' },
   ]);
   const talk = { ...unit, id: 'tc', dialogue: [{ speaker: 'them', item: q }, { speaker: 'you', item: l }] };
-  return { getUnit: (id: string) => ({ tu: unit, tc: talk } as Record<string, unknown>)[id] };
+  const after = { ...unit, id: 'tu2', index: 1, title: 'Second unit' };
+  return {
+    getUnit: (id: string) => ({ tu: unit, tc: talk, tu2: after } as Record<string, unknown>)[id],
+    getStages: () => [{ stage: 0, title: 'S', units: [unit, after], stories: [] }],
+  };
 });
 
 import UnitScreen from '../../src/app/unit/[id]/play';
@@ -78,7 +82,16 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
   expect(seen.slice(0, 2)).toEqual(['answer tone-id a', 'answer tone-id b']);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a', 'b'], struggling: [], tonesOnly: [] });
-  expect(view.getByText('Back to the lesson')).toBeTruthy();
+  expect(view.getByText('Back to the course')).toBeTruthy();
+});
+
+test('the finish screen leads straight on to the next lesson', async () => {
+  const Next = () => <Text>next lesson page</Text>;
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen, 'unit/[id]/index': Next }, { initialUrl: '/unit/tu/play' });
+  for (let i = 0; i < 8; i++) await answerNext(view);
+  await fireEvent.press(await view.findByText('Next lesson: Second unit'));
+  expect(await view.findByText('next lesson page')).toBeTruthy();
+  expect(view).toHavePathname('/unit/tu2');
 });
 
 test('a wrong answer brings the item back later', async () => {

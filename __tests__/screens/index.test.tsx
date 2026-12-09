@@ -1,7 +1,8 @@
 import { Text } from 'react-native';
+import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import Home from '../../src/app/index';
+import Home from '../../src/app/(tabs)/index';
 import { getStages } from '../../src/content/course';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -22,11 +23,10 @@ test('shows Stage 0 with the first unit open and the rest locked, plus Free prac
   expect(await view.findByText(/Stage 0/)).toBeTruthy();
   expect(view.getByLabelText(`${units[0].title}, open`)).toBeTruthy();
   for (const u of units.slice(1)) expect(view.getByLabelText(`${u.title}, locked`)).toBeTruthy();
-  expect(view.getAllByLabelText('Stage test, locked')).toHaveLength(3); // Stages 0, 1 and 2
+  expect(view.getAllByLabelText('Stage test, locked')).toHaveLength(1); // only the current stage is unfolded
   expect(view.getByText(/Stage 1 · Survival/)).toBeTruthy();
   expect(view.getByText(/Stage 2 · Everyday/)).toBeTruthy();
   expect(view.getByText(/Stage 3 · Conversational: coming next/)).toBeTruthy();
-  expect(view.getByText('Free practice')).toBeTruthy();
 });
 
 test('a finished unit shows as done and opens the next one', async () => {
@@ -35,20 +35,6 @@ test('a finished unit shows as done and opens the next one', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
   expect(await view.findByLabelText(`${units[0].title}, done`)).toBeTruthy();
   if (units[1]) expect(view.getByLabelText(`${units[1].title}, open`)).toBeTruthy();
-});
-
-test('Practise my weak spots appears, in plain words, once a weak spot has happened twice', async () => {
-  await AsyncStorage.setItem('weakspots.mandarin', JSON.stringify({ 'tone:3>2': 2.5, 'tone:1>4': 1 }));
-  const view = await renderRouter(routes, { initialUrl: '/' });
-  expect(await view.findByText('Practise my weak spots')).toBeTruthy();
-  expect(view.getByText(/tone 3 comes out as tone 2/)).toBeTruthy();
-  expect(view.queryByText(/tone 1 comes out as tone 4/)).toBeNull();
-});
-
-test('no weak-spot card without weak spots', async () => {
-  const view = await renderRouter(routes, { initialUrl: '/' });
-  await view.findByText(/Stage 0/);
-  expect(view.queryByText('Practise my weak spots')).toBeNull();
 });
 
 test('Cantonese: once Stage 1 is open, units not yet done offer a test-out; Mandarin never does', async () => {
@@ -84,7 +70,7 @@ test('Stage 1 stories are locked until its lessons are done, then open, then sho
   expect(view.getByLabelText(`Story: ${second.title}, open`)).toBeTruthy();
 });
 
-test('Daily review card shows how many words are due, and opens the review', async () => {
+test('a Review chip shows how many words are due', async () => {
   const unit = getStages('mandarin')[0].units[0];
   await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: [unit.id] }));
   const { deckEntries } = jest.requireActual('../../src/review/deck');
@@ -93,16 +79,44 @@ test('Daily review card shows how many words are due, and opens the review', asy
   const entries = deckEntries('mandarin', await loadProgress('mandarin'), []);
   await syncDeck('mandarin', entries, new Date(Date.now() - 30 * 24 * 3600 * 1000));
   const view = await renderRouter({ ...routes, 'review/[lang]': Stub }, { initialUrl: '/' });
-  expect(await view.findByText(`Daily review · ${entries.length} due`)).toBeTruthy();
+  expect(await view.findByText(`Review · ${entries.length} due`)).toBeTruthy();
 });
 
-test('no Daily review card before anything has been learned', async () => {
+test('no Review chip before anything has been learned', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
   await view.findByText(/Stage 0/);
-  expect(view.queryByText(/Daily review/)).toBeNull();
+  expect(view.queryByText(/Review ·/)).toBeNull();
 });
 
-test('a Shadowing link sits next to Free practice', async () => {
-  const view = await renderRouter({ ...routes, 'shadow/[lang]': Stub }, { initialUrl: '/' });
-  expect(await view.findByText('Shadowing')).toBeTruthy();
+test('Up next: a new learner is pointed at the first lesson', async () => {
+  const u = getStages('mandarin')[0].units[0];
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByLabelText(`Up next: ${u.title}. Start`)).toBeTruthy();
+});
+
+test('Up next: a lesson in progress is offered first, as Continue', async () => {
+  const units = getStages('mandarin')[0].units;
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: [units[0].id] }));
+  await AsyncStorage.setItem(`session.${units[1].id}`, '{}');
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByLabelText(`Up next: ${units[1].title}. Continue`)).toBeTruthy();
+});
+
+test('shows words learned and how far through the current stage you are', async () => {
+  const units = getStages('mandarin')[0].units;
+  const u = units[0];
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: [u.id] }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByText(`${u.items.length + u.phrases.length} words learned`)).toBeTruthy();
+  expect(view.getByText(`1 of ${units.length} lessons`)).toBeTruthy();
+});
+
+test('stages already passed fold away; tapping the header unfolds them', async () => {
+  const s0 = getStages('mandarin')[0];
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: s0.units.map((u) => u.id), tests: { 0: { score: 90, passed: true } } }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findByText(/Stage 0/);
+  expect(view.queryByLabelText(`${s0.units[0].title}, done`)).toBeNull();
+  await fireEvent.press(view.getByLabelText(/^Stage 0 · .*, show lessons/));
+  expect(view.getByLabelText(`${s0.units[0].title}, done`)).toBeTruthy();
 });

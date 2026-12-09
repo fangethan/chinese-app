@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../lookup/dictionary';
-import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../lookup/translate';
-import { pickPhoto, readChineseLines } from '../lookup/ocr';
-import { jyutpingOf } from '../lookup/cantonese';
-import { LookupResult, pinyinMarks } from '../components/LookupResult';
-import { loadMyWords, toggleMyWord, type MyWord } from '../state/myWords';
-import { useTheme } from '../ui/theme';
-import { logEvent } from '../diagnostics/log';
+import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
+import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
+import { pickPhoto, readChineseLines } from '../../lookup/ocr';
+import { jyutpingOf } from '../../lookup/cantonese';
+import { LookupResult, pinyinMarks } from '../../components/LookupResult';
+import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
+import { useTheme } from '../../ui/theme';
+import { logEvent } from '../../diagnostics/log';
 
 const HAN = /\p{Script=Han}/u;
 

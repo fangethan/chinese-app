@@ -27,7 +27,7 @@ jest.mock('../../src/lookup/ocr', () => ({
   readChineseLines: async () => mockLines,
 }));
 
-import Lookup from '../../src/app/lookup';
+import Lookup from '../../src/app/(tabs)/lookup';
 import { loadDictionary } from '../../src/lookup/dictionary';
 
 // The page preloads the dictionary on open; do it once up front so taps don't wait on it.

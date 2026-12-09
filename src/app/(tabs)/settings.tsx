@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, useFocusEffect } from 'expo-router';
-import { daysLeft, loadInstallInfo, SIGNING_DAYS, type InstallInfo } from '../updates/install';
-import { useTheme } from '../ui/theme';
-import { appCodeLabel, currentUpdateState } from '../updates/updateInfo';
+import { daysLeft, loadInstallInfo, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
+import { useTheme } from '../../ui/theme';
+import { appCodeLabel, currentUpdateState } from '../../updates/updateInfo';
 
 export default function Settings() {
   const t = useTheme();
