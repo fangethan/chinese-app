@@ -52,7 +52,12 @@ Tailscale is a free private network between your own devices (Personal plan, no 
 2. Keep the update server running on the Mac: `npm run updates:serve`
 3. After changing the code: `npm run updates:publish`
 
-Settings → App version shows "Updated from your Mac" once an update is running. Updates carry code and content only: a change to native modules, or the 7-day free-signing expiry, still needs step 1 again. When native code changes, raise `version` in app.json so older installs don't receive code they can't run. Needs CocoaPods 1.13 or newer (`brew install cocoapods`).
+Settings → App version shows "Updated from your Mac" once an update is running.
+
+- **Signed:** the first install creates a signing key in `~/.sheng-updates` (outside the repo; keep it private, whoever has it can update the app). The app only accepts updates signed with it, on any network.
+- **Native changes are safe:** the app's runtime version is a fingerprint of its native parts. After a native change, the phone isn't offered new code it can't run; `updates:publish` warns you to run step 1 again. So does the 7-day free-signing expiry.
+- **Rolling back:** check out the earlier code and publish again (the newest publish always wins).
+- Needs CocoaPods 1.13 or newer (`brew install cocoapods`). A plain `npx expo prebuild` turns updates off in the next build; Settings then shows "Built-in (updates off)".
 
 **Dev build over Tailscale (live changes while away):** `npm run start:tailscale`, then open the Sheng dev build on the iPhone and enter the address it prints.
 

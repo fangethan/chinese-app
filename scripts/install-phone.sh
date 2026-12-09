@@ -1,23 +1,15 @@
 #!/usr/bin/env bash
-# Build the standalone app and install it on the iPhone (cable or same Wi-Fi), pointed at this Mac's
-# update server over Tailscale. The address is read here, never committed.
+# Build the standalone app and install it on the iPhone (cable or same Wi-Fi), with signed updates from this Mac
+# over Tailscale built in. Device: first argument or SHENG_DEVICE (kept out of the repo).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-# Device name: first argument or SHENG_DEVICE (kept out of the repo).
 DEVICE="${1:-${SHENG_DEVICE:-}}"
-HOST=""
-for c in tailscale /Applications/Tailscale.app/Contents/MacOS/Tailscale; do
-  if command -v "$c" >/dev/null 2>&1 || [ -x "$c" ]; then
-    # This Mac's Tailscale name (e.g. my-mac.tail1234.ts.net): iOS allows plain http to it, not to a bare IP.
-    HOST="$("$c" status --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{process.stdout.write((JSON.parse(s).Self.DNSName||"").replace(/\.$/,""))}catch{}})')"
-    break
-  fi
-done
-if [ -z "${HOST:-}" ]; then echo "Tailscale isn't connected on this Mac (or MagicDNS is off)." >&2; exit 1; fi
-export SHENG_UPDATE_URL="http://$HOST:3100/api/manifest"
+source scripts/sheng-env.sh
 export LANG=en_US.UTF-8
-echo "Updates will come from $SHENG_UPDATE_URL"
-# Regenerate the native project so this address (and any config change) is built in.
+echo "Updates will come from $SHENG_UPDATE_URL (signed)"
+# Regenerate the native project so the address, certificate and any config change are built in.
 npx expo prebuild --platform ios --no-install >/dev/null
+# Remember which native parts the phone has, so publishing can warn when they differ.
+mkdir -p updates && npx expo-updates runtimeversion:resolve --platform ios | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).runtimeVersion))' > updates/.installed-runtime
 if [ -n "$DEVICE" ]; then CI=1 npx expo run:ios --configuration Release --device "$DEVICE" --no-bundler
 else CI=1 npx expo run:ios --configuration Release --no-bundler; fi
