@@ -21,10 +21,17 @@ function tailscale(args) {
   }
   return null;
 }
-const tailscaleIp = () => tailscale(['ip', '-4'])?.trim().split('\n')[0] || null;
+/** This Mac's Tailscale IPv4, or null (the CLI can print other text when it can't answer, e.g. under launchd). */
+const tailscaleIp = () => {
+  const ip = tailscale(['ip', '-4'])?.trim().split('\n')[0] ?? '';
+  return /^100\.\d+\.\d+\.\d+$/.test(ip) ? ip : null;
+};
 /** This Mac's Tailscale name: asset links use it, because iOS blocks plain http to a bare IP. */
 function tailscaleName() {
-  try { return JSON.parse(tailscale(['status', '--json']) ?? '{}').Self?.DNSName?.replace(/\.$/, '') || null; } catch { return null; }
+  try {
+    const n = JSON.parse(tailscale(['status', '--json']) ?? '{}').Self?.DNSName?.replace(/\.$/, '');
+    return n && /\.ts\.net$/.test(n) ? n : null;
+  } catch { return null; }
 }
 
 if (!fs.existsSync(KEY_PATH)) {

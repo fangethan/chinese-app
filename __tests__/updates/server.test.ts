@@ -129,6 +129,11 @@ describe('routing', () => {
     expect(go('GET', '/api/manifest', '192.168.1.20').status).toBe(403);
     expect(go('GET', '/api/manifest', '::ffff:100.101.1.2').status).toBe(200);
   });
+  test('/health says the server is up and how many updates it has', () => {
+    const r = go('GET', '/health');
+    expect(r.status).toBe(200);
+    expect(JSON.parse(r.body.toString())).toEqual({ ok: true, runtimes: 1, updates: 1 });
+  });
   test('bad requests get an error, never a crash', () => {
     expect(go('GET', '//[').status).toBe(400);
     expect(go('POST', '/api/manifest').status).toBe(405);

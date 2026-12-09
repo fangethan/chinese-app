@@ -104,6 +104,13 @@ function assetResponse(root, relPath) {
   return { status: 200, headers: { 'content-type': type, 'cache-control': 'public, max-age=31536000, immutable' }, body: fs.readFileSync(resolved) };
 }
 
+/** GET /health: up, plus how many runtimes and published updates it holds (for npm run doctor). */
+function healthResponse(root) {
+  const runtimes = fs.existsSync(root) ? fs.readdirSync(root).filter((n) => !n.startsWith('.')) : [];
+  const updates = runtimes.reduce((n, r) => n + fs.readdirSync(path.join(root, r)).filter((x) => /^\d+$/.test(x)).length, 0);
+  return { status: 200, headers: { 'content-type': 'application/json' }, body: Buffer.from(JSON.stringify({ ok: true, runtimes: runtimes.length, updates })) };
+}
+
 /** Only this Mac and devices on the Tailscale network (100.64.0.0/10) are answered. */
 function fromTailnet(remote) {
   const ip = String(remote || '').replace(/^::ffff:/, '');
@@ -121,6 +128,7 @@ function route({ method, url, headers, remote }, root, base, privateKey) {
     try { u = new URL(url, base); } catch { return error(400, 'Bad request'); }
     if (u.pathname === '/api/manifest') return manifestResponse(headers, root, base, privateKey);
     if (u.pathname === '/assets') return assetResponse(root, u.searchParams.get('path'));
+    if (u.pathname === '/health') return healthResponse(root);
     return error(404, 'Not found');
   } catch (e) {
     return error(500, `Server error: ${e.message}`);
