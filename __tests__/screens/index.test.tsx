@@ -101,3 +101,8 @@ test('no Daily review card before anything has been learned', async () => {
   await view.findByText(/Stage 0/);
   expect(view.queryByText(/Daily review/)).toBeNull();
 });
+
+test('a Shadowing link sits next to Free practice', async () => {
+  const view = await renderRouter({ ...routes, 'shadow/[lang]': Stub }, { initialUrl: '/' });
+  expect(await view.findByText('Shadowing')).toBeTruthy();
+});

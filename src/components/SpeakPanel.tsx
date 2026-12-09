@@ -5,7 +5,7 @@ import { Link } from 'expo-router';
 import type { PracticeItem } from '../content/types';
 import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
-import { playUri } from '../audio/play';
+import { playUri, stopPlayback } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
@@ -72,10 +72,23 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   const alive = useRef(true);
   /** Guards Stop against a double tap (two analyses would record the attempt twice). */
   const stopping = useRef(false);
+  /**
+   * Bumped by anything that plays or records: a ▶ Both still waiting for the voice to finish only plays
+   * your recording if nothing else started since (so it can't play into a new recording or over itself).
+   */
+  const playRun = useRef(0);
+  /** Stop whatever is playing and claim the speaker; returns this run's number. */
+  const takeSpeaker = () => {
+    playRun.current += 1; // before stopSpeaking(): a cancelled voice resolves, and its follow-up must see it's stale
+    stopSpeaking();
+    stopPlayback();
+    return playRun.current;
+  };
   useEffect(() => () => {
     // Leaving the exercise: ignore any result still being analysed, and stop the voice.
     alive.current = false;
     stopSpeaking();
+    stopPlayback();
   }, []);
 
 
@@ -87,6 +100,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   }, [busy]);
 
   const playModel = async () => {
+    takeSpeaker();
     setModelBusy(true);
     setModelError(null);
     try {
@@ -181,6 +195,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     }
     try {
       setOpenMessage(null);
+      playRun.current += 1; // a ▶ Both waiting on the voice must not play into this recording
       await rec.start();
       setPhase({ kind: 'recording' });
     } catch (e) {
@@ -227,8 +242,18 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       <View style={styles.buttons}>
         {revealed && <Btn label={modelBusy ? 'Loading…' : '▶ Native'} onPress={playModel} disabled={modelBusy} />}
-        {revealed && <Btn label="🐢" accessibilityLabel="Play slowly" onPress={() => { speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
-        {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => playUri(phase.recordingUri)} />}
+        {revealed && <Btn label="🐢" accessibilityLabel="Play slowly" onPress={() => { takeSpeaker(); speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
+        {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => { takeSpeaker(); playUri(phase.recordingUri); }} />}
+        {phase.kind === 'result' && mode === 'shadow' && (
+          // Shadowing: the native line, then yours straight after, to compare (design §7p).
+          <Btn label="▶ Both" onPress={() => {
+            const uri = phase.recordingUri;
+            const run = takeSpeaker();
+            speakModel(phase.target.text, lang)
+              .then(() => { if (alive.current && run === playRun.current) playUri(uri); })
+              .catch(() => { if (alive.current) setModelError('The voice didn’t play. Turn the volume up and try again.'); });
+          }} />
+        )}
       </View>
       {modelError && <Text style={{ color: t.muted, textAlign: 'center' }}>{modelError}</Text>}
 
