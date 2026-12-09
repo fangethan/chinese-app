@@ -1,9 +1,16 @@
+import { useEffect } from 'react';
 import { Pressable, Text } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
+import { CrashScreen } from '../diagnostics/CrashScreen';
+import { startDiagnostics } from '../diagnostics/startup';
+
+/** A crash anywhere below shows a calm screen and is recorded (Settings → Diagnostics). */
+export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const t = useTheme();
+  useEffect(() => { startDiagnostics(); }, []);
   return (
     <Stack
       screenOptions={{
@@ -24,6 +31,7 @@ export default function RootLayout() {
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
       <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
       <Stack.Screen name="lookup" options={{ title: 'Look it up', headerRight: () => null }} />
+      <Stack.Screen name="diagnostics" options={{ title: 'Diagnostics' }} />
     </Stack>
   );
 }

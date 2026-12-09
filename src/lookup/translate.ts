@@ -2,6 +2,7 @@ import { Platform } from 'react-native';
 import {
   onGetLanguageAvailability, onGetSupportedLanguages, onPrepareTranslation, onTranslateTask,
 } from 'expo-translate-text';
+import { logEvent } from '../diagnostics/log';
 
 /** Apple Translation language codes used by Look it up. */
 export type TranslationLang = 'en' | 'zh-Hans' | 'zh-Hant' | string;
@@ -25,7 +26,8 @@ export async function translate(text: string, from: TranslationLang, to: Transla
     const r = await onTranslateTask({ input: text, sourceLangCode: from, targetLangCode: to });
     const out = Array.isArray(r.translatedTexts) ? r.translatedTexts.join('') : String(r.translatedTexts);
     return { ok: true, text: out };
-  } catch {
+  } catch (e) {
+    logEvent('error', { where: 'translate', from, to, message: e instanceof Error ? e.message : String(e) });
     return { ok: false, reason: 'error' };
   }
 }

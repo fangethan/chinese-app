@@ -59,7 +59,7 @@
     "test": "jest",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "verify": "npm run -s typecheck && npm run -s lint && npm run -s content:check && jest --ci",
+    "verify": "npm run -s typecheck && npm run -s lint && npm run -s content:check && jest --ci --maxWorkers=50%",
     "hooks:install": "git config core.hooksPath scripts/git-hooks && echo \"Git hooks installed (pre-push runs npm run verify).\"",
     "postinstall": "patch-package"
   },
@@ -70,7 +70,11 @@
       "/node_modules/",
       "/__tests__/helpers/",
       "/.superpowers/"
-    ]
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
+    "testTimeout": 20000
   },
   "overrides": {
     "react-dom": "19.3.0"

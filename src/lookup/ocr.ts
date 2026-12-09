@@ -1,5 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { recognizeChinese } from '../../modules/sheng-ocr';
+import { logEvent } from '../diagnostics/log';
 
 const HAN = /\p{Script=Han}/u;
 
@@ -8,7 +9,8 @@ export async function readChineseLines(uri: string): Promise<string[]> {
   try {
     const lines = await recognizeChinese(uri);
     return lines.map((l) => l.trim()).filter((l) => HAN.test(l));
-  } catch {
+  } catch (e) {
+    logEvent('error', { where: 'photo-text', message: e instanceof Error ? e.message : String(e) });
     return [];
   }
 }

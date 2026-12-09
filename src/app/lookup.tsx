@@ -8,6 +8,7 @@ import { jyutpingOf } from '../lookup/cantonese';
 import { LookupResult, pinyinMarks } from '../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../state/myWords';
 import { useTheme } from '../ui/theme';
+import { logEvent } from '../diagnostics/log';
 
 const HAN = /\p{Script=Han}/u;
 
@@ -72,7 +73,8 @@ export default function Lookup() {
       setDownloads(needs(english, from, 'en'));
       setOpen(null);
       setView({ kind: 'chinese', text, english });
-    } catch {
+    } catch (e) {
+      logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
     } finally {
       if (id === request.current) setBusy(false);
@@ -104,7 +106,8 @@ export default function Lookup() {
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
       setView({ kind: 'sentence', source: text, mandarin, cantonese, hits });
-    } catch {
+    } catch (e) {
+      logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
     } finally {
       if (id === request.current) setBusy(false);

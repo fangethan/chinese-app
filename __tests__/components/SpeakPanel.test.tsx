@@ -34,6 +34,9 @@ jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => (
 const mockSave = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/dev/strictnessCapture', () => ({ saveStrictnessSample: (...a: unknown[]) => mockSave(...a) }));
 
+const mockLogEvent = jest.fn();
+jest.mock('../../src/diagnostics/log', () => ({ logEvent: (...a: unknown[]) => mockLogEvent(...a) }));
+
 const mockRecordAttempt = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/weakspots/store', () => ({ recordAttempt: (...a: unknown[]) => mockRecordAttempt(...a) }));
 
@@ -347,6 +350,26 @@ test('leaving the panel also stops your recording playing', async () => {
   const view = await screen('say');
   await view.unmount();
   expect(play.stopPlayback).toHaveBeenCalled();
+});
+
+test('each attempt is recorded for diagnostics: what was expected and what dictation heard (no audio)', async () => {
+  mockLogEvent.mockClear();
+  mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '马' };
+  mockEvaluation = graded(false);
+  const view = await screen('say');
+  await attempt(view);
+  expect(mockLogEvent).toHaveBeenCalledWith('speech', expect.objectContaining({
+    lang: 'mandarin', expected: '妈', heard: '马', ok: true, outcome: 'wrong',
+  }));
+});
+
+test('sounds that couldn’t be checked are recorded with the reason', async () => {
+  mockLogEvent.mockClear();
+  mockSound = { ok: false, reason: 'offline' };
+  mockEvaluation = graded(true, false);
+  const view = await screen('say');
+  await attempt(view);
+  expect(mockLogEvent).toHaveBeenCalledWith('speech', expect.objectContaining({ ok: false, reason: 'offline', outcome: 'correct' }));
 });
 
 // Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.

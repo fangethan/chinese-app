@@ -21,6 +21,7 @@ import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILA
 import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
 import { matchAnswer } from '../lessons/openAnswer';
+import { logEvent } from '../diagnostics/log';
 import { transcriptOutcome } from '../feedback/transcript';
 import { confusionsFrom } from '../weakspots/confusions';
 import { recordAttempt } from '../weakspots/store';
@@ -106,6 +107,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     try {
       await speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang);
     } catch (e) {
+      logEvent('voice', { lang, error: e instanceof Error ? e.constructor.name + ': ' + e.message : String(e) });
       setModelError(e instanceof VoiceUnavailable ? noVoiceCopy(lang)
         : e instanceof VoiceDidNotStart ? 'The voice didn’t play. Turn the volume up and try again.'
         : 'The native voice couldn’t play. Try again.');
@@ -155,6 +157,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           const heard = heardSound.heard ?? '';
           const m = matchAnswer(raw, answers);
           if (m.kind === 'none') {
+            // Diagnostics: an answer that isn't on the list shows which natural answers are missing.
+            logEvent('speech', { lang, mode: 'open', expected: m.closest.text, heard, ok: true, outcome: 'not-listed' });
             setOpenMessage(hints
               ? `I heard ${heard || 'nothing'}. That’s not an answer I can check. Try one like ${m.closest.text}.`
               : `I heard ${heard || 'nothing'}. That’s not one of the answers. Listen again and try once more.`);
@@ -168,6 +172,15 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           sound = transcriptOutcome(raw, target.text);
         }
         const { evaluation } = analyzeAttempt(bytes, target, profile, sound);
+        // Diagnostics: the words expected and heard, never the recording.
+        logEvent('speech', {
+          lang, mode, expected: target.text,
+          heard: sound.ok ? sound.heard : undefined,
+          ok: sound.ok, reason: sound.ok ? undefined : sound.reason,
+          outcome: evaluation.kind === 'graded' ? (evaluation.verdicts.every((v) => v.pass) ? 'correct' : 'wrong') : 'retry',
+          tonesOnly: evaluation.kind === 'graded' ? !evaluation.soundChecked : undefined,
+          score: evaluation.kind === 'graded' ? evaluation.score : undefined,
+        });
         const correction = evaluation.kind === 'graded' ? buildCorrection(lang, evaluation) : null;
         setPhase({ kind: 'result', evaluation, sound, correction: correction?.text ?? null, recordingUri: uri, profile, target, matched, heard: heardText });
         if (evaluation.kind === 'graded') {
@@ -187,6 +200,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         }
       } catch (e) {
         if (!alive.current) return;
+        logEvent('error', { where: 'speak', message: e instanceof Error ? e.message : String(e) });
         setPhase({ kind: 'error', message: e instanceof Error ? e.message : 'Something went wrong' });
       } finally {
         stopping.current = false;
@@ -199,7 +213,10 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       await rec.start();
       setPhase({ kind: 'recording' });
     } catch (e) {
-      if (!(e instanceof MicDenied)) setPhase({ kind: 'error', message: 'Could not start recording.' });
+      if (!(e instanceof MicDenied)) {
+        logEvent('error', { where: 'record', message: e instanceof Error ? e.message : String(e) });
+        setPhase({ kind: 'error', message: 'Could not start recording.' });
+      }
     }
   };
 
