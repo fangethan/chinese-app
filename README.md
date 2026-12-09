@@ -36,10 +36,19 @@ Pick your iPhone when asked. The first time, on the phone, go to **Settings → 
 ## 3. Development
 
 ```bash
-npm test            # unit tests
-npx tsc --noEmit    # typecheck
-npx expo start      # dev server for the installed dev build
+npm run verify        # everything CI checks: typecheck, lint, content in sync, all tests
+npm run hooks:install # once per clone: run verify before every git push
+npm run doctor        # health check: Node, Tailscale, iPhone online, signing key, update server, days left
+npx expo start        # dev server for the installed dev build
 ```
+
+GitHub Actions runs `npm run verify` on every push to `master` and every pull request (`.github/workflows/ci.yml`).
+After editing `content-src/*.txt`, run `npm run content:build`; CI fails if the lesson JSON is out of date.
+
+**Diagnostics.** Settings → Diagnostics shows, on the phone only, what speech recognition heard when it differed
+from the expected words (never recordings), voice and recording failures, and crashes. **Share report** sends it
+as text only when you tap it. Settings also shows when this copy was installed and how many days of the 7-day
+free signing are left; the Learn tab warns from day 5.
 
 ### Away from home (Tailscale)
 
@@ -49,8 +58,11 @@ Tailscale is a free private network between your own devices (Personal plan, no 
 
 1. Once, at home (cable or same Wi-Fi), install the standalone app with updates built in:
    `SHENG_DEVICE="<your iPhone's name>" npm run install:phone`
-2. Keep the update server running on the Mac: `npm run updates:serve`
-3. After changing the code: `npm run updates:publish`
+2. Keep the update server running on the Mac. Either install it as a background service once (starts at login,
+   restarts if it stops; logs in `~/Library/Logs/Sheng/`): `npm run updates:service install`, or run it by hand:
+   `npm run updates:serve`
+3. After changing the code: `npm run release` (refuses uncommitted changes, runs `verify`, then publishes a signed
+   update). `npm run updates:publish` publishes without the checks.
 
 Settings → App version shows "Updated from your Mac" once an update is running.
 

@@ -11,6 +11,7 @@ import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { useReviewSummary } from '../../review/queue';
 import { useTheme } from '../../ui/theme';
 import { savedSessionIds } from '../../lessons/savedSession';
+import { daysLeft, loadInstallInfo, type InstallInfo } from '../../updates/install';
 import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
 import type { Language } from '../../types';
 
@@ -24,9 +25,11 @@ export default function Home() {
   const progress = useProgress(lang);
   const review = useReviewSummary(lang);
   const [inProgress, setInProgress] = useState<string[]>([]);
+  const [install, setInstall] = useState<InstallInfo | null>(null);
   useFocusEffect(useCallback(() => {
     let alive = true;
     savedSessionIds().then((ids) => { if (alive) setInProgress(ids); }).catch(() => {});
+    loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
     return () => { alive = false; };
   }, []));
   const stages = getStages(lang);
@@ -34,10 +37,21 @@ export default function Home() {
   const next = progress ? upNext(lang, progress, inProgress) : null;
   const current = next && next.kind !== 'done' ? next.stage.stage : null;
   const learned = progress ? wordsLearned(lang, progress) : 0;
+  const left = install ? daysLeft(install, new Date()) : null;
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <LanguageSwitch value={lang} onChange={setLang} />
+      {left !== null && left <= 2 && (
+        <View style={[styles.tip, { borderColor: t.bad, borderStyle: 'solid' }]}>
+          <Text style={{ color: t.bad, fontWeight: '700' }}>
+            {left === 0 ? 'Reinstall now' : `Reinstall within ${left} day${left === 1 ? '' : 's'}`}
+          </Text>
+          <Text style={{ color: t.muted, marginTop: 2 }}>
+            Free Apple ID signing lasts 7 days; after that the app won’t open until it’s reinstalled from the Mac. Your progress is kept.
+          </Text>
+        </View>
+      )}
       {next && <UpNextCard next={next} lang={lang} />}
 
       <View style={styles.today}>

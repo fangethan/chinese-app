@@ -120,3 +120,16 @@ test('stages already passed fold away; tapping the header unfolds them', async (
   await fireEvent.press(view.getByLabelText(/^Stage 0 · .*, show lessons/));
   expect(view.getByLabelText(`${s0.units[0].title}, done`)).toBeTruthy();
 });
+
+test('from day 5 of the 7-day free signing, the Learn tab warns to reinstall', async () => {
+  await AsyncStorage.setItem('install.info', JSON.stringify({ installedAt: new Date(Date.now() - 5 * 86400000).toISOString(), embeddedId: 'b' }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByText(/Reinstall within 2 days/)).toBeTruthy();
+});
+
+test('no reinstall warning early in the week', async () => {
+  await AsyncStorage.setItem('install.info', JSON.stringify({ installedAt: new Date(Date.now() - 86400000).toISOString(), embeddedId: 'b' }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findByText(/Stage 0/);
+  expect(view.queryByText(/Reinstall within/)).toBeNull();
+});
