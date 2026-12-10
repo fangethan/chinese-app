@@ -34,6 +34,12 @@ Run lint and typecheck before declaring any task done.
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
 Docs: https://docs.expo.dev/eas/index.md
 
+## Workflow (required)
+
+All changes go through a feature branch and a pull request; never commit or push to `master` directly.
+Follow `CONTRIBUTING.md`: branch → small commits (stage files by name, never `git add .`) → push → `gh pr create`
+→ CI, CodeQL, dependency review and the Claude review pass → squash-merge → `npm run release` from `master`.
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.

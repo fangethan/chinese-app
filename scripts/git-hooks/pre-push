@@ -7,7 +7,11 @@ cd "$(git rev-parse --show-toplevel)"
 
 ZERO=0000000000000000000000000000000000000000
 SHA=""
-while read -r _local_ref local_sha _remote_ref _remote_sha; do
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/master" ] && [ "$local_sha" != "$ZERO" ]; then
+    echo "pre-push: master only changes through pull requests. Push a branch and open a PR (see CONTRIBUTING.md)." >&2
+    exit 1
+  fi
   [ "$local_sha" = "$ZERO" ] || SHA="$local_sha"   # deletions need no checks
 done
 [ -n "$SHA" ] || { echo "pre-push: nothing to check."; exit 0; }
