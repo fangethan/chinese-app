@@ -6,6 +6,9 @@ import { cantoneseCode, prepareTranslation, translate, type TranslateResult } fr
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { jyutpingOf } from '../../lookup/cantonese';
 import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { speakModel, VoiceUnavailable } from '../../speech/voice';
+import { noVoiceCopy } from '../../feedback/copy';
+import type { Language } from '../../types';
 import { LookupResult, pinyinMarks } from '../../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
 import { useTheme } from '../../ui/theme';
@@ -47,6 +50,7 @@ export default function Lookup() {
   const [myWords, setMyWords] = useState<MyWord[]>([]);
   const [downloads, setDownloads] = useState<Download[]>([]);
   const [downloadError, setDownloadError] = useState(false);
+  const [sayError, setSayError] = useState<string | null>(null);
   const [dictReady, setDictReady] = useState(false);
   /** Only the newest search may update the screen. */
   const request = useRef(0);
@@ -143,9 +147,38 @@ export default function Lookup() {
     else setDownloadError(true); // keep what's on screen
   };
 
-  const wordByWord = (pieces: EnglishPiece[]) => (
+  const say = (text: string, lang: Language, slow: boolean) => {
+    setSayError(null);
+    speakModel(text, lang, { slow }).catch((e: unknown) => {
+      logEvent('voice', { lang, where: 'lookup-all', error: e instanceof Error ? e.message : String(e) });
+      setSayError(e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.');
+    });
+  };
+  /** ▶ Mandarin · 🐢 Slow · ▶ Cantonese · 🐢 Slow for a whole piece of Chinese. */
+  const sayRow = (mandarin: string, cantonese: string) => (
+    <View style={{ gap: 4 }}>
+      <View style={styles.sayRow}>
+        {([['mandarin', 'Mandarin', mandarin], ['cantonese', 'Cantonese', cantonese]] as const).map(([lang, name, text]) => (
+          <View key={lang} style={styles.sayPair}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Say it all in ${name}`} onPress={() => say(text, lang, false)} style={[styles.sayBtn, { borderColor: t.accent }]}>
+              <Text style={{ color: t.accent, fontWeight: '700' }}>▶ {name}</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={`Say it all in ${name} slowly`} onPress={() => say(text, lang, true)} style={[styles.sayBtn, { borderColor: t.line }]}>
+              <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
+            </Pressable>
+          </View>
+        ))}
+      </View>
+      {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
+    </View>
+  );
+
+  const wordByWord = (pieces: EnglishPiece[]) => {
+    const known = pieces.filter((p) => p.entry);
+    return (
     <View style={{ gap: 6 }}>
       <Text style={[styles.label, { color: t.muted }]}>Word by word</Text>
+      {known.length > 0 && sayRow(known.map((p) => p.entry!.simplified).join(''), known.map((p) => p.entry!.traditional).join(''))}
       <View style={styles.breakdown}>
         {pieces.map((p, i) => (
           <Pressable
@@ -168,7 +201,8 @@ export default function Lookup() {
       </View>
       <Text style={{ color: t.muted, fontSize: 12 }}>Tap a word for more. Names and brands stay as they are.</Text>
     </View>
-  );
+    );
+  };
 
   const breakdown = (text: string) => (
     <View style={styles.breakdown}>
@@ -188,10 +222,6 @@ export default function Lookup() {
     </View>
   );
 
-  const shown = (r: TranslateResult) => r.ok || r.reason !== 'needs-download';
-  /** Both languages failed the same way (other than a download, which has its own card): say it once. */
-  const sameProblem = (a: TranslateResult, b: TranslateResult) =>
-    !a.ok && !b.ok && a.reason === b.reason && a.reason !== 'needs-download';
   const translation = (label: string, r: TranslateResult & { written?: boolean }) => (
     <View style={{ gap: 4 }}>
       <Text style={[styles.label, { color: t.muted }]}>{label}{r.written ? ' · written' : ''}</Text>
@@ -227,19 +257,6 @@ export default function Lookup() {
       </View>
       {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
-      {downloads.length > 0 && (
-        <View style={[styles.download, { borderColor: t.accent, gap: 8 }]}>
-          <Text style={{ color: t.text, lineHeight: 20 }}>
-            To translate whole sentences, iPhone needs Apple’s {downloads.map((d) => d.label).join(' and ')} translation download: free, once, then it works offline.
-          </Text>
-          <Pressable accessibilityRole="button" onPress={() => { void downloadAll(); }}>
-            <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download (free)</Text>
-          </Pressable>
-          {downloadError && (
-            <Text style={{ color: t.bad, lineHeight: 20 }}>Couldn’t download. Connect to Wi-Fi (and turn off Airplane Mode), then try again.</Text>
-          )}
-        </View>
-      )}
 
       {open && <LookupResult entry={open} saved={isSaved(open)} onToggleSave={() => toggle(open)} />}
 
@@ -249,17 +266,26 @@ export default function Lookup() {
 
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
-          {/* A missing download is explained once, in the card above; other problems show under their language. */}
-          {sameProblem(view.mandarin, view.cantonese) ? (
-            <Text style={{ color: t.muted }}>Whole-sentence translation: {TRANSLATION_COPY[(view.mandarin as { reason: string }).reason]}</Text>
-          ) : (
-            <>
-              {shown(view.mandarin) && translation('Mandarin', view.mandarin)}
-              {view.mandarin.ok && breakdown(view.mandarin.text)}
-              {shown(view.cantonese) && translation('Cantonese', view.cantonese)}
-            </>
-          )}
+          {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
+          {view.mandarin.ok && translation('Mandarin', view.mandarin)}
+          {view.mandarin.ok && breakdown(view.mandarin.text)}
+          {view.cantonese.ok && translation('Cantonese', view.cantonese)}
+          {view.mandarin.ok && view.cantonese.ok && sayRow(view.mandarin.text, view.cantonese.text)}
           {!view.mandarin.ok && wordByWord(view.pieces)}
+        </View>
+      )}
+
+      {downloads.length > 0 && (
+        <View style={[styles.download, { borderColor: t.accent, gap: 8 }]}>
+          <Text style={{ color: t.text, lineHeight: 20 }}>
+            Want it as a whole sentence? Apple’s {downloads.map((d) => d.label).join(' and ')} translation download does that: free, once, then offline.
+          </Text>
+          <Pressable accessibilityRole="button" onPress={() => { void downloadAll(); }}>
+            <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download (free)</Text>
+          </Pressable>
+          {downloadError && (
+            <Text style={{ color: t.bad, lineHeight: 20 }}>Couldn’t download. Connect to Wi-Fi (and turn off Airplane Mode), then try again.</Text>
+          )}
         </View>
       )}
 
@@ -316,6 +342,9 @@ const styles = StyleSheet.create({
   download: { borderWidth: 1.5, borderRadius: 12, padding: 12, alignItems: 'center' },
   breakdown: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   piece: { borderWidth: 1, borderRadius: 10, padding: 8, alignItems: 'center', minWidth: 64, maxWidth: 140 },
+  sayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  sayPair: { flexDirection: 'row', gap: 6 },
+  sayBtn: { borderWidth: 1.5, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
   translation: { fontSize: 24 },
   line: { borderWidth: 1, borderRadius: 12, padding: 12 },

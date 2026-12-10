@@ -83,9 +83,27 @@ test('translator not downloaded: one download card that says why, and a word-by-
   expect(view.getByText('少糖')).toBeTruthy();
   expect(view.getByText(/ooling → oolong\?/)).toBeTruthy();
   expect(view.getAllByText(/Download/)).toHaveLength(1);
-  expect(view.getByText(/whole sentences/)).toBeTruthy();
+  expect(view.getByText(/as a whole sentence/)).toBeTruthy();
   await fireEvent.press(view.getByText(/Download/));
   expect(mockPrepare).toHaveBeenCalledTimes(2); // Mandarin and Cantonese, one tap
+});
+
+test('the word-by-word answer can be heard as a whole, in Mandarin and in Cantonese', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'Can i get a peach oolong milk tea less ice less sugar');
+  await fireEvent.press(await view.findByLabelText('Say it all in Mandarin'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('我要桃子乌龙奶茶少冰少糖', 'mandarin', { slow: false });
+  await fireEvent.press(view.getByLabelText('Say it all in Cantonese slowly'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('我要桃子烏龍奶茶少冰少糖', 'cantonese', { slow: true });
+});
+
+test('no "translation isn’t available" text above the words', async () => {
+  mockTranslate = async () => ({ ok: false, reason: 'unavailable' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'Can i get a peach oolong milk tea');
+  await view.findByText('Word by word');
+  expect(view.queryByText(/isn’t available/)).toBeNull();
+  expect(view.queryByText(/^Mandarin$/i)).toBeNull();
 });
 
 test('a failed download keeps the answer on screen and says to connect to Wi-Fi', async () => {
