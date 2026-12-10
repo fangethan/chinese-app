@@ -4,13 +4,14 @@ import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
 import { CrashScreen } from '../diagnostics/CrashScreen';
 import { startDiagnostics } from '../diagnostics/startup';
+import { loadAppearance } from '../state/appearance';
 
 /** A crash anywhere below shows a calm screen and is recorded (Settings → Diagnostics). */
 export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const t = useTheme();
-  useEffect(() => { startDiagnostics(); }, []);
+  useEffect(() => { startDiagnostics(); void loadAppearance(); }, []);
   return (
     <Stack
       screenOptions={{
