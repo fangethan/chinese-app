@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Sheng",
+    "name": "HoneyTalk",
     "slug": "sheng",
     "scheme": "sheng",
     "version": "1.0.0",
@@ -15,7 +15,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Sheng listens to your pronunciation."
+          "microphonePermission": "HoneyTalk listens to your pronunciation."
         }
       ],
       "expo-router",
@@ -23,15 +23,15 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Sheng listens to your pronunciation.",
-          "speechRecognitionPermission": "Sheng checks your pronunciation by recognising what you said."
+          "microphonePermission": "HoneyTalk listens to your pronunciation.",
+          "speechRecognitionPermission": "HoneyTalk checks your pronunciation by recognising what you said."
         }
       ],
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Sheng uses the camera to read Chinese text, like a menu.",
-          "photosPermission": "Sheng reads Chinese text from photos you choose."
+          "cameraPermission": "HoneyTalk uses the camera to read Chinese text, like a menu.",
+          "photosPermission": "HoneyTalk reads Chinese text from photos you choose."
         }
       ]
     ]
