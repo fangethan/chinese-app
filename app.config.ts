@@ -12,11 +12,9 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 const PROJECT_CERT = './.update-cert/certificate.pem';
 function projectCertificate(cert: string): string {
   const dest = path.join(process.cwd(), PROJECT_CERT);
-  const pem = fs.readFileSync(path.resolve(cert), 'utf8');
-  if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8') !== pem) {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, pem);
-  }
+  // Always (re)write it: no check-then-write gap for the file to change in between.
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.resolve(cert), dest);
   return PROJECT_CERT;
 }
 
