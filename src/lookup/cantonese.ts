@@ -19,9 +19,7 @@ let readingFixes: Record<string, string> = {};
 /** Load the Cantonese dictionary (called by loadDictionary). */
 export function loadCantonese(): void {
   if (cantoByHead) return;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const words = require('../../assets/dict/cccanto.json') as CantoRaw[];
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   readingFixes = require('../../assets/dict/canto-readings.json') as Record<string, string>;
   const map = new Map<string, DictEntry[]>();
   for (const [traditional, simplified, pinyin, jyutping, gloss] of words) {

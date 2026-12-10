@@ -5,7 +5,6 @@ import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry }
 import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
-import type { DictEntry as Entry } from '../../lookup/dictionary';
 import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
@@ -33,7 +32,7 @@ type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
 
 /** The Cantonese reading under a word; when Cantonese says it differently, the Cantonese word too (粵 少甜 siu2 tim4). */
-function cantoneseLine(e: Entry): string {
+function cantoneseLine(e: DictEntry): string {
   const c = cantoneseFor(e);
   return c.text === e.traditional || c.text === e.simplified ? c.jyutping : `粵 ${c.text} ${c.jyutping}`;
 }
