@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#FFF6DC"/>
+  <path d="M18 32 Q18 24 26 24 H94 Q102 24 102 32 V72 Q102 80 94 80 H54 L38 96 L40 80 H26 Q18 80 18 72Z" fill="#F6B800"/>
+  <path d="M18 40 V32 Q18 24 26 24 H94 Q102 24 102 32 V40 Q97 40 97 45 Q97 50 93.5 50 Q90 50 90 45 Q90 40 82 40 Q76 40 76 47 Q76 53 72 53 Q68 53 68 47 Q68 40 58 40 Q50 40 50 45 Q50 49 46.5 49 Q43 49 43 45 Q43 40 34 40 Q28 40 28 44 Q28 47 25.5 47 Q23 47 23 44 Q23 40 18 40Z" fill="#E8890C"/>
+  <text x="36.30" y="71" text-anchor="middle" font-family="PingFang SC, Hiragino Sans GB, sans-serif" font-size="27" font-weight="600" fill="#3D2A14">嘿</text>
+  <path d="M53.30 61.5 q1.85 -3.4 3.70 0 t3.70 0" fill="none" stroke="#3D2A14" stroke-width="2.7" stroke-linecap="round"/><path d="M65.30 61.5 q1.85 -3.4 3.70 0 t3.70 0" fill="none" stroke="#3D2A14" stroke-width="2.7" stroke-linecap="round"/><path d="M77.30 61.5 q1.85 -3.4 3.70 0 t3.70 0" fill="none" stroke="#3D2A14" stroke-width="2.7" stroke-linecap="round"/><path d="M89.30 61.5 q1.85 -3.4 3.70 0 t3.70 0" fill="none" stroke="#3D2A14" stroke-width="2.7" stroke-linecap="round"/>
+</svg>

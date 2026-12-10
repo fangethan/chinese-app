@@ -1,11 +1,17 @@
 import ExpoModulesCore
 import ImageIO
+import Speech
 import Vision
 
-/// Reads Chinese (Simplified + Traditional) and English text lines from an image file, on the device.
+/// Sheng's own native helpers: reading text in photos (Vision) and checking offline speech support.
 public class ShengOcrModule: Module {
   public func definition() -> ModuleDefinition {
     Name("ShengOcr")
+
+    /// Whether Apple can recognize speech in this language on the phone itself (offline), e.g. "zh-CN".
+    Function("speechWorksOffline") { (locale: String) -> Bool in
+      return SFSpeechRecognizer(locale: Locale(identifier: locale))?.supportsOnDeviceRecognition ?? false
+    }
 
     AsyncFunction("recognizeChinese") { (uri: URL, promise: Promise) in
       // Vision can report an error both to the completion handler and by throwing: settle only once.
