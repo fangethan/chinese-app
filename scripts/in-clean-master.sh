@@ -11,6 +11,8 @@ cleanup() { rm -rf "$WT"; git -C "$ROOT" worktree prune; }
 trap cleanup EXIT
 git worktree add --detach "$WT" origin/master >/dev/null 2>&1
 ln -s "$ROOT/node_modules" "$WT/node_modules"
+# So publishing can warn when the phone was installed with different native parts.
+if [ -f "$ROOT/updates/.installed-runtime" ]; then mkdir -p "$WT/updates" && cp "$ROOT/updates/.installed-runtime" "$WT/updates/"; fi
 echo "Using GitHub's master: $(git -C "$WT" log --oneline -1 | cut -c1-72)"
 (cd "$WT" && bash "$@")
 # Bring back what the run produced (new updates, the installed-runtime record); never delete anything here.

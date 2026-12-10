@@ -10,15 +10,15 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 /** The (public) certificate is part of the native fingerprint by path. A fixed in-project path keeps the
  * fingerprint the same in every folder (main checkout, clean copies), so builds and updates always agree. */
 const PROJECT_CERT = './.update-cert/certificate.pem';
-function projectCertificate(cert: string): string {
-  const dest = path.join(process.cwd(), PROJECT_CERT);
+function projectCertificate(cert: string, projectRoot: string): string {
+  const dest = path.join(projectRoot, PROJECT_CERT);
   // Always (re)write it: no check-then-write gap for the file to change in between.
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(path.resolve(cert), dest);
   return PROJECT_CERT;
 }
 
-export default ({ config }: ConfigContext): ExpoConfig => {
+export default ({ config, projectRoot }: ConfigContext): ExpoConfig => {
   const url = process.env.SHENG_UPDATE_URL;
   const cert = process.env.SHENG_UPDATE_CERT;
   if (url && !cert) {
@@ -38,7 +38,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         checkAutomatically: 'ON_LOAD',
         fallbackToCacheTimeout: 0,
         // Only updates signed with the Mac's private key are accepted, whatever network the phone is on.
-        codeSigningCertificate: projectCertificate(cert as string),
+        codeSigningCertificate: projectCertificate(cert as string, projectRoot ?? process.cwd()),
         codeSigningMetadata: { keyid: 'main', alg: 'rsa-v1_5-sha256' },
       }
       : { enabled: false },
