@@ -1,0 +1,2833 @@
+{
+ "stage": 4,
+ "title": "Independent",
+ "test": [
+  "c4-u15-d2",
+  "c4-u15-d4",
+  "c4-u15-d6",
+  "c4-u15-d8",
+  "c4-u15-d10"
+ ],
+ "slots": {
+  "verdict": [
+   {
+    "text": "好好睇",
+    "roman": "hou2 hou2 tai2",
+    "english": "really good"
+   },
+   {
+    "text": "唔錯",
+    "roman": "m4 co3",
+    "english": "not bad"
+   },
+   {
+    "text": "幾好",
+    "roman": "gei2 hou2",
+    "english": "pretty good"
+   },
+   {
+    "text": "一般",
+    "roman": "jat1 bun1",
+    "english": "average"
+   },
+   {
+    "text": "唔係好好睇",
+    "roman": "m4 hai6 hou2 hou2 tai2",
+    "english": "not very good"
+   },
+   {
+    "text": "好悶",
+    "roman": "hou2 mun6",
+    "english": "boring"
+   },
+   {
+    "text": "超好睇",
+    "roman": "ciu1 hou2 tai2",
+    "english": "brilliant"
+   },
+   {
+    "text": "有啲長",
+    "roman": "jau5 di1 coeng4",
+    "english": "a bit long"
+   }
+  ],
+  "advice": [
+   {
+    "text": "多啲休息",
+    "roman": "do1 di1 jau1 sik1",
+    "english": "rest more"
+   },
+   {
+    "text": "多啲做運動",
+    "roman": "do1 di1 zou6 wan6 dung6",
+    "english": "exercise more"
+   },
+   {
+    "text": "早啲瞓",
+    "roman": "zou2 di1 fan3",
+    "english": "go to bed earlier"
+   },
+   {
+    "text": "少啲飲咖啡",
+    "roman": "siu2 di1 jam2 gaa3 fe1",
+    "english": "drink less coffee"
+   },
+   {
+    "text": "少啲玩手機",
+    "roman": "siu2 di1 waan2 sau2 gei1",
+    "english": "spend less time on your phone"
+   },
+   {
+    "text": "去睇醫生",
+    "roman": "heoi3 tai2 ji1 sang1",
+    "english": "see a doctor"
+   },
+   {
+    "text": "唔好捱夜",
+    "roman": "m4 hou2 ngaai4 je2",
+    "english": "don't stay up late"
+   }
+  ],
+  "years": [
+   {
+    "text": "一",
+    "roman": "jat1",
+    "english": "one"
+   },
+   {
+    "text": "兩",
+    "roman": "loeng5",
+    "english": "two"
+   },
+   {
+    "text": "三",
+    "roman": "saam1",
+    "english": "three"
+   },
+   {
+    "text": "四",
+    "roman": "sei3",
+    "english": "four"
+   },
+   {
+    "text": "五",
+    "roman": "ng5",
+    "english": "five"
+   },
+   {
+    "text": "六",
+    "roman": "luk6",
+    "english": "six"
+   },
+   {
+    "text": "七",
+    "roman": "cat1",
+    "english": "seven"
+   },
+   {
+    "text": "八",
+    "roman": "baat3",
+    "english": "eight"
+   },
+   {
+    "text": "九",
+    "roman": "gau2",
+    "english": "nine"
+   },
+   {
+    "text": "十",
+    "roman": "sap6",
+    "english": "ten"
+   }
+  ],
+  "trait": [
+   {
+    "text": "認真",
+    "roman": "jing6 zan1",
+    "english": "conscientious"
+   },
+   {
+    "text": "勤力",
+    "roman": "kan4 lik6",
+    "english": "hard-working"
+   },
+   {
+    "text": "細心",
+    "roman": "sai3 sam1",
+    "english": "careful"
+   },
+   {
+    "text": "有耐性",
+    "roman": "jau5 noi6 sing3",
+    "english": "patient"
+   },
+   {
+    "text": "負責任",
+    "roman": "fu6 zaak3 jam6",
+    "english": "responsible"
+   },
+   {
+    "text": "熱情",
+    "roman": "jit6 cing4",
+    "english": "warm; enthusiastic"
+   }
+  ],
+  "use": [
+   {
+    "text": "傾偈",
+    "roman": "king1 gai2",
+    "english": "chatting"
+   },
+   {
+    "text": "睇劇",
+    "roman": "tai2 kek6",
+    "english": "watching dramas"
+   },
+   {
+    "text": "聽歌",
+    "roman": "teng1 go1",
+    "english": "listening to music"
+   },
+   {
+    "text": "睇新聞",
+    "roman": "tai2 san1 man4",
+    "english": "reading the news"
+   },
+   {
+    "text": "打機",
+    "roman": "daa2 gei1",
+    "english": "playing games"
+   },
+   {
+    "text": "影相",
+    "roman": "jing2 soeng2",
+    "english": "taking photos"
+   },
+   {
+    "text": "買嘢",
+    "roman": "maai5 je5",
+    "english": "shopping"
+   },
+   {
+    "text": "上網",
+    "roman": "soeng5 mong5",
+    "english": "going online"
+   }
+  ],
+  "times": [
+   {
+    "text": "一",
+    "roman": "jat1",
+    "english": "one"
+   },
+   {
+    "text": "兩",
+    "roman": "loeng5",
+    "english": "two"
+   },
+   {
+    "text": "三",
+    "roman": "saam1",
+    "english": "three"
+   },
+   {
+    "text": "四",
+    "roman": "sei3",
+    "english": "four"
+   },
+   {
+    "text": "五",
+    "roman": "ng5",
+    "english": "five"
+   }
+  ],
+  "persona": [
+   {
+    "text": "好好",
+    "roman": "hou2 hou2",
+    "english": "lovely"
+   },
+   {
+    "text": "好熱情",
+    "roman": "hou2 jit6 cing4",
+    "english": "warm"
+   },
+   {
+    "text": "好幽默",
+    "roman": "hou2 jau1 mak6",
+    "english": "funny"
+   },
+   {
+    "text": "好靜",
+    "roman": "hou2 zing6",
+    "english": "quiet"
+   },
+   {
+    "text": "好認真",
+    "roman": "hou2 jing6 zan1",
+    "english": "conscientious"
+   },
+   {
+    "text": "好有趣",
+    "roman": "hou2 jau5 ceoi3",
+    "english": "interesting"
+   },
+   {
+    "text": "好好玩",
+    "roman": "hou2 hou2 waan2",
+    "english": "fun"
+   }
+  ],
+  "genre": [
+   {
+    "text": "愛情戲",
+    "roman": "oi3 cing4 hei3",
+    "english": "a romance"
+   },
+   {
+    "text": "動作戲",
+    "roman": "dung6 zok3 hei3",
+    "english": "an action film"
+   },
+   {
+    "text": "喜劇",
+    "roman": "hei2 kek6",
+    "english": "a comedy"
+   },
+   {
+    "text": "恐怖戲",
+    "roman": "hung2 bou3 hei3",
+    "english": "a horror film"
+   },
+   {
+    "text": "動畫",
+    "roman": "dung6 waa2",
+    "english": "an animated film"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "id": "c4-s1",
+   "title": "The stolen wallet",
+   "english": "Lee Wah has a bad morning on the MTR.",
+   "sentences": [
+    {
+     "id": "c4-s1-1",
+     "text": "琴日李華搭地鐵返工",
+     "roman": "kam4 jat6 lei5 waa4 daap3 dei6 tit3 faan1 gung1",
+     "english": "Yesterday Lee Wah took the MTR to work."
+    },
+    {
+     "id": "c4-s1-2",
+     "text": "地鐵入面人山人海",
+     "roman": "dei6 tit3 jap6 min6 jan4 saan1 jan4 hoi2",
+     "english": "The MTR was packed."
+    },
+    {
+     "id": "c4-s1-3",
+     "text": "落車嗰陣佢發現",
+     "roman": "lok6 ce1 go2 zan6 keoi5 faat3 jin6",
+     "english": "When he got off, he found that"
+    },
+    {
+     "id": "c4-s1-4",
+     "text": "佢個銀包俾人偷咗",
+     "roman": "keoi5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
+     "english": "his wallet had been stolen."
+    },
+    {
+     "id": "c4-s1-5",
+     "text": "佢即刻去報警",
+     "roman": "keoi5 zik1 hak1 heoi3 bou3 ging2",
+     "english": "He went straight to the police."
+    },
+    {
+     "id": "c4-s1-6",
+     "text": "第二日警察打電話俾佢",
+     "roman": "dai6 ji6 jat6 ging2 caat3 daa2 din6 waa2 bei2 keoi5",
+     "english": "The next day the police called him."
+    },
+    {
+     "id": "c4-s1-7",
+     "text": "警察搵到個銀包",
+     "roman": "ging2 caat3 wan2 dou2 go3 ngan4 baau1",
+     "english": "The police had found the wallet."
+    }
+   ],
+   "questions": [
+    {
+     "id": "c4-s1-q1",
+     "text": "李華點樣返工",
+     "roman": "lei5 waa4 dim2 joeng2 faan1 gung1",
+     "english": "How does Lee Wah get to work?",
+     "answers": [
+      {
+       "text": "搭地鐵",
+       "roman": "daap3 dei6 tit3"
+      },
+      {
+       "text": "搭地鐵返工",
+       "roman": "daap3 dei6 tit3 faan1 gung1"
+      },
+      {
+       "text": "佢搭地鐵返工",
+       "roman": "keoi5 daap3 dei6 tit3 faan1 gung1"
+      },
+      {
+       "text": "地鐵",
+       "roman": "dei6 tit3"
+      }
+     ]
+    },
+    {
+     "id": "c4-s1-q2",
+     "text": "佢乜嘢俾人偷咗",
+     "roman": "keoi5 mat1 je5 bei2 jan4 tau1 zo2",
+     "english": "What was stolen?",
+     "answers": [
+      {
+       "text": "銀包",
+       "roman": "ngan4 baau1"
+      },
+      {
+       "text": "佢個銀包",
+       "roman": "keoi5 go3 ngan4 baau1"
+      },
+      {
+       "text": "個銀包",
+       "roman": "go3 ngan4 baau1"
+      },
+      {
+       "text": "銀包俾人偷咗",
+       "roman": "ngan4 baau1 bei2 jan4 tau1 zo2"
+      }
+     ]
+    },
+    {
+     "id": "c4-s1-q3",
+     "text": "佢即刻做咗乜嘢",
+     "roman": "keoi5 zik1 hak1 zou6 zo2 mat1 je5",
+     "english": "What did he do straight away?",
+     "answers": [
+      {
+       "text": "去報警",
+       "roman": "heoi3 bou3 ging2"
+      },
+      {
+       "text": "報警",
+       "roman": "bou3 ging2"
+      },
+      {
+       "text": "佢即刻去報警",
+       "roman": "keoi5 zik1 hak1 heoi3 bou3 ging2"
+      },
+      {
+       "text": "佢去咗報警",
+       "roman": "keoi5 heoi3 zo2 bou3 ging2"
+      }
+     ]
+    },
+    {
+     "id": "c4-s1-q4",
+     "text": "銀包搵唔搵到",
+     "roman": "ngan4 baau1 wan2 m4 wan2 dou2",
+     "english": "Was the wallet found?",
+     "answers": [
+      {
+       "text": "搵到",
+       "roman": "wan2 dou2"
+      },
+      {
+       "text": "搵到喇",
+       "roman": "wan2 dou2 laa3"
+      },
+      {
+       "text": "警察搵到",
+       "roman": "ging2 caat3 wan2 dou2"
+      },
+      {
+       "text": "警察搵到個銀包",
+       "roman": "ging2 caat3 wan2 dou2 go3 ngan4 baau1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-s2",
+   "title": "Grandma goes online",
+   "english": "Wong Ming helps his grandmother with her new phone.",
+   "sentences": [
+    {
+     "id": "c4-s2-1",
+     "text": "王明嘅嫲嫲今年七十歲",
+     "roman": "wong4 ming4 ge3 maa4 maa4 gam1 nin4 cat1 sap6 seoi3",
+     "english": "Wong Ming's grandmother is seventy this year."
+    },
+    {
+     "id": "c4-s2-2",
+     "text": "佢啱啱買咗部新手機",
+     "roman": "keoi5 ngaam1 ngaam1 maai5 zo2 bou6 san1 sau2 gei1",
+     "english": "She's just bought a new phone."
+    },
+    {
+     "id": "c4-s2-3",
+     "text": "不過佢唔識用",
+     "roman": "bat1 gwo3 keoi5 m4 sik1 jung6",
+     "english": "But she didn't know how to use it."
+    },
+    {
+     "id": "c4-s2-4",
+     "text": "王明教佢點樣上網",
+     "roman": "wong4 ming4 gaau3 keoi5 dim2 joeng2 soeng5 mong5",
+     "english": "Wong Ming taught her how to go online."
+    },
+    {
+     "id": "c4-s2-5",
+     "text": "仲幫佢裝咗幾個軟件",
+     "roman": "zung6 bong1 keoi5 zong1 zo2 gei2 go3 jyun5 gin2",
+     "english": "He also installed some apps for her."
+    },
+    {
+     "id": "c4-s2-6",
+     "text": "而家嫲嫲日日視像",
+     "roman": "ji4 gaa1 maa4 maa4 jat6 jat6 si6 zoeng6",
+     "english": "Now Grandma video-calls every day."
+    },
+    {
+     "id": "c4-s2-7",
+     "text": "佢話熟能生巧",
+     "roman": "keoi5 waa6 suk6 nang4 sang1 haau2",
+     "english": "She says practice makes perfect."
+    }
+   ],
+   "questions": [
+    {
+     "id": "c4-s2-q1",
+     "text": "嫲嫲今年幾多歲",
+     "roman": "maa4 maa4 gam1 nin4 gei2 do1 seoi3",
+     "english": "How old is Grandma?",
+     "answers": [
+      {
+       "text": "七十歲",
+       "roman": "cat1 sap6 seoi3"
+      },
+      {
+       "text": "七十",
+       "roman": "cat1 sap6"
+      },
+      {
+       "text": "今年七十歲",
+       "roman": "gam1 nin4 cat1 sap6 seoi3"
+      },
+      {
+       "text": "佢今年七十歲",
+       "roman": "keoi5 gam1 nin4 cat1 sap6 seoi3"
+      }
+     ]
+    },
+    {
+     "id": "c4-s2-q2",
+     "text": "佢買咗乜嘢",
+     "roman": "keoi5 maai5 zo2 mat1 je5",
+     "english": "What did she buy?",
+     "answers": [
+      {
+       "text": "新手機",
+       "roman": "san1 sau2 gei1"
+      },
+      {
+       "text": "手機",
+       "roman": "sau2 gei1"
+      },
+      {
+       "text": "一部新手機",
+       "roman": "jat1 bou6 san1 sau2 gei1"
+      },
+      {
+       "text": "佢買咗部新手機",
+       "roman": "keoi5 maai5 zo2 bou6 san1 sau2 gei1"
+      }
+     ]
+    },
+    {
+     "id": "c4-s2-q3",
+     "text": "邊個教佢上網",
+     "roman": "bin1 go3 gaau3 keoi5 soeng5 mong5",
+     "english": "Who taught her to go online?",
+     "answers": [
+      {
+       "text": "王明",
+       "roman": "wong4 ming4"
+      },
+      {
+       "text": "王明教佢",
+       "roman": "wong4 ming4 gaau3 keoi5"
+      },
+      {
+       "text": "係王明",
+       "roman": "hai6 wong4 ming4"
+      },
+      {
+       "text": "佢孫仔",
+       "roman": "keoi5 syun1 zai2"
+      }
+     ]
+    },
+    {
+     "id": "c4-s2-q4",
+     "text": "嫲嫲而家日日做乜嘢",
+     "roman": "maa4 maa4 ji4 gaa1 jat6 jat6 zou6 mat1 je5",
+     "english": "What does Grandma do every day now?",
+     "answers": [
+      {
+       "text": "同朋友視像",
+       "roman": "tung4 pang4 jau5 si6 zoeng6"
+      },
+      {
+       "text": "視像",
+       "roman": "si6 zoeng6"
+      },
+      {
+       "text": "日日視像",
+       "roman": "jat6 jat6 si6 zoeng6"
+      },
+      {
+       "text": "佢日日視像",
+       "roman": "keoi5 jat6 jat6 si6 zoeng6"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "c4-u1",
+   "title": "Opinions",
+   "goal": "Say what you think, and why.",
+   "items": [
+    {
+     "id": "c4-u1-1",
+     "text": "覺得",
+     "roman": "gok3 dak1",
+     "english": "to think; to feel"
+    },
+    {
+     "id": "c4-u1-2",
+     "text": "認為",
+     "roman": "jing6 wai4",
+     "english": "to believe; to consider"
+    },
+    {
+     "id": "c4-u1-3",
+     "text": "睇法",
+     "roman": "tai2 faat3",
+     "english": "view; opinion"
+    },
+    {
+     "id": "c4-u1-4",
+     "text": "同意",
+     "roman": "tung4 ji3",
+     "english": "to agree"
+    },
+    {
+     "id": "c4-u1-5",
+     "text": "唔同意",
+     "roman": "m4 tung4 ji3",
+     "english": "to disagree"
+    },
+    {
+     "id": "c4-u1-6",
+     "text": "有道理",
+     "roman": "jau5 dou6 lei5",
+     "english": "that makes sense"
+    },
+    {
+     "id": "c4-u1-7",
+     "text": "我嘅意思係",
+     "roman": "ngo5 ge3 ji3 si1 hai6",
+     "english": "what I mean is"
+    },
+    {
+     "id": "c4-u1-8",
+     "text": "講真",
+     "roman": "gong2 zan1",
+     "english": "honestly; to be honest"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u1-p1",
+     "text": "你覺得點呀",
+     "roman": "nei5 gok3 dak1 dim2 aa3",
+     "english": "what do you think?"
+    },
+    {
+     "id": "c4-u1-p2",
+     "text": "因為個故仔好有趣",
+     "roman": "jan1 wai6 go3 gu2 zai2 hou2 jau5 ceoi3",
+     "english": "because the story is interesting"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u1-d1",
+     "speaker": "them",
+     "text": "你覺得呢套戲點呀",
+     "roman": "nei5 gok3 dak1 ni1 tou3 hei3 dim2 aa3",
+     "english": "What do you think of this film?"
+    },
+    {
+     "id": "c4-u1-d2",
+     "speaker": "you",
+     "text": "我覺得好好睇",
+     "roman": "ngo5 gok3 dak1 hou2 hou2 tai2",
+     "english": "Give your opinion of the film.",
+     "open": [
+      {
+       "text": "我覺得{verdict}",
+       "roman": "ngo5 gok3 dak1 {verdict}"
+      },
+      {
+       "text": "{verdict}",
+       "roman": "{verdict}"
+      },
+      {
+       "text": "講真{verdict}",
+       "roman": "gong2 zan1 {verdict}"
+      },
+      {
+       "text": "我覺得唔錯",
+       "roman": "ngo5 gok3 dak1 m4 co3"
+      }
+     ]
+    },
+    {
+     "id": "c4-u1-d3",
+     "speaker": "them",
+     "text": "好多人覺得太長喎",
+     "roman": "hou2 do1 jan4 gok3 dak1 taai3 coeng4 wo3",
+     "english": "Lots of people say it's too long, you know."
+    },
+    {
+     "id": "c4-u1-d4",
+     "speaker": "you",
+     "text": "我唔同意",
+     "roman": "ngo5 m4 tung4 ji3",
+     "english": "Answer for you: do you agree?",
+     "open": [
+      {
+       "text": "我唔同意",
+       "roman": "ngo5 m4 tung4 ji3"
+      },
+      {
+       "text": "唔同意",
+       "roman": "m4 tung4 ji3"
+      },
+      {
+       "text": "我同意",
+       "roman": "ngo5 tung4 ji3"
+      },
+      {
+       "text": "同意",
+       "roman": "tung4 ji3"
+      },
+      {
+       "text": "有道理",
+       "roman": "jau5 dou6 lei5"
+      },
+      {
+       "text": "我都覺得",
+       "roman": "ngo5 dou1 gok3 dak1"
+      },
+      {
+       "text": "講真有啲長",
+       "roman": "gong2 zan1 jau5 di1 coeng4"
+      }
+     ]
+    },
+    {
+     "id": "c4-u1-d5",
+     "speaker": "them",
+     "text": "點解呀",
+     "roman": "dim2 gaai2 aa3",
+     "english": "Why?"
+    },
+    {
+     "id": "c4-u1-d6",
+     "speaker": "you",
+     "text": "因為個故仔好有趣",
+     "roman": "jan1 wai6 go3 gu2 zai2 hou2 jau5 ceoi3",
+     "english": "Because the story is interesting."
+    }
+   ]
+  },
+  {
+   "id": "c4-u2",
+   "title": "Advice",
+   "goal": "Ask for advice and give it.",
+   "items": [
+    {
+     "id": "c4-u2-1",
+     "text": "建議",
+     "roman": "gin3 ji5",
+     "english": "to suggest; a suggestion"
+    },
+    {
+     "id": "c4-u2-2",
+     "text": "應該",
+     "roman": "jing1 goi1",
+     "english": "should"
+    },
+    {
+     "id": "c4-u2-3",
+     "text": "最好",
+     "roman": "zeoi3 hou2",
+     "english": "had better"
+    },
+    {
+     "id": "c4-u2-4",
+     "text": "不如",
+     "roman": "bat1 jyu4",
+     "english": "why not; how about"
+    },
+    {
+     "id": "c4-u2-5",
+     "text": "辦法",
+     "roman": "baan6 faat3",
+     "english": "way; solution"
+    },
+    {
+     "id": "c4-u2-6",
+     "text": "唔使急",
+     "roman": "m4 sai2 gap1",
+     "english": "no rush"
+    },
+    {
+     "id": "c4-u2-7",
+     "text": "多啲休息",
+     "roman": "do1 di1 jau1 sik1",
+     "english": "to rest more"
+    },
+    {
+     "id": "c4-u2-8",
+     "text": "捱夜",
+     "roman": "ngaai4 je2",
+     "english": "to stay up late"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u2-p1",
+     "text": "你有咩建議",
+     "roman": "nei5 jau5 me1 gin3 ji5",
+     "english": "what do you suggest?"
+    },
+    {
+     "id": "c4-u2-p2",
+     "text": "你應該多啲休息",
+     "roman": "nei5 jing1 goi1 do1 di1 jau1 sik1",
+     "english": "you should rest more"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u2-d1",
+     "speaker": "them",
+     "text": "我最近瞓得唔好點算",
+     "roman": "ngo5 zeoi3 gan6 fan3 dak1 m4 hou2 dim2 syun3",
+     "english": "I haven't been sleeping well. What should I do?"
+    },
+    {
+     "id": "c4-u2-d2",
+     "speaker": "you",
+     "text": "你應該多啲做運動",
+     "roman": "nei5 jing1 goi1 do1 di1 zou6 wan6 dung6",
+     "english": "Give some advice.",
+     "open": [
+      {
+       "text": "你應該{advice}",
+       "roman": "nei5 jing1 goi1 {advice}"
+      },
+      {
+       "text": "應該{advice}",
+       "roman": "jing1 goi1 {advice}"
+      },
+      {
+       "text": "你最好{advice}",
+       "roman": "nei5 zeoi3 hou2 {advice}"
+      },
+      {
+       "text": "不如{advice}",
+       "roman": "bat1 jyu4 {advice}"
+      },
+      {
+       "text": "你可以{advice}",
+       "roman": "nei5 ho2 ji5 {advice}"
+      },
+      {
+       "text": "{advice}",
+       "roman": "{advice}"
+      }
+     ]
+    },
+    {
+     "id": "c4-u2-d3",
+     "speaker": "them",
+     "text": "好我試吓",
+     "roman": "hou2 ngo5 si3 haa5",
+     "english": "OK, I'll give it a try."
+    },
+    {
+     "id": "c4-u2-d4",
+     "speaker": "you",
+     "text": "唔使急慢慢嚟",
+     "roman": "m4 sai2 gap1 maan6 maan2 lai4",
+     "english": "No rush, take your time."
+    }
+   ]
+  },
+  {
+   "id": "c4-u3",
+   "title": "Job interviews",
+   "goal": "Introduce yourself, your experience and your strengths.",
+   "items": [
+    {
+     "id": "c4-u3-1",
+     "text": "面試",
+     "roman": "min6 si5",
+     "english": "interview"
+    },
+    {
+     "id": "c4-u3-2",
+     "text": "經驗",
+     "roman": "ging1 jim6",
+     "english": "experience"
+    },
+    {
+     "id": "c4-u3-3",
+     "text": "履歷",
+     "roman": "lei5 lik6",
+     "english": "CV; résumé"
+    },
+    {
+     "id": "c4-u3-4",
+     "text": "優點",
+     "roman": "jau1 dim2",
+     "english": "strength"
+    },
+    {
+     "id": "c4-u3-5",
+     "text": "缺點",
+     "roman": "kyut3 dim2",
+     "english": "weakness"
+    },
+    {
+     "id": "c4-u3-6",
+     "text": "負責",
+     "roman": "fu6 zaak3",
+     "english": "to be responsible for"
+    },
+    {
+     "id": "c4-u3-7",
+     "text": "認真",
+     "roman": "jing6 zan1",
+     "english": "conscientious"
+    },
+    {
+     "id": "c4-u3-8",
+     "text": "自我介紹",
+     "roman": "zi6 ngo5 gaai3 siu6",
+     "english": "to introduce yourself"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u3-p1",
+     "text": "請你自我介紹一下",
+     "roman": "ceng2 nei5 zi6 ngo5 gaai3 siu6 jat1 haa5",
+     "english": "please introduce yourself"
+    },
+    {
+     "id": "c4-u3-p2",
+     "text": "我有三年工作經驗",
+     "roman": "ngo5 jau5 saam1 nin4 gung1 zok3 ging1 jim6",
+     "english": "I have three years' work experience"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u3-d1",
+     "speaker": "them",
+     "text": "請你自我介紹一下",
+     "roman": "ceng2 nei5 zi6 ngo5 gaai3 siu6 jat1 haa5",
+     "english": "Please introduce yourself."
+    },
+    {
+     "id": "c4-u3-d2",
+     "speaker": "you",
+     "text": "我叫王明係工程師",
+     "roman": "ngo5 giu3 wong4 ming4 hai6 gung1 cing4 si1",
+     "english": "My name's Wong Ming, I'm an engineer."
+    },
+    {
+     "id": "c4-u3-d3",
+     "speaker": "them",
+     "text": "你有冇工作經驗呀",
+     "roman": "nei5 jau5 mou5 gung1 zok3 ging1 jim6 aa3",
+     "english": "Do you have work experience?"
+    },
+    {
+     "id": "c4-u3-d4",
+     "speaker": "you",
+     "text": "我有三年工作經驗",
+     "roman": "ngo5 jau5 saam1 nin4 gung1 zok3 ging1 jim6",
+     "english": "Say how much experience you have.",
+     "open": [
+      {
+       "text": "我有{years}年工作經驗",
+       "roman": "ngo5 jau5 {years} nin4 gung1 zok3 ging1 jim6"
+      },
+      {
+       "text": "有{years}年",
+       "roman": "jau5 {years} nin4"
+      },
+      {
+       "text": "{years}年",
+       "roman": "{years} nin4"
+      },
+      {
+       "text": "我有{years}年經驗",
+       "roman": "ngo5 jau5 {years} nin4 ging1 jim6"
+      },
+      {
+       "text": "我冇工作經驗",
+       "roman": "ngo5 mou5 gung1 zok3 ging1 jim6"
+      },
+      {
+       "text": "冇",
+       "roman": "mou5"
+      },
+      {
+       "text": "有少少",
+       "roman": "jau5 siu2 siu2"
+      }
+     ]
+    },
+    {
+     "id": "c4-u3-d5",
+     "speaker": "them",
+     "text": "你有咩優點呀",
+     "roman": "nei5 jau5 me1 jau1 dim2 aa3",
+     "english": "What are your strengths?"
+    },
+    {
+     "id": "c4-u3-d6",
+     "speaker": "you",
+     "text": "我好認真",
+     "roman": "ngo5 hou2 jing6 zan1",
+     "english": "Say one of your strengths.",
+     "open": [
+      {
+       "text": "我好{trait}",
+       "roman": "ngo5 hou2 {trait}"
+      },
+      {
+       "text": "{trait}",
+       "roman": "{trait}"
+      },
+      {
+       "text": "我做嘢好{trait}",
+       "roman": "ngo5 zou6 je5 hou2 {trait}"
+      },
+      {
+       "text": "我比較{trait}",
+       "roman": "ngo5 bei2 gaau3 {trait}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-u4",
+   "title": "Money and banking",
+   "goal": "Open an account, change money, transfer.",
+   "items": [
+    {
+     "id": "c4-u4-1",
+     "text": "銀行",
+     "roman": "ngan4 hong4",
+     "english": "bank"
+    },
+    {
+     "id": "c4-u4-2",
+     "text": "開戶口",
+     "roman": "hoi1 wu6 hau2",
+     "english": "to open an account"
+    },
+    {
+     "id": "c4-u4-3",
+     "text": "存錢",
+     "roman": "cyun4 cin2",
+     "english": "to deposit money"
+    },
+    {
+     "id": "c4-u4-4",
+     "text": "攞錢",
+     "roman": "lo2 cin2",
+     "english": "to withdraw money"
+    },
+    {
+     "id": "c4-u4-5",
+     "text": "轉數",
+     "roman": "zyun3 sou3",
+     "english": "to transfer money"
+    },
+    {
+     "id": "c4-u4-6",
+     "text": "換錢",
+     "roman": "wun6 cin2",
+     "english": "to change money"
+    },
+    {
+     "id": "c4-u4-7",
+     "text": "匯率",
+     "roman": "wui6 leot2",
+     "english": "exchange rate"
+    },
+    {
+     "id": "c4-u4-8",
+     "text": "密碼",
+     "roman": "mat6 maa5",
+     "english": "PIN; password"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u4-p1",
+     "text": "我想開個戶口",
+     "roman": "ngo5 soeng2 hoi1 go3 wu6 hau2",
+     "english": "I'd like to open an account"
+    },
+    {
+     "id": "c4-u4-p2",
+     "text": "今日匯率係幾多",
+     "roman": "gam1 jat6 wui6 leot2 hai6 gei2 do1",
+     "english": "what's today's exchange rate?"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u4-d1",
+     "speaker": "them",
+     "text": "你好有咩可以幫你",
+     "roman": "nei5 hou2 jau5 me1 ho2 ji5 bong1 nei5",
+     "english": "Hello, what can I do for you?"
+    },
+    {
+     "id": "c4-u4-d2",
+     "speaker": "you",
+     "text": "我想開個戶口",
+     "roman": "ngo5 soeng2 hoi1 go3 wu6 hau2",
+     "english": "I'd like to open an account."
+    },
+    {
+     "id": "c4-u4-d3",
+     "speaker": "them",
+     "text": "請輸入密碼",
+     "roman": "ceng2 syu1 jap6 mat6 maa5",
+     "english": "Please enter your PIN."
+    },
+    {
+     "id": "c4-u4-d4",
+     "speaker": "you",
+     "text": "好呀",
+     "roman": "hou2 aa3",
+     "english": "OK."
+    },
+    {
+     "id": "c4-u4-d5",
+     "speaker": "them",
+     "text": "仲有冇其他嘢呀",
+     "roman": "zung6 jau5 mou5 kei4 taa1 je5 aa3",
+     "english": "Anything else?"
+    },
+    {
+     "id": "c4-u4-d6",
+     "speaker": "you",
+     "text": "我想換錢",
+     "roman": "ngo5 soeng2 wun6 cin2",
+     "english": "Answer for you: anything else?",
+     "open": [
+      {
+       "text": "我想換錢",
+       "roman": "ngo5 soeng2 wun6 cin2"
+      },
+      {
+       "text": "我想攞錢",
+       "roman": "ngo5 soeng2 lo2 cin2"
+      },
+      {
+       "text": "我想存錢",
+       "roman": "ngo5 soeng2 cyun4 cin2"
+      },
+      {
+       "text": "我想轉數",
+       "roman": "ngo5 soeng2 zyun3 sou3"
+      },
+      {
+       "text": "冇喇唔該",
+       "roman": "mou5 laa3 m4 goi1"
+      },
+      {
+       "text": "冇喇",
+       "roman": "mou5 laa3"
+      },
+      {
+       "text": "唔使喇唔該",
+       "roman": "m4 sai2 laa3 m4 goi1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-u5",
+   "title": "Technology",
+   "goal": "Phones, apps and the internet.",
+   "items": [
+    {
+     "id": "c4-u5-1",
+     "text": "上網",
+     "roman": "soeng5 mong5",
+     "english": "to go online"
+    },
+    {
+     "id": "c4-u5-2",
+     "text": "數據",
+     "roman": "sou3 geoi3",
+     "english": "mobile data"
+    },
+    {
+     "id": "c4-u5-3",
+     "text": "網速",
+     "roman": "mong5 cuk1",
+     "english": "internet speed"
+    },
+    {
+     "id": "c4-u5-4",
+     "text": "軟件",
+     "roman": "jyun5 gin2",
+     "english": "app; software"
+    },
+    {
+     "id": "c4-u5-5",
+     "text": "下載",
+     "roman": "haa6 zoi3",
+     "english": "to download"
+    },
+    {
+     "id": "c4-u5-6",
+     "text": "叉電",
+     "roman": "caa1 din6",
+     "english": "to charge (a battery)"
+    },
+    {
+     "id": "c4-u5-7",
+     "text": "電腦",
+     "roman": "din6 nou5",
+     "english": "computer"
+    },
+    {
+     "id": "c4-u5-8",
+     "text": "死機",
+     "roman": "sei2 gei1",
+     "english": "to freeze; to crash"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u5-p1",
+     "text": "呢度可唔可以上網",
+     "roman": "ni1 dou6 ho2 m4 ho2 ji5 soeng5 mong5",
+     "english": "can I get online here?"
+    },
+    {
+     "id": "c4-u5-p2",
+     "text": "上網密碼係乜嘢",
+     "roman": "soeng5 mong5 mat6 maa5 hai6 mat1 je5",
+     "english": "what's the Wi-Fi password?"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u5-d1",
+     "speaker": "them",
+     "text": "你平時用手機做咩",
+     "roman": "nei5 ping4 si4 jung6 sau2 gei1 zou6 me1",
+     "english": "What do you usually use your phone for?"
+    },
+    {
+     "id": "c4-u5-d2",
+     "speaker": "you",
+     "text": "我用手機影相",
+     "roman": "ngo5 jung6 sau2 gei1 jing2 soeng2",
+     "english": "Say what you use your phone for.",
+     "open": [
+      {
+       "text": "我用手機{use}",
+       "roman": "ngo5 jung6 sau2 gei1 {use}"
+      },
+      {
+       "text": "用手機{use}",
+       "roman": "jung6 sau2 gei1 {use}"
+      },
+      {
+       "text": "{use}",
+       "roman": "{use}"
+      },
+      {
+       "text": "我成日用手機{use}",
+       "roman": "ngo5 seng4 jat6 jung6 sau2 gei1 {use}"
+      },
+      {
+       "text": "我平時用手機{use}",
+       "roman": "ngo5 ping4 si4 jung6 sau2 gei1 {use}"
+      }
+     ]
+    },
+    {
+     "id": "c4-u5-d3",
+     "speaker": "them",
+     "text": "仲有呢",
+     "roman": "zung6 jau5 ne1",
+     "english": "What else?"
+    },
+    {
+     "id": "c4-u5-d4",
+     "speaker": "you",
+     "text": "呢度可唔可以上網",
+     "roman": "ni1 dou6 ho2 m4 ho2 ji5 soeng5 mong5",
+     "english": "Can I get online here?"
+    },
+    {
+     "id": "c4-u5-d5",
+     "speaker": "them",
+     "text": "可以密碼喺度",
+     "roman": "ho2 ji5 mat6 maa5 hai2 dou6",
+     "english": "Yes, the password's here."
+    },
+    {
+     "id": "c4-u5-d6",
+     "speaker": "you",
+     "text": "點解網速咁慢嘅",
+     "roman": "dim2 gaai2 mong5 cuk1 gam3 maan6 ge3",
+     "english": "Why is it so slow?"
+    }
+   ]
+  },
+  {
+   "id": "c4-u6",
+   "title": "Health and lifestyle",
+   "goal": "Habits, sleep, exercise and stress.",
+   "items": [
+    {
+     "id": "c4-u6-1",
+     "text": "健康",
+     "roman": "gin6 hong1",
+     "english": "healthy; health"
+    },
+    {
+     "id": "c4-u6-2",
+     "text": "習慣",
+     "roman": "zaap6 gwaan3",
+     "english": "habit"
+    },
+    {
+     "id": "c4-u6-3",
+     "text": "健身",
+     "roman": "gin6 san1",
+     "english": "to work out"
+    },
+    {
+     "id": "c4-u6-4",
+     "text": "減肥",
+     "roman": "gaam2 fei4",
+     "english": "to lose weight"
+    },
+    {
+     "id": "c4-u6-5",
+     "text": "食煙",
+     "roman": "sik6 jin1",
+     "english": "to smoke"
+    },
+    {
+     "id": "c4-u6-6",
+     "text": "飲酒",
+     "roman": "jam2 zau2",
+     "english": "to drink (alcohol)"
+    },
+    {
+     "id": "c4-u6-7",
+     "text": "壓力",
+     "roman": "aat3 lik6",
+     "english": "stress; pressure"
+    },
+    {
+     "id": "c4-u6-8",
+     "text": "瞓得好",
+     "roman": "fan3 dak1 hou2",
+     "english": "to sleep well"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u6-p1",
+     "text": "你幾耐做一次運動",
+     "roman": "nei5 gei2 noi6 zou6 jat1 ci3 wan6 dung6",
+     "english": "how often do you exercise?"
+    },
+    {
+     "id": "c4-u6-p2",
+     "text": "我壓力好大",
+     "roman": "ngo5 aat3 lik6 hou2 daai6",
+     "english": "I'm under a lot of stress"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u6-d1",
+     "speaker": "them",
+     "text": "你幾耐做一次運動",
+     "roman": "nei5 gei2 noi6 zou6 jat1 ci3 wan6 dung6",
+     "english": "How often do you exercise?"
+    },
+    {
+     "id": "c4-u6-d2",
+     "speaker": "you",
+     "text": "一個星期兩次",
+     "roman": "jat1 go3 sing1 kei4 loeng5 ci3",
+     "english": "Say how often you exercise.",
+     "open": [
+      {
+       "text": "一個星期{times}次",
+       "roman": "jat1 go3 sing1 kei4 {times} ci3"
+      },
+      {
+       "text": "一個月{times}次",
+       "roman": "jat1 go3 jyut6 {times} ci3"
+      },
+      {
+       "text": "每日",
+       "roman": "mui5 jat6"
+      },
+      {
+       "text": "每日都做",
+       "roman": "mui5 jat6 dou1 zou6"
+      },
+      {
+       "text": "好少",
+       "roman": "hou2 siu2"
+      },
+      {
+       "text": "我好少做運動",
+       "roman": "ngo5 hou2 siu2 zou6 wan6 dung6"
+      },
+      {
+       "text": "唔做",
+       "roman": "m4 zou6"
+      }
+     ]
+    },
+    {
+     "id": "c4-u6-d3",
+     "speaker": "them",
+     "text": "你食唔食煙㗎",
+     "roman": "nei5 sik6 m4 sik6 jin1 gaa3",
+     "english": "Do you smoke?"
+    },
+    {
+     "id": "c4-u6-d4",
+     "speaker": "you",
+     "text": "我唔食煙",
+     "roman": "ngo5 m4 sik6 jin1",
+     "english": "Answer for you: do you smoke?",
+     "open": [
+      {
+       "text": "我唔食煙",
+       "roman": "ngo5 m4 sik6 jin1"
+      },
+      {
+       "text": "唔食煙",
+       "roman": "m4 sik6 jin1"
+      },
+      {
+       "text": "唔食",
+       "roman": "m4 sik6"
+      },
+      {
+       "text": "食",
+       "roman": "sik6"
+      },
+      {
+       "text": "我食煙",
+       "roman": "ngo5 sik6 jin1"
+      },
+      {
+       "text": "以前食而家唔食喇",
+       "roman": "ji5 cin4 sik6 ji4 gaa1 m4 sik6 laa3"
+      }
+     ]
+    },
+    {
+     "id": "c4-u6-d5",
+     "speaker": "them",
+     "text": "咁好健康喎",
+     "roman": "gam3 hou2 gin6 hong1 wo3",
+     "english": "That's healthy, then."
+    },
+    {
+     "id": "c4-u6-d6",
+     "speaker": "you",
+     "text": "不過我成日捱夜",
+     "roman": "bat1 gwo3 ngo5 seng4 jat6 ngaai4 je2",
+     "english": "But I often stay up late."
+    }
+   ]
+  },
+  {
+   "id": "c4-u7",
+   "title": "The environment",
+   "goal": "Rubbish, pollution and saving resources.",
+   "items": [
+    {
+     "id": "c4-u7-1",
+     "text": "環境",
+     "roman": "waan4 ging2",
+     "english": "environment"
+    },
+    {
+     "id": "c4-u7-2",
+     "text": "污染",
+     "roman": "wu1 jim5",
+     "english": "pollution"
+    },
+    {
+     "id": "c4-u7-3",
+     "text": "垃圾",
+     "roman": "laap6 saap3",
+     "english": "rubbish"
+    },
+    {
+     "id": "c4-u7-4",
+     "text": "回收",
+     "roman": "wui4 sau1",
+     "english": "to recycle"
+    },
+    {
+     "id": "c4-u7-5",
+     "text": "保護",
+     "roman": "bou2 wu6",
+     "english": "to protect"
+    },
+    {
+     "id": "c4-u7-6",
+     "text": "空氣",
+     "roman": "hung1 hei3",
+     "english": "air"
+    },
+    {
+     "id": "c4-u7-7",
+     "text": "慳電",
+     "roman": "haan1 din6",
+     "english": "to save electricity"
+    },
+    {
+     "id": "c4-u7-8",
+     "text": "膠袋",
+     "roman": "gaau1 doi2",
+     "english": "plastic bag"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u7-p1",
+     "text": "我哋應該保護環境",
+     "roman": "ngo5 dei6 jing1 goi1 bou2 wu6 waan4 ging2",
+     "english": "we should protect the environment"
+    },
+    {
+     "id": "c4-u7-p2",
+     "text": "垃圾要回收",
+     "roman": "laap6 saap3 jiu3 wui4 sau1",
+     "english": "rubbish should be recycled"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u7-d1",
+     "speaker": "them",
+     "text": "你住嗰度空氣點呀",
+     "roman": "nei5 zyu6 go2 dou6 hung1 hei3 dim2 aa3",
+     "english": "What's the air like where you live?"
+    },
+    {
+     "id": "c4-u7-d2",
+     "speaker": "you",
+     "text": "空氣都幾好",
+     "roman": "hung1 hei3 dou1 gei2 hou2",
+     "english": "Answer for you: what's the air like?",
+     "open": [
+      {
+       "text": "空氣都幾好",
+       "roman": "hung1 hei3 dou1 gei2 hou2"
+      },
+      {
+       "text": "都幾好",
+       "roman": "dou1 gei2 hou2"
+      },
+      {
+       "text": "幾好",
+       "roman": "gei2 hou2"
+      },
+      {
+       "text": "空氣好好",
+       "roman": "hung1 hei3 hou2 hou2"
+      },
+      {
+       "text": "唔係好好",
+       "roman": "m4 hai6 hou2 hou2"
+      },
+      {
+       "text": "有啲污染",
+       "roman": "jau5 di1 wu1 jim5"
+      },
+      {
+       "text": "污染好嚴重",
+       "roman": "wu1 jim5 hou2 jim4 zung6"
+      }
+     ]
+    },
+    {
+     "id": "c4-u7-d3",
+     "speaker": "them",
+     "text": "要唔要膠袋呀",
+     "roman": "jiu3 m4 jiu3 gaau1 doi2 aa3",
+     "english": "Do you want a plastic bag?"
+    },
+    {
+     "id": "c4-u7-d4",
+     "speaker": "you",
+     "text": "唔使喇唔該",
+     "roman": "m4 sai2 laa3 m4 goi1",
+     "english": "Answer for you: bag or not?",
+     "open": [
+      {
+       "text": "唔使喇唔該",
+       "roman": "m4 sai2 laa3 m4 goi1"
+      },
+      {
+       "text": "唔使",
+       "roman": "m4 sai2"
+      },
+      {
+       "text": "唔使唔該",
+       "roman": "m4 sai2 m4 goi1"
+      },
+      {
+       "text": "要一個",
+       "roman": "jiu3 jat1 go3"
+      },
+      {
+       "text": "要",
+       "roman": "jiu3"
+      },
+      {
+       "text": "好呀唔該",
+       "roman": "hou2 aa3 m4 goi1"
+      }
+     ]
+    },
+    {
+     "id": "c4-u7-d5",
+     "speaker": "them",
+     "text": "你好環保喎",
+     "roman": "nei5 hou2 waan4 bou2 wo3",
+     "english": "You're very eco-friendly."
+    },
+    {
+     "id": "c4-u7-d6",
+     "speaker": "you",
+     "text": "我哋應該保護環境",
+     "roman": "ngo5 dei6 jing1 goi1 bou2 wu6 waan4 ging2",
+     "english": "We should protect the environment."
+    }
+   ]
+  },
+  {
+   "id": "c4-u8",
+   "title": "Describing people",
+   "goal": "Looks and personality.",
+   "items": [
+    {
+     "id": "c4-u8-1",
+     "text": "高",
+     "roman": "gou1",
+     "english": "tall"
+    },
+    {
+     "id": "c4-u8-2",
+     "text": "矮",
+     "roman": "ai2",
+     "english": "short"
+    },
+    {
+     "id": "c4-u8-3",
+     "text": "肥",
+     "roman": "fei4",
+     "english": "plump"
+    },
+    {
+     "id": "c4-u8-4",
+     "text": "瘦",
+     "roman": "sau3",
+     "english": "slim"
+    },
+    {
+     "id": "c4-u8-5",
+     "text": "長頭髮",
+     "roman": "coeng4 tau4 faat3",
+     "english": "long hair"
+    },
+    {
+     "id": "c4-u8-6",
+     "text": "戴眼鏡",
+     "roman": "daai3 ngaan5 geng2",
+     "english": "to wear glasses"
+    },
+    {
+     "id": "c4-u8-7",
+     "text": "性格",
+     "roman": "sing3 gaak3",
+     "english": "personality"
+    },
+    {
+     "id": "c4-u8-8",
+     "text": "生得",
+     "roman": "saang1 dak1",
+     "english": "to look (by nature)"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u8-p1",
+     "text": "佢生得點㗎",
+     "roman": "keoi5 saang1 dak1 dim2 gaa3",
+     "english": "what does he look like?"
+    },
+    {
+     "id": "c4-u8-p2",
+     "text": "佢性格好好",
+     "roman": "keoi5 sing3 gaak3 hou2 hou2",
+     "english": "she has a lovely personality"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u8-d1",
+     "speaker": "them",
+     "text": "你朋友生得點㗎",
+     "roman": "nei5 pang4 jau5 saang1 dak1 dim2 gaa3",
+     "english": "What does your friend look like?"
+    },
+    {
+     "id": "c4-u8-d2",
+     "speaker": "you",
+     "text": "佢好高",
+     "roman": "keoi5 hou2 gou1",
+     "english": "Describe your friend's looks.",
+     "open": [
+      {
+       "text": "佢好高",
+       "roman": "keoi5 hou2 gou1"
+      },
+      {
+       "text": "好高",
+       "roman": "hou2 gou1"
+      },
+      {
+       "text": "佢唔高",
+       "roman": "keoi5 m4 gou1"
+      },
+      {
+       "text": "佢戴眼鏡",
+       "roman": "keoi5 daai3 ngaan5 geng2"
+      },
+      {
+       "text": "佢係長頭髮",
+       "roman": "keoi5 hai6 coeng4 tau4 faat3"
+      },
+      {
+       "text": "佢有啲肥",
+       "roman": "keoi5 jau5 di1 fei4"
+      },
+      {
+       "text": "佢好瘦",
+       "roman": "keoi5 hou2 sau3"
+      },
+      {
+       "text": "佢好靚",
+       "roman": "keoi5 hou2 leng3"
+      },
+      {
+       "text": "佢好靚仔",
+       "roman": "keoi5 hou2 leng3 zai2"
+      }
+     ]
+    },
+    {
+     "id": "c4-u8-d3",
+     "speaker": "them",
+     "text": "性格點呀",
+     "roman": "sing3 gaak3 dim2 aa3",
+     "english": "What are they like as a person?"
+    },
+    {
+     "id": "c4-u8-d4",
+     "speaker": "you",
+     "text": "佢性格好好",
+     "roman": "keoi5 sing3 gaak3 hou2 hou2",
+     "english": "Describe their personality.",
+     "open": [
+      {
+       "text": "佢{persona}",
+       "roman": "keoi5 {persona}"
+      },
+      {
+       "text": "{persona}",
+       "roman": "{persona}"
+      },
+      {
+       "text": "佢性格{persona}",
+       "roman": "keoi5 sing3 gaak3 {persona}"
+      },
+      {
+       "text": "性格{persona}",
+       "roman": "sing3 gaak3 {persona}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-u9",
+   "title": "Retelling a film or book",
+   "goal": "What it's about, what happens, how it ends.",
+   "items": [
+    {
+     "id": "c4-u9-1",
+     "text": "故仔",
+     "roman": "gu2 zai2",
+     "english": "story"
+    },
+    {
+     "id": "c4-u9-2",
+     "text": "主角",
+     "roman": "zyu2 gok3",
+     "english": "main character"
+    },
+    {
+     "id": "c4-u9-3",
+     "text": "講嘅係",
+     "roman": "gong2 ge3 hai6",
+     "english": "it's about"
+    },
+    {
+     "id": "c4-u9-4",
+     "text": "結局",
+     "roman": "git3 guk6",
+     "english": "ending"
+    },
+    {
+     "id": "c4-u9-5",
+     "text": "感動",
+     "roman": "gam2 dung6",
+     "english": "moved; touching"
+    },
+    {
+     "id": "c4-u9-6",
+     "text": "小說",
+     "roman": "siu2 syut3",
+     "english": "novel"
+    },
+    {
+     "id": "c4-u9-7",
+     "text": "推介",
+     "roman": "teoi1 gaai3",
+     "english": "to recommend"
+    },
+    {
+     "id": "c4-u9-8",
+     "text": "愛情",
+     "roman": "oi3 cing4",
+     "english": "love; romance"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u9-p1",
+     "text": "呢套戲講乜嘢",
+     "roman": "ni1 tou3 hei3 gong2 mat1 je5",
+     "english": "what's this film about?"
+    },
+    {
+     "id": "c4-u9-p2",
+     "text": "我推介你睇",
+     "roman": "ngo5 teoi1 gaai3 nei5 tai2",
+     "english": "I recommend it"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u9-d1",
+     "speaker": "them",
+     "text": "你最近睇咗咩戲呀",
+     "roman": "nei5 zeoi3 gan6 tai2 zo2 me1 hei3 aa3",
+     "english": "What films have you seen lately?"
+    },
+    {
+     "id": "c4-u9-d2",
+     "speaker": "you",
+     "text": "我睇咗套愛情戲",
+     "roman": "ngo5 tai2 zo2 tou3 oi3 cing4 hei3",
+     "english": "Say what kind of film you saw.",
+     "open": [
+      {
+       "text": "我睇咗套{genre}",
+       "roman": "ngo5 tai2 zo2 tou3 {genre}"
+      },
+      {
+       "text": "{genre}",
+       "roman": "{genre}"
+      },
+      {
+       "text": "一套{genre}",
+       "roman": "jat1 tou3 {genre}"
+      },
+      {
+       "text": "睇咗套{genre}",
+       "roman": "tai2 zo2 tou3 {genre}"
+      },
+      {
+       "text": "我最近冇睇戲",
+       "roman": "ngo5 zeoi3 gan6 mou5 tai2 hei3"
+      }
+     ]
+    },
+    {
+     "id": "c4-u9-d3",
+     "speaker": "them",
+     "text": "講乜嘢㗎",
+     "roman": "gong2 mat1 je5 gaa3",
+     "english": "What's it about?"
+    },
+    {
+     "id": "c4-u9-d4",
+     "speaker": "you",
+     "text": "講一個愛情故仔",
+     "roman": "gong2 jat1 go3 oi3 cing4 gu2 zai2",
+     "english": "It's a love story."
+    },
+    {
+     "id": "c4-u9-d5",
+     "speaker": "them",
+     "text": "結局點呀",
+     "roman": "git3 guk6 dim2 aa3",
+     "english": "How does it end?"
+    },
+    {
+     "id": "c4-u9-d6",
+     "speaker": "you",
+     "text": "好感動我推介你睇",
+     "roman": "hou2 gam2 dung6 ngo5 teoi1 gaai3 nei5 tai2",
+     "english": "It's very moving. I recommend it."
+    }
+   ]
+  },
+  {
+   "id": "c4-u10",
+   "title": "Idioms",
+   "goal": "Sayings people really use in Hong Kong.",
+   "items": [
+    {
+     "id": "c4-u10-1",
+     "text": "一路順風",
+     "roman": "jat1 lou6 seon6 fung1",
+     "english": "have a safe journey"
+    },
+    {
+     "id": "c4-u10-2",
+     "text": "入鄉隨俗",
+     "roman": "jap6 hoeng1 ceoi4 zuk6",
+     "english": "when in Rome, do as the Romans do"
+    },
+    {
+     "id": "c4-u10-3",
+     "text": "一舉兩得",
+     "roman": "jat1 geoi2 loeng5 dak1",
+     "english": "two birds with one stone"
+    },
+    {
+     "id": "c4-u10-4",
+     "text": "半途而廢",
+     "roman": "bun3 tou4 ji4 fai3",
+     "english": "to give up halfway"
+    },
+    {
+     "id": "c4-u10-5",
+     "text": "熟能生巧",
+     "roman": "suk6 nang4 sang1 haau2",
+     "english": "practice makes perfect"
+    },
+    {
+     "id": "c4-u10-6",
+     "text": "人山人海",
+     "roman": "jan4 saan1 jan4 hoi2",
+     "english": "huge crowds"
+    },
+    {
+     "id": "c4-u10-7",
+     "text": "心大心細",
+     "roman": "sam1 daai6 sam1 sai3",
+     "english": "can't make up your mind"
+    },
+    {
+     "id": "c4-u10-8",
+     "text": "冇眼睇",
+     "roman": "mou5 ngaan5 tai2",
+     "english": "can't bear to look"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u10-p1",
+     "text": "我啲廣東話麻麻哋",
+     "roman": "ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2",
+     "english": "my Cantonese is so-so"
+    },
+    {
+     "id": "c4-u10-p2",
+     "text": "唔好半途而廢",
+     "roman": "m4 hou2 bun3 tou4 ji4 fai3",
+     "english": "don't give up halfway"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u10-d1",
+     "speaker": "them",
+     "text": "你廣東話講得好好喎",
+     "roman": "nei5 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 wo3",
+     "english": "Your Cantonese is really good!"
+    },
+    {
+     "id": "c4-u10-d2",
+     "speaker": "you",
+     "text": "麻麻哋啦",
+     "roman": "maa4 maa2 dei2 laa1",
+     "english": "Answer modestly.",
+     "open": [
+      {
+       "text": "麻麻哋啦",
+       "roman": "maa4 maa2 dei2 laa1"
+      },
+      {
+       "text": "麻麻哋",
+       "roman": "maa4 maa2 dei2"
+      },
+      {
+       "text": "我啲廣東話麻麻哋",
+       "roman": "ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2"
+      },
+      {
+       "text": "一般般",
+       "roman": "jat1 bun1 bun1"
+      },
+      {
+       "text": "過獎喇",
+       "roman": "gwo3 zoeng2 laa3"
+      },
+      {
+       "text": "多謝",
+       "roman": "do1 ze6"
+      }
+     ]
+    },
+    {
+     "id": "c4-u10-d3",
+     "speaker": "them",
+     "text": "學廣東話難唔難呀",
+     "roman": "hok6 gwong2 dung1 waa2 naan4 m4 naan4 aa3",
+     "english": "Is learning Cantonese hard?"
+    },
+    {
+     "id": "c4-u10-d4",
+     "speaker": "you",
+     "text": "有啲難但係熟能生巧",
+     "roman": "jau5 di1 naan4 daan6 hai6 suk6 nang4 sang1 haau2",
+     "english": "A bit, but practice makes perfect."
+    },
+    {
+     "id": "c4-u10-d5",
+     "speaker": "them",
+     "text": "我聽日去北京",
+     "roman": "ngo5 ting1 jat6 heoi3 bak1 ging1",
+     "english": "I'm off to Beijing tomorrow."
+    },
+    {
+     "id": "c4-u10-d6",
+     "speaker": "you",
+     "text": "一路順風",
+     "roman": "jat1 lou6 seon6 fung1",
+     "english": "Have a safe journey!"
+    }
+   ]
+  },
+  {
+   "id": "c4-u11",
+   "title": "The passive",
+   "goal": "Things that happened to you, with 俾.",
+   "items": [
+    {
+     "id": "c4-u11-1",
+     "text": "俾人",
+     "roman": "bei2 jan4",
+     "english": "by someone (passive)"
+    },
+    {
+     "id": "c4-u11-2",
+     "text": "偷",
+     "roman": "tau1",
+     "english": "to steal"
+    },
+    {
+     "id": "c4-u11-3",
+     "text": "食晒",
+     "roman": "sik6 saai3",
+     "english": "to eat it all up"
+    },
+    {
+     "id": "c4-u11-4",
+     "text": "撞",
+     "roman": "zong6",
+     "english": "to bump into; to crash into"
+    },
+    {
+     "id": "c4-u11-5",
+     "text": "鬧",
+     "roman": "naau6",
+     "english": "to scold"
+    },
+    {
+     "id": "c4-u11-6",
+     "text": "整爛",
+     "roman": "zing2 laan6",
+     "english": "to break"
+    },
+    {
+     "id": "c4-u11-7",
+     "text": "攞走",
+     "roman": "lo2 zau2",
+     "english": "to take away"
+    },
+    {
+     "id": "c4-u11-8",
+     "text": "淋濕",
+     "roman": "lam4 sap1",
+     "english": "to get soaked"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u11-p1",
+     "text": "我個銀包俾人偷咗",
+     "roman": "ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
+     "english": "my wallet's been stolen"
+    },
+    {
+     "id": "c4-u11-p2",
+     "text": "個蛋糕俾細佬食晒",
+     "roman": "go3 daan6 gou1 bei2 sai3 lou2 sik6 saai3",
+     "english": "my little brother ate all the cake"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u11-d1",
+     "speaker": "them",
+     "text": "你做咩事呀",
+     "roman": "nei5 zou6 me1 si6 aa3",
+     "english": "What's wrong?"
+    },
+    {
+     "id": "c4-u11-d2",
+     "speaker": "you",
+     "text": "我個銀包俾人偷咗",
+     "roman": "ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
+     "english": "My wallet's been stolen."
+    },
+    {
+     "id": "c4-u11-d3",
+     "speaker": "them",
+     "text": "報咗警未呀",
+     "roman": "bou3 zo2 ging2 mei6 aa3",
+     "english": "Have you called the police?"
+    },
+    {
+     "id": "c4-u11-d4",
+     "speaker": "you",
+     "text": "仲未",
+     "roman": "zung6 mei6",
+     "english": "Answer for you: have you called the police?",
+     "open": [
+      {
+       "text": "仲未",
+       "roman": "zung6 mei6"
+      },
+      {
+       "text": "未",
+       "roman": "mei6"
+      },
+      {
+       "text": "未呀",
+       "roman": "mei6 aa3"
+      },
+      {
+       "text": "報咗",
+       "roman": "bou3 zo2"
+      },
+      {
+       "text": "報咗警",
+       "roman": "bou3 zo2 ging2"
+      },
+      {
+       "text": "已經報咗警",
+       "roman": "ji5 ging1 bou3 zo2 ging2"
+      },
+      {
+       "text": "我已經報咗警",
+       "roman": "ngo5 ji5 ging1 bou3 zo2 ging2"
+      }
+     ]
+    },
+    {
+     "id": "c4-u11-d5",
+     "speaker": "them",
+     "text": "快啲去報警啦",
+     "roman": "faai3 di1 heoi3 bou3 ging2 laa1",
+     "english": "Go and report it, quick."
+    },
+    {
+     "id": "c4-u11-d6",
+     "speaker": "you",
+     "text": "好我而家去",
+     "roman": "hou2 ngo5 ji4 gaa1 heoi3",
+     "english": "OK, I'll go now."
+    }
+   ]
+  },
+  {
+   "id": "c4-u12",
+   "title": "Family and generations",
+   "goal": "Parents, grandparents, and how times have changed.",
+   "items": [
+    {
+     "id": "c4-u12-1",
+     "text": "父母",
+     "roman": "fu6 mou5",
+     "english": "parents"
+    },
+    {
+     "id": "c4-u12-2",
+     "text": "爺爺",
+     "roman": "je4 je2",
+     "english": "grandfather (father's father)"
+    },
+    {
+     "id": "c4-u12-3",
+     "text": "嫲嫲",
+     "roman": "maa4 maa4",
+     "english": "grandmother (father's mother)"
+    },
+    {
+     "id": "c4-u12-4",
+     "text": "孫仔",
+     "roman": "syun1 zai2",
+     "english": "grandson"
+    },
+    {
+     "id": "c4-u12-5",
+     "text": "自己住",
+     "roman": "zi6 gei2 zyu6",
+     "english": "to live on your own"
+    },
+    {
+     "id": "c4-u12-6",
+     "text": "退休",
+     "roman": "teoi3 jau1",
+     "english": "to retire"
+    },
+    {
+     "id": "c4-u12-7",
+     "text": "照顧",
+     "roman": "ziu3 gu3",
+     "english": "to look after"
+    },
+    {
+     "id": "c4-u12-8",
+     "text": "代溝",
+     "roman": "doi6 kau1",
+     "english": "generation gap"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u12-p1",
+     "text": "我同父母一齊住",
+     "roman": "ngo5 tung4 fu6 mou5 jat1 cai4 zyu6",
+     "english": "I live with my parents"
+    },
+    {
+     "id": "c4-u12-p2",
+     "text": "我哋有代溝",
+     "roman": "ngo5 dei6 jau5 doi6 kau1",
+     "english": "there's a generation gap between us"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u12-d1",
+     "speaker": "them",
+     "text": "你同唔同父母一齊住",
+     "roman": "nei5 tung4 m4 tung4 fu6 mou5 jat1 cai4 zyu6",
+     "english": "Do you live with your parents?"
+    },
+    {
+     "id": "c4-u12-d2",
+     "speaker": "you",
+     "text": "我自己住",
+     "roman": "ngo5 zi6 gei2 zyu6",
+     "english": "Answer for you: do you live with them?",
+     "open": [
+      {
+       "text": "我自己住",
+       "roman": "ngo5 zi6 gei2 zyu6"
+      },
+      {
+       "text": "自己住",
+       "roman": "zi6 gei2 zyu6"
+      },
+      {
+       "text": "一齊住",
+       "roman": "jat1 cai4 zyu6"
+      },
+      {
+       "text": "我同父母一齊住",
+       "roman": "ngo5 tung4 fu6 mou5 jat1 cai4 zyu6"
+      },
+      {
+       "text": "係呀",
+       "roman": "hai6 aa3"
+      },
+      {
+       "text": "唔係",
+       "roman": "m4 hai6"
+      }
+     ]
+    },
+    {
+     "id": "c4-u12-d3",
+     "speaker": "them",
+     "text": "爺爺嫲嫲身體點呀",
+     "roman": "je4 je2 maa4 maa4 san1 tai2 dim2 aa3",
+     "english": "How are your grandparents keeping?"
+    },
+    {
+     "id": "c4-u12-d4",
+     "speaker": "you",
+     "text": "佢哋身體好好",
+     "roman": "keoi5 dei6 san1 tai2 hou2 hou2",
+     "english": "Answer for you: how are they?",
+     "open": [
+      {
+       "text": "佢哋身體好好",
+       "roman": "keoi5 dei6 san1 tai2 hou2 hou2"
+      },
+      {
+       "text": "身體好好",
+       "roman": "san1 tai2 hou2 hou2"
+      },
+      {
+       "text": "好好",
+       "roman": "hou2 hou2"
+      },
+      {
+       "text": "幾好",
+       "roman": "gei2 hou2"
+      },
+      {
+       "text": "都幾好",
+       "roman": "dou1 gei2 hou2"
+      },
+      {
+       "text": "麻麻哋",
+       "roman": "maa4 maa2 dei2"
+      },
+      {
+       "text": "唔係好好",
+       "roman": "m4 hai6 hou2 hou2"
+      }
+     ]
+    },
+    {
+     "id": "c4-u12-d5",
+     "speaker": "them",
+     "text": "佢哋退咗休未呀",
+     "roman": "keoi5 dei6 teoi3 zo2 jau1 mei6 aa3",
+     "english": "Are they retired?"
+    },
+    {
+     "id": "c4-u12-d6",
+     "speaker": "you",
+     "text": "早就退咗休",
+     "roman": "zou2 zau6 teoi3 zo2 jau1",
+     "english": "They retired long ago."
+    }
+   ]
+  },
+  {
+   "id": "c4-u13",
+   "title": "News basics",
+   "goal": "Talk about what's in the news.",
+   "items": [
+    {
+     "id": "c4-u13-1",
+     "text": "新聞",
+     "roman": "san1 man4",
+     "english": "news"
+    },
+    {
+     "id": "c4-u13-2",
+     "text": "消息",
+     "roman": "siu1 sik1",
+     "english": "news; information"
+    },
+    {
+     "id": "c4-u13-3",
+     "text": "報導",
+     "roman": "bou3 dou6",
+     "english": "to report; a report"
+    },
+    {
+     "id": "c4-u13-4",
+     "text": "政府",
+     "roman": "zing3 fu2",
+     "english": "government"
+    },
+    {
+     "id": "c4-u13-5",
+     "text": "經濟",
+     "roman": "ging1 zai3",
+     "english": "economy"
+    },
+    {
+     "id": "c4-u13-6",
+     "text": "加價",
+     "roman": "gaa1 gaa3",
+     "english": "prices go up"
+    },
+    {
+     "id": "c4-u13-7",
+     "text": "聽講",
+     "roman": "teng1 gong2",
+     "english": "I heard that"
+    },
+    {
+     "id": "c4-u13-8",
+     "text": "地震",
+     "roman": "dei6 zan3",
+     "english": "earthquake"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u13-p1",
+     "text": "你睇咗新聞未呀",
+     "roman": "nei5 tai2 zo2 san1 man4 mei6 aa3",
+     "english": "have you seen the news?"
+    },
+    {
+     "id": "c4-u13-p2",
+     "text": "聽講又加價喎",
+     "roman": "teng1 gong2 jau6 gaa1 gaa3 wo3",
+     "english": "I heard prices are going up again"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u13-d1",
+     "speaker": "them",
+     "text": "你睇咗今日嘅新聞未",
+     "roman": "nei5 tai2 zo2 gam1 jat6 ge3 san1 man4 mei6",
+     "english": "Have you seen today's news?"
+    },
+    {
+     "id": "c4-u13-d2",
+     "speaker": "you",
+     "text": "睇咗",
+     "roman": "tai2 zo2",
+     "english": "Answer for you: have you seen it?",
+     "open": [
+      {
+       "text": "睇咗",
+       "roman": "tai2 zo2"
+      },
+      {
+       "text": "我睇咗",
+       "roman": "ngo5 tai2 zo2"
+      },
+      {
+       "text": "睇咗少少",
+       "roman": "tai2 zo2 siu2 siu2"
+      },
+      {
+       "text": "仲未睇",
+       "roman": "zung6 mei6 tai2"
+      },
+      {
+       "text": "未睇",
+       "roman": "mei6 tai2"
+      },
+      {
+       "text": "仲未",
+       "roman": "zung6 mei6"
+      },
+      {
+       "text": "未",
+       "roman": "mei6"
+      }
+     ]
+    },
+    {
+     "id": "c4-u13-d3",
+     "speaker": "them",
+     "text": "有咩新消息",
+     "roman": "jau5 me1 san1 siu1 sik1",
+     "english": "What's new?"
+    },
+    {
+     "id": "c4-u13-d4",
+     "speaker": "you",
+     "text": "聽講地鐵又加價",
+     "roman": "teng1 gong2 dei6 tit3 jau6 gaa1 gaa3",
+     "english": "I heard the MTR's going up again."
+    },
+    {
+     "id": "c4-u13-d5",
+     "speaker": "them",
+     "text": "真係咩",
+     "roman": "zan1 hai6 me1",
+     "english": "Really?"
+    },
+    {
+     "id": "c4-u13-d6",
+     "speaker": "you",
+     "text": "真係新聞都有報",
+     "roman": "zan1 hai6 san1 man4 dou1 jau5 bou3",
+     "english": "Really, it was on the news."
+    }
+   ]
+  },
+  {
+   "id": "c4-u14",
+   "title": "Debate",
+   "goal": "Agree, disagree, and argue your side.",
+   "items": [
+    {
+     "id": "c4-u14-1",
+     "text": "支持",
+     "roman": "zi1 ci4",
+     "english": "to support; to be for"
+    },
+    {
+     "id": "c4-u14-2",
+     "text": "反對",
+     "roman": "faan2 deoi3",
+     "english": "to oppose; to be against"
+    },
+    {
+     "id": "c4-u14-3",
+     "text": "一方面",
+     "roman": "jat1 fong1 min6",
+     "english": "on the one hand"
+    },
+    {
+     "id": "c4-u14-4",
+     "text": "另一方面",
+     "roman": "ling6 jat1 fong1 min6",
+     "english": "on the other hand"
+    },
+    {
+     "id": "c4-u14-5",
+     "text": "好處",
+     "roman": "hou2 cyu3",
+     "english": "advantage"
+    },
+    {
+     "id": "c4-u14-6",
+     "text": "壞處",
+     "roman": "waai6 cyu3",
+     "english": "disadvantage"
+    },
+    {
+     "id": "c4-u14-7",
+     "text": "例如",
+     "roman": "lai6 jyu4",
+     "english": "for example"
+    },
+    {
+     "id": "c4-u14-8",
+     "text": "總之",
+     "roman": "zung2 zi1",
+     "english": "in short"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "c4-u14-p1",
+     "text": "你支持定反對",
+     "roman": "nei5 zi1 ci4 ding6 faan2 deoi3",
+     "english": "are you for or against?"
+    },
+    {
+     "id": "c4-u14-p2",
+     "text": "我覺得好處多過壞處",
+     "roman": "ngo5 gok3 dak1 hou2 cyu3 do1 gwo3 waai6 cyu3",
+     "english": "I think there are more pros than cons"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "c4-u14-d1",
+     "speaker": "them",
+     "text": "細路應唔應該用手機",
+     "roman": "sai3 lou6 jing1 m4 jing1 goi1 jung6 sau2 gei1",
+     "english": "Should children use phones?"
+    },
+    {
+     "id": "c4-u14-d2",
+     "speaker": "you",
+     "text": "我反對",
+     "roman": "ngo5 faan2 deoi3",
+     "english": "Answer for you: for or against?",
+     "open": [
+      {
+       "text": "我反對",
+       "roman": "ngo5 faan2 deoi3"
+      },
+      {
+       "text": "反對",
+       "roman": "faan2 deoi3"
+      },
+      {
+       "text": "我支持",
+       "roman": "ngo5 zi1 ci4"
+      },
+      {
+       "text": "支持",
+       "roman": "zi1 ci4"
+      },
+      {
+       "text": "唔應該",
+       "roman": "m4 jing1 goi1"
+      },
+      {
+       "text": "應該",
+       "roman": "jing1 goi1"
+      },
+      {
+       "text": "我覺得唔應該",
+       "roman": "ngo5 gok3 dak1 m4 jing1 goi1"
+      },
+      {
+       "text": "我覺得應該",
+       "roman": "ngo5 gok3 dak1 jing1 goi1"
+      },
+      {
+       "text": "睇情況",
+       "roman": "tai2 cing4 fong3"
+      }
+     ]
+    },
+    {
+     "id": "c4-u14-d3",
+     "speaker": "them",
+     "text": "點解呀",
+     "roman": "dim2 gaai2 aa3",
+     "english": "Why?"
+    },
+    {
+     "id": "c4-u14-d4",
+     "speaker": "you",
+     "text": "因為壞處多過好處",
+     "roman": "jan1 wai6 waai6 cyu3 do1 gwo3 hou2 cyu3",
+     "english": "Because there are more cons than pros."
+    },
+    {
+     "id": "c4-u14-d5",
+     "speaker": "them",
+     "text": "但係都有好處㗎",
+     "roman": "daan6 hai6 dou1 jau5 hou2 cyu3 gaa3",
+     "english": "But there are pros too."
+    },
+    {
+     "id": "c4-u14-d6",
+     "speaker": "you",
+     "text": "總之我都係反對",
+     "roman": "zung2 zi1 ngo5 dou1 hai6 faan2 deoi3",
+     "english": "In short, I'm still against it."
+    }
+   ]
+  },
+  {
+   "id": "c4-u15",
+   "title": "Describing a picture",
+   "goal": "A whole conversation: say what you see in a picture.",
+   "items": [
+    {
+     "id": "c4-u15-1",
+     "text": "幅圖",
+     "roman": "fuk1 tou4",
+     "english": "a picture"
+    },
+    {
+     "id": "c4-u15-2",
+     "text": "中間",
+     "roman": "zung1 gaan1",
+     "english": "in the middle"
+    },
+    {
+     "id": "c4-u15-3",
+     "text": "隔籬",
+     "roman": "gaak3 lei4",
+     "english": "next door; beside"
+    },
+    {
+     "id": "c4-u15-4",
+     "text": "上面",
+     "roman": "soeng6 min6",
+     "english": "on top; above"
+    },
+    {
+     "id": "c4-u15-5",
+     "text": "下面",
+     "roman": "haa6 min6",
+     "english": "underneath; below"
+    },
+    {
+     "id": "c4-u15-6",
+     "text": "入面",
+     "roman": "jap6 min6",
+     "english": "inside; in"
+    },
+    {
+     "id": "c4-u15-7",
+     "text": "睇落",
+     "roman": "tai2 lok6",
+     "english": "to look (like)"
+    },
+    {
+     "id": "c4-u15-8",
+     "text": "一家人",
+     "roman": "jat1 gaa1 jan4",
+     "english": "a family"
+    }
+   ],
+   "phrases": [],
+   "dialogue": [
+    {
+     "id": "c4-u15-d1",
+     "speaker": "them",
+     "text": "幅圖入面有咩",
+     "roman": "fuk1 tou4 jap6 min6 jau5 me1",
+     "english": "What's in the picture?"
+    },
+    {
+     "id": "c4-u15-d2",
+     "speaker": "you",
+     "text": "有一家人喺公園",
+     "roman": "jau5 jat1 gaa1 jan4 hai2 gung1 jyun2",
+     "english": "There's a family in a park."
+    },
+    {
+     "id": "c4-u15-d3",
+     "speaker": "them",
+     "text": "佢哋做緊咩",
+     "roman": "keoi5 dei6 zou6 gan2 me1",
+     "english": "What are they doing?"
+    },
+    {
+     "id": "c4-u15-d4",
+     "speaker": "you",
+     "text": "爸爸媽媽喺中間",
+     "roman": "baa4 baa1 maa4 maa1 hai2 zung1 gaan1",
+     "english": "Mum and Dad are in the middle."
+    },
+    {
+     "id": "c4-u15-d5",
+     "speaker": "them",
+     "text": "啲細路呢",
+     "roman": "di1 sai3 lou6 ne1",
+     "english": "And the children?"
+    },
+    {
+     "id": "c4-u15-d6",
+     "speaker": "you",
+     "text": "細路喺隔籬玩緊",
+     "roman": "sai3 lou6 hai2 gaak3 lei4 waan2 gan2",
+     "english": "The children are playing beside them."
+    },
+    {
+     "id": "c4-u15-d7",
+     "speaker": "them",
+     "text": "天氣點呀",
+     "roman": "tin1 hei3 dim2 aa3",
+     "english": "What's the weather like?"
+    },
+    {
+     "id": "c4-u15-d8",
+     "speaker": "you",
+     "text": "睇落天氣好好",
+     "roman": "tai2 lok6 tin1 hei3 hou2 hou2",
+     "english": "The weather looks lovely."
+    },
+    {
+     "id": "c4-u15-d9",
+     "speaker": "them",
+     "text": "佢哋睇落點呀",
+     "roman": "keoi5 dei6 tai2 lok6 dim2 aa3",
+     "english": "How do they look?"
+    },
+    {
+     "id": "c4-u15-d10",
+     "speaker": "you",
+     "text": "佢哋睇落好開心",
+     "roman": "keoi5 dei6 tai2 lok6 hou2 hoi1 sam1",
+     "english": "They look very happy."
+    }
+   ]
+  }
+ ]
+}

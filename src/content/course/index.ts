@@ -11,6 +11,8 @@ import mandarin2 from './mandarin-stage2.json';
 import cantonese2 from './cantonese-stage2.json';
 import mandarin3 from './mandarin-stage3.json';
 import cantonese3 from './cantonese-stage3.json';
+import mandarin4 from './mandarin-stage4.json';
+import cantonese4 from './cantonese-stage4.json';
 
 export type { CourseStage, CourseUnit, DialogueLine, Story, StoryQuestion } from './types';
 
@@ -69,8 +71,8 @@ export function buildStage(lang: Language, raw: RawStage): CourseStage {
 }
 
 const STAGES: Record<Language, CourseStage[]> = {
-  mandarin: [buildStage('mandarin', mandarin0 as RawStage), buildStage('mandarin', mandarin1 as RawStage), buildStage('mandarin', mandarin2 as RawStage), buildStage('mandarin', mandarin3 as RawStage)],
-  cantonese: [buildStage('cantonese', cantonese0 as RawStage), buildStage('cantonese', cantonese1 as RawStage), buildStage('cantonese', cantonese2 as RawStage), buildStage('cantonese', cantonese3 as RawStage)],
+  mandarin: [buildStage('mandarin', mandarin0 as RawStage), buildStage('mandarin', mandarin1 as RawStage), buildStage('mandarin', mandarin2 as RawStage), buildStage('mandarin', mandarin3 as RawStage), buildStage('mandarin', mandarin4 as RawStage)],
+  cantonese: [buildStage('cantonese', cantonese0 as RawStage), buildStage('cantonese', cantonese1 as RawStage), buildStage('cantonese', cantonese2 as RawStage), buildStage('cantonese', cantonese3 as RawStage), buildStage('cantonese', cantonese4 as RawStage)],
 };
 
 const UNITS = new Map<string, CourseUnit>(

@@ -1,0 +1,493 @@
+# Cantonese Stage 4 · Independent (design §5): opinions and stories; advice, idioms, the passive with 俾, comparisons with 過. Build: npm run content:build
+H|4|Independent|c4|15
+S|verdict|好好睇|hou2 hou2 tai2|really good
+S|verdict|唔錯|m4 co3|not bad
+S|verdict|幾好|gei2 hou2|pretty good
+S|verdict|一般|jat1 bun1|average
+S|verdict|唔係好好睇|m4 hai6 hou2 hou2 tai2|not very good
+S|verdict|好悶|hou2 mun6|boring
+S|verdict|超好睇|ciu1 hou2 tai2|brilliant
+S|verdict|有啲長|jau5 di1 coeng4|a bit long
+S|advice|多啲休息|do1 di1 jau1 sik1|rest more
+S|advice|多啲做運動|do1 di1 zou6 wan6 dung6|exercise more
+S|advice|早啲瞓|zou2 di1 fan3|go to bed earlier
+S|advice|少啲飲咖啡|siu2 di1 jam2 gaa3 fe1|drink less coffee
+S|advice|少啲玩手機|siu2 di1 waan2 sau2 gei1|spend less time on your phone
+S|advice|去睇醫生|heoi3 tai2 ji1 sang1|see a doctor
+S|advice|唔好捱夜|m4 hou2 ngaai4 je2|don't stay up late
+S|years|一|jat1|one
+S|years|兩|loeng5|two
+S|years|三|saam1|three
+S|years|四|sei3|four
+S|years|五|ng5|five
+S|years|六|luk6|six
+S|years|七|cat1|seven
+S|years|八|baat3|eight
+S|years|九|gau2|nine
+S|years|十|sap6|ten
+S|trait|認真|jing6 zan1|conscientious
+S|trait|勤力|kan4 lik6|hard-working
+S|trait|細心|sai3 sam1|careful
+S|trait|有耐性|jau5 noi6 sing3|patient
+S|trait|負責任|fu6 zaak3 jam6|responsible
+S|trait|熱情|jit6 cing4|warm; enthusiastic
+S|use|傾偈|king1 gai2|chatting
+S|use|睇劇|tai2 kek6|watching dramas
+S|use|聽歌|teng1 go1|listening to music
+S|use|睇新聞|tai2 san1 man4|reading the news
+S|use|打機|daa2 gei1|playing games
+S|use|影相|jing2 soeng2|taking photos
+S|use|買嘢|maai5 je5|shopping
+S|use|上網|soeng5 mong5|going online
+S|times|一|jat1|one
+S|times|兩|loeng5|two
+S|times|三|saam1|three
+S|times|四|sei3|four
+S|times|五|ng5|five
+S|persona|好好|hou2 hou2|lovely
+S|persona|好熱情|hou2 jit6 cing4|warm
+S|persona|好幽默|hou2 jau1 mak6|funny
+S|persona|好靜|hou2 zing6|quiet
+S|persona|好認真|hou2 jing6 zan1|conscientious
+S|persona|好有趣|hou2 jau5 ceoi3|interesting
+S|persona|好好玩|hou2 hou2 waan2|fun
+S|genre|愛情戲|oi3 cing4 hei3|a romance
+S|genre|動作戲|dung6 zok3 hei3|an action film
+S|genre|喜劇|hei2 kek6|a comedy
+S|genre|恐怖戲|hung2 bou3 hei3|a horror film
+S|genre|動畫|dung6 waa2|an animated film
+U|Opinions|Say what you think, and why.
+I|覺得|gok3 dak1|to think; to feel
+I|認為|jing6 wai4|to believe; to consider
+I|睇法|tai2 faat3|view; opinion
+I|同意|tung4 ji3|to agree
+I|唔同意|m4 tung4 ji3|to disagree
+I|有道理|jau5 dou6 lei5|that makes sense
+I|我嘅意思係|ngo5 ge3 ji3 si1 hai6|what I mean is
+I|講真|gong2 zan1|honestly; to be honest
+P|你覺得點呀|nei5 gok3 dak1 dim2 aa3|what do you think?
+P|因為個故仔好有趣|jan1 wai6 go3 gu2 zai2 hou2 jau5 ceoi3|because the story is interesting
+T|你覺得呢套戲點呀|nei5 gok3 dak1 ni1 tou3 hei3 dim2 aa3|What do you think of this film?
+Y|我覺得好好睇|ngo5 gok3 dak1 hou2 hou2 tai2|Give your opinion of the film.
+O|我覺得{verdict}|ngo5 gok3 dak1 {verdict}
+O|{verdict}|{verdict}
+O|講真{verdict}|gong2 zan1 {verdict}
+O|我覺得唔錯|ngo5 gok3 dak1 m4 co3
+T|好多人覺得太長喎|hou2 do1 jan4 gok3 dak1 taai3 coeng4 wo3|Lots of people say it's too long, you know.
+Y|我唔同意|ngo5 m4 tung4 ji3|Answer for you: do you agree?
+O|我唔同意|ngo5 m4 tung4 ji3
+O|唔同意|m4 tung4 ji3
+O|我同意|ngo5 tung4 ji3
+O|同意|tung4 ji3
+O|有道理|jau5 dou6 lei5
+O|我都覺得|ngo5 dou1 gok3 dak1
+O|講真有啲長|gong2 zan1 jau5 di1 coeng4
+T|點解呀|dim2 gaai2 aa3|Why?
+Y|因為個故仔好有趣|jan1 wai6 go3 gu2 zai2 hou2 jau5 ceoi3|Because the story is interesting.
+U|Advice|Ask for advice and give it.
+I|建議|gin3 ji5|to suggest; a suggestion
+I|應該|jing1 goi1|should
+I|最好|zeoi3 hou2|had better
+I|不如|bat1 jyu4|why not; how about
+I|辦法|baan6 faat3|way; solution
+I|唔使急|m4 sai2 gap1|no rush
+I|多啲休息|do1 di1 jau1 sik1|to rest more
+I|捱夜|ngaai4 je2|to stay up late
+P|你有咩建議|nei5 jau5 me1 gin3 ji5|what do you suggest?
+P|你應該多啲休息|nei5 jing1 goi1 do1 di1 jau1 sik1|you should rest more
+T|我最近瞓得唔好點算|ngo5 zeoi3 gan6 fan3 dak1 m4 hou2 dim2 syun3|I haven't been sleeping well. What should I do?
+Y|你應該多啲做運動|nei5 jing1 goi1 do1 di1 zou6 wan6 dung6|Give some advice.
+O|你應該{advice}|nei5 jing1 goi1 {advice}
+O|應該{advice}|jing1 goi1 {advice}
+O|你最好{advice}|nei5 zeoi3 hou2 {advice}
+O|不如{advice}|bat1 jyu4 {advice}
+O|你可以{advice}|nei5 ho2 ji5 {advice}
+O|{advice}|{advice}
+T|好我試吓|hou2 ngo5 si3 haa5|OK, I'll give it a try.
+Y|唔使急慢慢嚟|m4 sai2 gap1 maan6 maan2 lai4|No rush, take your time.
+U|Job interviews|Introduce yourself, your experience and your strengths.
+I|面試|min6 si5|interview
+I|經驗|ging1 jim6|experience
+I|履歷|lei5 lik6|CV; résumé
+I|優點|jau1 dim2|strength
+I|缺點|kyut3 dim2|weakness
+I|負責|fu6 zaak3|to be responsible for
+I|認真|jing6 zan1|conscientious
+I|自我介紹|zi6 ngo5 gaai3 siu6|to introduce yourself
+P|請你自我介紹一下|ceng2 nei5 zi6 ngo5 gaai3 siu6 jat1 haa5|please introduce yourself
+P|我有三年工作經驗|ngo5 jau5 saam1 nin4 gung1 zok3 ging1 jim6|I have three years' work experience
+T|請你自我介紹一下|ceng2 nei5 zi6 ngo5 gaai3 siu6 jat1 haa5|Please introduce yourself.
+Y|我叫王明係工程師|ngo5 giu3 wong4 ming4 hai6 gung1 cing4 si1|My name's Wong Ming, I'm an engineer.
+T|你有冇工作經驗呀|nei5 jau5 mou5 gung1 zok3 ging1 jim6 aa3|Do you have work experience?
+Y|我有三年工作經驗|ngo5 jau5 saam1 nin4 gung1 zok3 ging1 jim6|Say how much experience you have.
+O|我有{years}年工作經驗|ngo5 jau5 {years} nin4 gung1 zok3 ging1 jim6
+O|有{years}年|jau5 {years} nin4
+O|{years}年|{years} nin4
+O|我有{years}年經驗|ngo5 jau5 {years} nin4 ging1 jim6
+O|我冇工作經驗|ngo5 mou5 gung1 zok3 ging1 jim6
+O|冇|mou5
+O|有少少|jau5 siu2 siu2
+T|你有咩優點呀|nei5 jau5 me1 jau1 dim2 aa3|What are your strengths?
+Y|我好認真|ngo5 hou2 jing6 zan1|Say one of your strengths.
+O|我好{trait}|ngo5 hou2 {trait}
+O|{trait}|{trait}
+O|我做嘢好{trait}|ngo5 zou6 je5 hou2 {trait}
+O|我比較{trait}|ngo5 bei2 gaau3 {trait}
+U|Money and banking|Open an account, change money, transfer.
+I|銀行|ngan4 hong4|bank
+I|開戶口|hoi1 wu6 hau2|to open an account
+I|存錢|cyun4 cin2|to deposit money
+I|攞錢|lo2 cin2|to withdraw money
+I|轉數|zyun3 sou3|to transfer money
+I|換錢|wun6 cin2|to change money
+I|匯率|wui6 leot2|exchange rate
+I|密碼|mat6 maa5|PIN; password
+P|我想開個戶口|ngo5 soeng2 hoi1 go3 wu6 hau2|I'd like to open an account
+P|今日匯率係幾多|gam1 jat6 wui6 leot2 hai6 gei2 do1|what's today's exchange rate?
+T|你好有咩可以幫你|nei5 hou2 jau5 me1 ho2 ji5 bong1 nei5|Hello, what can I do for you?
+Y|我想開個戶口|ngo5 soeng2 hoi1 go3 wu6 hau2|I'd like to open an account.
+T|請輸入密碼|ceng2 syu1 jap6 mat6 maa5|Please enter your PIN.
+Y|好呀|hou2 aa3|OK.
+T|仲有冇其他嘢呀|zung6 jau5 mou5 kei4 taa1 je5 aa3|Anything else?
+Y|我想換錢|ngo5 soeng2 wun6 cin2|Answer for you: anything else?
+O|我想換錢|ngo5 soeng2 wun6 cin2
+O|我想攞錢|ngo5 soeng2 lo2 cin2
+O|我想存錢|ngo5 soeng2 cyun4 cin2
+O|我想轉數|ngo5 soeng2 zyun3 sou3
+O|冇喇唔該|mou5 laa3 m4 goi1
+O|冇喇|mou5 laa3
+O|唔使喇唔該|m4 sai2 laa3 m4 goi1
+U|Technology|Phones, apps and the internet.
+I|上網|soeng5 mong5|to go online
+I|數據|sou3 geoi3|mobile data
+I|網速|mong5 cuk1|internet speed
+I|軟件|jyun5 gin2|app; software
+I|下載|haa6 zoi3|to download
+I|叉電|caa1 din6|to charge (a battery)
+I|電腦|din6 nou5|computer
+I|死機|sei2 gei1|to freeze; to crash
+P|呢度可唔可以上網|ni1 dou6 ho2 m4 ho2 ji5 soeng5 mong5|can I get online here?
+P|上網密碼係乜嘢|soeng5 mong5 mat6 maa5 hai6 mat1 je5|what's the Wi-Fi password?
+T|你平時用手機做咩|nei5 ping4 si4 jung6 sau2 gei1 zou6 me1|What do you usually use your phone for?
+Y|我用手機影相|ngo5 jung6 sau2 gei1 jing2 soeng2|Say what you use your phone for.
+O|我用手機{use}|ngo5 jung6 sau2 gei1 {use}
+O|用手機{use}|jung6 sau2 gei1 {use}
+O|{use}|{use}
+O|我成日用手機{use}|ngo5 seng4 jat6 jung6 sau2 gei1 {use}
+O|我平時用手機{use}|ngo5 ping4 si4 jung6 sau2 gei1 {use}
+T|仲有呢|zung6 jau5 ne1|What else?
+Y|呢度可唔可以上網|ni1 dou6 ho2 m4 ho2 ji5 soeng5 mong5|Can I get online here?
+T|可以密碼喺度|ho2 ji5 mat6 maa5 hai2 dou6|Yes, the password's here.
+Y|點解網速咁慢嘅|dim2 gaai2 mong5 cuk1 gam3 maan6 ge3|Why is it so slow?
+U|Health and lifestyle|Habits, sleep, exercise and stress.
+I|健康|gin6 hong1|healthy; health
+I|習慣|zaap6 gwaan3|habit
+I|健身|gin6 san1|to work out
+I|減肥|gaam2 fei4|to lose weight
+I|食煙|sik6 jin1|to smoke
+I|飲酒|jam2 zau2|to drink (alcohol)
+I|壓力|aat3 lik6|stress; pressure
+I|瞓得好|fan3 dak1 hou2|to sleep well
+P|你幾耐做一次運動|nei5 gei2 noi6 zou6 jat1 ci3 wan6 dung6|how often do you exercise?
+P|我壓力好大|ngo5 aat3 lik6 hou2 daai6|I'm under a lot of stress
+T|你幾耐做一次運動|nei5 gei2 noi6 zou6 jat1 ci3 wan6 dung6|How often do you exercise?
+Y|一個星期兩次|jat1 go3 sing1 kei4 loeng5 ci3|Say how often you exercise.
+O|一個星期{times}次|jat1 go3 sing1 kei4 {times} ci3
+O|一個月{times}次|jat1 go3 jyut6 {times} ci3
+O|每日|mui5 jat6
+O|每日都做|mui5 jat6 dou1 zou6
+O|好少|hou2 siu2
+O|我好少做運動|ngo5 hou2 siu2 zou6 wan6 dung6
+O|唔做|m4 zou6
+T|你食唔食煙㗎|nei5 sik6 m4 sik6 jin1 gaa3|Do you smoke?
+Y|我唔食煙|ngo5 m4 sik6 jin1|Answer for you: do you smoke?
+O|我唔食煙|ngo5 m4 sik6 jin1
+O|唔食煙|m4 sik6 jin1
+O|唔食|m4 sik6
+O|食|sik6
+O|我食煙|ngo5 sik6 jin1
+O|以前食而家唔食喇|ji5 cin4 sik6 ji4 gaa1 m4 sik6 laa3
+T|咁好健康喎|gam3 hou2 gin6 hong1 wo3|That's healthy, then.
+Y|不過我成日捱夜|bat1 gwo3 ngo5 seng4 jat6 ngaai4 je2|But I often stay up late.
+U|The environment|Rubbish, pollution and saving resources.
+I|環境|waan4 ging2|environment
+I|污染|wu1 jim5|pollution
+I|垃圾|laap6 saap3|rubbish
+I|回收|wui4 sau1|to recycle
+I|保護|bou2 wu6|to protect
+I|空氣|hung1 hei3|air
+I|慳電|haan1 din6|to save electricity
+I|膠袋|gaau1 doi2|plastic bag
+P|我哋應該保護環境|ngo5 dei6 jing1 goi1 bou2 wu6 waan4 ging2|we should protect the environment
+P|垃圾要回收|laap6 saap3 jiu3 wui4 sau1|rubbish should be recycled
+T|你住嗰度空氣點呀|nei5 zyu6 go2 dou6 hung1 hei3 dim2 aa3|What's the air like where you live?
+Y|空氣都幾好|hung1 hei3 dou1 gei2 hou2|Answer for you: what's the air like?
+O|空氣都幾好|hung1 hei3 dou1 gei2 hou2
+O|都幾好|dou1 gei2 hou2
+O|幾好|gei2 hou2
+O|空氣好好|hung1 hei3 hou2 hou2
+O|唔係好好|m4 hai6 hou2 hou2
+O|有啲污染|jau5 di1 wu1 jim5
+O|污染好嚴重|wu1 jim5 hou2 jim4 zung6
+T|要唔要膠袋呀|jiu3 m4 jiu3 gaau1 doi2 aa3|Do you want a plastic bag?
+Y|唔使喇唔該|m4 sai2 laa3 m4 goi1|Answer for you: bag or not?
+O|唔使喇唔該|m4 sai2 laa3 m4 goi1
+O|唔使|m4 sai2
+O|唔使唔該|m4 sai2 m4 goi1
+O|要一個|jiu3 jat1 go3
+O|要|jiu3
+O|好呀唔該|hou2 aa3 m4 goi1
+T|你好環保喎|nei5 hou2 waan4 bou2 wo3|You're very eco-friendly.
+Y|我哋應該保護環境|ngo5 dei6 jing1 goi1 bou2 wu6 waan4 ging2|We should protect the environment.
+U|Describing people|Looks and personality.
+I|高|gou1|tall
+I|矮|ai2|short
+I|肥|fei4|plump
+I|瘦|sau3|slim
+I|長頭髮|coeng4 tau4 faat3|long hair
+I|戴眼鏡|daai3 ngaan5 geng2|to wear glasses
+I|性格|sing3 gaak3|personality
+I|生得|saang1 dak1|to look (by nature)
+P|佢生得點㗎|keoi5 saang1 dak1 dim2 gaa3|what does he look like?
+P|佢性格好好|keoi5 sing3 gaak3 hou2 hou2|she has a lovely personality
+T|你朋友生得點㗎|nei5 pang4 jau5 saang1 dak1 dim2 gaa3|What does your friend look like?
+Y|佢好高|keoi5 hou2 gou1|Describe your friend's looks.
+O|佢好高|keoi5 hou2 gou1
+O|好高|hou2 gou1
+O|佢唔高|keoi5 m4 gou1
+O|佢戴眼鏡|keoi5 daai3 ngaan5 geng2
+O|佢係長頭髮|keoi5 hai6 coeng4 tau4 faat3
+O|佢有啲肥|keoi5 jau5 di1 fei4
+O|佢好瘦|keoi5 hou2 sau3
+O|佢好靚|keoi5 hou2 leng3
+O|佢好靚仔|keoi5 hou2 leng3 zai2
+T|性格點呀|sing3 gaak3 dim2 aa3|What are they like as a person?
+Y|佢性格好好|keoi5 sing3 gaak3 hou2 hou2|Describe their personality.
+O|佢{persona}|keoi5 {persona}
+O|{persona}|{persona}
+O|佢性格{persona}|keoi5 sing3 gaak3 {persona}
+O|性格{persona}|sing3 gaak3 {persona}
+U|Retelling a film or book|What it's about, what happens, how it ends.
+I|故仔|gu2 zai2|story
+I|主角|zyu2 gok3|main character
+I|講嘅係|gong2 ge3 hai6|it's about
+I|結局|git3 guk6|ending
+I|感動|gam2 dung6|moved; touching
+I|小說|siu2 syut3|novel
+I|推介|teoi1 gaai3|to recommend
+I|愛情|oi3 cing4|love; romance
+P|呢套戲講乜嘢|ni1 tou3 hei3 gong2 mat1 je5|what's this film about?
+P|我推介你睇|ngo5 teoi1 gaai3 nei5 tai2|I recommend it
+T|你最近睇咗咩戲呀|nei5 zeoi3 gan6 tai2 zo2 me1 hei3 aa3|What films have you seen lately?
+Y|我睇咗套愛情戲|ngo5 tai2 zo2 tou3 oi3 cing4 hei3|Say what kind of film you saw.
+O|我睇咗套{genre}|ngo5 tai2 zo2 tou3 {genre}
+O|{genre}|{genre}
+O|一套{genre}|jat1 tou3 {genre}
+O|睇咗套{genre}|tai2 zo2 tou3 {genre}
+O|我最近冇睇戲|ngo5 zeoi3 gan6 mou5 tai2 hei3
+T|講乜嘢㗎|gong2 mat1 je5 gaa3|What's it about?
+Y|講一個愛情故仔|gong2 jat1 go3 oi3 cing4 gu2 zai2|It's a love story.
+T|結局點呀|git3 guk6 dim2 aa3|How does it end?
+Y|好感動我推介你睇|hou2 gam2 dung6 ngo5 teoi1 gaai3 nei5 tai2|It's very moving. I recommend it.
+U|Idioms|Sayings people really use in Hong Kong.
+I|一路順風|jat1 lou6 seon6 fung1|have a safe journey
+I|入鄉隨俗|jap6 hoeng1 ceoi4 zuk6|when in Rome, do as the Romans do
+I|一舉兩得|jat1 geoi2 loeng5 dak1|two birds with one stone
+I|半途而廢|bun3 tou4 ji4 fai3|to give up halfway
+I|熟能生巧|suk6 nang4 sang1 haau2|practice makes perfect
+I|人山人海|jan4 saan1 jan4 hoi2|huge crowds
+I|心大心細|sam1 daai6 sam1 sai3|can't make up your mind
+I|冇眼睇|mou5 ngaan5 tai2|can't bear to look
+P|我啲廣東話麻麻哋|ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2|my Cantonese is so-so
+P|唔好半途而廢|m4 hou2 bun3 tou4 ji4 fai3|don't give up halfway
+T|你廣東話講得好好喎|nei5 gwong2 dung1 waa2 gong2 dak1 hou2 hou2 wo3|Your Cantonese is really good!
+Y|麻麻哋啦|maa4 maa2 dei2 laa1|Answer modestly.
+O|麻麻哋啦|maa4 maa2 dei2 laa1
+O|麻麻哋|maa4 maa2 dei2
+O|我啲廣東話麻麻哋|ngo5 di1 gwong2 dung1 waa2 maa4 maa2 dei2
+O|一般般|jat1 bun1 bun1
+O|過獎喇|gwo3 zoeng2 laa3
+O|多謝|do1 ze6
+T|學廣東話難唔難呀|hok6 gwong2 dung1 waa2 naan4 m4 naan4 aa3|Is learning Cantonese hard?
+Y|有啲難但係熟能生巧|jau5 di1 naan4 daan6 hai6 suk6 nang4 sang1 haau2|A bit, but practice makes perfect.
+T|我聽日去北京|ngo5 ting1 jat6 heoi3 bak1 ging1|I'm off to Beijing tomorrow.
+Y|一路順風|jat1 lou6 seon6 fung1|Have a safe journey!
+U|The passive|Things that happened to you, with 俾.
+I|俾人|bei2 jan4|by someone (passive)
+I|偷|tau1|to steal
+I|食晒|sik6 saai3|to eat it all up
+I|撞|zong6|to bump into; to crash into
+I|鬧|naau6|to scold
+I|整爛|zing2 laan6|to break
+I|攞走|lo2 zau2|to take away
+I|淋濕|lam4 sap1|to get soaked
+P|我個銀包俾人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|my wallet's been stolen
+P|個蛋糕俾細佬食晒|go3 daan6 gou1 bei2 sai3 lou2 sik6 saai3|my little brother ate all the cake
+T|你做咩事呀|nei5 zou6 me1 si6 aa3|What's wrong?
+Y|我個銀包俾人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|My wallet's been stolen.
+T|報咗警未呀|bou3 zo2 ging2 mei6 aa3|Have you called the police?
+Y|仲未|zung6 mei6|Answer for you: have you called the police?
+O|仲未|zung6 mei6
+O|未|mei6
+O|未呀|mei6 aa3
+O|報咗|bou3 zo2
+O|報咗警|bou3 zo2 ging2
+O|已經報咗警|ji5 ging1 bou3 zo2 ging2
+O|我已經報咗警|ngo5 ji5 ging1 bou3 zo2 ging2
+T|快啲去報警啦|faai3 di1 heoi3 bou3 ging2 laa1|Go and report it, quick.
+Y|好我而家去|hou2 ngo5 ji4 gaa1 heoi3|OK, I'll go now.
+U|Family and generations|Parents, grandparents, and how times have changed.
+I|父母|fu6 mou5|parents
+I|爺爺|je4 je2|grandfather (father's father)
+I|嫲嫲|maa4 maa4|grandmother (father's mother)
+I|孫仔|syun1 zai2|grandson
+I|自己住|zi6 gei2 zyu6|to live on your own
+I|退休|teoi3 jau1|to retire
+I|照顧|ziu3 gu3|to look after
+I|代溝|doi6 kau1|generation gap
+P|我同父母一齊住|ngo5 tung4 fu6 mou5 jat1 cai4 zyu6|I live with my parents
+P|我哋有代溝|ngo5 dei6 jau5 doi6 kau1|there's a generation gap between us
+T|你同唔同父母一齊住|nei5 tung4 m4 tung4 fu6 mou5 jat1 cai4 zyu6|Do you live with your parents?
+Y|我自己住|ngo5 zi6 gei2 zyu6|Answer for you: do you live with them?
+O|我自己住|ngo5 zi6 gei2 zyu6
+O|自己住|zi6 gei2 zyu6
+O|一齊住|jat1 cai4 zyu6
+O|我同父母一齊住|ngo5 tung4 fu6 mou5 jat1 cai4 zyu6
+O|係呀|hai6 aa3
+O|唔係|m4 hai6
+T|爺爺嫲嫲身體點呀|je4 je2 maa4 maa4 san1 tai2 dim2 aa3|How are your grandparents keeping?
+Y|佢哋身體好好|keoi5 dei6 san1 tai2 hou2 hou2|Answer for you: how are they?
+O|佢哋身體好好|keoi5 dei6 san1 tai2 hou2 hou2
+O|身體好好|san1 tai2 hou2 hou2
+O|好好|hou2 hou2
+O|幾好|gei2 hou2
+O|都幾好|dou1 gei2 hou2
+O|麻麻哋|maa4 maa2 dei2
+O|唔係好好|m4 hai6 hou2 hou2
+T|佢哋退咗休未呀|keoi5 dei6 teoi3 zo2 jau1 mei6 aa3|Are they retired?
+Y|早就退咗休|zou2 zau6 teoi3 zo2 jau1|They retired long ago.
+U|News basics|Talk about what's in the news.
+I|新聞|san1 man4|news
+I|消息|siu1 sik1|news; information
+I|報導|bou3 dou6|to report; a report
+I|政府|zing3 fu2|government
+I|經濟|ging1 zai3|economy
+I|加價|gaa1 gaa3|prices go up
+I|聽講|teng1 gong2|I heard that
+I|地震|dei6 zan3|earthquake
+P|你睇咗新聞未呀|nei5 tai2 zo2 san1 man4 mei6 aa3|have you seen the news?
+P|聽講又加價喎|teng1 gong2 jau6 gaa1 gaa3 wo3|I heard prices are going up again
+T|你睇咗今日嘅新聞未|nei5 tai2 zo2 gam1 jat6 ge3 san1 man4 mei6|Have you seen today's news?
+Y|睇咗|tai2 zo2|Answer for you: have you seen it?
+O|睇咗|tai2 zo2
+O|我睇咗|ngo5 tai2 zo2
+O|睇咗少少|tai2 zo2 siu2 siu2
+O|仲未睇|zung6 mei6 tai2
+O|未睇|mei6 tai2
+O|仲未|zung6 mei6
+O|未|mei6
+T|有咩新消息|jau5 me1 san1 siu1 sik1|What's new?
+Y|聽講地鐵又加價|teng1 gong2 dei6 tit3 jau6 gaa1 gaa3|I heard the MTR's going up again.
+T|真係咩|zan1 hai6 me1|Really?
+Y|真係新聞都有報|zan1 hai6 san1 man4 dou1 jau5 bou3|Really, it was on the news.
+U|Debate|Agree, disagree, and argue your side.
+I|支持|zi1 ci4|to support; to be for
+I|反對|faan2 deoi3|to oppose; to be against
+I|一方面|jat1 fong1 min6|on the one hand
+I|另一方面|ling6 jat1 fong1 min6|on the other hand
+I|好處|hou2 cyu3|advantage
+I|壞處|waai6 cyu3|disadvantage
+I|例如|lai6 jyu4|for example
+I|總之|zung2 zi1|in short
+P|你支持定反對|nei5 zi1 ci4 ding6 faan2 deoi3|are you for or against?
+P|我覺得好處多過壞處|ngo5 gok3 dak1 hou2 cyu3 do1 gwo3 waai6 cyu3|I think there are more pros than cons
+T|細路應唔應該用手機|sai3 lou6 jing1 m4 jing1 goi1 jung6 sau2 gei1|Should children use phones?
+Y|我反對|ngo5 faan2 deoi3|Answer for you: for or against?
+O|我反對|ngo5 faan2 deoi3
+O|反對|faan2 deoi3
+O|我支持|ngo5 zi1 ci4
+O|支持|zi1 ci4
+O|唔應該|m4 jing1 goi1
+O|應該|jing1 goi1
+O|我覺得唔應該|ngo5 gok3 dak1 m4 jing1 goi1
+O|我覺得應該|ngo5 gok3 dak1 jing1 goi1
+O|睇情況|tai2 cing4 fong3
+T|點解呀|dim2 gaai2 aa3|Why?
+Y|因為壞處多過好處|jan1 wai6 waai6 cyu3 do1 gwo3 hou2 cyu3|Because there are more cons than pros.
+T|但係都有好處㗎|daan6 hai6 dou1 jau5 hou2 cyu3 gaa3|But there are pros too.
+Y|總之我都係反對|zung2 zi1 ngo5 dou1 hai6 faan2 deoi3|In short, I'm still against it.
+U|Describing a picture|A whole conversation: say what you see in a picture.
+I|幅圖|fuk1 tou4|a picture
+I|中間|zung1 gaan1|in the middle
+I|隔籬|gaak3 lei4|next door; beside
+I|上面|soeng6 min6|on top; above
+I|下面|haa6 min6|underneath; below
+I|入面|jap6 min6|inside; in
+I|睇落|tai2 lok6|to look (like)
+I|一家人|jat1 gaa1 jan4|a family
+T|幅圖入面有咩|fuk1 tou4 jap6 min6 jau5 me1|What's in the picture?
+Y|有一家人喺公園|jau5 jat1 gaa1 jan4 hai2 gung1 jyun2|There's a family in a park.
+T|佢哋做緊咩|keoi5 dei6 zou6 gan2 me1|What are they doing?
+Y|爸爸媽媽喺中間|baa4 baa1 maa4 maa1 hai2 zung1 gaan1|Mum and Dad are in the middle.
+T|啲細路呢|di1 sai3 lou6 ne1|And the children?
+Y|細路喺隔籬玩緊|sai3 lou6 hai2 gaak3 lei4 waan2 gan2|The children are playing beside them.
+T|天氣點呀|tin1 hei3 dim2 aa3|What's the weather like?
+Y|睇落天氣好好|tai2 lok6 tin1 hei3 hou2 hou2|The weather looks lovely.
+T|佢哋睇落點呀|keoi5 dei6 tai2 lok6 dim2 aa3|How do they look?
+Y|佢哋睇落好開心|keoi5 dei6 tai2 lok6 hou2 hoi1 sam1|They look very happy.
+ST|The stolen wallet|Lee Wah has a bad morning on the MTR.
+SS|琴日李華搭地鐵返工|kam4 jat6 lei5 waa4 daap3 dei6 tit3 faan1 gung1|Yesterday Lee Wah took the MTR to work.
+SS|地鐵入面人山人海|dei6 tit3 jap6 min6 jan4 saan1 jan4 hoi2|The MTR was packed.
+SS|落車嗰陣佢發現|lok6 ce1 go2 zan6 keoi5 faat3 jin6|When he got off, he found that
+SS|佢個銀包俾人偷咗|keoi5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|his wallet had been stolen.
+SS|佢即刻去報警|keoi5 zik1 hak1 heoi3 bou3 ging2|He went straight to the police.
+SS|第二日警察打電話俾佢|dai6 ji6 jat6 ging2 caat3 daa2 din6 waa2 bei2 keoi5|The next day the police called him.
+SS|警察搵到個銀包|ging2 caat3 wan2 dou2 go3 ngan4 baau1|The police had found the wallet.
+SQ|李華點樣返工|lei5 waa4 dim2 joeng2 faan1 gung1|How does Lee Wah get to work?
+SA|搭地鐵|daap3 dei6 tit3
+SA|搭地鐵返工|daap3 dei6 tit3 faan1 gung1
+SA|佢搭地鐵返工|keoi5 daap3 dei6 tit3 faan1 gung1
+SA|地鐵|dei6 tit3
+SQ|佢乜嘢俾人偷咗|keoi5 mat1 je5 bei2 jan4 tau1 zo2|What was stolen?
+SA|銀包|ngan4 baau1
+SA|佢個銀包|keoi5 go3 ngan4 baau1
+SA|個銀包|go3 ngan4 baau1
+SA|銀包俾人偷咗|ngan4 baau1 bei2 jan4 tau1 zo2
+SQ|佢即刻做咗乜嘢|keoi5 zik1 hak1 zou6 zo2 mat1 je5|What did he do straight away?
+SA|去報警|heoi3 bou3 ging2
+SA|報警|bou3 ging2
+SA|佢即刻去報警|keoi5 zik1 hak1 heoi3 bou3 ging2
+SA|佢去咗報警|keoi5 heoi3 zo2 bou3 ging2
+SQ|銀包搵唔搵到|ngan4 baau1 wan2 m4 wan2 dou2|Was the wallet found?
+SA|搵到|wan2 dou2
+SA|搵到喇|wan2 dou2 laa3
+SA|警察搵到|ging2 caat3 wan2 dou2
+SA|警察搵到個銀包|ging2 caat3 wan2 dou2 go3 ngan4 baau1
+ST|Grandma goes online|Wong Ming helps his grandmother with her new phone.
+SS|王明嘅嫲嫲今年七十歲|wong4 ming4 ge3 maa4 maa4 gam1 nin4 cat1 sap6 seoi3|Wong Ming's grandmother is seventy this year.
+SS|佢啱啱買咗部新手機|keoi5 ngaam1 ngaam1 maai5 zo2 bou6 san1 sau2 gei1|She's just bought a new phone.
+SS|不過佢唔識用|bat1 gwo3 keoi5 m4 sik1 jung6|But she didn't know how to use it.
+SS|王明教佢點樣上網|wong4 ming4 gaau3 keoi5 dim2 joeng2 soeng5 mong5|Wong Ming taught her how to go online.
+SS|仲幫佢裝咗幾個軟件|zung6 bong1 keoi5 zong1 zo2 gei2 go3 jyun5 gin2|He also installed some apps for her.
+SS|而家嫲嫲日日視像|ji4 gaa1 maa4 maa4 jat6 jat6 si6 zoeng6|Now Grandma video-calls every day.
+SS|佢話熟能生巧|keoi5 waa6 suk6 nang4 sang1 haau2|She says practice makes perfect.
+SQ|嫲嫲今年幾多歲|maa4 maa4 gam1 nin4 gei2 do1 seoi3|How old is Grandma?
+SA|七十歲|cat1 sap6 seoi3
+SA|七十|cat1 sap6
+SA|今年七十歲|gam1 nin4 cat1 sap6 seoi3
+SA|佢今年七十歲|keoi5 gam1 nin4 cat1 sap6 seoi3
+SQ|佢買咗乜嘢|keoi5 maai5 zo2 mat1 je5|What did she buy?
+SA|新手機|san1 sau2 gei1
+SA|手機|sau2 gei1
+SA|一部新手機|jat1 bou6 san1 sau2 gei1
+SA|佢買咗部新手機|keoi5 maai5 zo2 bou6 san1 sau2 gei1
+SQ|邊個教佢上網|bin1 go3 gaau3 keoi5 soeng5 mong5|Who taught her to go online?
+SA|王明|wong4 ming4
+SA|王明教佢|wong4 ming4 gaau3 keoi5
+SA|係王明|hai6 wong4 ming4
+SA|佢孫仔|keoi5 syun1 zai2
+SQ|嫲嫲而家日日做乜嘢|maa4 maa4 ji4 gaa1 jat6 jat6 zou6 mat1 je5|What does Grandma do every day now?
+SA|同朋友視像|tung4 pang4 jau5 si6 zoeng6
+SA|視像|si6 zoeng6
+SA|日日視像|jat6 jat6 si6 zoeng6
+SA|佢日日視像|keoi5 jat6 jat6 si6 zoeng6

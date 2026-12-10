@@ -1,0 +1,496 @@
+# Mandarin Stage 4 · Independent (design §5): opinions and stories; narration, advice, idioms, the passive 被. Build: npm run content:build
+H|4|Independent|m4|15
+S|verdict|很好看|hen3 hao3 kan4|really good
+S|verdict|不错|bu4 cuo4|not bad
+S|verdict|还可以|hai2 ke3 yi3|OK
+S|verdict|一般|yi1 ban1|average
+S|verdict|不太好看|bu4 tai4 hao3 kan4|not very good
+S|verdict|很无聊|hen3 wu2 liao2|boring
+S|verdict|特别好看|te4 bie2 hao3 kan4|brilliant
+S|verdict|有点长|you3 dian3 chang2|a bit long
+S|advice|多休息|duo1 xiu1 xi5|rest more
+S|advice|多运动|duo1 yun4 dong4|exercise more
+S|advice|早点睡|zao3 dian3 shui4|go to bed earlier
+S|advice|少喝咖啡|shao3 he1 ka1 fei1|drink less coffee
+S|advice|少玩手机|shao3 wan2 shou3 ji1|spend less time on your phone
+S|advice|去看医生|qu4 kan4 yi1 sheng1|see a doctor
+S|advice|别熬夜|bie2 ao2 ye4|don't stay up late
+S|years|一|yi1|one
+S|years|两|liang3|two
+S|years|三|san1|three
+S|years|四|si4|four
+S|years|五|wu3|five
+S|years|六|liu4|six
+S|years|七|qi1|seven
+S|years|八|ba1|eight
+S|years|九|jiu3|nine
+S|years|十|shi2|ten
+S|trait|认真|ren4 zhen1|conscientious
+S|trait|努力|nu3 li4|hard-working
+S|trait|细心|xi4 xin1|careful
+S|trait|有耐心|you3 nai4 xin1|patient
+S|trait|负责|fu4 ze2|responsible
+S|trait|热情|re4 qing2|warm; enthusiastic
+S|use|聊天|liao2 tian1|chatting
+S|use|看视频|kan4 shi4 pin2|watching videos
+S|use|听音乐|ting1 yin1 yue4|listening to music
+S|use|看新闻|kan4 xin1 wen2|reading the news
+S|use|打游戏|da3 you2 xi4|playing games
+S|use|拍照|pai1 zhao4|taking photos
+S|use|买东西|mai3 dong1 xi1|shopping
+S|use|上网|shang4 wang3|going online
+S|times|一|yi1|one
+S|times|两|liang3|two
+S|times|三|san1|three
+S|times|四|si4|four
+S|times|五|wu3|five
+S|persona|很好|hen3 hao3|lovely
+S|persona|很热情|hen3 re4 qing2|warm
+S|persona|很幽默|hen3 you1 mo4|funny
+S|persona|很安静|hen3 an1 jing4|quiet
+S|persona|很认真|hen3 ren4 zhen1|conscientious
+S|persona|很有意思|hen3 you3 yi4 si5|interesting
+S|persona|很好玩|hen3 hao3 wan2|fun
+S|genre|爱情|ai4 qing2|romance
+S|genre|动作|dong4 zuo4|action
+S|genre|喜剧|xi3 ju4|comedy
+S|genre|恐怖|kong3 bu4|horror
+S|genre|动画|dong4 hua4|animated
+U|Opinions|Say what you think, and why.
+I|觉得|jue2 de5|to think; to feel
+I|认为|ren4 wei2|to believe; to consider
+I|看法|kan4 fa3|view; opinion
+I|同意|tong2 yi4|to agree
+I|不同意|bu4 tong2 yi4|to disagree
+I|有道理|you3 dao4 li3|that makes sense
+I|我的意思是|wo3 de5 yi4 si5 shi4|what I mean is
+I|说实话|shuo1 shi2 hua4|to be honest
+P|你觉得怎么样|ni3 jue2 de5 zen3 me5 yang4|what do you think?
+P|因为故事很有意思|yin1 wei4 gu4 shi4 hen3 you3 yi4 si5|because the story is interesting
+T|你觉得这个电影怎么样|ni3 jue2 de5 zhe4 ge5 dian4 ying3 zen3 me5 yang4|What do you think of this film?
+Y|我觉得很好看|wo3 jue2 de5 hen3 hao3 kan4|Give your opinion of the film.
+O|我觉得{verdict}|wo3 jue2 de5 {verdict}
+O|{verdict}|{verdict}
+O|说实话{verdict}|shuo1 shi2 hua4 {verdict}
+O|我觉得还不错|wo3 jue2 de5 hai2 bu4 cuo4
+T|很多人说太长了|hen3 duo1 ren2 shuo1 tai4 chang2 le5|Lots of people say it's too long.
+Y|我不同意|wo3 bu4 tong2 yi4|Answer for you: do you agree?
+O|我不同意|wo3 bu4 tong2 yi4
+O|不同意|bu4 tong2 yi4
+O|我同意|wo3 tong2 yi4
+O|同意|tong2 yi4
+O|有道理|you3 dao4 li3
+O|我也觉得|wo3 ye3 jue2 de5
+O|说实话有点长|shuo1 shi2 hua4 you3 dian3 chang2
+T|为什么|wei4 shen2 me5|Why?
+Y|因为故事很有意思|yin1 wei4 gu4 shi4 hen3 you3 yi4 si5|Because the story is interesting.
+U|Advice|Ask for advice and give it.
+I|建议|jian4 yi4|to suggest; a suggestion
+I|应该|ying1 gai1|should
+I|最好|zui4 hao3|had better
+I|不如|bu4 ru2|why not; might as well
+I|试试|shi4 shi5|to give it a try
+I|办法|ban4 fa3|way; solution
+I|别着急|bie2 zhao2 ji2|don't worry; no rush
+I|多休息|duo1 xiu1 xi5|to rest more
+P|你有什么建议|ni3 you3 shen2 me5 jian4 yi4|what do you suggest?
+P|你应该多休息|ni3 ying1 gai1 duo1 xiu1 xi5|you should rest more
+T|我最近睡不好怎么办|wo3 zui4 jin4 shui4 bu4 hao3 zen3 me5 ban4|I haven't been sleeping well. What should I do?
+Y|你应该多运动|ni3 ying1 gai1 duo1 yun4 dong4|Give some advice.
+O|你应该{advice}|ni3 ying1 gai1 {advice}
+O|应该{advice}|ying1 gai1 {advice}
+O|你最好{advice}|ni3 zui4 hao3 {advice}
+O|不如{advice}|bu4 ru2 {advice}
+O|你可以{advice}|ni3 ke3 yi3 {advice}
+O|{advice}|{advice}
+T|好我试试|hao3 wo3 shi4 shi5|OK, I'll give it a try.
+Y|别着急慢慢来|bie2 zhao2 ji2 man4 man4 lai2|No rush, take your time.
+U|Job interviews|Introduce yourself, your experience and your strengths.
+I|面试|mian4 shi4|interview
+I|经验|jing1 yan4|experience
+I|简历|jian3 li4|CV; résumé
+I|优点|you1 dian3|strength
+I|缺点|que1 dian3|weakness
+I|负责|fu4 ze2|to be responsible for
+I|认真|ren4 zhen1|conscientious
+I|自我介绍|zi4 wo3 jie4 shao4|to introduce yourself
+P|请你自我介绍一下|qing3 ni3 zi4 wo3 jie4 shao4 yi1 xia4|please introduce yourself
+P|我有三年工作经验|wo3 you3 san1 nian2 gong1 zuo4 jing1 yan4|I have three years' work experience
+T|请你自我介绍一下|qing3 ni3 zi4 wo3 jie4 shao4 yi1 xia4|Please introduce yourself.
+Y|我叫王明是工程师|wo3 jiao4 wang2 ming2 shi4 gong1 cheng2 shi1|My name's Wang Ming, I'm an engineer.
+T|你有工作经验吗|ni3 you3 gong1 zuo4 jing1 yan4 ma5|Do you have work experience?
+Y|我有三年工作经验|wo3 you3 san1 nian2 gong1 zuo4 jing1 yan4|Say how much experience you have.
+O|我有{years}年工作经验|wo3 you3 {years} nian2 gong1 zuo4 jing1 yan4
+O|有{years}年|you3 {years} nian2
+O|{years}年|{years} nian2
+O|我有{years}年经验|wo3 you3 {years} nian2 jing1 yan4
+O|我没有工作经验|wo3 mei2 you3 gong1 zuo4 jing1 yan4
+O|没有|mei2 you3
+O|有一点|you3 yi1 dian3
+T|你的优点是什么|ni3 de5 you1 dian3 shi4 shen2 me5|What are your strengths?
+Y|我很认真|wo3 hen3 ren4 zhen1|Say one of your strengths.
+O|我很{trait}|wo3 hen3 {trait}
+O|{trait}|{trait}
+O|我做事很{trait}|wo3 zuo4 shi4 hen3 {trait}
+O|我比较{trait}|wo3 bi3 jiao4 {trait}
+U|Money and banking|Open an account, change money, transfer.
+I|银行|yin2 hang2|bank
+I|开户|kai1 hu4|to open an account
+I|存钱|cun2 qian2|to save money; to deposit
+I|取钱|qu3 qian2|to withdraw money
+I|转账|zhuan3 zhang4|to transfer money
+I|换钱|huan4 qian2|to change money
+I|汇率|hui4 lü4|exchange rate
+I|密码|mi4 ma3|PIN; password
+P|我想开一个账户|wo3 xiang3 kai1 yi1 ge4 zhang4 hu4|I'd like to open an account
+P|今天的汇率是多少|jin1 tian1 de5 hui4 lü4 shi4 duo1 shao3|what's today's exchange rate?
+T|你好你要办什么业务|ni3 hao3 ni3 yao4 ban4 shen2 me5 ye4 wu4|Hello, what can I do for you?
+Y|我想开一个账户|wo3 xiang3 kai1 yi1 ge4 zhang4 hu4|I'd like to open an account.
+T|请输入密码|qing3 shu1 ru4 mi4 ma3|Please enter your PIN.
+Y|好的|hao3 de5|OK.
+T|还需要别的吗|hai2 xu1 yao4 bie2 de5 ma5|Anything else?
+Y|我想换钱|wo3 xiang3 huan4 qian2|Answer for you: anything else?
+O|我想换钱|wo3 xiang3 huan4 qian2
+O|我想取钱|wo3 xiang3 qu3 qian2
+O|我想存钱|wo3 xiang3 cun2 qian2
+O|我想转账|wo3 xiang3 zhuan3 zhang4
+O|没有了谢谢|mei2 you3 le5 xie4 xie5
+O|没有了|mei2 you3 le5
+O|不用了谢谢|bu4 yong4 le5 xie4 xie5
+U|Technology|Phones, apps and the internet.
+I|上网|shang4 wang3|to go online
+I|无线网|wu2 xian4 wang3|Wi-Fi
+I|网速|wang3 su4|internet speed
+I|软件|ruan3 jian4|app; software
+I|下载|xia4 zai4|to download
+I|充电|chong1 dian4|to charge (a battery)
+I|电脑|dian4 nao3|computer
+I|死机|si3 ji1|to freeze; to crash
+P|这里有无线网吗|zhe4 li5 you3 wu2 xian4 wang3 ma5|is there Wi-Fi here?
+P|无线网密码是多少|wu2 xian4 wang3 mi4 ma3 shi4 duo1 shao3|what's the Wi-Fi password?
+T|你平时用手机做什么|ni3 ping2 shi2 yong4 shou3 ji1 zuo4 shen2 me5|What do you usually use your phone for?
+Y|我用手机拍照|wo3 yong4 shou3 ji1 pai1 zhao4|Say what you use your phone for.
+O|我用手机{use}|wo3 yong4 shou3 ji1 {use}
+O|用手机{use}|yong4 shou3 ji1 {use}
+O|{use}|{use}
+O|我常常用手机{use}|wo3 chang2 chang2 yong4 shou3 ji1 {use}
+O|我平时用手机{use}|wo3 ping2 shi2 yong4 shou3 ji1 {use}
+T|还有别的吗|hai2 you3 bie2 de5 ma5|Anything else?
+Y|这里有无线网吗|zhe4 li5 you3 wu2 xian4 wang3 ma5|Is there Wi-Fi here?
+T|有密码在这里|you3 mi4 ma3 zai4 zhe4 li5|Yes, the password's here.
+Y|网速怎么这么慢|wang3 su4 zen3 me5 zhe4 me5 man4|Why is it so slow?
+U|Health and lifestyle|Habits, sleep, exercise and stress.
+I|健康|jian4 kang1|healthy; health
+I|习惯|xi2 guan4|habit
+I|锻炼|duan4 lian4|to work out
+I|减肥|jian3 fei2|to lose weight
+I|熬夜|ao2 ye4|to stay up late
+I|抽烟|chou1 yan1|to smoke
+I|喝酒|he1 jiu3|to drink (alcohol)
+I|压力|ya1 li4|stress; pressure
+P|你多久锻炼一次|ni3 duo1 jiu3 duan4 lian4 yi1 ci4|how often do you work out?
+P|我压力很大|wo3 ya1 li4 hen3 da4|I'm under a lot of stress
+T|你多久锻炼一次|ni3 duo1 jiu3 duan4 lian4 yi1 ci4|How often do you work out?
+Y|一个星期两次|yi1 ge4 xing1 qi1 liang3 ci4|Say how often you work out.
+O|一个星期{times}次|yi1 ge4 xing1 qi1 {times} ci4
+O|一个月{times}次|yi1 ge4 yue4 {times} ci4
+O|每天|mei3 tian1
+O|每天锻炼|mei3 tian1 duan4 lian4
+O|很少|hen3 shao3
+O|我很少锻炼|wo3 hen3 shao3 duan4 lian4
+O|不锻炼|bu4 duan4 lian4
+O|我不锻炼|wo3 bu4 duan4 lian4
+T|你抽烟吗|ni3 chou1 yan1 ma5|Do you smoke?
+Y|我不抽烟|wo3 bu4 chou1 yan1|Answer for you: do you smoke?
+O|我不抽烟|wo3 bu4 chou1 yan1
+O|不抽烟|bu4 chou1 yan1
+O|不抽|bu4 chou1
+O|抽|chou1
+O|我抽烟|wo3 chou1 yan1
+O|以前抽现在不抽了|yi3 qian2 chou1 xian4 zai4 bu4 chou1 le5
+T|那很健康|na4 hen3 jian4 kang1|That's healthy.
+Y|但是我常常熬夜|dan4 shi4 wo3 chang2 chang2 ao2 ye4|But I often stay up late.
+U|The environment|Rubbish, pollution and saving resources.
+I|环境|huan2 jing4|environment
+I|污染|wu1 ran3|pollution
+I|垃圾|la1 ji1|rubbish
+I|分类|fen1 lei4|to sort (into types)
+I|保护|bao3 hu4|to protect
+I|空气|kong1 qi4|air
+I|节约|jie2 yue1|to save; to economise
+I|塑料袋|su4 liao4 dai4|plastic bag
+P|我们应该保护环境|wo3 men5 ying1 gai1 bao3 hu4 huan2 jing4|we should protect the environment
+P|垃圾要分类|la1 ji1 yao4 fen1 lei4|rubbish should be sorted
+T|你们那里空气怎么样|ni3 men5 na4 li5 kong1 qi4 zen3 me5 yang4|What's the air like where you live?
+Y|空气还不错|kong1 qi4 hai2 bu4 cuo4|Answer for you: what's the air like?
+O|空气还不错|kong1 qi4 hai2 bu4 cuo4
+O|还不错|hai2 bu4 cuo4
+O|空气很好|kong1 qi4 hen3 hao3
+O|很好|hen3 hao3
+O|不太好|bu4 tai4 hao3
+O|空气不太好|kong1 qi4 bu4 tai4 hao3
+O|有点污染|you3 dian3 wu1 ran3
+O|污染很严重|wu1 ran3 hen3 yan2 zhong4
+T|你要塑料袋吗|ni3 yao4 su4 liao4 dai4 ma5|Do you need a plastic bag?
+Y|不用谢谢|bu4 yong4 xie4 xie5|Answer for you: bag or not?
+O|不用谢谢|bu4 yong4 xie4 xie5
+O|不用|bu4 yong4
+O|不要了谢谢|bu4 yao4 le5 xie4 xie5
+O|要一个|yao4 yi1 ge4
+O|要|yao4
+O|好的谢谢|hao3 de5 xie4 xie5
+T|你真环保|ni3 zhen1 huan2 bao3|You're very eco-friendly.
+Y|我们应该保护环境|wo3 men5 ying1 gai1 bao3 hu4 huan2 jing4|We should protect the environment.
+U|Describing people|Looks and personality.
+I|个子|ge4 zi5|height; build
+I|高|gao1|tall
+I|矮|ai3|short
+I|胖|pang4|plump
+I|瘦|shou4|slim
+I|长头发|chang2 tou2 fa5|long hair
+I|戴眼镜|dai4 yan3 jing4|to wear glasses
+I|性格|xing4 ge2|personality
+P|他看起来怎么样|ta1 kan4 qi3 lai5 zen3 me5 yang4|what does he look like?
+P|她性格很好|ta1 xing4 ge2 hen3 hao3|she has a lovely personality
+T|你朋友看起来怎么样|ni3 peng2 you5 kan4 qi3 lai5 zen3 me5 yang4|What does your friend look like?
+Y|他个子很高|ta1 ge4 zi5 hen3 gao1|Describe your friend's looks.
+O|他个子很高|ta1 ge4 zi5 hen3 gao1
+O|她个子很高|ta1 ge4 zi5 hen3 gao1
+O|个子很高|ge4 zi5 hen3 gao1
+O|他很高|ta1 hen3 gao1
+O|他不高|ta1 bu4 gao1
+O|他戴眼镜|ta1 dai4 yan3 jing4
+O|她是长头发|ta1 shi4 chang2 tou2 fa5
+O|他有点胖|ta1 you3 dian3 pang4
+O|他很瘦|ta1 hen3 shou4
+T|性格怎么样|xing4 ge2 zen3 me5 yang4|What are they like as a person?
+Y|他性格很好|ta1 xing4 ge2 hen3 hao3|Describe their personality.
+O|他{persona}|ta1 {persona}
+O|她{persona}|ta1 {persona}
+O|{persona}|{persona}
+O|他性格{persona}|ta1 xing4 ge2 {persona}
+O|她性格{persona}|ta1 xing4 ge2 {persona}
+O|性格{persona}|xing4 ge2 {persona}
+U|Retelling a film or book|What it's about, what happens, how it ends.
+I|故事|gu4 shi4|story
+I|主角|zhu3 jue2|main character
+I|讲的是|jiang3 de5 shi4|it's about
+I|结局|jie2 ju2|ending
+I|感动|gan3 dong4|moved; touching
+I|小说|xiao3 shuo1|novel
+I|推荐|tui1 jian4|to recommend
+I|爱情|ai4 qing2|love; romance
+P|这个电影讲的是什么|zhe4 ge5 dian4 ying3 jiang3 de5 shi4 shen2 me5|what's this film about?
+P|我推荐你看|wo3 tui1 jian4 ni3 kan4|I recommend it
+T|你最近看了什么电影|ni3 zui4 jin4 kan4 le5 shen2 me5 dian4 ying3|What films have you seen lately?
+Y|我看了一个爱情电影|wo3 kan4 le5 yi1 ge4 ai4 qing2 dian4 ying3|Say what kind of film you saw.
+O|我看了一个{genre}电影|wo3 kan4 le5 yi1 ge4 {genre} dian4 ying3
+O|{genre}电影|{genre} dian4 ying3
+O|一个{genre}电影|yi1 ge4 {genre} dian4 ying3
+O|我看了{genre}电影|wo3 kan4 le5 {genre} dian4 ying3
+O|我最近没看电影|wo3 zui4 jin4 mei2 kan4 dian4 ying3
+T|讲的是什么|jiang3 de5 shi4 shen2 me5|What's it about?
+Y|讲的是一个爱情故事|jiang3 de5 shi4 yi1 ge4 ai4 qing2 gu4 shi4|It's a love story.
+T|结局怎么样|jie2 ju2 zen3 me5 yang4|How does it end?
+Y|很感动我推荐你看|hen3 gan3 dong4 wo3 tui1 jian4 ni3 kan4|It's very moving. I recommend it.
+U|Idioms|Four-character sayings people really use.
+I|马马虎虎|ma3 ma3 hu3 hu3|so-so|ma2 ma3 hu1 hu1
+I|一路平安|yi1 lu4 ping2 an1|have a safe journey
+I|入乡随俗|ru4 xiang1 sui2 su2|when in Rome, do as the Romans do
+I|一举两得|yi1 ju3 liang3 de2|two birds with one stone
+I|半途而废|ban4 tu2 er2 fei4|to give up halfway
+I|熟能生巧|shu2 neng2 sheng1 qiao3|practice makes perfect
+I|人山人海|ren2 shan1 ren2 hai3|huge crowds
+I|一见钟情|yi1 jian4 zhong1 qing2|love at first sight
+P|我的中文马马虎虎|wo3 de5 zhong1 wen2 ma3 ma3 hu3 hu3|my Chinese is so-so|wo3 de5 zhong1 wen2 ma2 ma3 hu1 hu1
+P|别半途而废|bie2 ban4 tu2 er2 fei4|don't give up halfway
+T|你的中文说得真好|ni3 de5 zhong1 wen2 shuo1 de5 zhen1 hao3|Your Chinese is really good!
+Y|马马虎虎|ma3 ma3 hu3 hu3|Answer modestly.|ma2 ma3 hu1 hu1
+O|马马虎虎|ma3 ma3 hu3 hu3|ma2 ma3 hu1 hu1
+O|我的中文马马虎虎|wo3 de5 zhong1 wen2 ma3 ma3 hu3 hu3|wo3 de5 zhong1 wen2 ma2 ma3 hu1 hu1
+O|哪里哪里|na3 li5 na3 li5|na2 li5 na2 li5
+O|还差得远呢|hai2 cha4 de5 yuan3 ne5
+O|过奖了|guo4 jiang3 le5
+O|谢谢|xie4 xie5
+T|学中文难不难|xue2 zhong1 wen2 nan2 bu4 nan2|Is learning Chinese hard?
+Y|有点难但是熟能生巧|you3 dian3 nan2 dan4 shi4 shu2 neng2 sheng1 qiao3|A bit, but practice makes perfect.
+T|明天我去北京|ming2 tian1 wo3 qu4 bei3 jing1|I'm off to Beijing tomorrow.
+Y|一路平安|yi1 lu4 ping2 an1|Have a safe journey!
+U|The passive|Things that happened to you, with 被.
+I|被|bei4|(passive marker)
+I|偷|tou1|to steal
+I|吃光|chi1 guang1|to eat it all up
+I|撞|zhuang4|to bump into; to crash into
+I|批评|pi1 ping2|to criticise
+I|弄坏|nong4 huai4|to break
+I|拿走|na2 zou3|to take away
+I|淋湿|lin2 shi1|to get soaked
+P|我的钱包被偷了|wo3 de5 qian2 bao1 bei4 tou1 le5|my wallet's been stolen
+P|蛋糕被弟弟吃光了|dan4 gao1 bei4 di4 di5 chi1 guang1 le5|my little brother ate all the cake
+T|你怎么了|ni3 zen3 me5 le5|What's wrong?
+Y|我的钱包被偷了|wo3 de5 qian2 bao1 bei4 tou1 le5|My wallet's been stolen.
+T|报警了吗|bao4 jing3 le5 ma5|Have you called the police?
+Y|还没有|hai2 mei2 you3|Answer for you: have you called the police?
+O|还没有|hai2 mei2 you3
+O|还没|hai2 mei2
+O|没有|mei2 you3
+O|报警了|bao4 jing3 le5
+O|已经报警了|yi3 jing1 bao4 jing3 le5
+O|我已经报警了|wo3 yi3 jing1 bao4 jing3 le5
+T|快去报警吧|kuai4 qu4 bao4 jing3 ba5|Go and report it, quick.
+Y|好的我现在就去|hao3 de5 wo3 xian4 zai4 jiu4 qu4|OK, I'll go right now.
+U|Family and generations|Parents, grandparents, and how times have changed.
+I|父母|fu4 mu3|parents
+I|爷爷|ye2 ye5|grandfather (father's father)
+I|奶奶|nai3 nai5|grandmother (father's mother)
+I|孙子|sun1 zi5|grandson
+I|一代人|yi1 dai4 ren2|a generation
+I|退休|tui4 xiu1|to retire
+I|照顾|zhao4 gu4|to look after
+I|代沟|dai4 gou1|generation gap
+P|我和父母住在一起|wo3 he2 fu4 mu3 zhu4 zai4 yi1 qi3|I live with my parents
+P|我们有代沟|wo3 men5 you3 dai4 gou1|there's a generation gap between us
+T|你和父母住在一起吗|ni3 he2 fu4 mu3 zhu4 zai4 yi1 qi3 ma5|Do you live with your parents?
+Y|不住在一起|bu4 zhu4 zai4 yi1 qi3|Answer for you: do you live with them?
+O|不住在一起|bu4 zhu4 zai4 yi1 qi3
+O|住在一起|zhu4 zai4 yi1 qi3
+O|我和父母住在一起|wo3 he2 fu4 mu3 zhu4 zai4 yi1 qi3
+O|是的|shi4 de5
+O|不是|bu4 shi4
+O|我一个人住|wo3 yi1 ge4 ren2 zhu4
+O|我自己住|wo3 zi4 ji3 zhu4
+T|你爷爷奶奶身体好吗|ni3 ye2 ye5 nai3 nai5 shen1 ti3 hao3 ma5|How are your grandparents keeping?
+Y|他们身体很好|ta1 men5 shen1 ti3 hen3 hao3|Answer for you: how are they?
+O|他们身体很好|ta1 men5 shen1 ti3 hen3 hao3
+O|身体很好|shen1 ti3 hen3 hao3
+O|很好|hen3 hao3
+O|还不错|hai2 bu4 cuo4
+O|还可以|hai2 ke3 yi3
+O|不太好|bu4 tai4 hao3
+T|他们退休了吗|ta1 men5 tui4 xiu1 le5 ma5|Are they retired?
+Y|早就退休了|zao3 jiu4 tui4 xiu1 le5|They retired long ago.
+U|News basics|Talk about what's in the news.
+I|新闻|xin1 wen2|news
+I|消息|xiao1 xi5|news; information
+I|报道|bao4 dao4|to report; a report
+I|政府|zheng4 fu3|government
+I|经济|jing1 ji4|economy
+I|涨价|zhang3 jia4|prices go up
+I|听说|ting1 shuo1|I heard that
+I|地震|di4 zhen4|earthquake
+P|你看新闻了吗|ni3 kan4 xin1 wen2 le5 ma5|have you seen the news?
+P|听说又涨价了|ting1 shuo1 you4 zhang3 jia4 le5|I heard prices have gone up again
+T|你看今天的新闻了吗|ni3 kan4 jin1 tian1 de5 xin1 wen2 le5 ma5|Have you seen today's news?
+Y|看了|kan4 le5|Answer for you: have you seen it?
+O|看了|kan4 le5
+O|我看了|wo3 kan4 le5
+O|看了一点|kan4 le5 yi1 dian3
+O|还没看|hai2 mei2 kan4
+O|没看|mei2 kan4
+O|还没有|hai2 mei2 you3
+O|没有|mei2 you3
+T|有什么新消息|you3 shen2 me5 xin1 xiao1 xi5|What's new?
+Y|听说地铁又涨价了|ting1 shuo1 di4 tie3 you4 zhang3 jia4 le5|I heard the metro's gone up again.
+T|真的吗|zhen1 de5 ma5|Really?
+Y|真的新闻报道了|zhen1 de5 xin1 wen2 bao4 dao4 le5|Really, it was on the news.
+U|Debate|Agree, disagree, and argue your side.
+I|支持|zhi1 chi2|to support; to be for
+I|反对|fan3 dui4|to oppose; to be against
+I|一方面|yi1 fang1 mian4|on the one hand
+I|另一方面|ling4 yi1 fang1 mian4|on the other hand
+I|好处|hao3 chu4|advantage
+I|坏处|huai4 chu4|disadvantage
+I|比如|bi3 ru2|for example
+I|总之|zong3 zhi1|in short
+P|你支持还是反对|ni3 zhi1 chi2 hai2 shi4 fan3 dui4|are you for or against?
+P|我觉得好处比坏处多|wo3 jue2 de5 hao3 chu4 bi3 huai4 chu4 duo1|I think there are more pros than cons
+T|小孩子应该用手机吗|xiao3 hai2 zi5 ying1 gai1 yong4 shou3 ji1 ma5|Should children use phones?
+Y|我反对|wo3 fan3 dui4|Answer for you: for or against?
+O|我反对|wo3 fan3 dui4
+O|反对|fan3 dui4
+O|我支持|wo3 zhi1 chi2
+O|支持|zhi1 chi2
+O|不应该|bu4 ying1 gai1
+O|应该|ying1 gai1
+O|我觉得不应该|wo3 jue2 de5 bu4 ying1 gai1
+O|我觉得应该|wo3 jue2 de5 ying1 gai1
+O|看情况|kan4 qing2 kuang4
+T|为什么|wei4 shen2 me5|Why?
+Y|因为坏处比好处多|yin1 wei4 huai4 chu4 bi3 hao3 chu4 duo1|Because there are more cons than pros.
+T|可是也有好处|ke3 shi4 ye3 you3 hao3 chu4|But there are pros too.
+Y|总之我还是反对|zong3 zhi1 wo3 hai2 shi4 fan3 dui4|In short, I'm still against it.
+U|Describing a picture|A whole conversation: say what you see in a picture.
+I|图片|tu2 pian4|picture
+I|中间|zhong1 jian1|in the middle
+I|旁边|pang2 bian1|beside; next to
+I|上面|shang4 mian4|on top; above
+I|下面|xia4 mian4|underneath; below
+I|正在|zheng4 zai4|in the middle of (doing)
+I|看起来|kan4 qi3 lai5|to look (like)
+I|一家人|yi1 jia1 ren2|a family
+T|这张图片上有什么|zhe4 zhang1 tu2 pian4 shang4 you3 shen2 me5|What's in this picture?
+Y|有一家人在公园里|you3 yi1 jia1 ren2 zai4 gong1 yuan2 li5|There's a family in a park.
+T|他们在做什么|ta1 men5 zai4 zuo4 shen2 me5|What are they doing?
+Y|爸爸妈妈坐在中间|ba4 ba5 ma1 ma5 zuo4 zai4 zhong1 jian1|Mum and Dad are sitting in the middle.
+T|孩子呢|hai2 zi5 ne5|And the children?
+Y|孩子正在旁边玩|hai2 zi5 zheng4 zai4 pang2 bian1 wan2|The children are playing beside them.
+T|天气怎么样|tian1 qi4 zen3 me5 yang4|What's the weather like?
+Y|看起来天气很好|kan4 qi3 lai5 tian1 qi4 hen3 hao3|The weather looks lovely.
+T|他们看起来怎么样|ta1 men5 kan4 qi3 lai5 zen3 me5 yang4|How do they look?
+Y|他们看起来很开心|ta1 men5 kan4 qi3 lai5 hen3 kai1 xin1|They look very happy.
+ST|The stolen wallet|Li Hua has a bad morning on the metro.
+SS|昨天李华坐地铁上班|zuo2 tian1 li3 hua2 zuo4 di4 tie3 shang4 ban1|Yesterday Li Hua took the metro to work.
+SS|地铁上人山人海|di4 tie3 shang4 ren2 shan1 ren2 hai3|The metro was packed.
+SS|下车的时候他发现|xia4 che1 de5 shi2 hou4 ta1 fa1 xian4|When he got off, he found that
+SS|他的钱包被偷了|ta1 de5 qian2 bao1 bei4 tou1 le5|his wallet had been stolen.
+SS|他马上去报警|ta1 ma3 shang4 qu4 bao4 jing3|He went straight to the police.
+SS|第二天警察给他打电话|di4 er4 tian1 jing3 cha2 gei3 ta1 da3 dian4 hua4|The next day the police called him.
+SS|钱包找到了|qian2 bao1 zhao3 dao4 le5|The wallet had been found.
+SQ|李华怎么去上班|li3 hua2 zen3 me5 qu4 shang4 ban1|How does Li Hua get to work?
+SA|坐地铁|zuo4 di4 tie3
+SA|坐地铁去|zuo4 di4 tie3 qu4
+SA|他坐地铁上班|ta1 zuo4 di4 tie3 shang4 ban1
+SA|地铁|di4 tie3
+SQ|他的什么被偷了|ta1 de5 shen2 me5 bei4 tou1 le5|What was stolen?
+SA|钱包|qian2 bao1
+SA|他的钱包|ta1 de5 qian2 bao1
+SA|钱包被偷了|qian2 bao1 bei4 tou1 le5
+SA|他的钱包被偷了|ta1 de5 qian2 bao1 bei4 tou1 le5
+SQ|他马上做了什么|ta1 ma3 shang4 zuo4 le5 shen2 me5|What did he do straight away?
+SA|去报警|qu4 bao4 jing3
+SA|报警|bao4 jing3
+SA|他马上去报警|ta1 ma3 shang4 qu4 bao4 jing3
+SA|他去报警了|ta1 qu4 bao4 jing3 le5
+SQ|钱包找到了吗|qian2 bao1 zhao3 dao4 le5 ma5|Was the wallet found?
+SA|找到了|zhao3 dao4 le5
+SA|钱包找到了|qian2 bao1 zhao3 dao4 le5
+SA|已经找到了|yi3 jing1 zhao3 dao4 le5
+SA|警察找到了|jing3 cha2 zhao3 dao4 le5
+ST|Grandma goes online|Wang Ming helps his grandmother with her new phone.
+SS|王明的奶奶今年七十岁|wang2 ming2 de5 nai3 nai5 jin1 nian2 qi1 shi2 sui4|Wang Ming's grandmother is seventy this year.
+SS|她刚买了一个新手机|ta1 gang1 mai3 le5 yi1 ge4 xin1 shou3 ji1|She's just bought a new phone.
+SS|可是她不会用|ke3 shi4 ta1 bu4 hui4 yong4|But she didn't know how to use it.
+SS|王明教她怎么上网|wang2 ming2 jiao4 ta1 zen3 me5 shang4 wang3|Wang Ming taught her how to go online.
+SS|还帮她下载了几个软件|hai2 bang1 ta1 xia4 zai4 le5 ji3 ge4 ruan3 jian4|He also downloaded some apps for her.
+SS|现在奶奶天天视频聊天|xian4 zai4 nai3 nai5 tian1 tian1 shi4 pin2 liao2 tian1|Now Grandma video-chats every day.
+SS|她说熟能生巧|ta1 shuo1 shu2 neng2 sheng1 qiao3|She says practice makes perfect.
+SQ|奶奶今年多大|nai3 nai5 jin1 nian2 duo1 da4|How old is Grandma?
+SA|七十岁|qi1 shi2 sui4
+SA|七十|qi1 shi2
+SA|今年七十岁|jin1 nian2 qi1 shi2 sui4
+SA|她今年七十岁|ta1 jin1 nian2 qi1 shi2 sui4
+SQ|她买了什么|ta1 mai3 le5 shen2 me5|What did she buy?
+SA|新手机|xin1 shou3 ji1
+SA|手机|shou3 ji1
+SA|一个新手机|yi1 ge4 xin1 shou3 ji1
+SA|她买了一个新手机|ta1 mai3 le5 yi1 ge4 xin1 shou3 ji1
+SQ|谁教她上网|shei2 jiao4 ta1 shang4 wang3|Who taught her to go online?
+SA|王明|wang2 ming2
+SA|王明教她|wang2 ming2 jiao4 ta1
+SA|是王明|shi4 wang2 ming2
+SA|她孙子|ta1 sun1 zi5
+SQ|奶奶现在天天做什么|nai3 nai5 xian4 zai4 tian1 tian1 zuo4 shen2 me5|What does Grandma do every day now?
+SA|视频聊天|shi4 pin2 liao2 tian1
+SA|天天视频聊天|tian1 tian1 shi4 pin2 liao2 tian1
+SA|她天天视频聊天|ta1 tian1 tian1 shi4 pin2 liao2 tian1
+SA|和朋友视频聊天|he2 peng2 you5 shi4 pin2 liao2 tian1
