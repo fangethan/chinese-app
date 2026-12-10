@@ -5,7 +5,7 @@ blocks it, and so does the local pre-push hook.
 
 ## The flow
 
-1. **Branch** from an up-to-date `master`: `git switch master && git pull && git switch -c <type>/<short-name>`
+1. **Branch** from an up-to-date `master`: `git checkout master && git pull && git checkout -b <type>/<short-name>`
    (types: `feat/`, `fix/`, `content/`, `ci/`, `chore/`, `docs/`).
 2. **Commit** small, focused commits. Stage files by name (`git add <paths>`), never `git add .` or `-A`,
    so nobody else's unfinished work is swept in.
@@ -18,8 +18,9 @@ blocks it, and so does the local pre-push hook.
    - **Claude review** (advisory): security and privacy, CI status, correctness, code quality, ending in a verdict.
      Fix what it finds or reply to it. Copilot or any other reviewer can be requested on the PR too.
 6. **Squash-merge** on GitHub (`gh pr merge --squash --delete-branch`). The PR becomes one commit on `master`.
-7. **Ship to the phone** from `master`: `git switch master && git pull && npm run release`.
-   Native changes (`app.json`, `modules/`, new native packages) need `npm run install:phone` instead.
+7. **Ship to the phone**: `npm run release`. It builds from a clean copy of GitHub's `master`, so only merged code
+   ships, whatever branch you're on. Native changes (`app.json`, `modules/`, new native packages) need
+   `npm run install:phone` instead (also built from merged `master`).
 
 ## Quality bar
 

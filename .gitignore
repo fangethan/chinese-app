@@ -50,3 +50,5 @@ strictness-fixtures/*
 
 # self-hosted updates (built code, served from this Mac)
 /updates/
+# copy of the update-signing certificate (public), made by app.config.ts
+/.update-cert/

@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
@@ -6,6 +7,19 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  * name) and its signing certificate come from the environment at build time (scripts/sheng-env.sh), never
  * from the repo. Without them, updates are off and the app runs its built-in code.
  */
+/** The (public) certificate is part of the native fingerprint by path. A fixed in-project path keeps the
+ * fingerprint the same in every folder (main checkout, clean copies), so builds and updates always agree. */
+const PROJECT_CERT = './.update-cert/certificate.pem';
+function projectCertificate(cert: string): string {
+  const dest = path.join(process.cwd(), PROJECT_CERT);
+  const pem = fs.readFileSync(path.resolve(cert), 'utf8');
+  if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8') !== pem) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, pem);
+  }
+  return PROJECT_CERT;
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const url = process.env.SHENG_UPDATE_URL;
   const cert = process.env.SHENG_UPDATE_CERT;
@@ -26,8 +40,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         checkAutomatically: 'ON_LOAD',
         fallbackToCacheTimeout: 0,
         // Only updates signed with the Mac's private key are accepted, whatever network the phone is on.
-        // Expo reads this path relative to the project folder.
-        codeSigningCertificate: path.relative(process.cwd(), path.resolve(cert as string)),
+        codeSigningCertificate: projectCertificate(cert as string),
         codeSigningMetadata: { keyid: 'main', alg: 'rsa-v1_5-sha256' },
       }
       : { enabled: false },
