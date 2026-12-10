@@ -59,7 +59,7 @@ test('Ready for offline: what works on a plane, per language, with how to fix wh
 test('sound checking that this build can’t confirm asks for a reinstall instead of guessing', async () => {
   mockReady.mandarin.sounds = null;
   const view = await renderRouter(routes, { initialUrl: '/settings' });
-  expect(await view.findByText(/\? Sound checking: reinstall Sheng from your Mac to check/)).toBeTruthy();
+  expect(await view.findByText(/\? Sound checking: reinstall HoneyTalk from your Mac to check/)).toBeTruthy();
 });
 
 test('says when this copy stops working, as a date', async () => {

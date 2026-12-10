@@ -54,7 +54,7 @@ export function AudioButton({ label, play, accessibilityLabel, accent, style, sm
         style,
       ]}
     >
-      <Text style={{ color: active ? '#fff' : accent ? t.accent : t.text, fontWeight: '700' }}>{shown}</Text>
+      <Text style={{ color: active ? t.onAccent : accent ? t.accent : t.text, fontWeight: '700' }}>{shown}</Text>
     </Tap>
   );
 }

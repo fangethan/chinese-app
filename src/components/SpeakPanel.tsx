@@ -144,8 +144,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
             setGuided(true);
             setRevealed(true);
             setOpenMessage(heardSound.reason === 'offline'
-              ? `Answering your own way needs internet, so Sheng can hear which answer you chose. Say the example instead: ${item.text}`
-              : `${SOUND_UNAVAILABLE_COPY[heardSound.reason]} Sheng can’t tell which answer you chose. Say the example instead: ${item.text}`);
+              ? `Answering your own way needs internet, so HoneyTalk can hear which answer you chose. Say the example instead: ${item.text}`
+              : `${SOUND_UNAVAILABLE_COPY[heardSound.reason]} HoneyTalk can’t tell which answer you chose. Say the example instead: ${item.text}`);
             setPhase({ kind: 'idle' });
             onResult?.({ outcome: 'retry', tonesOnly: false });
             return;
@@ -277,7 +277,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       {once && phase.kind === 'result' && phase.evaluation.kind === 'graded' ? null : rec.permission === 'denied' ? (
         <View style={[styles.notice, { backgroundColor: t.card, borderColor: t.bad }]}>
-          <Text style={{ color: t.text }}>Sheng needs the microphone to hear you.</Text>
+          <Text style={{ color: t.text }}>HoneyTalk needs the microphone to hear you.</Text>
           <Btn label="Open Settings" onPress={() => Linking.openSettings()} />
         </View>
       ) : (
@@ -290,7 +290,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         >
           {phase.kind === 'analyzing'
             ? <ActivityIndicator color="#fff" />
-            : <Text style={styles.micText}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
+            : <Text style={[styles.micText, { color: phase.kind === 'recording' ? '#fff' : t.onAccent }]}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
         </Pressable>
       )}
 

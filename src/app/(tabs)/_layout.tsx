@@ -22,7 +22,7 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: t.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Learn', headerTitle: 'Sheng', tabBarIcon: icon('学') }} />
+      <Tabs.Screen name="index" options={{ title: 'Learn', headerTitle: 'HoneyTalk', tabBarIcon: icon('学') }} />
       <Tabs.Screen name="drills" options={{ title: 'Practice', tabBarIcon: icon('◎') }} />
       <Tabs.Screen name="lookup" options={{ title: 'Look it up', tabBarIcon: icon('⌕') }} />
       <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: icon('⚙︎') }} />

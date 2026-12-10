@@ -96,7 +96,7 @@ export default function Settings() {
                   ? line(true, `✓ Voice: ${r.voice}`)
                   : line(false, '✗ Voice', `${lang}:voice`, `How to add a ${name} voice`, noVoiceCopy(lang))}
                 {r.sounds === null
-                  ? line(null, '? Sound checking: reinstall Sheng from your Mac to check')
+                  ? line(null, '? Sound checking: reinstall HoneyTalk from your Mac to check')
                   : r.sounds
                     ? line(true, '✓ Sound checking')
                     : line(false, '✗ Sound checking (tones still checked)', `${lang}:sounds`, `How to get ${name} sound checking offline`,
@@ -115,7 +115,7 @@ export default function Settings() {
       }))}
       <Text style={[styles.note, { color: t.muted }]}>Lessons, review, your progress and the dictionary always work offline.</Text>
 
-      {section('This copy of Sheng', (
+      {section('This copy of HoneyTalk', (
         <>
           <Text style={{ color: t.text, fontSize: 16 }}>{codeLine}</Text>
           {until && left !== null && (

@@ -76,7 +76,7 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
 
       {checked === null ? (
         <Pressable accessibilityRole="button" onPress={check} style={[styles.check, { backgroundColor: t.accent, opacity: picks.every((p) => p !== null) ? 1 : 0.5 }]}>
-          <Text style={{ color: '#fff', fontWeight: '700', fontSize: 17 }}>Check</Text>
+          <Text style={{ color: t.onAccent, fontWeight: '700', fontSize: 17 }}>Check</Text>
         </Pressable>
       ) : (
         <Text style={[styles.result, { color: checked ? t.good : t.bad }]}>

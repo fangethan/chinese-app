@@ -45,7 +45,7 @@ export default function DiagnosticsScreen() {
       ))}
       <View style={styles.row}>
         <Pressable accessibilityRole="button" onPress={share} style={[styles.btn, { backgroundColor: t.accent }]}>
-          <Text style={styles.btnText}>Share report</Text>
+          <Text style={[styles.btnText, { color: t.onAccent }]}>Share report</Text>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => { void clear(); }} style={[styles.btn, { borderColor: t.line, borderWidth: 1 }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>Clear</Text>
@@ -62,5 +62,5 @@ const styles = StyleSheet.create({
   h: { fontSize: 17, fontWeight: '700', marginTop: 10 },
   row: { flexDirection: 'row', gap: 12, justifyContent: 'center', marginTop: 16 },
   btn: { borderRadius: 999, paddingVertical: 12, paddingHorizontal: 24 },
-  btnText: { color: '#fff', fontWeight: '700' },
+  btnText: { fontWeight: '700' },
 });

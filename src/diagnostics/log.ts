@@ -91,7 +91,7 @@ export function summarize(events: DiagEvent[]): DiagSummary {
 export function formatReport(events: DiagEvent[], info: Record<string, string>): string {
   const s = summarize(events);
   const lines = [
-    'Sheng diagnostics',
+    'HoneyTalk diagnostics',
     ...Object.entries(info).map(([k, v]) => `${k}: ${v}`),
     '',
     `Speech checks: ${s.speechChecks} · dictation heard something else: ${s.mismatches} · sounds not checked: ${s.notChecked} · answers not on the list: ${s.notListed}`,

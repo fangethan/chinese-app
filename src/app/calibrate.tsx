@@ -62,7 +62,7 @@ export default function Calibrate() {
   if (rec.permission === 'denied') {
     return (
       <View style={[styles.page, { backgroundColor: t.bg }]}>
-        <Text style={{ color: t.text, textAlign: 'center' }}>Sheng needs the microphone to calibrate.</Text>
+        <Text style={{ color: t.text, textAlign: 'center' }}>HoneyTalk needs the microphone to calibrate.</Text>
         <Pressable onPress={() => Linking.openSettings()}><Text style={{ color: t.accent }}>Open Settings</Text></Pressable>
       </View>
     );
@@ -79,7 +79,7 @@ export default function Calibrate() {
         disabled={busy}
         style={[styles.mic, { backgroundColor: rec.recording ? t.bad : t.accent }]}
       >
-        {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.micText}>{rec.recording ? '■ Stop' : '● Record'}</Text>}
+        {busy ? <ActivityIndicator color="#fff" /> : <Text style={[styles.micText, { color: rec.recording ? '#fff' : t.onAccent }]}>{rec.recording ? '■ Stop' : '● Record'}</Text>}
       </Pressable>
       {message && <Text style={{ color: t.bad, textAlign: 'center' }}>{message}</Text>}
     </View>

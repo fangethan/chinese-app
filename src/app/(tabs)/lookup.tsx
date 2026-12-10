@@ -311,7 +311,7 @@ export default function Lookup() {
       {view.kind === 'message' && <Text style={{ color: t.text, textAlign: 'center' }}>{view.text}</Text>}
       {view.kind === 'camera-denied' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
-          <Text style={{ color: t.text, textAlign: 'center' }}>Allow camera access for Sheng to read text from a photo.</Text>
+          <Text style={{ color: t.text, textAlign: 'center' }}>Allow camera access for HoneyTalk to read text from a photo.</Text>
           <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()}>
             <Text style={{ color: t.accent, fontWeight: '700' }}>Open Settings</Text>
           </Pressable>

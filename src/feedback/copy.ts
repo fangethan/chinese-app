@@ -6,9 +6,9 @@ export const RETRY_COPY = {
 
 /** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
-  offline: 'No internet, so Sheng can only check your tones, not your sounds.',
-  'not-allowed': 'Allow Speech Recognition for Sheng in iOS Settings so it can check your sounds.',
-  unavailable: 'Speech recognition isn’t available right now (no internet, or Dictation is turned off), so Sheng can only check your tones.',
+  offline: 'No internet, so HoneyTalk can only check your tones, not your sounds.',
+  'not-allowed': 'Allow Speech Recognition for HoneyTalk in iOS Settings so it can check your sounds.',
+  unavailable: 'Speech recognition isn’t available right now (no internet, or Dictation is turned off), so HoneyTalk can only check your tones.',
   unsupported: 'Speech recognition for this language isn’t available on this iPhone, so only your tones were checked.',
   error: 'The sound check had a problem, so only your tones were checked.',
 } as const;

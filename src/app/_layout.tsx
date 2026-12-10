@@ -26,7 +26,7 @@ export default function RootLayout() {
         ),
       }}
     >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Sheng' }} />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'HoneyTalk' }} />
       <Stack.Screen name="practice/[id]" options={{ title: 'Speak' }} />
       <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
       <Stack.Screen name="diagnostics" options={{ title: 'Report a problem' }} />

@@ -7,12 +7,12 @@ export function PrimaryButton({ label, onPress, accessibilityLabel }: { label: s
   const t = useTheme();
   return (
     <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.button, { backgroundColor: t.accent }]}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, { color: t.onAccent }]}>{label}</Text>
     </Tap>
   );
 }
 
 const styles = StyleSheet.create({
   button: { alignSelf: 'center', borderRadius: 999, paddingVertical: 14, paddingHorizontal: 40, marginTop: 8 },
-  label: { color: '#fff', fontWeight: '700', fontSize: 17 },
+  label: { fontWeight: '700', fontSize: 17 },
 });

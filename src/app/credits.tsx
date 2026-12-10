@@ -7,7 +7,7 @@ export default function Credits() {
   const p = (s: string) => <Text style={{ color: t.muted, lineHeight: 22 }}>{s}</Text>;
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
-      <Text style={[styles.h, { color: t.text }]}>Sheng</Text>
+      <Text style={[styles.h, { color: t.text }]}>HoneyTalk</Text>
       {p('Speaking practice for Mandarin and Cantonese. Free, no account; your recordings and progress stay on this iPhone.')}
       <Text style={[styles.h, { color: t.text }]}>Dictionaries</Text>
       {p('Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).')}

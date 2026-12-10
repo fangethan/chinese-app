@@ -64,7 +64,7 @@ test('unchecked pass shows tones-only label, no ✓, and one pop-up across two a
   expect(alertSpy).toHaveBeenCalledTimes(1);
   expect(alertSpy).toHaveBeenCalledWith(
     'Sounds not checked',
-    'No internet, so Sheng can only check your tones, not your sounds. This could be a false pass.',
+    'No internet, so HoneyTalk can only check your tones, not your sounds. This could be a false pass.',
   );
   await attempt(view);
   expect(alertSpy).toHaveBeenCalledTimes(1);
@@ -137,7 +137,7 @@ test('speech recognition not allowed: tones-only result explains how to allow it
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
   expect(await view.findByText('Tones only · sounds not checked')).toBeTruthy();
-  expect(view.getByText(/Allow Speech Recognition for Sheng/)).toBeTruthy();
+  expect(view.getByText(/Allow Speech Recognition for HoneyTalk/)).toBeTruthy();
 });
 
 test('a tone mistake with the right characters heard shows no "Heard as" line', async () => {
