@@ -45,7 +45,7 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
           <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear it again</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Play slowly" onPress={() => speakModel(item.text, lang, { slow: true }).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
-          <Text style={{ color: t.text, fontWeight: '600' }}>🐢</Text>
+          <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
         </Pressable>
       </View>
 

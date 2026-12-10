@@ -1,0 +1,31 @@
+import { fireEvent, render } from '@testing-library/react-native';
+import { VoiceUnavailable } from '../../src/speech/voice';
+
+const mockSpeak = jest.fn();
+jest.mock('../../src/speech/voice', () => ({
+  ...jest.requireActual('../../src/speech/voice'),
+  speakModel: (...a: unknown[]) => mockSpeak(...a),
+}));
+const mockLog = jest.fn();
+jest.mock('../../src/diagnostics/log', () => ({ logEvent: (...a: unknown[]) => mockLog(...a) }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+
+import { LookupResult } from '../../src/components/LookupResult';
+
+const entry = { simplified: '奶茶', traditional: '奶茶', pinyin: 'nai3 cha2', english: ['milk tea'] } as never;
+
+test('when the iPhone has no Cantonese voice, play says so (and how to add one) instead of doing nothing', async () => {
+  mockSpeak.mockRejectedValue(new VoiceUnavailable('cantonese'));
+  const view = await render(<LookupResult entry={entry} saved={false} onToggleSave={() => {}} />);
+  await fireEvent.press(view.getByLabelText('Play Cantonese'));
+  expect(await view.findByText(/No Cantonese voice on this iPhone/)).toBeTruthy();
+  expect(mockLog).toHaveBeenCalledWith('voice', expect.objectContaining({ lang: 'cantonese' }));
+});
+
+test('the slow button says what it does', async () => {
+  mockSpeak.mockResolvedValue(undefined);
+  const view = await render(<LookupResult entry={entry} saved={false} onToggleSave={() => {}} />);
+  expect(view.getAllByText('🐢 Slow')).toHaveLength(2);
+  await fireEvent.press(view.getByLabelText('Play Mandarin slowly'));
+  expect(mockSpeak).toHaveBeenCalledWith('奶茶', 'mandarin', { slow: true });
+});

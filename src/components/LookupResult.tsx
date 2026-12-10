@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import type { DictEntry } from '../lookup/dictionary';
 import { cantoneseFor } from '../lookup/cantonese';
-import { speakModel } from '../speech/voice';
+import { speakModel, VoiceUnavailable } from '../speech/voice';
+import { noVoiceCopy } from '../feedback/copy';
+import { logEvent } from '../diagnostics/log';
 import { romanizeWithTone } from '../tones/describe';
 import { useTheme } from '../ui/theme';
 import type { Language, Tone } from '../types';
@@ -33,8 +36,13 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
   const t = useTheme();
   const canto = cantoneseFor(entry);
   const english = entry.english.slice(0, 3).join('; ');
+  const [voiceError, setVoiceError] = useState<Partial<Record<Language, string>>>({});
   const play = (lang: Language, slow: boolean) => {
-    speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch(() => {});
+    setVoiceError((e) => ({ ...e, [lang]: undefined }));
+    speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch((e: unknown) => {
+      logEvent('voice', { lang, where: 'lookup', error: e instanceof Error ? e.message : String(e) });
+      setVoiceError((v) => ({ ...v, [lang]: e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.' }));
+    });
   };
   const small = (label: string, a11y: string, onPress: () => void) => (
     <Pressable key={a11y} accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} style={[styles.small, { borderColor: t.line }]}>
@@ -57,8 +65,9 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
           <Text style={{ color: t.text, fontSize: 17 }}>{pinyinMarks(entry.pinyin)}</Text>
           <View style={styles.row}>
             {small('▶', 'Play Mandarin', () => play('mandarin', false))}
-            {small('🐢', 'Play Mandarin slowly', () => play('mandarin', true))}
+            {small('🐢 Slow', 'Play Mandarin slowly', () => play('mandarin', true))}
           </View>
+          {voiceError.mandarin && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.mandarin}</Text>}
           {practisable(entry.simplified, entry.pinyin) && (
             <Pressable onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
@@ -71,8 +80,9 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
           <Text style={{ color: t.text, fontSize: 17 }}>{canto.jyutping}</Text>
           <View style={styles.row}>
             {small('▶', 'Play Cantonese', () => play('cantonese', false))}
-            {small('🐢', 'Play Cantonese slowly', () => play('cantonese', true))}
+            {small('🐢 Slow', 'Play Cantonese slowly', () => play('cantonese', true))}
           </View>
+          {voiceError.cantonese && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.cantonese}</Text>}
           {canto.spoken && practisable(canto.text, canto.jyutping) && (
             <Pressable onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>

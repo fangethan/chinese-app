@@ -15,7 +15,9 @@ export const SOUND_UNAVAILABLE_COPY = {
 
 /** Shown when the iPhone has no voice for the language. */
 export const noVoiceCopy = (lang: 'mandarin' | 'cantonese') =>
-  `No ${lang === 'mandarin' ? 'Mandarin' : 'Cantonese'} voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese.`;
+  lang === 'mandarin'
+    ? 'No Mandarin voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland).'
+    : 'No Cantonese voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Hong Kong), e.g. Sinji.';
 
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
 export const FALSE_PASS_SUFFIX = 'This could be a false pass.';

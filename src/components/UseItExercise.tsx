@@ -46,7 +46,7 @@ export function UseItExercise({ unit, lineId, onResult, onBusyChange }: {
             <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear them again</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="Play their line slowly" onPress={() => speakModel(prompt.item.text, lang, { slow: true }).catch(() => {})} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
-            <Text style={{ color: t.text, fontWeight: '600' }}>🐢</Text>
+            <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
           </Pressable>
         </View>
       )}

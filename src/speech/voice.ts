@@ -14,15 +14,26 @@ const LOCALE: Record<'en' | Language, string> = { en: 'en-US', mandarin: 'zh-CN'
 
 /** No installed iPhone voice for this language. */
 export class VoiceUnavailable extends Error {
-  constructor(public lang: Language) { super(`No ${lang} voice installed`); }
+  /** `chineseVoices`: the Chinese voice languages this iPhone does have (for diagnostics). */
+  constructor(public lang: Language, chineseVoices: string[] = []) {
+    super(`No ${lang} voice installed (Chinese voices: ${chineseVoices.join(', ') || 'none'})`);
+  }
 }
+
+const norm = (code: string) => code.replace(/_/g, '-').toLowerCase();
+/** iOS names voices zh-HK, zh_HK, yue-Hant-HK…; Mandarin zh-CN or cmn-*. */
+const MATCHES: Record<'en' | Language, (code: string) => boolean> = {
+  en: (c) => c === 'en-us',
+  mandarin: (c) => c === 'zh-cn' || c.startsWith('cmn'),
+  cantonese: (c) => c === 'zh-hk' || c.startsWith('yue'),
+};
 
 const rank = (v: Voice) => (String(v.quality) === 'Default' ? 0 : 1);
 
 /** Best installed voice for a language (Enhanced/Premium first). English falls back to any en-*. */
 export function pickVoice(voices: Voice[], lang: 'en' | Language): Voice | null {
-  const exact = voices.filter((v) => v.language === LOCALE[lang]);
-  const pool = exact.length || lang !== 'en' ? exact : voices.filter((v) => v.language.startsWith('en'));
+  const exact = voices.filter((v) => MATCHES[lang](norm(v.language)));
+  const pool = exact.length || lang !== 'en' ? exact : voices.filter((v) => norm(v.language).startsWith('en'));
   return [...pool].sort((a, b) => rank(b) - rank(a))[0] ?? null;
 }
 
@@ -54,7 +65,7 @@ function sayOne(text: string, voice: Voice | null, lang: 'en' | Language, slow =
     const release = () => { clearTimeout(timer); pending.delete(release); resolve(); };
     pending.add(release);
     Speech.speak(text, {
-      language: LOCALE[lang],
+      language: voice?.language ?? LOCALE[lang],
       voice: voice?.identifier,
       rate: slow ? SLOW_RATE : undefined,
       onStart: () => { started = true; clearTimeout(timer); },
@@ -69,7 +80,12 @@ function sayOne(text: string, voice: Voice | null, lang: 'en' | Language, slow =
 export async function speakParts(parts: SpokenPart[]): Promise<void> {
   const all = await loadVoices();
   const chosen = parts.map((p) => pickVoice(all, p.lang));
-  parts.forEach((p, i) => { if (p.lang !== 'en' && !chosen[i]) throw new VoiceUnavailable(p.lang); });
+  parts.forEach((p, i) => {
+    if (p.lang !== 'en' && !chosen[i]) {
+      const chinese = [...new Set(all.map((v) => v.language).filter((l) => /^(zh|yue|cmn)/i.test(l)))];
+      throw new VoiceUnavailable(p.lang, chinese);
+    }
+  });
   const gen = ++generation;
   // Play through the loudspeaker even when the phone is on silent.
   await Promise.resolve().then(setPlaybackMode).catch(() => {});

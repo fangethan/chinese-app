@@ -61,7 +61,7 @@ export default function StoryScreen() {
                 {english.has(s.id) && <Text style={{ color: t.muted, marginTop: 2 }}>{s.english}</Text>}
               </Pressable>
               <Btn label="▶" accessibilityLabel={`Play sentence ${i + 1}`} onPress={() => { speakModel(s.text, lang).catch(() => {}); }} />
-              <Btn label="🐢" accessibilityLabel={`Play sentence ${i + 1} slowly`} onPress={() => { speakModel(s.text, lang, { slow: true }).catch(() => {}); }} />
+              <Btn label="🐢 Slow" accessibilityLabel={`Play sentence ${i + 1} slowly`} onPress={() => { speakModel(s.text, lang, { slow: true }).catch(() => {}); }} />
             </View>
           ))}
           <PrimaryButton label="Answer the questions" onPress={() => setStep('questions')} />
@@ -108,7 +108,7 @@ function Question({ q }: { q: StoryQuestion }) {
       <Text style={[styles.han, { color: t.text }]}>{q.item.text}</Text>
       <View style={styles.row}>
         <Btn label="▶ Ask again" onPress={() => { speakModel(q.item.text, lang).catch(() => {}); }} />
-        <Btn label="🐢" accessibilityLabel="Ask slowly" onPress={() => { speakModel(q.item.text, lang, { slow: true }).catch(() => {}); }} />
+        <Btn label="🐢 Slow" accessibilityLabel="Ask slowly" onPress={() => { speakModel(q.item.text, lang, { slow: true }).catch(() => {}); }} />
       </View>
     </View>
   );

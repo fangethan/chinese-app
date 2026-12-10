@@ -30,6 +30,12 @@ describe('pickVoice', () => {
   test('Cantonese uses zh-HK, not zh-TW', () => expect(pickVoice(VOICES, 'cantonese')?.identifier).toBe('sinji'));
   test('English prefers en-US', () => expect(pickVoice(VOICES, 'en')?.identifier).toBe('samantha'));
   test('English falls back to any en-*', () => expect(pickVoice([v('daniel', 'en-GB')], 'en')?.identifier).toBe('daniel'));
+  test('Cantonese also matches other ways iOS names Hong Kong / Cantonese voices', () => {
+    expect(pickVoice([v('a', 'zh_HK')], 'cantonese')?.identifier).toBe('a');
+    expect(pickVoice([v('b', 'yue-Hant-HK')], 'cantonese')?.identifier).toBe('b');
+    expect(pickVoice([v('c', 'yue-CN')], 'cantonese')?.identifier).toBe('c');
+    expect(pickVoice([v('d', 'zh-TW')], 'cantonese')).toBeNull();
+  });
   test('missing Cantonese voice -> null', () => expect(pickVoice([v('tingting', 'zh-CN')], 'cantonese')).toBeNull());
 });
 

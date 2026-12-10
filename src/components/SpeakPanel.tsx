@@ -259,7 +259,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       <View style={styles.buttons}>
         {revealed && <Btn label={modelBusy ? 'Loading…' : '▶ Native'} onPress={playModel} disabled={modelBusy} />}
-        {revealed && <Btn label="🐢" accessibilityLabel="Play slowly" onPress={() => { takeSpeaker(); speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
+        {revealed && <Btn label="🐢 Slow" accessibilityLabel="Play slowly" onPress={() => { takeSpeaker(); speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
         {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => { takeSpeaker(); playUri(phase.recordingUri); }} />}
         {phase.kind === 'result' && mode === 'shadow' && (
           // Shadowing: the native line, then yours straight after, to compare (design §7p).
