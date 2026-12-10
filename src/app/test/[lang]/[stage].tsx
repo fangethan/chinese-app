@@ -38,7 +38,7 @@ export default function StageTest() {
           <Text style={[styles.score, { color: passed ? t.good : t.bad }]}>{result.score}%</Text>
           <Text style={{ color: t.text, textAlign: 'center', fontSize: 17 }}>
             {passed
-              ? getStage(lang, stage.stage + 1) ? `Passed! Stage ${stage.stage + 1} is open.` : `Passed! Stage ${stage.stage + 1} is coming next.`
+              ? getStage(lang, stage.stage + 1) ? `Passed! Stage ${stage.stage + 1} is open.` : "Passed! You've finished the whole course. Keep it fresh with Daily review and Practice."
               : `You need ${PASS_MARK}% to pass. Practise the units and try again.`}
           </Text>
           {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
