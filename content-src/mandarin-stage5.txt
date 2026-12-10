@@ -1,0 +1,437 @@
+# Mandarin Stage 5 · Fluent (design §5): native-speed topics; news, media, meetings, register, chengyu, slang, accents, arguing a position. Build: npm run content:build
+H|5|Fluent|m5|15
+S|show|新闻|xin1 wen2|the news
+S|show|纪录片|ji4 lu4 pian4|documentaries
+S|show|综艺节目|zong1 yi4 jie2 mu4|variety shows
+S|show|电视剧|dian4 shi4 ju4|TV series
+S|show|脱口秀|tuo1 kou3 xiu4|stand-up comedy
+S|show|体育比赛|ti3 yu4 bi3 sai4|sport
+S|show|动画片|dong4 hua4 pian4|cartoons
+S|region|北方|bei3 fang1|the north
+S|region|南方|nan2 fang1|the south
+S|region|东北|dong1 bei3|the northeast
+S|region|四川|si4 chuan1|Sichuan
+S|region|上海|shang4 hai3|Shanghai
+S|region|广东|guang3 dong1|Guangdong
+S|region|北京|bei3 jing1|Beijing
+S|region|台湾|tai2 wan1|Taiwan
+S|region|英国|ying1 guo2|Britain
+S|region|美国|mei3 guo2|America
+S|dialect|广东话|guang3 dong1 hua4|Cantonese
+S|dialect|四川话|si4 chuan1 hua4|Sichuanese
+S|dialect|上海话|shang4 hai3 hua4|Shanghainese
+S|dialect|东北话|dong1 bei3 hua4|Northeastern dialect
+S|dialect|闽南话|min3 nan2 hua4|Hokkien
+S|dialect|客家话|ke4 jia1 hua4|Hakka
+S|discount|九折|jiu3 zhe2|10% off
+S|discount|八五折|ba1 wu3 zhe2|15% off
+S|discount|八折|ba1 zhe2|20% off
+S|discount|七五折|qi1 wu3 zhe2|25% off
+S|discount|七折|qi1 zhe2|30% off
+S|interest|历史|li4 shi3|history
+S|interest|文化|wen2 hua4|culture
+S|interest|传统文化|chuan2 tong3 wen2 hua4|traditional culture
+S|interest|音乐|yin1 yue4|music
+S|interest|艺术|yi4 shu4|art
+S|interest|美食|mei3 shi2|food
+S|interest|电影|dian4 ying3|film
+S|interest|科技|ke1 ji4|technology
+U|The headlines|Talk about the news: what happened, who said what.
+I|头条|tou2 tiao2|headline
+I|热搜|re4 sou1|trending (online)
+I|据报道|ju4 bao4 dao4|according to reports
+I|引起|yin3 qi3|to cause; to spark
+I|关注|guan1 zhu4|attention; to follow
+I|争议|zheng1 yi4|controversy
+I|官方|guan1 fang1|official
+I|网友|wang3 you3|people online
+P|今天的头条是什么|jin1 tian1 de5 tou2 tiao2 shi4 shen2 me5|what's today's headline?
+P|这件事引起了很多关注|zhe4 jian4 shi4 yin3 qi3 le5 hen3 duo1 guan1 zhu4|this has drawn a lot of attention
+T|你看到今天的热搜了吗|ni3 kan4 dao4 jin1 tian1 de5 re4 sou1 le5 ma5|Did you see what's trending today?
+Y|看到了|kan4 dao4 le5|Answer for you: did you see it?
+O|看到了|kan4 dao4 le5
+O|我看到了|wo3 kan4 dao4 le5
+O|还没看|hai2 mei2 kan4
+O|没看到|mei2 kan4 dao4
+O|看到了引起了很多争议|kan4 dao4 le5 yin3 qi3 le5 hen3 duo1 zheng1 yi4
+O|我不太关注热搜|wo3 bu4 tai4 guan1 zhu4 re4 sou1
+O|我很少看热搜|wo3 hen3 shao3 kan4 re4 sou1
+T|网友怎么说|wang3 you3 zen3 me5 shuo1|What are people saying online?
+Y|网友的看法不一样|wang3 you3 de5 kan4 fa3 bu4 yi1 yang4|People online have different views.
+T|官方回应了吗|guan1 fang1 hui2 ying4 le5 ma5|Has there been an official response?
+Y|据报道还没有|ju4 bao4 dao4 hai2 mei2 you3|According to reports, not yet.
+U|TV and podcasts|What you watch and listen to, at native speed.
+I|节目|jie2 mu4|programme; show
+I|电视剧|dian4 shi4 ju4|TV series
+I|纪录片|ji4 lu4 pian4|documentary
+I|播客|bo1 ke4|podcast
+I|字幕|zi4 mu4|subtitles
+I|追剧|zhui1 ju4|to follow a series
+I|语速|yu3 su4|speaking speed
+I|听懂|ting1 dong3|to understand (by listening)
+P|你最近在追什么剧|ni3 zui4 jin4 zai4 zhui1 shen2 me5 ju4|what series are you following?
+P|没有字幕我听不懂|mei2 you3 zi4 mu4 wo3 ting1 bu4 dong3|without subtitles I can't follow it
+T|你平时看什么节目|ni3 ping2 shi2 kan4 shen2 me5 jie2 mu4|What do you usually watch?
+Y|我喜欢看纪录片|wo3 xi3 huan5 kan4 ji4 lu4 pian4|Say what you like watching.
+O|我喜欢看{show}|wo3 xi3 huan5 kan4 {show}
+O|{show}|{show}
+O|我常看{show}|wo3 chang2 kan4 {show}
+O|我平时看{show}|wo3 ping2 shi2 kan4 {show}
+O|我最近在追剧|wo3 zui4 jin4 zai4 zhui1 ju4
+O|我不怎么看电视|wo3 bu4 zen3 me5 kan4 dian4 shi4
+T|你能听懂吗|ni3 neng2 ting1 dong3 ma5|Can you understand it?
+Y|有字幕就能听懂|you3 zi4 mu4 jiu4 neng2 ting1 dong3|Answer for you: can you follow it?
+O|有字幕就能听懂|you3 zi4 mu4 jiu4 neng2 ting1 dong3
+O|能听懂|neng2 ting1 dong3
+O|大部分能听懂|da4 bu4 fen5 neng2 ting1 dong3
+O|差不多能听懂|cha4 bu4 duo1 neng2 ting1 dong3
+O|听不太懂|ting1 bu4 tai4 dong3
+O|有时候听不懂|you3 shi2 hou5 ting1 bu4 dong3
+O|语速太快了|yu3 su4 tai4 kuai4 le5
+T|多听听就习惯了|duo1 ting1 ting1 jiu4 xi2 guan4 le5|Listen more and you'll get used to it.
+Y|你说得对|ni3 shuo1 de5 dui4|You're right.
+U|Business meetings|Agendas, comments and decisions at work.
+I|开会|kai1 hui4|to have a meeting
+I|会议|hui4 yi4|meeting
+I|议程|yi4 cheng2|agenda
+I|讨论|tao3 lun4|to discuss
+I|决定|jue2 ding4|to decide
+I|方案|fang1 an4|proposal; plan
+I|客户|ke4 hu4|client
+I|截止日期|jie2 zhi3 ri4 qi1|deadline
+P|我们开始开会吧|wo3 men5 kai1 shi3 kai1 hui4 ba5|let's start the meeting
+P|这个方案我有几点意见|zhe4 ge5 fang1 an4 wo3 you3 ji3 dian3 yi4 jian4|I have a few comments on this proposal
+T|大家对方案有什么看法|da4 jia1 dui4 fang1 an4 you3 shen2 me5 kan4 fa3|What does everyone think of the proposal?
+Y|我有几点意见|wo3 you3 ji3 dian3 yi4 jian4|I have a few comments.
+T|请说|qing3 shuo1|Go ahead.
+Y|客户不一定同意|ke4 hu4 bu4 yi1 ding4 tong2 yi4|The client may not agree.
+T|那我们下次再决定|na4 wo3 men5 xia4 ci4 zai4 jue2 ding4|Then let's decide next time.
+Y|截止日期是什么时候|jie2 zhi3 ri4 qi1 shi4 shen2 me5 shi2 hou5|When's the deadline?
+U|Formal and casual|Say it politely to strangers, casually to friends.
+I|您|nin2|you (polite)
+I|请问您贵姓|qing3 wen4 nin2 gui4 xing4|may I ask your surname?
+I|贵公司|gui4 gong1 si1|your company (polite)
+I|劳驾|lao2 jia4|excuse me (polite)
+I|打扰了|da3 rao3 le5|sorry to bother you
+I|哥们|ge1 men5|mate; buddy
+I|搞定|gao3 ding4|sorted; done
+I|没事|mei2 shi4|no worries
+P|您好请问您贵姓|nin2 hao3 qing3 wen4 nin2 gui4 xing4|hello, may I ask your surname?
+P|放心吧搞定了|fang4 xin1 ba5 gao3 ding4 le5|don't worry, it's sorted
+T|您好请问您贵姓|nin2 hao3 qing3 wen4 nin2 gui4 xing4|Hello, may I ask your surname?
+Y|免贵姓王|mian3 gui4 xing4 wang2|My surname's Wang.
+T|打扰了谢谢您|da3 rao3 le5 xie4 xie5 nin2|Sorry to bother you. Thank you.
+Y|不客气|bu4 ke4 qi5|Answer for you: reply politely.
+O|不客气|bu4 ke4 qi5
+O|没事|mei2 shi4
+O|不用谢|bu4 yong4 xie4
+O|没关系|mei2 guan1 xi5
+O|应该的|ying1 gai1 de5
+T|哥们那事搞定了吗|ge1 men5 na4 shi4 gao3 ding4 le5 ma5|Mate, is that thing sorted?
+Y|放心吧搞定了|fang4 xin1 ba5 gao3 ding4 le5|Don't worry, it's sorted.
+U|Chengyu|Four-character idioms in everyday and work talk.
+I|名不虚传|ming2 bu4 xu1 chuan2|to live up to its name
+I|胸有成竹|xiong1 you3 cheng2 zhu2|to be fully prepared and confident
+I|一模一样|yi1 mu2 yi1 yang4|exactly the same
+I|乱七八糟|luan4 qi1 ba1 zao1|a complete mess
+I|莫名其妙|mo4 ming2 qi2 miao4|baffling; out of nowhere
+I|半信半疑|ban4 xin4 ban4 yi2|half believing
+I|恍然大悟|huang3 ran2 da4 wu4|to suddenly see it
+I|不知不觉|bu4 zhi1 bu4 jue2|without realising
+P|这家店名不虚传|zhe4 jia1 dian4 ming2 bu4 xu1 chuan2|this place lives up to its name
+P|我的房间乱七八糟|wo3 de5 fang2 jian1 luan4 qi1 ba1 zao1|my room is a complete mess
+T|明天的面试准备好了吗|ming2 tian1 de5 mian4 shi4 zhun3 bei4 hao3 le5 ma5|Are you ready for tomorrow's interview?
+Y|胸有成竹|xiong1 you3 cheng2 zhu2|Answer for you: are you ready?
+O|胸有成竹|xiong1 you3 cheng2 zhu2
+O|我胸有成竹|wo3 xiong1 you3 cheng2 zhu2
+O|准备好了|zhun3 bei4 hao3 le5
+O|差不多了|cha4 bu4 duo1 le5
+O|还没有|hai2 mei2 you3
+O|有点紧张|you3 dian3 jin3 zhang1
+T|这两个看起来一模一样|zhe4 liang3 ge4 kan4 qi3 lai5 yi1 mu2 yi1 yang4|These two look exactly the same.
+Y|真的一模一样|zhen1 de5 yi1 mu2 yi1 yang4|They really are identical.
+T|他突然生气了|ta1 tu1 ran2 sheng1 qi4 le5|He suddenly got angry.
+Y|真是莫名其妙|zhen1 shi4 mo4 ming2 qi2 miao4|That came out of nowhere.
+U|Humour and slang|Jokes, teasing and internet slang.
+I|开玩笑|kai1 wan2 xiao4|to joke
+I|好笑|hao3 xiao4|funny
+I|幽默|you1 mo4|humorous
+I|吐槽|tu3 cao2|to roast; to moan jokingly
+I|厉害|li4 hai5|amazing; impressive
+I|佛系|fo2 xi4|laid-back (lit. Buddha-style)
+I|躺平|tang3 ping2|to lie flat; to opt out
+I|社恐|she4 kong3|socially anxious
+P|你别开玩笑了|ni3 bie2 kai1 wan2 xiao4 le5|stop joking
+P|我是社恐|wo3 shi4 she4 kong3|I'm socially anxious
+T|你周末干什么了|ni3 zhou1 mo4 gan4 shen2 me5 le5|What did you get up to at the weekend?
+Y|在家躺平|zai4 jia1 tang3 ping2|Answer for you: what did you do?
+O|在家躺平|zai4 jia1 tang3 ping2
+O|躺平|tang3 ping2
+O|我在家躺平|wo3 zai4 jia1 tang3 ping2
+O|在家休息|zai4 jia1 xiu1 xi5
+O|什么都没做|shen2 me5 dou1 mei2 zuo4
+O|出去玩了|chu1 qu4 wan2 le5
+O|加班了|jia1 ban1 le5
+T|哈哈你真幽默|ha1 ha1 ni3 zhen1 you1 mo4|Haha, you're so funny.
+Y|我是开玩笑的|wo3 shi4 kai1 wan2 xiao4 de5|I'm only joking.
+T|你怎么不去聚会|ni3 zen3 me5 bu4 qu4 ju4 hui4|How come you're not going to the party?
+Y|我是社恐|wo3 shi4 she4 kong3|I'm socially anxious.
+U|Regional accents|Where people are from, and how they speak.
+I|口音|kou3 yin1|accent
+I|方言|fang1 yan2|dialect
+I|普通话|pu3 tong1 hua4|Mandarin (standard)
+I|标准|biao1 zhun3|standard
+I|南方|nan2 fang1|the south
+I|北方|bei3 fang1|the north
+I|东北|dong1 bei3|the northeast
+I|四川话|si4 chuan1 hua4|Sichuanese
+P|你有口音吗|ni3 you3 kou3 yin1 ma5|do you have an accent?
+P|你的普通话很标准|ni3 de5 pu3 tong1 hua4 hen3 biao1 zhun3|your Mandarin is very standard
+T|听你的口音你是哪里人|ting1 ni3 de5 kou3 yin1 ni3 shi4 na3 li5 ren2|From your accent, where are you from?|ting1 ni3 de5 kou3 yin1 ni3 shi4 na2 li5 ren2
+Y|我是北方人|wo3 shi4 bei3 fang1 ren2|Say where you're from.
+O|我是{region}人|wo3 shi4 {region} ren2
+O|{region}人|{region} ren2
+O|我是{region}的|wo3 shi4 {region} de5
+O|{region}|{region}
+T|你会说方言吗|ni3 hui4 shuo1 fang1 yan2 ma5|Can you speak a dialect?
+Y|我只能说普通话|wo3 zhi3 neng2 shuo1 pu3 tong1 hua4|Answer for you: can you speak a dialect?
+O|我只能说普通话|wo3 zhi3 neng2 shuo1 pu3 tong1 hua4
+O|只能说普通话|zhi3 neng2 shuo1 pu3 tong1 hua4
+O|不会|bu4 hui4
+O|会一点|hui4 yi1 dian3
+O|会说{dialect}|hui4 shuo1 {dialect}
+O|我会说{dialect}|wo3 hui4 shuo1 {dialect}
+T|你的普通话很标准|ni3 de5 pu3 tong1 hua4 hen3 biao1 zhun3|Your Mandarin is very standard.
+Y|哪里哪里|na3 li5 na3 li5|Oh, not at all.|na2 li5 na2 li5
+U|Negotiating|Discounts, deals and compromises.
+I|打折|da3 zhe2|to give a discount
+I|优惠|you1 hui4|a deal; a better price
+I|价格|jia4 ge2|price
+I|合同|he2 tong5|contract
+I|让步|rang4 bu4|to concede
+I|成交|cheng2 jiao1|deal!
+I|考虑|kao3 lü4|to consider
+I|批量|pi1 liang4|in bulk
+P|能不能再优惠一点|neng2 bu4 neng2 zai4 you1 hui4 yi1 dian3|could you do a better price?
+P|我们考虑一下|wo3 men5 kao3 lü4 yi1 xia4|we'll think about it
+T|这个价格已经很低了|zhe4 ge5 jia4 ge2 yi3 jing1 hen3 di1 le5|This price is already very low.
+Y|能不能再优惠一点|neng2 bu4 neng2 zai4 you1 hui4 yi1 dian3|Could you do a better price?
+T|最多打九折|zui4 duo1 da3 jiu3 zhe2|Ten per cent off at most.
+Y|八折吧|ba1 zhe2 ba5|Make a counter-offer.
+O|{discount}吧|{discount} ba5
+O|打{discount}吧|da3 {discount} ba5
+O|{discount}|{discount}
+O|{discount}可以吗|{discount} ke3 yi3 ma5
+O|好成交|hao3 cheng2 jiao1
+O|成交|cheng2 jiao1
+O|我们考虑一下|wo3 men5 kao3 lü4 yi1 xia4
+T|好吧成交|hao3 ba5 cheng2 jiao1|All right, deal.
+Y|太好了成交|tai4 hao3 le5 cheng2 jiao1|Great, it's a deal.
+U|Giving a presentation|Open, structure and wrap up a talk.
+I|报告|bao4 gao4|report; talk
+I|首先|shou3 xian1|first of all
+I|其次|qi2 ci4|secondly
+I|越来越|yue4 lai2 yue4|more and more
+I|数据|shu4 ju4|data
+I|显示|xian3 shi4|to show
+I|总结|zong3 jie2|to sum up
+I|提问|ti2 wen4|to ask a question
+P|首先我介绍一下背景|shou3 xian1 wo3 jie4 shao4 yi1 xia4 bei4 jing3|first, a little background
+P|大家有什么问题吗|da4 jia1 you3 shen2 me5 wen4 ti2 ma5|does anyone have any questions?
+T|你可以开始了|ni3 ke3 yi3 kai1 shi3 le5|You can start.
+Y|首先我介绍一下背景|shou3 xian1 wo3 jie4 shao4 yi1 xia4 bei4 jing3|First, a little background.
+T|数据显示什么|shu4 ju4 xian3 shi4 shen2 me5|What does the data show?
+Y|数据显示客户越来越多|shu4 ju4 xian3 shi4 ke4 hu4 yue4 lai2 yue4 duo1|It shows we have more and more clients.
+T|最后呢|zui4 hou4 ne5|And finally?
+Y|大家有什么问题吗|da4 jia1 you3 shen2 me5 wen4 ti2 ma5|Does anyone have any questions?
+U|Society and trends|Housing, competition, work-life balance.
+I|房价|fang2 jia4|house prices
+I|年轻人|nian2 qing1 ren2|young people
+I|老龄化|lao3 ling2 hua4|population ageing
+I|竞争|jing4 zheng1|competition
+I|买房|mai3 fang2|to buy a home
+I|平衡|ping2 heng2|balance
+I|生活|sheng1 huo2|life
+I|现象|xian4 xiang4|phenomenon
+P|现在的年轻人压力很大|xian4 zai4 de5 nian2 qing1 ren2 ya1 li4 hen3 da4|young people today are under a lot of pressure
+P|工作和生活要平衡|gong1 zuo4 he2 sheng1 huo2 yao4 ping2 heng2|work and life need to be balanced
+T|年轻人为什么压力大|nian2 qing1 ren2 wei4 shen2 me5 ya1 li4 da4|Why are young people so stressed?
+Y|因为房价太高了|yin1 wei4 fang2 jia4 tai4 gao1 le5|Give a reason.
+O|因为房价太高了|yin1 wei4 fang2 jia4 tai4 gao1 le5
+O|房价太高|fang2 jia4 tai4 gao1
+O|因为竞争太大|yin1 wei4 jing4 zheng1 tai4 da4
+O|竞争太激烈|jing4 zheng1 tai4 ji1 lie4
+O|工作太忙|gong1 zuo4 tai4 mang2
+O|买不起房|mai3 bu4 qi3 fang2
+T|你怎么看加班|ni3 zen3 me5 kan4 jia1 ban1|What do you make of all the overtime?
+Y|我觉得要找到平衡|wo3 jue2 de5 yao4 zhao3 dao4 ping2 heng2|I think you have to find a balance.
+U|Travel problems|Delays, cancellations and compensation.
+I|航班|hang2 ban1|flight
+I|延误|yan2 wu4|to be delayed
+I|取消|qu3 xiao1|to cancel
+I|改签|gai3 qian1|to change a ticket
+I|赔偿|pei2 chang2|compensation
+I|保险|bao3 xian3|insurance
+I|投诉|tou2 su4|to make a complaint
+I|登机口|deng1 ji1 kou3|boarding gate
+P|我的航班延误了|wo3 de5 hang2 ban1 yan2 wu4 le5|my flight's been delayed
+P|我要投诉|wo3 yao4 tou2 su4|I'd like to make a complaint
+T|您的航班取消了|nin2 de5 hang2 ban1 qu3 xiao1 le5|Your flight has been cancelled.
+Y|能改签吗|neng2 gai3 qian1 ma5|Answer for you: what do you ask?
+O|能改签吗|neng2 gai3 qian1 ma5
+O|可以改签吗|ke3 yi3 gai3 qian1 ma5
+O|有赔偿吗|you3 pei2 chang2 ma5
+O|我要投诉|wo3 yao4 tou2 su4
+O|那怎么办|na4 zen3 me5 ban4
+O|怎么办|zen3 me5 ban4
+T|可以改签到明天|ke3 yi3 gai3 qian1 dao4 ming2 tian1|We can move you to tomorrow.
+Y|有赔偿吗|you3 pei2 chang2 ma5|Is there any compensation?
+T|有请填这张表|you3 qing3 tian2 zhe4 zhang1 biao3|Yes, please fill in this form.
+Y|好的谢谢|hao3 de5 xie4 xie5|OK, thanks.
+U|Culture and history|Traditions, history, and what they mean today.
+I|历史|li4 shi3|history
+I|文化|wen2 hua4|culture
+I|传统|chuan2 tong3|tradition; traditional
+I|朝代|chao2 dai4|dynasty
+I|古代|gu3 dai4|ancient times
+I|博物馆|bo2 wu4 guan3|museum
+I|故宫|gu4 gong1|the Forbidden City
+I|长城|chang2 cheng2|the Great Wall
+P|中国有很长的历史|zhong1 guo2 you3 hen3 chang2 de5 li4 shi3|China has a long history
+P|我对传统文化很感兴趣|wo3 dui4 chuan2 tong3 wen2 hua4 hen3 gan3 xing4 qu4|I'm very interested in traditional culture
+T|你对什么感兴趣|ni3 dui4 shen2 me5 gan3 xing4 qu4|What are you interested in?
+Y|我对历史很感兴趣|wo3 dui4 li4 shi3 hen3 gan3 xing4 qu4|Say what interests you.
+O|我对{interest}很感兴趣|wo3 dui4 {interest} hen3 gan3 xing4 qu4
+O|我对{interest}感兴趣|wo3 dui4 {interest} gan3 xing4 qu4
+O|对{interest}感兴趣|dui4 {interest} gan3 xing4 qu4
+O|{interest}|{interest}
+T|你去过故宫吗|ni3 qu4 guo4 gu4 gong1 ma5|Have you been to the Forbidden City?
+Y|去过很有意思|qu4 guo4 hen3 you3 yi4 si5|Answer for you: have you been?
+O|去过很有意思|qu4 guo4 hen3 you3 yi4 si5
+O|去过|qu4 guo4
+O|我去过|wo3 qu4 guo4
+O|没去过|mei2 qu4 guo4
+O|还没去过|hai2 mei2 qu4 guo4
+O|我想去|wo3 xiang3 qu4
+T|下次去长城吧|xia4 ci4 qu4 chang2 cheng2 ba5|Let's do the Great Wall next time.
+Y|好主意|hao3 zhu3 yi4|Good idea.
+U|If and no matter what|要是, 即使, 不管, 只要: nuance in what you say.
+I|要是|yao4 shi5|if
+I|假如|jia3 ru2|supposing
+I|即使|ji2 shi3|even if
+I|不管|bu4 guan3|no matter
+I|只要|zhi3 yao4|as long as
+I|除非|chu2 fei1|unless
+I|否则|fou3 ze2|otherwise
+I|难怪|nan2 guai4|no wonder
+P|只要努力就会成功|zhi3 yao4 nu3 li4 jiu4 hui4 cheng2 gong1|as long as you work hard, you'll succeed
+P|不管多忙都要吃饭|bu4 guan3 duo1 mang2 dou1 yao4 chi1 fan4|however busy you are, you have to eat
+T|要是明天下雨怎么办|yao4 shi5 ming2 tian1 xia4 yu3 zen3 me5 ban4|What if it rains tomorrow?
+Y|即使下雨也要去|ji2 shi3 xia4 yu3 ye3 yao4 qu4|Answer for you: what then?
+O|即使下雨也要去|ji2 shi3 xia4 yu3 ye3 yao4 qu4
+O|不管下不下雨都去|bu4 guan3 xia4 bu4 xia4 yu3 dou1 qu4
+O|那就不去了|na4 jiu4 bu4 qu4 le5
+O|下雨就不去|xia4 yu3 jiu4 bu4 qu4
+O|改天再去|gai3 tian1 zai4 qu4
+O|那就在家|na4 jiu4 zai4 jia1
+T|他昨天加班到很晚|ta1 zuo2 tian1 jia1 ban1 dao4 hen3 wan3|He worked very late yesterday.
+Y|难怪他今天这么累|nan2 guai4 ta1 jin1 tian1 zhe4 me5 lei4|No wonder he's so tired today.
+U|Science and the future|AI, robots, and what's coming.
+I|人工智能|ren2 gong1 zhi4 neng2|artificial intelligence
+I|机器人|ji1 qi4 ren2|robot
+I|科技|ke1 ji4|technology
+I|发展|fa1 zhan3|to develop; development
+I|未来|wei4 lai2|the future
+I|取代|qu3 dai4|to replace
+I|影响|ying3 xiang3|influence; effect
+I|方便|fang1 bian4|convenient
+P|科技发展得很快|ke1 ji4 fa1 zhan3 de5 hen3 kuai4|technology is developing fast
+P|人工智能会取代人吗|ren2 gong1 zhi4 neng2 hui4 qu3 dai4 ren2 ma5|will AI replace people?
+T|人工智能会取代人吗|ren2 gong1 zhi4 neng2 hui4 qu3 dai4 ren2 ma5|Will AI replace people?
+Y|我觉得不会|wo3 jue2 de5 bu4 hui4|Answer for you: will it?
+O|我觉得不会|wo3 jue2 de5 bu4 hui4
+O|不会|bu4 hui4
+O|会|hui4
+O|我觉得会|wo3 jue2 de5 hui4
+O|有可能|you3 ke3 neng2
+O|很难说|hen3 nan2 shuo1
+O|一部分会|yi1 bu4 fen5 hui4
+T|那它有什么影响|na4 ta1 you3 shen2 me5 ying3 xiang3|So what effect will it have?
+Y|生活会越来越方便|sheng1 huo2 hui4 yue4 lai2 yue4 fang1 bian4|Life will get more and more convenient.
+T|有道理|you3 dao4 li3|That makes sense.
+Y|但是也要小心|dan4 shi4 ye3 yao4 xiao3 xin1|But we need to be careful too.
+U|Arguing a position|A whole conversation: argue for working from home.
+I|在家办公|zai4 jia1 ban4 gong1|working from home
+I|理由|li3 you2|reason
+I|效率|xiao4 lü4|efficiency
+I|通勤|tong1 qin2|commute
+I|灵活|ling2 huo2|flexible
+I|沟通|gou1 tong1|communication
+I|观点|guan1 dian3|point of view
+I|不可否认|bu4 ke3 fou3 ren4|admittedly
+T|你支持在家办公吗|ni3 zhi1 chi2 zai4 jia1 ban4 gong1 ma5|Are you in favour of working from home?
+Y|我支持在家办公|wo3 zhi1 chi2 zai4 jia1 ban4 gong1|I'm in favour of working from home.
+T|你的理由是什么|ni3 de5 li3 you2 shi4 shen2 me5|What are your reasons?
+Y|首先可以节约通勤时间|shou3 xian1 ke3 yi3 jie2 yue1 tong1 qin2 shi2 jian1|First, it saves commuting time.
+T|可是沟通不方便|ke3 shi4 gou1 tong1 bu4 fang1 bian4|But communication is harder.
+Y|不可否认但是效率更高|bu4 ke3 fou3 ren4 dan4 shi4 xiao4 lü4 geng4 gao1|Admittedly, but it's more efficient.
+T|那团队合作呢|na4 tuan2 dui4 he2 zuo4 ne5|What about teamwork?
+Y|可以每周开一次会|ke3 yi3 mei3 zhou1 kai1 yi1 ci4 hui4|We can have a meeting once a week.
+T|你说得有道理|ni3 shuo1 de5 you3 dao4 li3|You've got a point.
+Y|总之在家办公更灵活|zong3 zhi1 zai4 jia1 ban4 gong1 geng4 ling2 huo2|In short, working from home is more flexible.
+ST|The podcast|Zhang Li starts a podcast.
+SS|张丽是一个上班族|zhang1 li4 shi4 yi1 ge4 shang4 ban1 zu2|Zhang Li is an office worker.
+SS|去年她开始做播客|qu4 nian2 ta1 kai1 shi3 zuo4 bo1 ke4|Last year she started a podcast.
+SS|她每周聊一个热门话题|ta1 mei3 zhou1 liao2 yi1 ge4 re4 men2 hua4 ti2|Every week she talks about a hot topic.
+SS|一开始只有几个听众|yi1 kai1 shi3 zhi3 you3 ji3 ge4 ting1 zhong4|At first she only had a few listeners.
+SS|后来她的节目上了热搜|hou4 lai2 ta1 de5 jie2 mu4 shang4 le5 re4 sou1|Then her show started trending.
+SS|现在听众越来越多|xian4 zai4 ting1 zhong4 yue4 lai2 yue4 duo1|Now she has more and more listeners.
+SS|她说坚持就是胜利|ta1 shuo1 jian1 chi2 jiu4 shi4 sheng4 li4|She says perseverance is everything.
+SQ|张丽去年开始做什么|zhang1 li4 qu4 nian2 kai1 shi3 zuo4 shen2 me5|What did Zhang Li start last year?
+SA|做播客|zuo4 bo1 ke4
+SA|播客|bo1 ke4
+SA|开始做播客|kai1 shi3 zuo4 bo1 ke4
+SA|她开始做播客|ta1 kai1 shi3 zuo4 bo1 ke4
+SQ|她每周聊什么|ta1 mei3 zhou1 liao2 shen2 me5|What does she talk about each week?
+SA|热门话题|re4 men2 hua4 ti2
+SA|一个热门话题|yi1 ge4 re4 men2 hua4 ti2
+SA|聊热门话题|liao2 re4 men2 hua4 ti2
+SA|她每周聊一个热门话题|ta1 mei3 zhou1 liao2 yi1 ge4 re4 men2 hua4 ti2
+SQ|一开始有几个听众|yi1 kai1 shi3 you3 ji3 ge4 ting1 zhong4|How many listeners did she have at first?
+SA|几个|ji3 ge4
+SA|只有几个|zhi3 you3 ji3 ge4
+SA|只有几个听众|zhi3 you3 ji3 ge4 ting1 zhong4
+SA|很少|hen3 shao3
+SQ|现在怎么样|xian4 zai4 zen3 me5 yang4|How are things now?
+SA|听众越来越多|ting1 zhong4 yue4 lai2 yue4 duo1
+SA|越来越多|yue4 lai2 yue4 duo1
+SA|现在听众越来越多|xian4 zai4 ting1 zhong4 yue4 lai2 yue4 duo1
+SA|很受欢迎|hen3 shou4 huan1 ying2
+ST|A tough negotiation|Manager Liu meets a client.
+SS|刘经理今天要见客户|liu2 jing1 li3 jin1 tian1 yao4 jian4 ke4 hu4|Manager Liu is meeting a client today.
+SS|客户觉得价格太高|ke4 hu4 jue2 de5 jia4 ge2 tai4 gao1|The client thinks the price is too high.
+SS|他们讨论了两个小时|ta1 men5 tao3 lun4 le5 liang3 ge4 xiao3 shi2|They talked it over for two hours.
+SS|刘经理说最多打九折|liu2 jing1 li3 shuo1 zui4 duo1 da3 jiu3 zhe2|Manager Liu said ten per cent off at most.
+SS|客户还是想再考虑一下|ke4 hu4 hai2 shi4 xiang3 zai4 kao3 lü4 yi1 xia4|The client still wanted to think it over.
+SS|最后八五折成交了|zui4 hou4 ba1 wu3 zhe2 cheng2 jiao1 le5|In the end they agreed on fifteen per cent off.
+SS|大家都很满意|da4 jia1 dou1 hen3 man3 yi4|Everyone was happy.
+SQ|客户觉得什么太高|ke4 hu4 jue2 de5 shen2 me5 tai4 gao1|What does the client think is too high?
+SA|价格|jia4 ge2
+SA|价格太高|jia4 ge2 tai4 gao1
+SA|价格太高了|jia4 ge2 tai4 gao1 le5
+SA|客户觉得价格太高|ke4 hu4 jue2 de5 jia4 ge2 tai4 gao1
+SQ|他们讨论了多久|ta1 men5 tao3 lun4 le5 duo1 jiu3|How long did they talk?
+SA|两个小时|liang3 ge4 xiao3 shi2
+SA|两个钟头|liang3 ge4 zhong1 tou2
+SA|讨论了两个小时|tao3 lun4 le5 liang3 ge4 xiao3 shi2
+SA|他们讨论了两个小时|ta1 men5 tao3 lun4 le5 liang3 ge4 xiao3 shi2
+SQ|最后打几折|zui4 hou4 da3 ji3 zhe2|What discount did they agree on?
+SA|八五折|ba1 wu3 zhe2
+SA|打八五折|da3 ba1 wu3 zhe2
+SA|八五折成交|ba1 wu3 zhe2 cheng2 jiao1
+SA|最后八五折成交了|zui4 hou4 ba1 wu3 zhe2 cheng2 jiao1 le5
+SQ|大家满意吗|da4 jia1 man3 yi4 ma5|Was everyone happy?
+SA|满意|man3 yi4
+SA|很满意|hen3 man3 yi4
+SA|都很满意|dou1 hen3 man3 yi4
+SA|大家都很满意|da4 jia1 dou1 hen3 man3 yi4

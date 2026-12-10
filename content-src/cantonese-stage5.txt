@@ -1,0 +1,433 @@
+# Cantonese Stage 5 · Fluent (design §5): native-speed Hong Kong topics; news, TV, meetings, register, chengyu, slang, accents, arguing a position. Build: npm run content:build
+H|5|Fluent|c5|15
+S|show|新聞|san1 man4|the news
+S|show|紀錄片|gei2 luk6 pin2|documentaries
+S|show|綜藝節目|zung1 ngai6 zit3 muk6|variety shows
+S|show|劇集|kek6 zaap6|TV dramas
+S|show|棟篤笑|dung6 duk1 siu3|stand-up comedy
+S|show|波|bo1|football
+S|show|卡通|kaa1 tung1|cartoons
+S|region|香港|hoeng1 gong2|Hong Kong
+S|region|澳門|ou3 mun2|Macau
+S|region|廣州|gwong2 zau1|Guangzhou
+S|region|台灣|toi4 waan1|Taiwan
+S|region|英國|jing1 gwok3|Britain
+S|region|美國|mei5 gwok3|America
+S|region|加拿大|gaa1 naa4 daai6|Canada
+S|region|澳洲|ou3 zau1|Australia
+S|region|馬來西亞|maa5 loi4 sai1 aa3|Malaysia
+S|discount|九折|gau2 zit3|10% off
+S|discount|八五折|baat3 ng5 zit3|15% off
+S|discount|八折|baat3 zit3|20% off
+S|discount|七五折|cat1 ng5 zit3|25% off
+S|discount|七折|cat1 zit3|30% off
+S|interest|歷史|lik6 si2|history
+S|interest|文化|man4 faa3|culture
+S|interest|傳統文化|cyun4 tung2 man4 faa3|traditional culture
+S|interest|音樂|jam1 ngok6|music
+S|interest|藝術|ngai6 seot6|art
+S|interest|美食|mei5 sik6|food
+S|interest|電影|din6 jing2|film
+S|interest|科技|fo1 gei6|technology
+U|The headlines|Talk about the news: what happened, who said what.
+I|頭條|tau4 tiu4|headline
+I|熱話|jit6 waa6|talk of the town; trending
+I|據報導|geoi3 bou3 dou6|according to reports
+I|引起|jan5 hei2|to cause; to spark
+I|關注|gwaan1 zyu3|attention; to follow
+I|爭議|zang1 ji5|controversy
+I|官方|gun1 fong1|official
+I|網民|mong5 man4|people online
+P|今日嘅頭條係咩|gam1 jat6 ge3 tau4 tiu4 hai6 me1|what's today's headline?
+P|呢件事引起好多關注|ni1 gin6 si6 jan5 hei2 hou2 do1 gwaan1 zyu3|this has drawn a lot of attention
+T|你睇咗今日嘅熱話未|nei5 tai2 zo2 gam1 jat6 ge3 jit6 waa6 mei6|Have you seen what everyone's talking about today?
+Y|睇咗|tai2 zo2|Answer for you: have you seen it?
+O|睇咗|tai2 zo2
+O|我睇咗|ngo5 tai2 zo2
+O|仲未睇|zung6 mei6 tai2
+O|未睇|mei6 tai2
+O|睇咗引起好多爭議|tai2 zo2 jan5 hei2 hou2 do1 zang1 ji5
+O|我唔係好關注|ngo5 m4 hai6 hou2 gwaan1 zyu3
+O|我好少睇|ngo5 hou2 siu2 tai2
+T|啲網民點講呀|di1 mong5 man4 dim2 gong2 aa3|What are people saying online?
+Y|網民嘅睇法唔同|mong5 man4 ge3 tai2 faat3 m4 tung4|People online have different views.
+T|官方有冇回應呀|gun1 fong1 jau5 mou5 wui4 jing3 aa3|Has there been an official response?
+Y|據報導仲未有|geoi3 bou3 dou6 zung6 mei6 jau5|According to reports, not yet.
+U|TV and podcasts|What you watch and listen to, at native speed.
+I|節目|zit3 muk6|programme; show
+I|劇集|kek6 zaap6|TV drama
+I|紀錄片|gei2 luk6 pin2|documentary
+I|電台|din6 toi4|radio
+I|字幕|zi6 mok6|subtitles
+I|追劇|zeoi1 kek6|to follow a series
+I|講嘢快|gong2 je5 faai3|to talk fast
+I|聽得明|teng1 dak1 ming4|to understand (by listening)
+P|你最近追緊咩劇|nei5 zeoi3 gan6 zeoi1 gan2 me1 kek6|what series are you following?
+P|冇字幕我聽唔明|mou5 zi6 mok6 ngo5 teng1 m4 ming4|without subtitles I can't follow it
+T|你平時睇咩節目|nei5 ping4 si4 tai2 me1 zit3 muk6|What do you usually watch?
+Y|我鍾意睇紀錄片|ngo5 zung1 ji3 tai2 gei2 luk6 pin2|Say what you like watching.
+O|我鍾意睇{show}|ngo5 zung1 ji3 tai2 {show}
+O|{show}|{show}
+O|睇{show}|tai2 {show}
+O|我平時睇{show}|ngo5 ping4 si4 tai2 {show}
+O|我最近追緊劇|ngo5 zeoi3 gan6 zeoi1 gan2 kek6
+O|我好少睇電視|ngo5 hou2 siu2 tai2 din6 si6
+T|你聽唔聽得明呀|nei5 teng1 m4 teng1 dak1 ming4 aa3|Can you understand it?
+Y|有字幕就聽得明|jau5 zi6 mok6 zau6 teng1 dak1 ming4|Answer for you: can you follow it?
+O|有字幕就聽得明|jau5 zi6 mok6 zau6 teng1 dak1 ming4
+O|聽得明|teng1 dak1 ming4
+O|大部分聽得明|daai6 bou6 fan6 teng1 dak1 ming4
+O|差唔多聽得明|caa1 m4 do1 teng1 dak1 ming4
+O|唔係好聽得明|m4 hai6 hou2 teng1 dak1 ming4
+O|有時聽唔明|jau5 si4 teng1 m4 ming4
+O|講嘢太快|gong2 je5 taai3 faai3
+T|多啲聽就慣㗎喇|do1 di1 teng1 zau6 gwaan3 gaa3 laa3|Listen more and you'll get used to it.
+Y|你講得啱|nei5 gong2 dak1 ngaam1|You're right.
+U|Business meetings|Agendas, comments and decisions at work.
+I|開會|hoi1 wui2|to have a meeting
+I|會議|wui6 ji5|meeting
+I|議程|ji5 cing4|agenda
+I|討論|tou2 leon6|to discuss
+I|決定|kyut3 ding6|to decide
+I|方案|fong1 on3|proposal; plan
+I|客戶|haak3 wu6|client
+I|死線|sei2 sin3|deadline
+P|我哋開始開會啦|ngo5 dei6 hoi1 ci2 hoi1 wui2 laa1|let's start the meeting
+P|呢個方案我有幾點意見|ni1 go3 fong1 on3 ngo5 jau5 gei2 dim2 ji3 gin3|I have a few comments on this proposal
+T|大家對個方案有咩睇法|daai6 gaa1 deoi3 go3 fong1 on3 jau5 me1 tai2 faat3|What does everyone think of the proposal?
+Y|我有幾點意見|ngo5 jau5 gei2 dim2 ji3 gin3|I have a few comments.
+T|請講|ceng2 gong2|Go ahead.
+Y|客戶唔一定同意|haak3 wu6 m4 jat1 ding6 tung4 ji3|The client may not agree.
+T|咁我哋下次再決定|gam3 ngo5 dei6 haa6 ci3 zoi3 kyut3 ding6|Then let's decide next time.
+Y|死線係幾時|sei2 sin3 hai6 gei2 si4|When's the deadline?
+U|Formal and casual|Say it politely to strangers, casually to friends.
+I|請問點稱呼|ceng2 man6 dim2 cing1 fu1|how should I address you?
+I|貴姓|gwai3 sing3|your surname (polite)
+I|貴公司|gwai3 gung1 si1|your company (polite)
+I|打擾晒|daa2 jiu2 saai3|sorry to have troubled you
+I|唔該晒|m4 goi1 saai3|thanks very much
+I|老友|lou5 jau5|mate; old friend
+I|搞掂|gaau2 dim6|sorted; done
+I|冇嘢|mou5 je5|no worries; it's nothing
+P|請問先生貴姓|ceng2 man6 sin1 saang1 gwai3 sing3|may I ask your surname, sir?
+P|放心搞掂咗|fong3 sam1 gaau2 dim6 zo2|don't worry, it's sorted
+T|你好請問點稱呼|nei5 hou2 ceng2 man6 dim2 cing1 fu1|Hello, how should I address you?
+Y|我姓王|ngo5 sing3 wong4|My surname's Wong.
+T|打擾晒唔該晒|daa2 jiu2 saai3 m4 goi1 saai3|Sorry for the trouble, and thanks so much.
+Y|唔使客氣|m4 sai2 haak3 hei3|Answer for you: reply politely.
+O|唔使客氣|m4 sai2 haak3 hei3
+O|冇嘢|mou5 je5
+O|唔緊要|m4 gan2 jiu3
+O|小意思|siu2 ji3 si1
+O|應該嘅|jing1 goi1 ge3
+O|唔使唔該|m4 sai2 m4 goi1
+T|老友件事搞掂未呀|lou5 jau5 gin6 si6 gaau2 dim6 mei6 aa3|Mate, is that thing sorted?
+Y|放心搞掂咗|fong3 sam1 gaau2 dim6 zo2|Don't worry, it's sorted.
+U|Chengyu|Four-character idioms in everyday and work talk.
+I|名不虛傳|ming4 bat1 heoi1 cyun4|to live up to its name
+I|胸有成竹|hung1 jau5 sing4 zuk1|to be fully prepared and confident
+I|一模一樣|jat1 mou4 jat1 joeng6|exactly the same
+I|亂七八糟|lyun6 cat1 baat3 zou1|a complete mess
+I|莫名其妙|mok6 ming4 kei4 miu6|baffling; out of nowhere
+I|半信半疑|bun3 seon3 bun3 ji4|half believing
+I|恍然大悟|fong2 jin4 daai6 ng6|to suddenly see it
+I|不知不覺|bat1 zi1 bat1 gok3|without realising
+P|呢間舖頭名不虛傳|ni1 gaan1 pou3 tau2 ming4 bat1 heoi1 cyun4|this shop lives up to its name
+P|我間房亂七八糟|ngo5 gaan1 fong2 lyun6 cat1 baat3 zou1|my room is a complete mess
+T|聽日面試準備好未呀|ting1 jat6 min6 si5 zeon2 bei6 hou2 mei6 aa3|Are you ready for tomorrow's interview?
+Y|胸有成竹|hung1 jau5 sing4 zuk1|Answer for you: are you ready?
+O|胸有成竹|hung1 jau5 sing4 zuk1
+O|我胸有成竹|ngo5 hung1 jau5 sing4 zuk1
+O|準備好喇|zeon2 bei6 hou2 laa3
+O|差唔多|caa1 m4 do1
+O|仲未|zung6 mei6
+O|有啲緊張|jau5 di1 gan2 zoeng1
+T|呢兩個睇落一模一樣|ni1 loeng5 go3 tai2 lok6 jat1 mou4 jat1 joeng6|These two look exactly the same.
+Y|真係一模一樣|zan1 hai6 jat1 mou4 jat1 joeng6|They really are identical.
+T|佢突然間嬲咗|keoi5 dat6 jin4 gaan1 nau1 zo2|He suddenly got angry.
+Y|真係莫名其妙|zan1 hai6 mok6 ming4 kei4 miu6|That came out of nowhere.
+U|Humour and slang|Jokes, teasing and Hong Kong slang.
+I|講笑|gong2 siu3|to joke
+I|好好笑|hou2 hou2 siu3|really funny
+I|幽默|jau1 mak6|humorous
+I|寸|cyun3|cheeky; sarcastic
+I|勁|ging6|amazing; impressive
+I|躺平|tong2 ping4|to lie flat; to opt out
+I|宅喺屋企|zaak6 hai2 uk1 kei2|to stay in at home
+I|怕醜|paa3 cau2|shy
+P|你咪講笑啦|nei5 mai5 gong2 siu3 laa1|stop joking
+P|你好勁呀|nei5 hou2 ging6 aa3|you're amazing
+P|我講笑咋|ngo5 gong2 siu3 zaa3|I'm only joking (咋: just, only)
+T|週末做咗啲咩呀|zau1 mut6 zou6 zo2 di1 me1 aa3|What did you get up to at the weekend?
+Y|宅喺屋企|zaak6 hai2 uk1 kei2|Answer for you: what did you do?
+O|宅喺屋企|zaak6 hai2 uk1 kei2
+O|喺屋企休息|hai2 uk1 kei2 jau1 sik1
+O|躺平|tong2 ping4
+O|喺屋企躺平|hai2 uk1 kei2 tong2 ping4
+O|乜都冇做|mat1 dou1 mou5 zou6
+O|出去玩|ceot1 heoi3 waan2
+O|加班|gaa1 baan1
+T|哈哈你好幽默|haa1 haa1 nei5 hou2 jau1 mak6|Haha, you're so funny.
+Y|我講笑咋|ngo5 gong2 siu3 zaa3|I'm only joking.
+T|你點解唔去派對|nei5 dim2 gaai2 m4 heoi3 paai3 deoi3|How come you're not going to the party?
+Y|我怕醜|ngo5 paa3 cau2|I'm shy.
+U|Accents and dialects|Where people are from, and how they speak.
+I|口音|hau2 jam1|accent
+I|方言|fong1 jin4|dialect
+I|普通話|pou2 tung1 waa2|Mandarin
+I|標準|biu1 zeon2|standard
+I|懶音|laan5 jam1|lazy pronunciation (e.g. n for l)
+I|淨係|zing6 hai6|only
+I|客家話|haak3 gaa1 waa2|Hakka
+I|潮州話|ciu4 zau1 waa2|Teochew
+P|你有冇口音|nei5 jau5 mou5 hau2 jam1|do you have an accent?
+P|你啲廣東話好標準|nei5 di1 gwong2 dung1 waa2 hou2 biu1 zeon2|your Cantonese is very standard
+T|聽你口音你係邊度人|teng1 nei5 hau2 jam1 nei5 hai6 bin1 dou6 jan4|From your accent, where are you from?
+Y|我係英國人|ngo5 hai6 jing1 gwok3 jan4|Say where you're from.
+O|我係{region}人|ngo5 hai6 {region} jan4
+O|{region}人|{region} jan4
+O|我喺{region}嚟|ngo5 hai2 {region} lai4
+O|{region}|{region}
+T|你識唔識講普通話|nei5 sik1 m4 sik1 gong2 pou2 tung1 waa2|Can you speak Mandarin?
+Y|識少少|sik1 siu2 siu2|Answer for you: can you speak Mandarin?
+O|識少少|sik1 siu2 siu2
+O|識|sik1
+O|唔識|m4 sik1
+O|識一啲|sik1 jat1 di1
+O|我識講普通話|ngo5 sik1 gong2 pou2 tung1 waa2
+O|我淨係識廣東話|ngo5 zing6 hai6 sik1 gwong2 dung1 waa2
+O|講得唔好|gong2 dak1 m4 hou2
+T|你啲廣東話好標準喎|nei5 di1 gwong2 dung1 waa2 hou2 biu1 zeon2 wo3|Your Cantonese is very standard.
+Y|冇呀仲有懶音|mou5 aa3 zung6 jau5 laan5 jam1|Not really, I still drop my sounds.
+U|Negotiating|Discounts, deals and compromises.
+I|打折|daa2 zit3|to give a discount
+I|優惠|jau1 wai6|a deal; an offer
+I|價錢|gaa3 cin4|price
+I|合約|hap6 joek3|contract
+I|讓步|joeng6 bou6|to concede
+I|成交|sing4 gaau1|deal!
+I|考慮|haau2 leoi6|to consider
+I|傾|king1|to talk it over
+P|可唔可以再平啲|ho2 m4 ho2 ji5 zoi3 peng4 di1|could you make it a bit cheaper?
+P|我哋要再考慮|ngo5 dei6 jiu3 zoi3 haau2 leoi6|we need to think about it
+T|呢個價錢已經好平|ni1 go3 gaa3 cin4 ji5 ging1 hou2 peng4|This price is already very cheap.
+Y|可唔可以再平啲|ho2 m4 ho2 ji5 zoi3 peng4 di1|Could you make it a bit cheaper?
+T|最多九折|zeoi3 do1 gau2 zit3|Ten per cent off at most.
+Y|八折啦|baat3 zit3 laa1|Make a counter-offer.
+O|{discount}啦|{discount} laa1
+O|打{discount}啦|daa2 {discount} laa1
+O|{discount}|{discount}
+O|{discount}得唔得|{discount} dak1 m4 dak1
+O|好成交|hou2 sing4 gaau1
+O|成交|sing4 gaau1
+O|我哋要再考慮|ngo5 dei6 jiu3 zoi3 haau2 leoi6
+T|好啦成交|hou2 laa1 sing4 gaau1|All right, deal.
+Y|好呀成交|hou2 aa3 sing4 gaau1|Great, it's a deal.
+U|Giving a presentation|Open, structure and wrap up a talk.
+I|報告|bou3 gou3|report; talk
+I|首先|sau2 sin1|first of all
+I|其次|kei4 ci3|secondly
+I|越嚟越|jyut6 lai4 jyut6|more and more
+I|數據|sou3 geoi3|data
+I|顯示|hin2 si6|to show
+I|總結|zung2 git3|to sum up
+I|提問|tai4 man6|to ask a question
+P|首先我介紹一下背景|sau2 sin1 ngo5 gaai3 siu6 jat1 haa5 bui3 ging2|first, a little background
+P|大家有冇問題|daai6 gaa1 jau5 mou5 man6 tai4|does anyone have any questions?
+T|你可以開始喇|nei5 ho2 ji5 hoi1 ci2 laa3|You can start.
+Y|首先我介紹一下背景|sau2 sin1 ngo5 gaai3 siu6 jat1 haa5 bui3 ging2|First, a little background.
+T|數據顯示咩|sou3 geoi3 hin2 si6 me1|What does the data show?
+Y|數據顯示客戶越嚟越多|sou3 geoi3 hin2 si6 haak3 wu6 jyut6 lai4 jyut6 do1|It shows we have more and more clients.
+T|最後呢|zeoi3 hau6 ne1|And finally?
+Y|大家有冇問題|daai6 gaa1 jau5 mou5 man6 tai4|Does anyone have any questions?
+U|Society and trends|Property prices, job hunting, work-life balance.
+I|樓價|lau4 gaa3|property prices
+I|後生仔|hau6 saang1 zai2|young people
+I|人口老化|jan4 hau2 lou5 faa3|an ageing population
+I|搵工|wan2 gung1|to look for a job
+I|買樓|maai5 lau2|to buy a flat
+I|平衡|ping4 hang4|balance
+I|生活|sang1 wut6|life
+I|現象|jin6 zoeng6|phenomenon
+P|而家啲後生仔壓力好大|ji4 gaa1 di1 hau6 saang1 zai2 aat3 lik6 hou2 daai6|young people today are under a lot of pressure
+P|工作同生活要平衡|gung1 zok3 tung4 sang1 wut6 jiu3 ping4 hang4|work and life need to be balanced
+T|點解後生仔壓力咁大|dim2 gaai2 hau6 saang1 zai2 aat3 lik6 gam3 daai6|Why are young people so stressed?
+Y|因為樓價太貴|jan1 wai6 lau4 gaa3 taai3 gwai3|Give a reason.
+O|因為樓價太貴|jan1 wai6 lau4 gaa3 taai3 gwai3
+O|樓價太貴|lau4 gaa3 taai3 gwai3
+O|因為搵工好難|jan1 wai6 wan2 gung1 hou2 naan4
+O|工作壓力大|gung1 zok3 aat3 lik6 daai6
+O|工作太忙|gung1 zok3 taai3 mong4
+O|買唔起樓|maai5 m4 hei2 lau2
+T|你點睇加班|nei5 dim2 tai2 gaa1 baan1|What do you make of all the overtime?
+Y|我覺得要搵到平衡|ngo5 gok3 dak1 jiu3 wan2 dou2 ping4 hang4|I think you have to find a balance.
+U|Travel problems|Delays, cancellations and compensation.
+I|班機|baan1 gei1|flight
+I|延誤|jin4 ng6|to be delayed
+I|取消|ceoi2 siu1|to cancel
+I|改機票|goi2 gei1 piu3|to change a ticket
+I|賠償|pui4 soeng4|compensation
+I|保險|bou2 him2|insurance
+I|投訴|tau4 sou3|to make a complaint
+I|登機閘口|dang1 gei1 zaap6 hau2|boarding gate
+P|我班機延誤咗|ngo5 baan1 gei1 jin4 ng6 zo2|my flight's been delayed
+P|我想投訴|ngo5 soeng2 tau4 sou3|I'd like to make a complaint
+T|你班機取消咗|nei5 baan1 gei1 ceoi2 siu1 zo2|Your flight has been cancelled.
+Y|可唔可以改機票|ho2 m4 ho2 ji5 goi2 gei1 piu3|Answer for you: what do you ask?
+O|可唔可以改機票|ho2 m4 ho2 ji5 goi2 gei1 piu3
+O|改機票得唔得|goi2 gei1 piu3 dak1 m4 dak1
+O|有冇賠償|jau5 mou5 pui4 soeng4
+O|我想投訴|ngo5 soeng2 tau4 sou3
+O|咁點算|gam3 dim2 syun3
+O|點算|dim2 syun3
+T|可以改去聽日|ho2 ji5 goi2 heoi3 ting1 jat6|We can move you to tomorrow.
+Y|有冇賠償|jau5 mou5 pui4 soeng4|Is there any compensation?
+T|有請填呢張表|jau5 ceng2 tin4 ni1 zoeng1 biu2|Yes, please fill in this form.
+Y|好呀唔該|hou2 aa3 m4 goi1|OK, thanks.
+U|Culture and history|Traditions, history, and what they mean today.
+I|歷史|lik6 si2|history
+I|文化|man4 faa3|culture
+I|傳統|cyun4 tung2|tradition; traditional
+I|朝代|ciu4 doi6|dynasty
+I|古時|gu2 si4|in ancient times
+I|博物館|bok3 mat6 gun2|museum
+I|廟|miu2|temple
+I|黃大仙|wong4 daai6 sin1|Wong Tai Sin (temple)
+P|香港有好多傳統文化|hoeng1 gong2 jau5 hou2 do1 cyun4 tung2 man4 faa3|Hong Kong has a lot of traditional culture
+P|我對傳統文化好有興趣|ngo5 deoi3 cyun4 tung2 man4 faa3 hou2 jau5 hing3 ceoi3|I'm very interested in traditional culture
+T|你對咩有興趣|nei5 deoi3 me1 jau5 hing3 ceoi3|What are you interested in?
+Y|我對歷史好有興趣|ngo5 deoi3 lik6 si2 hou2 jau5 hing3 ceoi3|Say what interests you.
+O|我對{interest}好有興趣|ngo5 deoi3 {interest} hou2 jau5 hing3 ceoi3
+O|我對{interest}有興趣|ngo5 deoi3 {interest} jau5 hing3 ceoi3
+O|對{interest}有興趣|deoi3 {interest} jau5 hing3 ceoi3
+O|{interest}|{interest}
+T|你去過黃大仙未呀|nei5 heoi3 gwo3 wong4 daai6 sin1 mei6 aa3|Have you been to Wong Tai Sin?
+Y|去過好有趣|heoi3 gwo3 hou2 jau5 ceoi3|Answer for you: have you been?
+O|去過好有趣|heoi3 gwo3 hou2 jau5 ceoi3
+O|去過|heoi3 gwo3
+O|我去過|ngo5 heoi3 gwo3
+O|未去過|mei6 heoi3 gwo3
+O|仲未去過|zung6 mei6 heoi3 gwo3
+O|我想去|ngo5 soeng2 heoi3
+T|下次一齊去廟街啦|haa6 ci3 jat1 cai4 heoi3 miu2 gaai1 laa1|Let's go to Temple Street together next time.
+Y|好主意|hou2 zyu2 ji3|Good idea.
+U|If and no matter what|假如, 就算, 唔理, 只要: nuance in what you say.
+I|假如|gaa2 jyu4|supposing
+I|就算|zau6 syun3|even if
+I|唔理|m4 lei5|no matter
+I|只要|zi2 jiu3|as long as
+I|除非|ceoi4 fei1|unless
+I|唔係嘅話|m4 hai6 ge3 waa2|otherwise
+I|怪唔得|gwaai3 m4 dak1|no wonder
+I|一係|jat1 hai6|either; or else
+P|只要努力就會成功|zi2 jiu3 nou5 lik6 zau6 wui5 sing4 gung1|as long as you work hard, you'll succeed
+P|唔理幾忙都要食飯|m4 lei5 gei2 mong4 dou1 jiu3 sik6 faan6|however busy you are, you have to eat
+T|如果聽日落雨點算|jyu4 gwo2 ting1 jat6 lok6 jyu5 dim2 syun3|What if it rains tomorrow?
+Y|就算落雨都要去|zau6 syun3 lok6 jyu5 dou1 jiu3 heoi3|Answer for you: what then?
+O|就算落雨都要去|zau6 syun3 lok6 jyu5 dou1 jiu3 heoi3
+O|唔理落唔落雨都去|m4 lei5 lok6 m4 lok6 jyu5 dou1 heoi3
+O|咁就唔去喇|gam3 zau6 m4 heoi3 laa3
+O|落雨就唔去|lok6 jyu5 zau6 m4 heoi3
+O|改日再去|goi2 jat6 zoi3 heoi3
+O|一係留喺屋企|jat1 hai6 lau4 hai2 uk1 kei2
+T|佢琴日加班加到好夜|keoi5 kam4 jat6 gaa1 baan1 gaa1 dou3 hou2 je6|He worked till really late yesterday.
+Y|怪唔得佢今日咁攰|gwaai3 m4 dak1 keoi5 gam1 jat6 gam3 gui6|No wonder he's so tired today.
+U|Science and the future|AI, robots, and what's coming.
+I|人工智能|jan4 gung1 zi3 nang4|artificial intelligence
+I|機械人|gei1 haai6 jan4|robot
+I|科技|fo1 gei6|technology
+I|發展|faat3 zin2|to develop; development
+I|將來|zoeng1 loi4|the future
+I|取代|ceoi2 doi6|to replace
+I|影響|jing2 hoeng2|influence; effect
+I|方便|fong1 bin6|convenient
+P|科技發展得好快|fo1 gei6 faat3 zin2 dak1 hou2 faai3|technology is developing fast
+P|人工智能會唔會取代人|jan4 gung1 zi3 nang4 wui5 m4 wui5 ceoi2 doi6 jan4|will AI replace people?
+T|人工智能會唔會取代人|jan4 gung1 zi3 nang4 wui5 m4 wui5 ceoi2 doi6 jan4|Will AI replace people?
+Y|我覺得唔會|ngo5 gok3 dak1 m4 wui5|Answer for you: will it?
+O|我覺得唔會|ngo5 gok3 dak1 m4 wui5
+O|唔會|m4 wui5
+O|會|wui5
+O|我覺得會|ngo5 gok3 dak1 wui5
+O|有可能|jau5 ho2 nang4
+O|好難講|hou2 naan4 gong2
+O|一部分會|jat1 bou6 fan6 wui5
+T|咁有咩影響|gam3 jau5 me1 jing2 hoeng2|So what effect will it have?
+Y|生活會越嚟越方便|sang1 wut6 wui5 jyut6 lai4 jyut6 fong1 bin6|Life will get more and more convenient.
+T|有道理|jau5 dou6 lei5|That makes sense.
+Y|不過都要小心|bat1 gwo3 dou1 jiu3 siu2 sam1|But we need to be careful too.
+U|Arguing a position|A whole conversation: argue for working from home.
+I|喺屋企返工|hai2 uk1 kei2 faan1 gung1|to work from home
+I|理由|lei5 jau4|reason
+I|效率|haau6 leot2|efficiency
+I|交通時間|gaau1 tung1 si4 gaan3|commuting time
+I|靈活|ling4 wut6|flexible
+I|溝通|kau1 tung1|communication
+I|觀點|gun1 dim2|point of view
+I|不可否認|bat1 ho2 fau2 jing6|admittedly
+T|你支唔支持喺屋企返工|nei5 zi1 m4 zi1 ci4 hai2 uk1 kei2 faan1 gung1|Are you in favour of working from home?
+Y|我支持喺屋企返工|ngo5 zi1 ci4 hai2 uk1 kei2 faan1 gung1|I'm in favour of working from home.
+T|你有咩理由|nei5 jau5 me1 lei5 jau4|What are your reasons?
+Y|首先可以慳交通時間|sau2 sin1 ho2 ji5 haan1 gaau1 tung1 si4 gaan3|First, it saves commuting time.
+T|但係溝通唔方便喎|daan6 hai6 kau1 tung1 m4 fong1 bin6 wo3|But communication is harder, you know.
+Y|不可否認但係效率高啲|bat1 ho2 fau2 jing6 daan6 hai6 haau6 leot2 gou1 di1|Admittedly, but it's more efficient.
+T|咁團隊合作呢|gam3 tyun4 deoi2 hap6 zok3 ne1|What about teamwork?
+Y|可以每個星期開會|ho2 ji5 mui5 go3 sing1 kei4 hoi1 wui2|We can have a meeting once a week.
+T|你講得有道理|nei5 gong2 dak1 jau5 dou6 lei5|You've got a point.
+Y|總之喺屋企返工靈活啲|zung2 zi1 hai2 uk1 kei2 faan1 gung1 ling4 wut6 di1|In short, working from home is more flexible.
+ST|The channel|Cheung Lai starts a video channel.
+SS|張麗係一個打工仔|zoeng1 lai6 hai6 jat1 go3 daa2 gung1 zai2|Cheung Lai is an office worker.
+SS|舊年佢開咗個頻道|gau6 nin2 keoi5 hoi1 zo2 go3 pan4 dou6|Last year she started a channel.
+SS|佢每星期講一個熱話|keoi5 mui5 sing1 kei4 gong2 jat1 go3 jit6 waa6|Every week she talks about a hot topic.
+SS|一開始得幾個人睇|jat1 hoi1 ci2 dak1 gei2 go3 jan4 tai2|At first only a few people watched.
+SS|後來佢個頻道爆紅|hau6 loi4 keoi5 go3 pan4 dou6 baau3 hung4|Then her channel took off.
+SS|而家越嚟越多人睇|ji4 gaa1 jyut6 lai4 jyut6 do1 jan4 tai2|Now more and more people watch.
+SS|佢話堅持就係勝利|keoi5 waa6 gin1 ci4 zau6 hai6 sing3 lei6|She says perseverance is everything.
+SQ|張麗舊年做咗咩|zoeng1 lai6 gau6 nin2 zou6 zo2 me1|What did Cheung Lai do last year?
+SA|開頻道|hoi1 pan4 dou6
+SA|開咗個頻道|hoi1 zo2 go3 pan4 dou6
+SA|佢開咗個頻道|keoi5 hoi1 zo2 go3 pan4 dou6
+SA|佢舊年開咗個頻道|keoi5 gau6 nin2 hoi1 zo2 go3 pan4 dou6
+SQ|佢每星期講咩|keoi5 mui5 sing1 kei4 gong2 me1|What does she talk about each week?
+SA|熱話|jit6 waa6
+SA|一個熱話|jat1 go3 jit6 waa6
+SA|講熱話|gong2 jit6 waa6
+SA|佢每星期講一個熱話|keoi5 mui5 sing1 kei4 gong2 jat1 go3 jit6 waa6
+SQ|一開始有幾多人睇|jat1 hoi1 ci2 jau5 gei2 do1 jan4 tai2|How many people watched at first?
+SA|幾個|gei2 go3
+SA|得幾個|dak1 gei2 go3
+SA|得幾個人睇|dak1 gei2 go3 jan4 tai2
+SA|好少|hou2 siu2
+SQ|而家點呀|ji4 gaa1 dim2 aa3|How are things now?
+SA|越嚟越多人睇|jyut6 lai4 jyut6 do1 jan4 tai2
+SA|好多人睇|hou2 do1 jan4 tai2
+SA|爆紅咗|baau3 hung4 zo2
+SA|而家越嚟越多人睇|ji4 gaa1 jyut6 lai4 jyut6 do1 jan4 tai2
+ST|A tough negotiation|Manager Lau meets a client.
+SS|劉經理今日要見客|lau4 ging1 lei5 gam1 jat6 jiu3 gin3 haak3|Manager Lau is meeting a client today.
+SS|客戶覺得價錢太貴|haak3 wu6 gok3 dak1 gaa3 cin4 taai3 gwai3|The client thinks the price is too high.
+SS|佢哋傾咗兩個鐘|keoi5 dei6 king1 zo2 loeng5 go3 zung1|They talked it over for two hours.
+SS|劉經理話最多九折|lau4 ging1 lei5 waa6 zeoi3 do1 gau2 zit3|Manager Lau said ten per cent off at most.
+SS|客戶仲想再考慮|haak3 wu6 zung6 soeng2 zoi3 haau2 leoi6|The client still wanted to think it over.
+SS|最後八五折成交|zeoi3 hau6 baat3 ng5 zit3 sing4 gaau1|In the end they agreed on fifteen per cent off.
+SS|大家都好滿意|daai6 gaa1 dou1 hou2 mun5 ji3|Everyone was happy.
+SQ|客戶覺得乜嘢太貴|haak3 wu6 gok3 dak1 mat1 je5 taai3 gwai3|What does the client think is too high?
+SA|價錢|gaa3 cin4
+SA|價錢太貴|gaa3 cin4 taai3 gwai3
+SA|太貴|taai3 gwai3
+SA|客戶覺得價錢太貴|haak3 wu6 gok3 dak1 gaa3 cin4 taai3 gwai3
+SQ|佢哋傾咗幾耐|keoi5 dei6 king1 zo2 gei2 noi6|How long did they talk?
+SA|兩個鐘|loeng5 go3 zung1
+SA|兩個鐘頭|loeng5 go3 zung1 tau4
+SA|傾咗兩個鐘|king1 zo2 loeng5 go3 zung1
+SA|佢哋傾咗兩個鐘|keoi5 dei6 king1 zo2 loeng5 go3 zung1
+SQ|最後打幾多折|zeoi3 hau6 daa2 gei2 do1 zit3|What discount did they agree on?
+SA|八五折|baat3 ng5 zit3
+SA|打八五折|daa2 baat3 ng5 zit3
+SA|八五折成交|baat3 ng5 zit3 sing4 gaau1
+SA|最後八五折成交|zeoi3 hau6 baat3 ng5 zit3 sing4 gaau1
+SQ|大家滿唔滿意|daai6 gaa1 mun5 m4 mun5 ji3|Was everyone happy?
+SA|滿意|mun5 ji3
+SA|好滿意|hou2 mun5 ji3
+SA|都好滿意|dou1 hou2 mun5 ji3
+SA|大家都好滿意|daai6 gaa1 dou1 hou2 mun5 ji3

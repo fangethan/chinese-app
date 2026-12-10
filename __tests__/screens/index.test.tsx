@@ -28,7 +28,8 @@ test('shows Stage 0 with the first unit open and the rest locked, plus Free prac
   expect(view.getByText(/Stage 2 · Everyday/)).toBeTruthy();
   expect(view.getByText(/Stage 3 · Conversational/)).toBeTruthy();
   expect(view.getByText(/Stage 4 · Independent/)).toBeTruthy();
-  expect(view.getByText(/Stage 5 · Fluent: coming next/)).toBeTruthy();
+  expect(view.getByText(/Stage 5 · Fluent/)).toBeTruthy();
+  expect(view.getByText(/Stage 6 · Advanced: coming next/)).toBeTruthy();
 });
 
 test('a finished unit shows as done and opens the next one', async () => {
