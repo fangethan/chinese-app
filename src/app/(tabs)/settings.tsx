@@ -81,15 +81,15 @@ export default function Settings() {
       <Text style={[styles.note, { color: t.muted }]}>Calibrating takes 20 seconds and makes tone checking fit your voice.</Text>
 
       {section('Appearance', (
-        <View style={[styles.segment, { backgroundColor: t.bg, borderColor: t.line }]}>
+        <View accessibilityRole="radiogroup" style={[styles.segment, { backgroundColor: t.bg, borderColor: t.line }]}>
           {(['system', 'light', 'dark'] as const).map((c) => {
             const on = appearance === c;
             return (
               <Tap
                 key={c}
-                accessibilityRole="button"
+                accessibilityRole="radio"
                 accessibilityLabel={`Appearance: ${APPEARANCE_LABEL[c]}`}
-                accessibilityState={{ selected: on }}
+                accessibilityState={{ checked: on }}
                 onPress={() => { void setAppearance(c); }}
                 style={[styles.segmentItem, on && { backgroundColor: t.card, borderColor: t.line }]}
               >

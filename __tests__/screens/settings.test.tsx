@@ -85,7 +85,9 @@ test('Appearance: pick System, Light or Dark', async () => {
   const view = await renderRouter(routes, { initialUrl: '/settings' });
   await fireEvent.press(await view.findByLabelText('Appearance: Dark'));
   expect(set).toHaveBeenLastCalledWith('dark');
-  expect(view.getByLabelText('Appearance: Dark').props.accessibilityState).toMatchObject({ selected: true });
+  expect(view.getByLabelText('Appearance: Dark').props.accessibilityState).toMatchObject({ checked: true });
   await fireEvent.press(view.getByLabelText('Appearance: System'));
   expect(set).toHaveBeenLastCalledWith('unspecified');
+  expect(view.getByLabelText('Appearance: System').props.accessibilityRole).toBe('radio');
+  set.mockRestore();
 });

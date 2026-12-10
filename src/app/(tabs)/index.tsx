@@ -124,7 +124,7 @@ function UpNextCard({ next, lang }: { next: UpNext; lang: Language }) {
       <Text style={[styles.heroTitle, { color: t.text }]}>{title}</Text>
       <Text style={{ color: t.muted, lineHeight: 20 }}>{sub}</Text>
       <View style={[styles.heroButton, { backgroundColor: t.accent }]}>
-        <Text style={{ color: '#fff', fontWeight: '700', fontSize: 16 }}>{verb}</Text>
+        <Text style={{ color: t.onAccent, fontWeight: '700', fontSize: 16 }}>{verb}</Text>
       </View>
     </Pressable>
   );
