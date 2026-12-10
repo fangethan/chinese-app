@@ -1,0 +1,24 @@
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { useTheme } from '../ui/theme';
+
+/** Settings → About & credits: licences the dictionaries require us to show. */
+export default function Credits() {
+  const t = useTheme();
+  const p = (s: string) => <Text style={{ color: t.muted, lineHeight: 22 }}>{s}</Text>;
+  return (
+    <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
+      <Text style={[styles.h, { color: t.text }]}>Sheng</Text>
+      {p('Speaking practice for Mandarin and Cantonese. Free, no account; your recordings and progress stay on this iPhone.')}
+      <Text style={[styles.h, { color: t.text }]}>Dictionaries</Text>
+      {p('Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).')}
+      {p('Cantonese readings: to-jyutping (BSD-2-Clause).')}
+      <Text style={[styles.h, { color: t.text }]}>Apple</Text>
+      {p('Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { padding: 16, gap: 10, paddingBottom: 48 },
+  h: { fontSize: 18, fontWeight: '700', marginTop: 8 },
+});

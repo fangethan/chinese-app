@@ -24,7 +24,7 @@ export default function DiagnosticsScreen() {
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
-      <Stack.Screen options={{ title: 'Diagnostics' }} />
+      <Stack.Screen options={{ title: 'Report a problem' }} />
       <Text style={{ color: t.muted, lineHeight: 22 }}>
         Kept only on this iPhone: the words you were asked and what speech recognition heard (never your recordings),
         plus voice failures and crashes. Share it to help fix false fails.

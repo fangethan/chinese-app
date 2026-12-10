@@ -55,7 +55,7 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
       <View style={styles.head}>
         <Text style={{ color: t.text, flex: 1 }}>{english}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel={saved ? 'Remove from My words' : 'Save to My words'} onPress={onToggleSave}>
-          <Text style={{ fontSize: 22 }}>{saved ? '⭐' : '☆'}</Text>
+          <Text style={{ color: saved ? t.accent : t.text, fontWeight: '600' }}>{saved ? '★ Saved' : '☆ Save'}</Text>
         </Pressable>
       </View>
       <View style={styles.langs}>

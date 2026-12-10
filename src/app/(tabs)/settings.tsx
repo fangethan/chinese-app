@@ -1,70 +1,113 @@
-import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Link, useFocusEffect } from 'expo-router';
-import { daysLeft, loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
+import { useCallback, useState, type ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
+import { currentUpdateState } from '../../updates/updateInfo';
+import { loadProfile } from '../../state/calibration';
+import { installedVoices } from '../../speech/voice';
+import { noVoiceCopy } from '../../feedback/copy';
 import { useTheme } from '../../ui/theme';
-import { appCodeLabel, currentUpdateState } from '../../updates/updateInfo';
+import type { Language } from '../../types';
 
+const LANGS: { lang: Language; name: string }[] = [{ lang: 'mandarin', name: 'Mandarin' }, { lang: 'cantonese', name: 'Cantonese' }];
+
+/** Settings as status at a glance (UX review): your voice, the iPhone's voices, this copy of the app, help. */
 export default function Settings() {
   const t = useTheme();
   const [install, setInstall] = useState<InstallInfo | null>(null);
+  const [calibrated, setCalibrated] = useState<Record<string, boolean>>({});
+  const [voices, setVoices] = useState<Record<string, { name: string } | null> | null>(null);
+  const [howTo, setHowTo] = useState<Language | null>(null);
   useFocusEffect(useCallback(() => {
     let alive = true;
     loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
+    Promise.all(LANGS.map(({ lang }) => loadProfile(lang).then((p) => [lang, !!p] as const)))
+      .then((r) => { if (alive) setCalibrated(Object.fromEntries(r)); }).catch(() => {});
+    installedVoices().then((v) => { if (alive) setVoices(v); }).catch(() => { if (alive) setVoices(null); });
     return () => { alive = false; };
   }, []));
+
   const now = new Date();
-  const used = install ? SIGNING_DAYS - daysLeft(install, now) : 0;
-  const left = install ? signingDaysLeft(install, now) : 0;
+  const left = install ? signingDaysLeft(install, now) : null;
+  const until = install
+    ? new Date(install.expiresAt ?? new Date(install.installedAt).getTime() + SIGNING_DAYS * 86400000)
+    : null;
+  const u = currentUpdateState();
+  const codeLine = !u.isEnabled ? 'Built-in version (updates off)'
+    : u.isEmbeddedLaunch || !u.createdAt ? '✓ Installed version, no updates yet'
+    : `✓ Updated from your Mac · ${u.createdAt.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
+
+  const section = (title: string, children: ReactNode) => (
+    <View style={{ gap: 6 }}>
+      <Text style={[styles.h, { color: t.muted }]}>{title}</Text>
+      <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>{children}</View>
+    </View>
+  );
+  const row = (left: string, right: ReactNode, key?: string) => (
+    <View key={key ?? left} style={styles.row}>
+      <Text style={{ color: t.text, fontSize: 16, width: 96 }}>{left}</Text>
+      <View style={{ flex: 1 }}>{right}</View>
+    </View>
+  );
+  const link = (label: string, onPress: () => void, a11y?: string) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={a11y ?? label} onPress={onPress} hitSlop={8}>
+      <Text style={{ color: t.accent, fontSize: 16 }}>{label}</Text>
+    </Pressable>
+  );
+
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
-      <Text style={[styles.h, { color: t.text }]}>Speech</Text>
-      <Text style={{ color: t.text, lineHeight: 22 }}>
-        Sheng uses your iPhone’s built-in speech. It’s free, with no account.
-      </Text>
-      <Text style={{ color: t.muted, lineHeight: 22 }}>
-        • Sounds are checked with Apple speech recognition. It needs internet unless Chinese dictation is downloaded
-        on this iPhone. Without it, only your tones are checked, and Sheng tells you so.
-      </Text>
-      <Text style={{ color: t.muted, lineHeight: 22 }}>
-        • For a more natural native voice, download one in Settings → Accessibility → Spoken Content → Voices →
-        Chinese (pick an Enhanced or Premium voice for China mainland and Hong Kong).
-      </Text>
+      {section('Your voice', LANGS.map(({ lang, name }) => row(name, (
+        <View style={styles.split}>
+          <Text style={{ color: calibrated[lang] ? t.good : t.muted, fontSize: 16 }}>{calibrated[lang] ? '✓ Calibrated' : 'Not calibrated yet'}</Text>
+          {link(calibrated[lang] ? 'Redo' : 'Calibrate', () => router.push(`/calibrate?lang=${lang}`), calibrated[lang] ? `Calibrate ${name} again` : `Calibrate ${name}`)}
+        </View>
+      ), lang)))}
+      <Text style={[styles.note, { color: t.muted }]}>Calibrating takes 20 seconds and makes tone checking fit your voice.</Text>
 
-      <View style={{ height: 16 }} />
-      <Text style={[styles.h, { color: t.text }]}>About the dictionaries</Text>
-      <Text style={{ color: t.muted, lineHeight: 22 }}>
-        Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only
-        entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0), and
-        to-jyutping (BSD-2-Clause) for Cantonese readings. Translation and photo reading use Apple’s on-device
-        Translation and Vision.
-      </Text>
+      {section('Voices on this iPhone', LANGS.map(({ lang, name }) => row(name, voices === null ? (
+        <Text style={{ color: t.muted, fontSize: 16 }}>…</Text>
+      ) : voices[lang] ? (
+        <Text style={{ color: t.good, fontSize: 16 }}>✓ {voices[lang]!.name}</Text>
+      ) : (
+        <View style={{ gap: 4 }}>
+          <Text style={{ color: t.bad, fontSize: 16 }}>✗ Missing: Sheng can’t speak {name}</Text>
+          {howTo === lang
+            ? <Text style={{ color: t.muted, lineHeight: 20 }}>{noVoiceCopy(lang)}</Text>
+            : link('How to add it ›', () => setHowTo(lang), `How to add a ${name} voice`)}
+        </View>
+      ), lang)))}
 
-      <View style={{ height: 16 }} />
-      <Text style={[styles.h, { color: t.text }]}>Your voice</Text>
-      <Link href="/calibrate?lang=mandarin" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Mandarin</Link>
-      <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>Calibrate for Cantonese</Link>
+      {section('This copy of Sheng', (
+        <>
+          <Text style={{ color: t.text, fontSize: 16 }}>{codeLine}</Text>
+          {until && left !== null && (
+            <Text style={{ color: left <= 2 ? t.bad : t.text, fontSize: 16 }}>
+              Works until {until.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}
+              {left <= 2 ? ': reinstall from your Mac soon' : ''}
+            </Text>
+          )}
+          <Text style={{ color: t.muted, lineHeight: 20 }}>Free Apple ID apps last 7 days; reinstall from your Mac to reset it. Progress is kept.</Text>
+        </>
+      ))}
 
-      <View style={{ height: 16 }} />
-      <Text style={[styles.h, { color: t.text }]}>Help</Text>
-      <Link href="/diagnostics" style={{ color: t.accent, fontSize: 16 }}>Diagnostics</Link>
+      {section('Help', (
+        <>
+          {link('Report a problem ›', () => router.push('/diagnostics'))}
+          <Text style={{ color: t.muted, lineHeight: 20 }}>See where speech checking misheard you, and share it to get it fixed.</Text>
+        </>
+      ))}
 
-      <View style={{ height: 16 }} />
-      <Text style={[styles.h, { color: t.text }]}>App version</Text>
-      <Text style={{ color: t.muted, lineHeight: 22 }}>{appCodeLabel(currentUpdateState())}</Text>
-      {install && (
-        <Text style={{ color: left <= 2 ? t.bad : t.muted, lineHeight: 22 }}>
-          Installed {used === 0 ? 'today' : `${used} day${used === 1 ? '' : 's'} ago`} · reinstall within {left} day{left === 1 ? '' : 's'} (free Apple ID signing lasts {SIGNING_DAYS})
-        </Text>
-      )}
-      <Text style={{ color: t.muted, lineHeight: 22 }}>
-        New versions come from your Mac over Tailscale when you open Sheng, and are used the next time it opens.
-      </Text>
+      <View style={{ alignItems: 'center', marginTop: 8 }}>{link('About & credits ›', () => router.push('/credits'))}</View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 16, gap: 10 },
-  h: { fontSize: 20, fontWeight: '700' },
+  page: { padding: 16, gap: 18, paddingBottom: 48 },
+  h: { fontSize: 13, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase', marginLeft: 4 },
+  card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 12 },
+  row: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  split: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  note: { marginTop: -10, marginLeft: 4, lineHeight: 20 },
 });

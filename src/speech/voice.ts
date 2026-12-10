@@ -106,3 +106,9 @@ export function stopSpeaking(): void {
   [...pending].forEach((release) => release());
   void Speech.stop();
 }
+
+/** The voice Sheng would use for each language on this iPhone, or null if none is installed (for Settings). */
+export async function installedVoices(): Promise<Record<Language, Voice | null>> {
+  const all = await loadVoices();
+  return { mandarin: pickVoice(all, 'mandarin'), cantonese: pickVoice(all, 'cantonese') };
+}
