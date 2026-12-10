@@ -1,0 +1,30 @@
+// Loads the 10 MB dictionary.
+jest.setTimeout(30000);
+import { loadDictionary } from '../../src/lookup/dictionary';
+import { breakDownEnglish, suggestSpelling } from '../../src/lookup/englishBreakdown';
+
+beforeAll(async () => { await loadDictionary(); });
+
+const summary = (s: string) => breakDownEnglish(s).map((p) => `${p.english}=${p.entry?.simplified ?? '?'}${p.suggested ? '(suggested)' : ''}`);
+
+test('an order in plain English becomes its key phrases, each with Chinese', () => {
+  const parts = summary('May I get a molly tea peach ooling less ice less sugar');
+  expect(parts).toEqual(expect.arrayContaining([
+    'may i get=我要', 'oolong=乌龙(suggested)', 'less ice=少冰', 'less sugar=少糖',
+  ]));
+  expect(parts.find((p) => p.startsWith('peach='))).toMatch(/=桃/);
+  expect(parts).toContain('molly=?'); // a name it doesn't know is kept as typed, not "corrected"
+  expect(suggestSpelling('molly')).toBeNull();
+  expect(parts.some((p) => /^(a|the)=/.test(p))).toBe(false); // little words dropped
+});
+
+test('multi-word dictionary phrases win over their single words', () => {
+  expect(summary('two milk tea please')).toEqual(expect.arrayContaining(['milk tea=奶茶']));
+  expect(summary('two milk tea please')).not.toEqual(expect.arrayContaining(['milk=牛奶']));
+});
+
+test('spelling suggestions prefer a close word of the same shape', () => {
+  expect(suggestSpelling('ooling')).toBe('oolong');
+  expect(suggestSpelling('chiken')).toBe('chicken');
+  expect(suggestSpelling('xqzv')).toBeNull();
+});

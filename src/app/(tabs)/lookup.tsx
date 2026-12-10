@@ -5,6 +5,7 @@ import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry }
 import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { jyutpingOf } from '../../lookup/cantonese';
+import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { LookupResult, pinyinMarks } from '../../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
 import { useTheme } from '../../ui/theme';
@@ -15,7 +16,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; hits: DictEntry[] }
+  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[] }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -45,6 +46,7 @@ export default function Lookup() {
   const [open, setOpen] = useState<DictEntry | null>(null);
   const [myWords, setMyWords] = useState<MyWord[]>([]);
   const [downloads, setDownloads] = useState<Download[]>([]);
+  const [downloadError, setDownloadError] = useState(false);
   const [dictReady, setDictReady] = useState(false);
   /** Only the newest search may update the screen. */
   const request = useRef(0);
@@ -85,6 +87,7 @@ export default function Lookup() {
     const text = q.trim();
     const id = ++request.current;
     setDownloads([]);
+    setDownloadError(false);
     if (!text) { setView({ kind: 'idle' }); setBusy(false); return; }
     if (HAN.test(text)) { await showChinese(text, id); return; }
     setBusy(true);
@@ -105,7 +108,7 @@ export default function Lookup() {
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, hits });
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces: breakDownEnglish(text) });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -129,13 +132,43 @@ export default function Lookup() {
     }
   };
 
-  const download = async (d: Download) => {
+  /** One tap downloads every language still missing (iOS shows its own prompt for each). */
+  const downloadAll = async () => {
     setBusy(true);
-    const ok = await prepareTranslation(d.from, d.to);
+    setDownloadError(false);
+    let ok = true;
+    for (const d of downloads) ok = (await prepareTranslation(d.from, d.to)) && ok;
     setBusy(false);
     if (ok) void run(query);
-    else setView({ kind: 'message', text: `The ${d.label} download didn’t finish. Try again when you’re online.` });
+    else setDownloadError(true); // keep what's on screen
   };
+
+  const wordByWord = (pieces: EnglishPiece[]) => (
+    <View style={{ gap: 6 }}>
+      <Text style={[styles.label, { color: t.muted }]}>Word by word</Text>
+      <View style={styles.breakdown}>
+        {pieces.map((p, i) => (
+          <Pressable
+            key={`${p.english}-${i}`}
+            accessibilityRole="button"
+            disabled={!p.entry}
+            onPress={() => setOpen(p.entry)}
+            style={[styles.piece, { borderColor: p.suggested ? t.accent : t.line, backgroundColor: t.card }]}
+          >
+            <Text style={{ color: t.muted, fontSize: 12 }} numberOfLines={1}>{p.typed ? `${p.typed} → ${p.english}?` : p.english}</Text>
+            {p.entry ? (
+              <>
+                <Text style={{ color: t.text, fontSize: 22 }}>{p.entry.simplified}</Text>
+                <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(p.entry.pinyin)}</Text>
+                <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(p.entry.traditional)}</Text>
+              </>
+            ) : <Text style={{ color: t.muted, fontSize: 12, fontStyle: 'italic' }}>not in the dictionary</Text>}
+          </Pressable>
+        ))}
+      </View>
+      <Text style={{ color: t.muted, fontSize: 12 }}>Tap a word for more. Names and brands stay as they are.</Text>
+    </View>
+  );
 
   const breakdown = (text: string) => (
     <View style={styles.breakdown}>
@@ -155,6 +188,10 @@ export default function Lookup() {
     </View>
   );
 
+  const shown = (r: TranslateResult) => r.ok || r.reason !== 'needs-download';
+  /** Both languages failed the same way (other than a download, which has its own card): say it once. */
+  const sameProblem = (a: TranslateResult, b: TranslateResult) =>
+    !a.ok && !b.ok && a.reason === b.reason && a.reason !== 'needs-download';
   const translation = (label: string, r: TranslateResult & { written?: boolean }) => (
     <View style={{ gap: 4 }}>
       <Text style={[styles.label, { color: t.muted }]}>{label}{r.written ? ' · written' : ''}</Text>
@@ -171,7 +208,7 @@ export default function Lookup() {
         value={query}
         onChangeText={(q) => {
           setQuery(q);
-          if (!q.trim()) { request.current++; setBusy(false); setDownloads([]); setView({ kind: 'idle' }); setOpen(null); }
+          if (!q.trim()) { request.current++; setBusy(false); setDownloads([]); setDownloadError(false); setView({ kind: 'idle' }); setOpen(null); }
         }}
         onSubmitEditing={() => run(query)}
         placeholder="Type English or Chinese, e.g. porridge"
@@ -190,11 +227,19 @@ export default function Lookup() {
       </View>
       {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
-      {downloads.map((d) => (
-        <Pressable key={`${d.from}>${d.to}`} accessibilityRole="button" onPress={() => download(d)} style={[styles.download, { borderColor: t.accent }]}>
-          <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download {d.label} for translation (free, once)</Text>
-        </Pressable>
-      ))}
+      {downloads.length > 0 && (
+        <View style={[styles.download, { borderColor: t.accent, gap: 8 }]}>
+          <Text style={{ color: t.text, lineHeight: 20 }}>
+            To translate whole sentences, iPhone needs Apple’s {downloads.map((d) => d.label).join(' and ')} translation download: free, once, then it works offline.
+          </Text>
+          <Pressable accessibilityRole="button" onPress={() => { void downloadAll(); }}>
+            <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download (free)</Text>
+          </Pressable>
+          {downloadError && (
+            <Text style={{ color: t.bad, lineHeight: 20 }}>Couldn’t download. Connect to Wi-Fi (and turn off Airplane Mode), then try again.</Text>
+          )}
+        </View>
+      )}
 
       {open && <LookupResult entry={open} saved={isSaved(open)} onToggleSave={() => toggle(open)} />}
 
@@ -204,12 +249,17 @@ export default function Lookup() {
 
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
-          {translation('Mandarin', view.mandarin)}
-          {view.mandarin.ok && breakdown(view.mandarin.text)}
-          {translation('Cantonese', view.cantonese)}
-          {!view.mandarin.ok && view.hits.map((e) => (
-            <LookupResult key={`${e.simplified}|${e.pinyin}`} entry={e} saved={isSaved(e)} onToggleSave={() => toggle(e)} />
-          ))}
+          {/* A missing download is explained once, in the card above; other problems show under their language. */}
+          {sameProblem(view.mandarin, view.cantonese) ? (
+            <Text style={{ color: t.muted }}>Whole-sentence translation: {TRANSLATION_COPY[(view.mandarin as { reason: string }).reason]}</Text>
+          ) : (
+            <>
+              {shown(view.mandarin) && translation('Mandarin', view.mandarin)}
+              {view.mandarin.ok && breakdown(view.mandarin.text)}
+              {shown(view.cantonese) && translation('Cantonese', view.cantonese)}
+            </>
+          )}
+          {!view.mandarin.ok && wordByWord(view.pieces)}
         </View>
       )}
 

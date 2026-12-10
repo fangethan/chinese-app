@@ -14,7 +14,7 @@ jest.mock('../../src/speech/voice', () => ({
   stopSpeaking: jest.fn(),
 }));
 let mockTranslate: (text: string, from: string, to: string) => Promise<any> = async () => ({ ok: false, reason: 'needs-download' });
-const mockPrepare = jest.fn(async () => true);
+const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
   translate: (t: string, f: string, to: string) => mockTranslate(t, f, to),
   prepareTranslation: () => mockPrepare(),
@@ -75,13 +75,28 @@ test('a sentence is translated, with a word-by-word breakdown', async () => {
   expect(view.getAllByText('粥').length).toBeGreaterThan(0);
 });
 
-test('translator not downloaded: offers the free download and still shows what it can', async () => {
+test('translator not downloaded: one download card that says why, and a word-by-word answer meanwhile', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'May I get a molly tea peach ooling less ice less sugar');
+  expect(await view.findByText('Word by word')).toBeTruthy();
+  expect(view.getByText('少冰')).toBeTruthy();
+  expect(view.getByText('少糖')).toBeTruthy();
+  expect(view.getByText(/ooling → oolong\?/)).toBeTruthy();
+  expect(view.getAllByText(/Download/)).toHaveLength(1);
+  expect(view.getByText(/whole sentences/)).toBeTruthy();
+  await fireEvent.press(view.getByText(/Download/));
+  expect(mockPrepare).toHaveBeenCalledTimes(2); // Mandarin and Cantonese, one tap
+});
+
+test('a failed download keeps the answer on screen and says to connect to Wi-Fi', async () => {
+  mockPrepare.mockClear();
+  mockPrepare.mockImplementation(async () => false);
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'I would like some porridge please');
-  expect(await view.findByText(/Download Mandarin/)).toBeTruthy();
-  expect(view.getByText(/Download Cantonese/)).toBeTruthy();
-  await fireEvent.press(view.getByText(/Download Mandarin/));
-  expect(mockPrepare).toHaveBeenCalled();
+  await fireEvent.press(await view.findByText(/Download/));
+  expect(await view.findByText(/Wi-Fi/)).toBeTruthy();
+  expect(view.getByText('Word by word')).toBeTruthy();
+  mockPrepare.mockImplementation(async () => true);
 });
 
 test('Chinese typed in → breakdown and English', async () => {
@@ -133,11 +148,13 @@ test('typed Chinese with several readings shows each one (行: xíng and háng)'
 });
 
 
-test('each language that needs a download gets its own button; a new search clears them', async () => {
+test('only the language still missing is downloaded; a new search clears the card', async () => {
+  mockPrepare.mockClear();
   mockTranslate = async (_t, _f, to) => (to === 'zh-Hans' ? { ok: true, text: '我想喝粥' } : { ok: false, reason: 'needs-download' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'I would like some porridge please');
-  expect(await view.findByText(/Download Cantonese/)).toBeTruthy();
+  await fireEvent.press(await view.findByText(/Download/));
+  expect(mockPrepare).toHaveBeenCalledTimes(1);
   await search(view, 'chopsticks');
   await view.findAllByText('筷子');
   expect(view.queryByText(/Download/)).toBeNull();

@@ -202,3 +202,18 @@ export function segment(text: string): { word: string; entry: DictEntry | null }
   }
   return out;
 }
+
+/** The best entry that has `phrase` as one of its meanings word for word ("milk tea" → 奶茶), or null. */
+export function exactEnglish(phrase: string): DictEntry | null {
+  if (!entries) return null;
+  const q = clean(phrase);
+  if (!q) return null;
+  const isExact = (e: DictEntry) => e.english.some((g) => g.split(/;\s*/).some((p) => clean(p) === q || bracketed(p).includes(q)));
+  const hits = rank(q).filter(({ e }) => isExact(e)).sort((a, b) => b.s - a.s);
+  return hits[0]?.e ?? null;
+}
+
+/** Every English word the dictionary knows, with how many entries use it (for spelling suggestions). */
+export function englishVocabulary(): Map<string, number> {
+  return new Map([...byWord].map(([w, l]) => [w, l.length]));
+}
