@@ -1,0 +1,2477 @@
+{
+ "stage": 6,
+ "title": "Advanced",
+ "test": [
+  "m6-u15-d2",
+  "m6-u15-d4",
+  "m6-u15-d6",
+  "m6-u15-d8",
+  "m6-u15-d10"
+ ],
+ "slots": {
+  "symptom": [
+   {
+    "text": "咳嗽",
+    "roman": "ke2 sou5",
+    "english": "been coughing"
+   },
+   {
+    "text": "头疼",
+    "roman": "tou2 teng2",
+    "english": "had a headache"
+   },
+   {
+    "text": "发烧",
+    "roman": "fa1 shao1",
+    "english": "had a fever"
+   },
+   {
+    "text": "拉肚子",
+    "roman": "la1 du4 zi3",
+    "english": "had diarrhoea"
+   },
+   {
+    "text": "失眠",
+    "roman": "shi1 mian2",
+    "english": "had insomnia"
+   },
+   {
+    "text": "喉咙疼",
+    "roman": "hou2 long2 teng2",
+    "english": "had a sore throat"
+   }
+  ],
+  "duration": [
+   {
+    "text": "一个星期",
+    "roman": "yi1 ge4 xing1 qi1",
+    "english": "a week"
+   },
+   {
+    "text": "两个星期",
+    "roman": "liang3 ge4 xing1 qi1",
+    "english": "two weeks"
+   },
+   {
+    "text": "两天",
+    "roman": "liang3 tian1",
+    "english": "two days"
+   },
+   {
+    "text": "三天",
+    "roman": "san1 tian1",
+    "english": "three days"
+   },
+   {
+    "text": "一个月",
+    "roman": "yi1 ge4 yue4",
+    "english": "a month"
+   },
+   {
+    "text": "好几天",
+    "roman": "hao3 ji3 tian1",
+    "english": "several days"
+   }
+  ],
+  "theme": [
+   {
+    "text": "爱情",
+    "roman": "ai4 qing2",
+    "english": "love"
+   },
+   {
+    "text": "友情",
+    "roman": "you3 qing2",
+    "english": "friendship"
+   },
+   {
+    "text": "家庭",
+    "roman": "jia1 ting2",
+    "english": "family"
+   },
+   {
+    "text": "成长",
+    "roman": "cheng2 zhang3",
+    "english": "growing up"
+   },
+   {
+    "text": "自由",
+    "roman": "zi4 you2",
+    "english": "freedom"
+   },
+   {
+    "text": "战争",
+    "roman": "zhan4 zheng1",
+    "english": "war"
+   },
+   {
+    "text": "孤独",
+    "roman": "gu1 du2",
+    "english": "loneliness"
+   }
+  ]
+ },
+ "stories": [
+  {
+   "id": "m6-s1",
+   "title": "A visit to the doctor",
+   "english": "Chen Jing can't shake her cough.",
+   "sentences": [
+    {
+     "id": "m6-s1-1",
+     "text": "陈静咳嗽了两个星期",
+     "roman": "chen2 jing4 ke2 sou5 le5 liang3 ge4 xing1 qi1",
+     "english": "Chen Jing had been coughing for two weeks."
+    },
+    {
+     "id": "m6-s1-2",
+     "text": "她去医院挂号看病",
+     "roman": "ta1 qu4 yi1 yuan4 gua4 hao4 kan4 bing4",
+     "english": "She went to the hospital to see a doctor."
+    },
+    {
+     "id": "m6-s1-3",
+     "text": "医生让她先验血",
+     "roman": "yi1 sheng1 rang4 ta1 xian1 yan4 xue4",
+     "english": "The doctor sent her for a blood test first."
+    },
+    {
+     "id": "m6-s1-4",
+     "text": "检查结果没什么问题",
+     "roman": "jian3 cha2 jie2 guo3 mei2 shen2 me5 wen4 ti2",
+     "english": "The results showed nothing wrong."
+    },
+    {
+     "id": "m6-s1-5",
+     "text": "医生说是过敏",
+     "roman": "yi1 sheng1 shuo1 shi4 guo4 min3",
+     "english": "The doctor said it was an allergy."
+    },
+    {
+     "id": "m6-s1-6",
+     "text": "给她开了一些药",
+     "roman": "gei3 ta1 kai1 le5 yi1 xie1 yao4",
+     "english": "He prescribed her some medicine."
+    },
+    {
+     "id": "m6-s1-7",
+     "text": "一个星期以后她好了",
+     "roman": "yi1 ge4 xing1 qi1 yi3 hou4 ta1 hao3 le5",
+     "english": "A week later she was better."
+    }
+   ],
+   "questions": [
+    {
+     "id": "m6-s1-q1",
+     "text": "陈静咳嗽了多久",
+     "roman": "chen2 jing4 ke2 sou5 le5 duo1 jiu3",
+     "english": "How long had Chen Jing been coughing?",
+     "answers": [
+      {
+       "text": "两个星期",
+       "roman": "liang3 ge4 xing1 qi1"
+      },
+      {
+       "text": "咳嗽了两个星期",
+       "roman": "ke2 sou5 le5 liang3 ge4 xing1 qi1"
+      },
+      {
+       "text": "她咳嗽了两个星期",
+       "roman": "ta1 ke2 sou5 le5 liang3 ge4 xing1 qi1"
+      },
+      {
+       "text": "两周",
+       "roman": "liang3 zhou1"
+      }
+     ]
+    },
+    {
+     "id": "m6-s1-q2",
+     "text": "医生让她先做什么",
+     "roman": "yi1 sheng1 rang4 ta1 xian1 zuo4 shen2 me5",
+     "english": "What did the doctor tell her to do first?",
+     "answers": [
+      {
+       "text": "验血",
+       "roman": "yan4 xue4"
+      },
+      {
+       "text": "先验血",
+       "roman": "xian1 yan4 xue4"
+      },
+      {
+       "text": "去验血",
+       "roman": "qu4 yan4 xue4"
+      },
+      {
+       "text": "医生让她先验血",
+       "roman": "yi1 sheng1 rang4 ta1 xian1 yan4 xue4"
+      }
+     ]
+    },
+    {
+     "id": "m6-s1-q3",
+     "text": "医生说是什么问题",
+     "roman": "yi1 sheng1 shuo1 shi4 shen2 me5 wen4 ti2",
+     "english": "What did the doctor say the problem was?",
+     "answers": [
+      {
+       "text": "过敏",
+       "roman": "guo4 min3"
+      },
+      {
+       "text": "是过敏",
+       "roman": "shi4 guo4 min3"
+      },
+      {
+       "text": "医生说是过敏",
+       "roman": "yi1 sheng1 shuo1 shi4 guo4 min3"
+      },
+      {
+       "text": "她过敏了",
+       "roman": "ta1 guo4 min3 le5"
+      }
+     ]
+    },
+    {
+     "id": "m6-s1-q4",
+     "text": "她什么时候好了",
+     "roman": "ta1 shen2 me5 shi2 hou5 hao3 le5",
+     "english": "When did she get better?",
+     "answers": [
+      {
+       "text": "一个星期以后",
+       "roman": "yi1 ge4 xing1 qi1 yi3 hou4"
+      },
+      {
+       "text": "一个星期后",
+       "roman": "yi1 ge4 xing1 qi1 hou4"
+      },
+      {
+       "text": "一周以后",
+       "roman": "yi1 zhou1 yi3 hou4"
+      },
+      {
+       "text": "一个星期以后她好了",
+       "roman": "yi1 ge4 xing1 qi1 yi3 hou4 ta1 hao3 le5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6-s2",
+   "title": "A poem at Mid-Autumn",
+   "english": "Grandpa teaches Xiaoming a poem.",
+   "sentences": [
+    {
+     "id": "m6-s2-1",
+     "text": "中秋节晚上月亮很圆",
+     "roman": "zhong1 qiu1 jie2 wan3 shang5 yue4 liang4 hen3 yuan2",
+     "english": "On Mid-Autumn night the moon was full."
+    },
+    {
+     "id": "m6-s2-2",
+     "text": "爷爷带小明去赏月",
+     "roman": "ye2 ye5 dai4 xiao3 ming2 qu4 shang3 yue4",
+     "english": "Grandpa took Xiaoming out to look at the moon."
+    },
+    {
+     "id": "m6-s2-3",
+     "text": "爷爷教他背静夜思",
+     "roman": "ye2 ye5 jiao4 ta1 bei4 jing4 ye4 si1",
+     "english": "Grandpa taught him to recite Quiet Night Thoughts."
+    },
+    {
+     "id": "m6-s2-4",
+     "text": "小明很快就会背了",
+     "roman": "xiao3 ming2 hen3 kuai4 jiu4 hui4 bei4 le5",
+     "english": "Xiaoming soon knew it by heart."
+    },
+    {
+     "id": "m6-s2-5",
+     "text": "他问爷爷故乡在哪里",
+     "roman": "ta1 wen4 ye2 ye5 gu4 xiang1 zai4 na3 li5",
+     "english": "He asked Grandpa where his hometown was."
+    },
+    {
+     "id": "m6-s2-6",
+     "text": "爷爷说在很远的南方",
+     "roman": "ye2 ye5 shuo1 zai4 hen3 yuan3 de5 nan2 fang1",
+     "english": "Grandpa said it was far away in the south."
+    },
+    {
+     "id": "m6-s2-7",
+     "text": "小明说以后陪爷爷回去",
+     "roman": "xiao3 ming2 shuo1 yi3 hou4 pei2 ye2 ye5 hui2 qu4",
+     "english": "Xiaoming said one day he'd go back with him."
+    }
+   ],
+   "questions": [
+    {
+     "id": "m6-s2-q1",
+     "text": "那天是什么节",
+     "roman": "na4 tian1 shi4 shen2 me5 jie2",
+     "english": "What festival was it?",
+     "answers": [
+      {
+       "text": "中秋节",
+       "roman": "zhong1 qiu1 jie2"
+      },
+      {
+       "text": "是中秋节",
+       "roman": "shi4 zhong1 qiu1 jie2"
+      },
+      {
+       "text": "那天是中秋节",
+       "roman": "na4 tian1 shi4 zhong1 qiu1 jie2"
+      },
+      {
+       "text": "中秋",
+       "roman": "zhong1 qiu1"
+      }
+     ]
+    },
+    {
+     "id": "m6-s2-q2",
+     "text": "爷爷教他背什么",
+     "roman": "ye2 ye5 jiao4 ta1 bei4 shen2 me5",
+     "english": "What did Grandpa teach him to recite?",
+     "answers": [
+      {
+       "text": "静夜思",
+       "roman": "jing4 ye4 si1"
+      },
+      {
+       "text": "背静夜思",
+       "roman": "bei4 jing4 ye4 si1"
+      },
+      {
+       "text": "一首诗",
+       "roman": "yi1 shou3 shi1"
+      },
+      {
+       "text": "爷爷教他背静夜思",
+       "roman": "ye2 ye5 jiao4 ta1 bei4 jing4 ye4 si1"
+      }
+     ]
+    },
+    {
+     "id": "m6-s2-q3",
+     "text": "爷爷的故乡在哪里",
+     "roman": "ye2 ye5 de5 gu4 xiang1 zai4 na3 li5",
+     "english": "Where is Grandpa's hometown?",
+     "answers": [
+      {
+       "text": "南方",
+       "roman": "nan2 fang1"
+      },
+      {
+       "text": "在南方",
+       "roman": "zai4 nan2 fang1"
+      },
+      {
+       "text": "很远的南方",
+       "roman": "hen3 yuan3 de5 nan2 fang1"
+      },
+      {
+       "text": "在很远的南方",
+       "roman": "zai4 hen3 yuan3 de5 nan2 fang1"
+      }
+     ],
+     "spoken": "ye2 ye5 de5 gu4 xiang1 zai4 na2 li5"
+    },
+    {
+     "id": "m6-s2-q4",
+     "text": "小明以后想做什么",
+     "roman": "xiao3 ming2 yi3 hou4 xiang3 zuo4 shen2 me5",
+     "english": "What does Xiaoming want to do one day?",
+     "answers": [
+      {
+       "text": "陪爷爷回去",
+       "roman": "pei2 ye2 ye5 hui2 qu4"
+      },
+      {
+       "text": "陪爷爷回故乡",
+       "roman": "pei2 ye2 ye5 hui2 gu4 xiang1"
+      },
+      {
+       "text": "回故乡",
+       "roman": "hui2 gu4 xiang1"
+      },
+      {
+       "text": "他想陪爷爷回去",
+       "roman": "ta1 xiang3 pei2 ye2 ye5 hui2 qu4"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "m6-u1",
+   "title": "Medicine",
+   "goal": "Symptoms in detail, tests and treatment.",
+   "items": [
+    {
+     "id": "m6-u1-1",
+     "text": "症状",
+     "roman": "zheng4 zhuang4",
+     "english": "symptom"
+    },
+    {
+     "id": "m6-u1-2",
+     "text": "咳嗽",
+     "roman": "ke2 sou5",
+     "english": "to cough"
+    },
+    {
+     "id": "m6-u1-3",
+     "text": "过敏",
+     "roman": "guo4 min3",
+     "english": "allergy; to be allergic"
+    },
+    {
+     "id": "m6-u1-4",
+     "text": "检查",
+     "roman": "jian3 cha2",
+     "english": "examination; to examine"
+    },
+    {
+     "id": "m6-u1-5",
+     "text": "验血",
+     "roman": "yan4 xue4",
+     "english": "blood test"
+    },
+    {
+     "id": "m6-u1-6",
+     "text": "处方",
+     "roman": "chu3 fang1",
+     "english": "prescription"
+    },
+    {
+     "id": "m6-u1-7",
+     "text": "副作用",
+     "roman": "fu4 zuo4 yong4",
+     "english": "side effect"
+    },
+    {
+     "id": "m6-u1-8",
+     "text": "手术",
+     "roman": "shou3 shu4",
+     "english": "operation"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u1-p1",
+     "text": "我对青霉素过敏",
+     "roman": "wo3 dui4 qing1 mei2 su4 guo4 min3",
+     "english": "I'm allergic to penicillin"
+    },
+    {
+     "id": "m6-u1-p2",
+     "text": "这个药有副作用吗",
+     "roman": "zhe4 ge5 yao4 you3 fu4 zuo4 yong4 ma5",
+     "english": "does this medicine have side effects?"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u1-d1",
+     "speaker": "them",
+     "text": "你有什么症状",
+     "roman": "ni3 you3 shen2 me5 zheng4 zhuang4",
+     "english": "What are your symptoms?"
+    },
+    {
+     "id": "m6-u1-d2",
+     "speaker": "you",
+     "text": "我咳嗽了一个星期",
+     "roman": "wo3 ke2 sou5 le5 yi1 ge4 xing1 qi1",
+     "english": "Say what's wrong and for how long.",
+     "open": [
+      {
+       "text": "我{symptom}了{duration}",
+       "roman": "wo3 {symptom} le5 {duration}"
+      },
+      {
+       "text": "{symptom}了{duration}",
+       "roman": "{symptom} le5 {duration}"
+      },
+      {
+       "text": "我一直{symptom}",
+       "roman": "wo3 yi1 zhi2 {symptom}"
+      },
+      {
+       "text": "{duration}了",
+       "roman": "{duration} le5"
+      }
+     ]
+    },
+    {
+     "id": "m6-u1-d3",
+     "speaker": "them",
+     "text": "你对什么药过敏吗",
+     "roman": "ni3 dui4 shen2 me5 yao4 guo4 min3 ma5",
+     "english": "Are you allergic to any medicines?"
+    },
+    {
+     "id": "m6-u1-d4",
+     "speaker": "you",
+     "text": "我对青霉素过敏",
+     "roman": "wo3 dui4 qing1 mei2 su4 guo4 min3",
+     "english": "Answer for you: any allergies?",
+     "open": [
+      {
+       "text": "我对青霉素过敏",
+       "roman": "wo3 dui4 qing1 mei2 su4 guo4 min3"
+      },
+      {
+       "text": "对青霉素过敏",
+       "roman": "dui4 qing1 mei2 su4 guo4 min3"
+      },
+      {
+       "text": "没有",
+       "roman": "mei2 you3"
+      },
+      {
+       "text": "我没有过敏",
+       "roman": "wo3 mei2 you3 guo4 min3"
+      },
+      {
+       "text": "不过敏",
+       "roman": "bu4 guo4 min3"
+      },
+      {
+       "text": "我对阿司匹林过敏",
+       "roman": "wo3 dui4 a1 si1 pi3 lin2 guo4 min3"
+      }
+     ]
+    },
+    {
+     "id": "m6-u1-d5",
+     "speaker": "them",
+     "text": "先去验血吧",
+     "roman": "xian1 qu4 yan4 xue4 ba5",
+     "english": "Go for a blood test first."
+    },
+    {
+     "id": "m6-u1-d6",
+     "speaker": "you",
+     "text": "要等多久",
+     "roman": "yao4 deng3 duo1 jiu3",
+     "english": "How long is the wait?"
+    }
+   ]
+  },
+  {
+   "id": "m6-u2",
+   "title": "Law and rights",
+   "goal": "Contracts, deposits and your rights as a tenant.",
+   "items": [
+    {
+     "id": "m6-u2-1",
+     "text": "法律",
+     "roman": "fa3 lü4",
+     "english": "law"
+    },
+    {
+     "id": "m6-u2-2",
+     "text": "律师",
+     "roman": "lü4 shi1",
+     "english": "lawyer"
+    },
+    {
+     "id": "m6-u2-3",
+     "text": "权利",
+     "roman": "quan2 li4",
+     "english": "right(s)"
+    },
+    {
+     "id": "m6-u2-4",
+     "text": "押金",
+     "roman": "ya1 jin1",
+     "english": "deposit"
+    },
+    {
+     "id": "m6-u2-5",
+     "text": "违约",
+     "roman": "wei2 yue1",
+     "english": "to breach a contract"
+    },
+    {
+     "id": "m6-u2-6",
+     "text": "签字",
+     "roman": "qian1 zi4",
+     "english": "to sign"
+    },
+    {
+     "id": "m6-u2-7",
+     "text": "条款",
+     "roman": "tiao2 kuan3",
+     "english": "clause"
+    },
+    {
+     "id": "m6-u2-8",
+     "text": "起诉",
+     "roman": "qi3 su4",
+     "english": "to sue"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u2-p1",
+     "text": "房东不退押金",
+     "roman": "fang2 dong1 bu4 tui4 ya1 jin1",
+     "english": "the landlord won't return the deposit"
+    },
+    {
+     "id": "m6-u2-p2",
+     "text": "合同上写得很清楚",
+     "roman": "he2 tong5 shang4 xie3 de5 hen3 qing1 chu5",
+     "english": "it's written clearly in the contract"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u2-d1",
+     "speaker": "them",
+     "text": "你遇到什么问题了",
+     "roman": "ni3 yu4 dao4 shen2 me5 wen4 ti2 le5",
+     "english": "What's the problem?"
+    },
+    {
+     "id": "m6-u2-d2",
+     "speaker": "you",
+     "text": "房东不退押金",
+     "roman": "fang2 dong1 bu4 tui4 ya1 jin1",
+     "english": "The landlord won't return my deposit."
+    },
+    {
+     "id": "m6-u2-d3",
+     "speaker": "them",
+     "text": "你签合同了吗",
+     "roman": "ni3 qian1 he2 tong5 le5 ma5",
+     "english": "Did you sign a contract?"
+    },
+    {
+     "id": "m6-u2-d4",
+     "speaker": "you",
+     "text": "签了",
+     "roman": "qian1 le5",
+     "english": "Answer for you: did you sign?",
+     "open": [
+      {
+       "text": "签了",
+       "roman": "qian1 le5"
+      },
+      {
+       "text": "我签了",
+       "roman": "wo3 qian1 le5"
+      },
+      {
+       "text": "签字了",
+       "roman": "qian1 zi4 le5"
+      },
+      {
+       "text": "还没签",
+       "roman": "hai2 mei2 qian1"
+      },
+      {
+       "text": "没签",
+       "roman": "mei2 qian1"
+      }
+     ]
+    },
+    {
+     "id": "m6-u2-d5",
+     "speaker": "them",
+     "text": "那你可以找律师",
+     "roman": "na4 ni3 ke3 yi3 zhao3 lü4 shi1",
+     "english": "Then you can get a lawyer."
+    },
+    {
+     "id": "m6-u2-d6",
+     "speaker": "you",
+     "text": "合同上写得很清楚",
+     "roman": "he2 tong5 shang4 xie3 de5 hen3 qing1 chu5",
+     "english": "It's written clearly in the contract."
+    }
+   ]
+  },
+  {
+   "id": "m6-u3",
+   "title": "Tech at work",
+   "goal": "Code, bugs, updates and security.",
+   "items": [
+    {
+     "id": "m6-u3-1",
+     "text": "程序",
+     "roman": "cheng2 xu4",
+     "english": "program"
+    },
+    {
+     "id": "m6-u3-2",
+     "text": "代码",
+     "roman": "dai4 ma3",
+     "english": "code"
+    },
+    {
+     "id": "m6-u3-3",
+     "text": "漏洞",
+     "roman": "lou4 dong4",
+     "english": "bug; security hole"
+    },
+    {
+     "id": "m6-u3-4",
+     "text": "更新",
+     "roman": "geng1 xin1",
+     "english": "to update"
+    },
+    {
+     "id": "m6-u3-5",
+     "text": "上线",
+     "roman": "shang4 xian4",
+     "english": "to go live"
+    },
+    {
+     "id": "m6-u3-6",
+     "text": "测试",
+     "roman": "ce4 shi4",
+     "english": "to test"
+    },
+    {
+     "id": "m6-u3-7",
+     "text": "服务器",
+     "roman": "fu2 wu4 qi4",
+     "english": "server"
+    },
+    {
+     "id": "m6-u3-8",
+     "text": "安全",
+     "roman": "an1 quan2",
+     "english": "security; safe"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u3-p1",
+     "text": "系统出问题了",
+     "roman": "xi4 tong3 chu1 wen4 ti2 le5",
+     "english": "the system's gone wrong"
+    },
+    {
+     "id": "m6-u3-p2",
+     "text": "今晚能上线吗",
+     "roman": "jin1 wan3 neng2 shang4 xian4 ma5",
+     "english": "can it go live tonight?"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u3-d1",
+     "speaker": "them",
+     "text": "新版本什么时候上线",
+     "roman": "xin1 ban3 ben3 shen2 me5 shi2 hou5 shang4 xian4",
+     "english": "When does the new version go live?"
+    },
+    {
+     "id": "m6-u3-d2",
+     "speaker": "you",
+     "text": "测试以后就上线",
+     "roman": "ce4 shi4 yi3 hou4 jiu4 shang4 xian4",
+     "english": "Answer for you: when?",
+     "open": [
+      {
+       "text": "测试以后就上线",
+       "roman": "ce4 shi4 yi3 hou4 jiu4 shang4 xian4"
+      },
+      {
+       "text": "今晚",
+       "roman": "jin1 wan3"
+      },
+      {
+       "text": "明天",
+       "roman": "ming2 tian1"
+      },
+      {
+       "text": "下个星期",
+       "roman": "xia4 ge4 xing1 qi1"
+      },
+      {
+       "text": "还不确定",
+       "roman": "hai2 bu4 que4 ding4"
+      },
+      {
+       "text": "还要测试",
+       "roman": "hai2 yao4 ce4 shi4"
+      }
+     ]
+    },
+    {
+     "id": "m6-u3-d3",
+     "speaker": "them",
+     "text": "服务器又出问题了",
+     "roman": "fu2 wu4 qi4 you4 chu1 wen4 ti2 le5",
+     "english": "The server's playing up again."
+    },
+    {
+     "id": "m6-u3-d4",
+     "speaker": "you",
+     "text": "可能有漏洞",
+     "roman": "ke3 neng2 you3 lou4 dong4",
+     "english": "There might be a bug."
+    },
+    {
+     "id": "m6-u3-d5",
+     "speaker": "them",
+     "text": "那赶快更新吧",
+     "roman": "na4 gan3 kuai4 geng1 xin1 ba5",
+     "english": "Then update it, quick."
+    },
+    {
+     "id": "m6-u3-d6",
+     "speaker": "you",
+     "text": "好我马上处理",
+     "roman": "hao3 wo3 ma3 shang4 chu3 li3",
+     "english": "OK, I'll deal with it right away."
+    }
+   ]
+  },
+  {
+   "id": "m6-u4",
+   "title": "Money matters",
+   "goal": "Prices, interest rates and saving: talking about it, not advice.",
+   "items": [
+    {
+     "id": "m6-u4-1",
+     "text": "物价",
+     "roman": "wu4 jia4",
+     "english": "prices (of goods)"
+    },
+    {
+     "id": "m6-u4-2",
+     "text": "通货膨胀",
+     "roman": "tong1 huo4 peng2 zhang4",
+     "english": "inflation"
+    },
+    {
+     "id": "m6-u4-3",
+     "text": "利息",
+     "roman": "li4 xi1",
+     "english": "interest"
+    },
+    {
+     "id": "m6-u4-4",
+     "text": "投资",
+     "roman": "tou2 zi1",
+     "english": "to invest"
+    },
+    {
+     "id": "m6-u4-5",
+     "text": "股票",
+     "roman": "gu3 piao4",
+     "english": "shares; stocks"
+    },
+    {
+     "id": "m6-u4-6",
+     "text": "风险",
+     "roman": "feng1 xian3",
+     "english": "risk"
+    },
+    {
+     "id": "m6-u4-7",
+     "text": "贷款",
+     "roman": "dai4 kuan3",
+     "english": "loan"
+    },
+    {
+     "id": "m6-u4-8",
+     "text": "理财",
+     "roman": "li3 cai2",
+     "english": "to manage your money"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u4-p1",
+     "text": "物价越来越贵",
+     "roman": "wu4 jia4 yue4 lai2 yue4 gui4",
+     "english": "everything keeps getting more expensive"
+    },
+    {
+     "id": "m6-u4-p2",
+     "text": "投资有风险",
+     "roman": "tou2 zi1 you3 feng1 xian3",
+     "english": "investing carries risk"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u4-d1",
+     "speaker": "them",
+     "text": "最近物价怎么样",
+     "roman": "zui4 jin4 wu4 jia4 zen3 me5 yang4",
+     "english": "How are prices these days?"
+    },
+    {
+     "id": "m6-u4-d2",
+     "speaker": "you",
+     "text": "物价越来越贵",
+     "roman": "wu4 jia4 yue4 lai2 yue4 gui4",
+     "english": "Everything keeps getting more expensive."
+    },
+    {
+     "id": "m6-u4-d3",
+     "speaker": "them",
+     "text": "你平时怎么理财",
+     "roman": "ni3 ping2 shi2 zen3 me5 li3 cai2",
+     "english": "How do you manage your money?"
+    },
+    {
+     "id": "m6-u4-d4",
+     "speaker": "you",
+     "text": "我就存钱",
+     "roman": "wo3 jiu4 cun2 qian2",
+     "english": "Answer for you: how do you manage it?",
+     "open": [
+      {
+       "text": "我就存钱",
+       "roman": "wo3 jiu4 cun2 qian2"
+      },
+      {
+       "text": "存钱",
+       "roman": "cun2 qian2"
+      },
+      {
+       "text": "存银行",
+       "roman": "cun2 yin2 hang2"
+      },
+      {
+       "text": "买点股票",
+       "roman": "mai3 dian3 gu3 piao4"
+      },
+      {
+       "text": "我不太会理财",
+       "roman": "wo3 bu4 tai4 hui4 li3 cai2"
+      },
+      {
+       "text": "我不懂理财",
+       "roman": "wo3 bu4 dong3 li3 cai2"
+      }
+     ]
+    },
+    {
+     "id": "m6-u4-d5",
+     "speaker": "them",
+     "text": "股票风险太大了",
+     "roman": "gu3 piao4 feng1 xian3 tai4 da4 le5",
+     "english": "Shares are too risky."
+    },
+    {
+     "id": "m6-u4-d6",
+     "speaker": "you",
+     "text": "是啊投资有风险",
+     "roman": "shi4 a5 tou2 zi1 you3 feng1 xian3",
+     "english": "Yes, investing carries risk."
+    }
+   ]
+  },
+  {
+   "id": "m6-u5",
+   "title": "Written and spoken style",
+   "goal": "The same idea in formal written style and in everyday speech.",
+   "items": [
+    {
+     "id": "m6-u5-1",
+     "text": "因此",
+     "roman": "yin1 ci3",
+     "english": "therefore (written)"
+    },
+    {
+     "id": "m6-u5-2",
+     "text": "是否",
+     "roman": "shi4 fou3",
+     "english": "whether (written)"
+    },
+    {
+     "id": "m6-u5-3",
+     "text": "尚未",
+     "roman": "shang4 wei4",
+     "english": "not yet (written)"
+    },
+    {
+     "id": "m6-u5-4",
+     "text": "即将",
+     "roman": "ji2 jiang1",
+     "english": "about to (written)"
+    },
+    {
+     "id": "m6-u5-5",
+     "text": "此外",
+     "roman": "ci3 wai4",
+     "english": "in addition (written)"
+    },
+    {
+     "id": "m6-u5-6",
+     "text": "进行",
+     "roman": "jin4 xing2",
+     "english": "to carry out"
+    },
+    {
+     "id": "m6-u5-7",
+     "text": "目前",
+     "roman": "mu4 qian2",
+     "english": "at present"
+    },
+    {
+     "id": "m6-u5-8",
+     "text": "口语",
+     "roman": "kou3 yu3",
+     "english": "spoken language"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u5-p1",
+     "text": "会议即将开始",
+     "roman": "hui4 yi4 ji2 jiang1 kai1 shi3",
+     "english": "the meeting is about to begin"
+    },
+    {
+     "id": "m6-u5-p2",
+     "text": "目前尚未确定",
+     "roman": "mu4 qian2 shang4 wei4 que4 ding4",
+     "english": "it hasn't been confirmed yet"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u5-d1",
+     "speaker": "them",
+     "text": "即将开始口语怎么说",
+     "roman": "ji2 jiang1 kai1 shi3 kou3 yu3 zen3 me5 shuo1",
+     "english": "How do you say 即将开始 in speech?"
+    },
+    {
+     "id": "m6-u5-d2",
+     "speaker": "you",
+     "text": "会议马上开始",
+     "roman": "hui4 yi4 ma3 shang4 kai1 shi3",
+     "english": "The meeting's about to start."
+    },
+    {
+     "id": "m6-u5-d3",
+     "speaker": "them",
+     "text": "尚未呢",
+     "roman": "shang4 wei4 ne5",
+     "english": "And 尚未?"
+    },
+    {
+     "id": "m6-u5-d4",
+     "speaker": "you",
+     "text": "就是还没",
+     "roman": "jiu4 shi4 hai2 mei2",
+     "english": "It just means 还没."
+    },
+    {
+     "id": "m6-u5-d5",
+     "speaker": "them",
+     "text": "是否呢",
+     "roman": "shi4 fou3 ne5",
+     "english": "And 是否?"
+    },
+    {
+     "id": "m6-u5-d6",
+     "speaker": "you",
+     "text": "就是是不是",
+     "roman": "jiu4 shi4 shi4 bu4 shi4",
+     "english": "It just means 是不是."
+    }
+   ]
+  },
+  {
+   "id": "m6-u6",
+   "title": "Classic sayings",
+   "goal": "Proverbs people quote in conversation.",
+   "items": [
+    {
+     "id": "m6-u6-1",
+     "text": "活到老学到老",
+     "roman": "huo2 dao4 lao3 xue2 dao4 lao3",
+     "english": "you're never too old to learn"
+    },
+    {
+     "id": "m6-u6-2",
+     "text": "塞翁失马",
+     "roman": "sai4 weng1 shi1 ma3",
+     "english": "a blessing in disguise"
+    },
+    {
+     "id": "m6-u6-3",
+     "text": "有志者事竟成",
+     "roman": "you3 zhi4 zhe3 shi4 jing4 cheng2",
+     "english": "where there's a will, there's a way"
+    },
+    {
+     "id": "m6-u6-4",
+     "text": "三人行必有我师",
+     "roman": "san1 ren2 xing2 bi4 you3 wo3 shi1",
+     "english": "everyone has something to teach you"
+    },
+    {
+     "id": "m6-u6-5",
+     "text": "一分耕耘一分收获",
+     "roman": "yi1 fen1 geng1 yun2 yi1 fen1 shou1 huo4",
+     "english": "you reap what you sow"
+    },
+    {
+     "id": "m6-u6-6",
+     "text": "知足常乐",
+     "roman": "zhi1 zu2 chang2 le4",
+     "english": "contentment brings happiness"
+    },
+    {
+     "id": "m6-u6-7",
+     "text": "欲速则不达",
+     "roman": "yu4 su4 ze2 bu4 da2",
+     "english": "more haste, less speed"
+    },
+    {
+     "id": "m6-u6-8",
+     "text": "天下没有免费的午餐",
+     "roman": "tian1 xia4 mei2 you3 mian3 fei4 de5 wu3 can1",
+     "english": "there's no such thing as a free lunch"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u6-p1",
+     "text": "我常说活到老学到老",
+     "roman": "wo3 chang2 shuo1 huo2 dao4 lao3 xue2 dao4 lao3",
+     "english": "I always say you're never too old to learn"
+    },
+    {
+     "id": "m6-u6-p2",
+     "text": "别急欲速则不达",
+     "roman": "bie2 ji2 yu4 su4 ze2 bu4 da2",
+     "english": "don't rush: more haste, less speed"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u6-d1",
+     "speaker": "them",
+     "text": "我丢了工作很难过",
+     "roman": "wo3 diu1 le5 gong1 zuo4 hen3 nan2 guo4",
+     "english": "I've lost my job, I'm really upset."
+    },
+    {
+     "id": "m6-u6-d2",
+     "speaker": "you",
+     "text": "塞翁失马",
+     "roman": "sai4 weng1 shi1 ma3",
+     "english": "Comfort them.",
+     "open": [
+      {
+       "text": "塞翁失马",
+       "roman": "sai4 weng1 shi1 ma3"
+      },
+      {
+       "text": "别难过塞翁失马",
+       "roman": "bie2 nan2 guo4 sai4 weng1 shi1 ma3"
+      },
+      {
+       "text": "塞翁失马焉知非福",
+       "roman": "sai4 weng1 shi1 ma3 yan1 zhi1 fei1 fu2"
+      },
+      {
+       "text": "别难过",
+       "roman": "bie2 nan2 guo4"
+      },
+      {
+       "text": "会好的",
+       "roman": "hui4 hao3 de5"
+      },
+      {
+       "text": "会有更好的",
+       "roman": "hui4 you3 geng4 hao3 de5"
+      }
+     ]
+    },
+    {
+     "id": "m6-u6-d3",
+     "speaker": "them",
+     "text": "我想快点学好中文",
+     "roman": "wo3 xiang3 kuai4 dian3 xue2 hao3 zhong1 wen2",
+     "english": "I want to get good at Chinese fast."
+    },
+    {
+     "id": "m6-u6-d4",
+     "speaker": "you",
+     "text": "别急欲速则不达",
+     "roman": "bie2 ji2 yu4 su4 ze2 bu4 da2",
+     "english": "Don't rush: more haste, less speed."
+    },
+    {
+     "id": "m6-u6-d5",
+     "speaker": "them",
+     "text": "你怎么还在学习",
+     "roman": "ni3 zen3 me5 hai2 zai4 xue2 xi2",
+     "english": "How come you're still studying?"
+    },
+    {
+     "id": "m6-u6-d6",
+     "speaker": "you",
+     "text": "活到老学到老",
+     "roman": "huo2 dao4 lao3 xue2 dao4 lao3",
+     "english": "You're never too old to learn."
+    }
+   ]
+  },
+  {
+   "id": "m6-u7",
+   "title": "Poetry",
+   "goal": "Lines from Tang poems everyone knows.",
+   "items": [
+    {
+     "id": "m6-u7-1",
+     "text": "唐诗",
+     "roman": "tang2 shi1",
+     "english": "Tang poetry"
+    },
+    {
+     "id": "m6-u7-2",
+     "text": "诗人",
+     "roman": "shi1 ren2",
+     "english": "poet"
+    },
+    {
+     "id": "m6-u7-3",
+     "text": "李白",
+     "roman": "li3 bai2",
+     "english": "Li Bai"
+    },
+    {
+     "id": "m6-u7-4",
+     "text": "床前明月光",
+     "roman": "chuang2 qian2 ming2 yue4 guang1",
+     "english": "before my bed, bright moonlight"
+    },
+    {
+     "id": "m6-u7-5",
+     "text": "疑是地上霜",
+     "roman": "yi2 shi4 di4 shang4 shuang1",
+     "english": "I took it for frost on the ground"
+    },
+    {
+     "id": "m6-u7-6",
+     "text": "举头望明月",
+     "roman": "ju3 tou2 wang4 ming2 yue4",
+     "english": "I raise my head to the bright moon"
+    },
+    {
+     "id": "m6-u7-7",
+     "text": "低头思故乡",
+     "roman": "di1 tou2 si1 gu4 xiang1",
+     "english": "I lower it and think of home"
+    },
+    {
+     "id": "m6-u7-8",
+     "text": "静夜思",
+     "roman": "jing4 ye4 si1",
+     "english": "Quiet Night Thoughts (by Li Bai)"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u7-p1",
+     "text": "这首诗是李白写的",
+     "roman": "zhe4 shou3 shi1 shi4 li3 bai2 xie3 de5",
+     "english": "this poem was written by Li Bai"
+    },
+    {
+     "id": "m6-u7-p2",
+     "text": "我会背这首诗",
+     "roman": "wo3 hui4 bei4 zhe4 shou3 shi1",
+     "english": "I can recite this poem"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u7-d1",
+     "speaker": "them",
+     "text": "你会背唐诗吗",
+     "roman": "ni3 hui4 bei4 tang2 shi1 ma5",
+     "english": "Can you recite any Tang poems?"
+    },
+    {
+     "id": "m6-u7-d2",
+     "speaker": "you",
+     "text": "会背几首",
+     "roman": "hui4 bei4 ji3 shou3",
+     "english": "Answer for you: can you?",
+     "open": [
+      {
+       "text": "会背几首",
+       "roman": "hui4 bei4 ji3 shou3"
+      },
+      {
+       "text": "我会背几首",
+       "roman": "wo3 hui4 bei4 ji3 shou3"
+      },
+      {
+       "text": "会一点",
+       "roman": "hui4 yi1 dian3"
+      },
+      {
+       "text": "会",
+       "roman": "hui4"
+      },
+      {
+       "text": "不会",
+       "roman": "bu4 hui4"
+      },
+      {
+       "text": "会背静夜思",
+       "roman": "hui4 bei4 jing4 ye4 si1"
+      },
+      {
+       "text": "就会一首",
+       "roman": "jiu4 hui4 yi1 shou3"
+      }
+     ]
+    },
+    {
+     "id": "m6-u7-d3",
+     "speaker": "them",
+     "text": "床前明月光",
+     "roman": "chuang2 qian2 ming2 yue4 guang1",
+     "english": "Before my bed, bright moonlight…"
+    },
+    {
+     "id": "m6-u7-d4",
+     "speaker": "you",
+     "text": "疑是地上霜",
+     "roman": "yi2 shi4 di4 shang4 shuang1",
+     "english": "…I took it for frost on the ground."
+    },
+    {
+     "id": "m6-u7-d5",
+     "speaker": "them",
+     "text": "举头望明月",
+     "roman": "ju3 tou2 wang4 ming2 yue4",
+     "english": "I raise my head to the bright moon…"
+    },
+    {
+     "id": "m6-u7-d6",
+     "speaker": "you",
+     "text": "低头思故乡",
+     "roman": "di1 tou2 si1 gu4 xiang1",
+     "english": "…I lower it and think of home."
+    }
+   ]
+  },
+  {
+   "id": "m6-u8",
+   "title": "Jokes and wordplay",
+   "goal": "Puns, homophones and lucky sounds.",
+   "items": [
+    {
+     "id": "m6-u8-1",
+     "text": "谐音",
+     "roman": "xie2 yin1",
+     "english": "homophone"
+    },
+    {
+     "id": "m6-u8-2",
+     "text": "双关",
+     "roman": "shuang1 guan1",
+     "english": "pun"
+    },
+    {
+     "id": "m6-u8-3",
+     "text": "笑话",
+     "roman": "xiao4 hua5",
+     "english": "joke"
+    },
+    {
+     "id": "m6-u8-4",
+     "text": "吉利",
+     "roman": "ji2 li4",
+     "english": "lucky"
+    },
+    {
+     "id": "m6-u8-5",
+     "text": "不吉利",
+     "roman": "bu4 ji2 li4",
+     "english": "unlucky"
+    },
+    {
+     "id": "m6-u8-6",
+     "text": "年年有余",
+     "roman": "nian2 nian2 you3 yu2",
+     "english": "plenty every year (余 sounds like 鱼, fish)"
+    },
+    {
+     "id": "m6-u8-7",
+     "text": "分梨",
+     "roman": "fen1 li2",
+     "english": "to share a pear (sounds like 分离, parting)"
+    },
+    {
+     "id": "m6-u8-8",
+     "text": "送钟",
+     "roman": "song4 zhong1",
+     "english": "to give a clock (sounds like 送终, seeing someone off to death)"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u8-p1",
+     "text": "为什么不能分梨吃",
+     "roman": "wei4 shen2 me5 bu4 neng2 fen1 li2 chi1",
+     "english": "why shouldn't you share a pear?"
+    },
+    {
+     "id": "m6-u8-p2",
+     "text": "因为分梨和分离是谐音",
+     "roman": "yin1 wei4 fen1 li2 he2 fen1 li2 shi4 xie2 yin1",
+     "english": "because 分梨 (share a pear) sounds like 分离 (part forever)"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u8-d1",
+     "speaker": "them",
+     "text": "为什么不能分梨吃",
+     "roman": "wei4 shen2 me5 bu4 neng2 fen1 li2 chi1",
+     "english": "Why shouldn't you share a pear?"
+    },
+    {
+     "id": "m6-u8-d2",
+     "speaker": "you",
+     "text": "因为分梨和分离是谐音",
+     "roman": "yin1 wei4 fen1 li2 he2 fen1 li2 shi4 xie2 yin1",
+     "english": "Because 分梨 sounds like 分离."
+    },
+    {
+     "id": "m6-u8-d3",
+     "speaker": "them",
+     "text": "过年为什么吃鱼",
+     "roman": "guo4 nian2 wei4 shen2 me5 chi1 yu2",
+     "english": "Why do people eat fish at New Year?"
+    },
+    {
+     "id": "m6-u8-d4",
+     "speaker": "you",
+     "text": "年年有余",
+     "roman": "nian2 nian2 you3 yu2",
+     "english": "Answer for you: why?",
+     "open": [
+      {
+       "text": "年年有余",
+       "roman": "nian2 nian2 you3 yu2"
+      },
+      {
+       "text": "因为年年有余",
+       "roman": "yin1 wei4 nian2 nian2 you3 yu2"
+      },
+      {
+       "text": "因为鱼和余是谐音",
+       "roman": "yin1 wei4 yu2 he2 yu2 shi4 xie2 yin1"
+      },
+      {
+       "text": "吉利",
+       "roman": "ji2 li4"
+      },
+      {
+       "text": "因为吉利",
+       "roman": "yin1 wei4 ji2 li4"
+      }
+     ]
+    },
+    {
+     "id": "m6-u8-d5",
+     "speaker": "them",
+     "text": "可以送朋友钟吗",
+     "roman": "ke3 yi3 song4 peng2 you5 zhong1 ma5",
+     "english": "Can you give a friend a clock?"
+    },
+    {
+     "id": "m6-u8-d6",
+     "speaker": "you",
+     "text": "不行不吉利",
+     "roman": "bu4 xing2 bu4 ji2 li4",
+     "english": "Answer for you: can you?",
+     "open": [
+      {
+       "text": "不行不吉利",
+       "roman": "bu4 xing2 bu4 ji2 li4"
+      },
+      {
+       "text": "不行",
+       "roman": "bu4 xing2"
+      },
+      {
+       "text": "不可以",
+       "roman": "bu4 ke3 yi3"
+      },
+      {
+       "text": "不吉利",
+       "roman": "bu4 ji2 li4"
+      },
+      {
+       "text": "送钟听起来像送终",
+       "roman": "song4 zhong1 ting1 qi3 lai5 xiang4 song4 zhong1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6-u9",
+   "title": "Shades of feeling",
+   "goal": "Subtle feelings: awkward, torn, wronged, nostalgic.",
+   "items": [
+    {
+     "id": "m6-u9-1",
+     "text": "尴尬",
+     "roman": "gan1 ga4",
+     "english": "awkward"
+    },
+    {
+     "id": "m6-u9-2",
+     "text": "纠结",
+     "roman": "jiu1 jie2",
+     "english": "torn; unable to decide"
+    },
+    {
+     "id": "m6-u9-3",
+     "text": "委屈",
+     "roman": "wei3 qu5",
+     "english": "hurt; wronged"
+    },
+    {
+     "id": "m6-u9-4",
+     "text": "想家",
+     "roman": "xiang3 jia1",
+     "english": "homesick"
+    },
+    {
+     "id": "m6-u9-5",
+     "text": "感慨",
+     "roman": "gan3 kai3",
+     "english": "moved; reflective"
+    },
+    {
+     "id": "m6-u9-6",
+     "text": "佩服",
+     "roman": "pei4 fu2",
+     "english": "to admire"
+    },
+    {
+     "id": "m6-u9-7",
+     "text": "后悔",
+     "roman": "hou4 hui3",
+     "english": "to regret"
+    },
+    {
+     "id": "m6-u9-8",
+     "text": "怀念",
+     "roman": "huai2 nian4",
+     "english": "to miss (the past)"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u9-p1",
+     "text": "我真不想离开",
+     "roman": "wo3 zhen1 bu4 xiang3 li2 kai1",
+     "english": "I really don't want to leave"
+    },
+    {
+     "id": "m6-u9-p2",
+     "text": "我有点纠结",
+     "roman": "wo3 you3 dian3 jiu1 jie2",
+     "english": "I'm a bit torn"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u9-d1",
+     "speaker": "them",
+     "text": "你要离开北京了吗",
+     "roman": "ni3 yao4 li2 kai1 bei3 jing1 le5 ma5",
+     "english": "Are you leaving Beijing?"
+    },
+    {
+     "id": "m6-u9-d2",
+     "speaker": "you",
+     "text": "是啊真不想离开",
+     "roman": "shi4 a5 zhen1 bu4 xiang3 li2 kai1",
+     "english": "Yes, I really don't want to go."
+    },
+    {
+     "id": "m6-u9-d3",
+     "speaker": "them",
+     "text": "你在纠结什么",
+     "roman": "ni3 zai4 jiu1 jie2 shen2 me5",
+     "english": "What are you torn about?"
+    },
+    {
+     "id": "m6-u9-d4",
+     "speaker": "you",
+     "text": "不知道该不该换工作",
+     "roman": "bu4 zhi1 dao4 gai1 bu4 gai1 huan4 gong1 zuo4",
+     "english": "Whether or not to change jobs."
+    },
+    {
+     "id": "m6-u9-d5",
+     "speaker": "them",
+     "text": "你后悔来北京吗",
+     "roman": "ni3 hou4 hui3 lai2 bei3 jing1 ma5",
+     "english": "Do you regret coming to Beijing?"
+    },
+    {
+     "id": "m6-u9-d6",
+     "speaker": "you",
+     "text": "不后悔",
+     "roman": "bu4 hou4 hui3",
+     "english": "Answer for you: any regrets?",
+     "open": [
+      {
+       "text": "不后悔",
+       "roman": "bu4 hou4 hui3"
+      },
+      {
+       "text": "我不后悔",
+       "roman": "wo3 bu4 hou4 hui3"
+      },
+      {
+       "text": "一点也不后悔",
+       "roman": "yi1 dian3 ye3 bu4 hou4 hui3"
+      },
+      {
+       "text": "有点后悔",
+       "roman": "you3 dian3 hou4 hui3"
+      },
+      {
+       "text": "后悔",
+       "roman": "hou4 hui3"
+      },
+      {
+       "text": "说不清楚",
+       "roman": "shuo1 bu4 qing1 chu5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6-u10",
+   "title": "City life",
+   "goal": "Traffic, public transport and green space.",
+   "items": [
+    {
+     "id": "m6-u10-1",
+     "text": "堵车",
+     "roman": "du3 che1",
+     "english": "traffic jam"
+    },
+    {
+     "id": "m6-u10-2",
+     "text": "高峰期",
+     "roman": "gao1 feng1 qi1",
+     "english": "rush hour"
+    },
+    {
+     "id": "m6-u10-3",
+     "text": "公共交通",
+     "roman": "gong1 gong4 jiao1 tong1",
+     "english": "public transport"
+    },
+    {
+     "id": "m6-u10-4",
+     "text": "绿化",
+     "roman": "lü4 hua4",
+     "english": "greenery"
+    },
+    {
+     "id": "m6-u10-5",
+     "text": "规划",
+     "roman": "gui1 hua4",
+     "english": "planning"
+    },
+    {
+     "id": "m6-u10-6",
+     "text": "市民",
+     "roman": "shi4 min2",
+     "english": "residents"
+    },
+    {
+     "id": "m6-u10-7",
+     "text": "设施",
+     "roman": "she4 shi1",
+     "english": "facilities"
+    },
+    {
+     "id": "m6-u10-8",
+     "text": "改善",
+     "roman": "gai3 shan4",
+     "english": "to improve"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u10-p1",
+     "text": "高峰期堵车很严重",
+     "roman": "gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4",
+     "english": "the traffic's terrible at rush hour"
+    },
+    {
+     "id": "m6-u10-p2",
+     "text": "公共交通越来越方便",
+     "roman": "gong1 gong4 jiao1 tong1 yue4 lai2 yue4 fang1 bian4",
+     "english": "public transport keeps getting better"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u10-d1",
+     "speaker": "them",
+     "text": "你们城市交通怎么样",
+     "roman": "ni3 men5 cheng2 shi4 jiao1 tong1 zen3 me5 yang4",
+     "english": "What's the traffic like in your city?"
+    },
+    {
+     "id": "m6-u10-d2",
+     "speaker": "you",
+     "text": "高峰期堵车很严重",
+     "roman": "gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4",
+     "english": "Answer for you: what's it like?",
+     "open": [
+      {
+       "text": "高峰期堵车很严重",
+       "roman": "gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4"
+      },
+      {
+       "text": "经常堵车",
+       "roman": "jing1 chang2 du3 che1"
+      },
+      {
+       "text": "还不错",
+       "roman": "hai2 bu4 cuo4"
+      },
+      {
+       "text": "很方便",
+       "roman": "hen3 fang1 bian4"
+      },
+      {
+       "text": "公共交通很方便",
+       "roman": "gong1 gong4 jiao1 tong1 hen3 fang1 bian4"
+      },
+      {
+       "text": "地铁很方便",
+       "roman": "di4 tie3 hen3 fang1 bian4"
+      },
+      {
+       "text": "不太好",
+       "roman": "bu4 tai4 hao3"
+      }
+     ]
+    },
+    {
+     "id": "m6-u10-d3",
+     "speaker": "them",
+     "text": "政府应该怎么改善",
+     "roman": "zheng4 fu3 ying1 gai1 zen3 me5 gai3 shan4",
+     "english": "What should the government do about it?"
+    },
+    {
+     "id": "m6-u10-d4",
+     "speaker": "you",
+     "text": "多发展公共交通",
+     "roman": "duo1 fa1 zhan3 gong1 gong4 jiao1 tong1",
+     "english": "Invest more in public transport."
+    }
+   ]
+  },
+  {
+   "id": "m6-u11",
+   "title": "Literature and themes",
+   "goal": "Characters, symbols and what a book is really about.",
+   "items": [
+    {
+     "id": "m6-u11-1",
+     "text": "作者",
+     "roman": "zuo4 zhe3",
+     "english": "author"
+    },
+    {
+     "id": "m6-u11-2",
+     "text": "人物",
+     "roman": "ren2 wu4",
+     "english": "character"
+    },
+    {
+     "id": "m6-u11-3",
+     "text": "主题",
+     "roman": "zhu3 ti2",
+     "english": "theme"
+    },
+    {
+     "id": "m6-u11-4",
+     "text": "象征",
+     "roman": "xiang4 zheng1",
+     "english": "to symbolise; symbol"
+    },
+    {
+     "id": "m6-u11-5",
+     "text": "描写",
+     "roman": "miao2 xie3",
+     "english": "to describe; to portray"
+    },
+    {
+     "id": "m6-u11-6",
+     "text": "深刻",
+     "roman": "shen1 ke4",
+     "english": "profound"
+    },
+    {
+     "id": "m6-u11-7",
+     "text": "情节",
+     "roman": "qing2 jie2",
+     "english": "plot"
+    },
+    {
+     "id": "m6-u11-8",
+     "text": "反映",
+     "roman": "fan3 ying4",
+     "english": "to reflect"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u11-p1",
+     "text": "这本书反映了社会问题",
+     "roman": "zhe4 ben3 shu1 fan3 ying4 le5 she4 hui4 wen4 ti2",
+     "english": "this book reflects social problems"
+    },
+    {
+     "id": "m6-u11-p2",
+     "text": "这个人物写得很深刻",
+     "roman": "zhe4 ge5 ren2 wu4 xie3 de5 hen3 shen1 ke4",
+     "english": "this character is portrayed with real depth"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u11-d1",
+     "speaker": "them",
+     "text": "这本小说的主题是什么",
+     "roman": "zhe4 ben3 xiao3 shuo1 de5 zhu3 ti2 shi4 shen2 me5",
+     "english": "What's the theme of this novel?"
+    },
+    {
+     "id": "m6-u11-d2",
+     "speaker": "you",
+     "text": "主题是爱情",
+     "roman": "zhu3 ti2 shi4 ai4 qing2",
+     "english": "Say what the theme is.",
+     "open": [
+      {
+       "text": "主题是{theme}",
+       "roman": "zhu3 ti2 shi4 {theme}"
+      },
+      {
+       "text": "{theme}",
+       "roman": "{theme}"
+      },
+      {
+       "text": "讲的是{theme}",
+       "roman": "jiang3 de5 shi4 {theme}"
+      },
+      {
+       "text": "是{theme}",
+       "roman": "shi4 {theme}"
+      }
+     ]
+    },
+    {
+     "id": "m6-u11-d3",
+     "speaker": "them",
+     "text": "你喜欢哪个人物",
+     "roman": "ni3 xi3 huan5 na3 ge4 ren2 wu4",
+     "english": "Which character do you like?"
+    },
+    {
+     "id": "m6-u11-d4",
+     "speaker": "you",
+     "text": "我喜欢主角",
+     "roman": "wo3 xi3 huan5 zhu3 jue2",
+     "english": "Answer for you: which one?",
+     "open": [
+      {
+       "text": "我喜欢主角",
+       "roman": "wo3 xi3 huan5 zhu3 jue2"
+      },
+      {
+       "text": "主角",
+       "roman": "zhu3 jue2"
+      },
+      {
+       "text": "我最喜欢主角",
+       "roman": "wo3 zui4 xi3 huan5 zhu3 jue2"
+      },
+      {
+       "text": "都不太喜欢",
+       "roman": "dou1 bu4 tai4 xi3 huan5"
+      },
+      {
+       "text": "每个都写得很好",
+       "roman": "mei3 ge4 dou1 xie3 de5 hen3 hao3"
+      }
+     ]
+    },
+    {
+     "id": "m6-u11-d5",
+     "speaker": "them",
+     "text": "结局象征什么",
+     "roman": "jie2 ju2 xiang4 zheng1 shen2 me5",
+     "english": "What does the ending symbolise?"
+    },
+    {
+     "id": "m6-u11-d6",
+     "speaker": "you",
+     "text": "象征新的开始",
+     "roman": "xiang4 zheng1 xin1 de5 kai1 shi3",
+     "english": "A new beginning."
+    }
+   ]
+  },
+  {
+   "id": "m6-u12",
+   "title": "Education debates",
+   "goal": "Exams, tutoring and what school is for.",
+   "items": [
+    {
+     "id": "m6-u12-1",
+     "text": "教育",
+     "roman": "jiao4 yu4",
+     "english": "education"
+    },
+    {
+     "id": "m6-u12-2",
+     "text": "考试",
+     "roman": "kao3 shi4",
+     "english": "exam"
+    },
+    {
+     "id": "m6-u12-3",
+     "text": "补习班",
+     "roman": "bu3 xi2 ban1",
+     "english": "tutoring classes"
+    },
+    {
+     "id": "m6-u12-4",
+     "text": "成绩",
+     "roman": "cheng2 ji4",
+     "english": "grades; results"
+    },
+    {
+     "id": "m6-u12-5",
+     "text": "兴趣",
+     "roman": "xing4 qu4",
+     "english": "interest"
+    },
+    {
+     "id": "m6-u12-6",
+     "text": "能力",
+     "roman": "neng2 li4",
+     "english": "ability"
+    },
+    {
+     "id": "m6-u12-7",
+     "text": "创造力",
+     "roman": "chuang4 zao4 li4",
+     "english": "creativity"
+    },
+    {
+     "id": "m6-u12-8",
+     "text": "负担",
+     "roman": "fu4 dan1",
+     "english": "burden"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u12-p1",
+     "text": "孩子的学习负担太重",
+     "roman": "hai2 zi5 de5 xue2 xi2 fu4 dan1 tai4 zhong4",
+     "english": "children's study load is too heavy"
+    },
+    {
+     "id": "m6-u12-p2",
+     "text": "成绩不是最重要的",
+     "roman": "cheng2 ji4 bu4 shi4 zui4 zhong4 yao4 de5",
+     "english": "grades aren't the most important thing"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u12-d1",
+     "speaker": "them",
+     "text": "你觉得补习班有用吗",
+     "roman": "ni3 jue2 de5 bu3 xi2 ban1 you3 yong4 ma5",
+     "english": "Do you think tutoring classes are useful?"
+    },
+    {
+     "id": "m6-u12-d2",
+     "speaker": "you",
+     "text": "我觉得没什么用",
+     "roman": "wo3 jue2 de5 mei2 shen2 me5 yong4",
+     "english": "Answer for you: are they useful?",
+     "open": [
+      {
+       "text": "我觉得没什么用",
+       "roman": "wo3 jue2 de5 mei2 shen2 me5 yong4"
+      },
+      {
+       "text": "没什么用",
+       "roman": "mei2 shen2 me5 yong4"
+      },
+      {
+       "text": "我觉得有用",
+       "roman": "wo3 jue2 de5 you3 yong4"
+      },
+      {
+       "text": "有用",
+       "roman": "you3 yong4"
+      },
+      {
+       "text": "有一点用",
+       "roman": "you3 yi1 dian3 yong4"
+      },
+      {
+       "text": "看情况",
+       "roman": "kan4 qing2 kuang4"
+      }
+     ]
+    },
+    {
+     "id": "m6-u12-d3",
+     "speaker": "them",
+     "text": "那什么最重要",
+     "roman": "na4 shen2 me5 zui4 zhong4 yao4",
+     "english": "Then what matters most?"
+    },
+    {
+     "id": "m6-u12-d4",
+     "speaker": "you",
+     "text": "兴趣和能力最重要",
+     "roman": "xing4 qu4 he2 neng2 li4 zui4 zhong4 yao4",
+     "english": "Interest and ability matter most."
+    }
+   ]
+  },
+  {
+   "id": "m6-u13",
+   "title": "Changing careers",
+   "goal": "Quitting, switching jobs, starting your own business.",
+   "items": [
+    {
+     "id": "m6-u13-1",
+     "text": "辞职",
+     "roman": "ci2 zhi2",
+     "english": "to resign"
+    },
+    {
+     "id": "m6-u13-2",
+     "text": "跳槽",
+     "roman": "tiao4 cao2",
+     "english": "to change jobs"
+    },
+    {
+     "id": "m6-u13-3",
+     "text": "创业",
+     "roman": "chuang4 ye4",
+     "english": "to start a business"
+    },
+    {
+     "id": "m6-u13-4",
+     "text": "老板",
+     "roman": "lao3 ban3",
+     "english": "boss"
+    },
+    {
+     "id": "m6-u13-5",
+     "text": "机会",
+     "roman": "ji1 hui4",
+     "english": "opportunity"
+    },
+    {
+     "id": "m6-u13-6",
+     "text": "梦想",
+     "roman": "meng4 xiang3",
+     "english": "dream"
+    },
+    {
+     "id": "m6-u13-7",
+     "text": "稳定",
+     "roman": "wen3 ding4",
+     "english": "stable"
+    },
+    {
+     "id": "m6-u13-8",
+     "text": "冒险",
+     "roman": "mao4 xian3",
+     "english": "to take a risk"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u13-p1",
+     "text": "我打算辞职创业",
+     "roman": "wo3 da3 suan4 ci2 zhi2 chuang4 ye4",
+     "english": "I'm going to quit and start my own business"
+    },
+    {
+     "id": "m6-u13-p2",
+     "text": "这是一个好机会",
+     "roman": "zhe4 shi4 yi1 ge4 hao3 ji1 hui4",
+     "english": "this is a good opportunity"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u13-d1",
+     "speaker": "them",
+     "text": "听说你辞职了",
+     "roman": "ting1 shuo1 ni3 ci2 zhi2 le5",
+     "english": "I heard you quit."
+    },
+    {
+     "id": "m6-u13-d2",
+     "speaker": "you",
+     "text": "对我打算创业",
+     "roman": "dui4 wo3 da3 suan4 chuang4 ye4",
+     "english": "Yes, I'm going to start my own business."
+    },
+    {
+     "id": "m6-u13-d3",
+     "speaker": "them",
+     "text": "你不怕冒险吗",
+     "roman": "ni3 bu4 pa4 mao4 xian3 ma5",
+     "english": "Aren't you afraid of the risk?"
+    },
+    {
+     "id": "m6-u13-d4",
+     "speaker": "you",
+     "text": "不怕这是我的梦想",
+     "roman": "bu4 pa4 zhe4 shi4 wo3 de5 meng4 xiang3",
+     "english": "Answer for you: are you afraid?",
+     "open": [
+      {
+       "text": "不怕这是我的梦想",
+       "roman": "bu4 pa4 zhe4 shi4 wo3 de5 meng4 xiang3"
+      },
+      {
+       "text": "不怕",
+       "roman": "bu4 pa4"
+      },
+      {
+       "text": "不太怕",
+       "roman": "bu4 tai4 pa4"
+      },
+      {
+       "text": "有点怕",
+       "roman": "you3 dian3 pa4"
+      },
+      {
+       "text": "当然怕",
+       "roman": "dang1 ran2 pa4"
+      },
+      {
+       "text": "怕但是想试试",
+       "roman": "pa4 dan4 shi4 xiang3 shi4 shi5"
+      }
+     ]
+    },
+    {
+     "id": "m6-u13-d5",
+     "speaker": "them",
+     "text": "祝你成功",
+     "roman": "zhu4 ni3 cheng2 gong1",
+     "english": "I wish you success."
+    },
+    {
+     "id": "m6-u13-d6",
+     "speaker": "you",
+     "text": "谢谢你的支持",
+     "roman": "xie4 xie5 ni3 de5 zhi1 chi2",
+     "english": "Thanks for your support."
+    }
+   ]
+  },
+  {
+   "id": "m6-u14",
+   "title": "Saying no tactfully",
+   "goal": "Soften, decline and put things off politely.",
+   "items": [
+    {
+     "id": "m6-u14-1",
+     "text": "委婉",
+     "roman": "wei3 wan3",
+     "english": "tactful"
+    },
+    {
+     "id": "m6-u14-2",
+     "text": "不太方便",
+     "roman": "bu4 tai4 fang1 bian4",
+     "english": "not very convenient"
+    },
+    {
+     "id": "m6-u14-3",
+     "text": "再看看",
+     "roman": "zai4 kan4 kan5",
+     "english": "let me see"
+    },
+    {
+     "id": "m6-u14-4",
+     "text": "心领了",
+     "roman": "xin1 ling3 le5",
+     "english": "I appreciate the thought"
+    },
+    {
+     "id": "m6-u14-5",
+     "text": "有机会再说",
+     "roman": "you3 ji1 hui4 zai4 shuo1",
+     "english": "let's see when there's a chance"
+    },
+    {
+     "id": "m6-u14-6",
+     "text": "考虑考虑",
+     "roman": "kao3 lü4 kao3 lü4",
+     "english": "to think it over"
+    },
+    {
+     "id": "m6-u14-7",
+     "text": "好意",
+     "roman": "hao3 yi4",
+     "english": "kind offer"
+    },
+    {
+     "id": "m6-u14-8",
+     "text": "实在",
+     "roman": "shi2 zai4",
+     "english": "really; honestly"
+    }
+   ],
+   "phrases": [
+    {
+     "id": "m6-u14-p1",
+     "text": "你的好意我心领了",
+     "roman": "ni3 de5 hao3 yi4 wo3 xin1 ling3 le5",
+     "english": "thank you, I appreciate the thought"
+    },
+    {
+     "id": "m6-u14-p2",
+     "text": "实在不好意思",
+     "roman": "shi2 zai4 bu4 hao3 yi4 si5",
+     "english": "I'm really sorry"
+    }
+   ],
+   "dialogue": [
+    {
+     "id": "m6-u14-d1",
+     "speaker": "them",
+     "text": "周末来我家吃饭吧",
+     "roman": "zhou1 mo4 lai2 wo3 jia1 chi1 fan4 ba5",
+     "english": "Come over for dinner at the weekend."
+    },
+    {
+     "id": "m6-u14-d2",
+     "speaker": "you",
+     "text": "你的好意我心领了",
+     "roman": "ni3 de5 hao3 yi4 wo3 xin1 ling3 le5",
+     "english": "Answer for you: accept or decline tactfully.",
+     "open": [
+      {
+       "text": "你的好意我心领了",
+       "roman": "ni3 de5 hao3 yi4 wo3 xin1 ling3 le5"
+      },
+      {
+       "text": "实在不好意思",
+       "roman": "shi2 zai4 bu4 hao3 yi4 si5"
+      },
+      {
+       "text": "我考虑考虑",
+       "roman": "wo3 kao3 lü4 kao3 lü4"
+      },
+      {
+       "text": "有机会再说",
+       "roman": "you3 ji1 hui4 zai4 shuo1"
+      },
+      {
+       "text": "不太方便",
+       "roman": "bu4 tai4 fang1 bian4"
+      },
+      {
+       "text": "好啊谢谢",
+       "roman": "hao3 a5 xie4 xie5"
+      },
+      {
+       "text": "好啊",
+       "roman": "hao3 a5"
+      }
+     ]
+    },
+    {
+     "id": "m6-u14-d3",
+     "speaker": "them",
+     "text": "那下次吧",
+     "roman": "na4 xia4 ci4 ba5",
+     "english": "Next time, then."
+    },
+    {
+     "id": "m6-u14-d4",
+     "speaker": "you",
+     "text": "好有机会再说",
+     "roman": "hao3 you3 ji1 hui4 zai4 shuo1",
+     "english": "Sure, when there's a chance."
+    }
+   ]
+  },
+  {
+   "id": "m6-u15",
+   "title": "Open conversation",
+   "goal": "A whole conversation: life, choices and the future.",
+   "items": [
+    {
+     "id": "m6-u15-1",
+     "text": "人生",
+     "roman": "ren2 sheng1",
+     "english": "life"
+    },
+    {
+     "id": "m6-u15-2",
+     "text": "选择",
+     "roman": "xuan3 ze2",
+     "english": "choice"
+    },
+    {
+     "id": "m6-u15-3",
+     "text": "经历",
+     "roman": "jing1 li4",
+     "english": "experience (lived)"
+    },
+    {
+     "id": "m6-u15-4",
+     "text": "目标",
+     "roman": "mu4 biao1",
+     "english": "goal"
+    },
+    {
+     "id": "m6-u15-5",
+     "text": "改变",
+     "roman": "gai3 bian4",
+     "english": "to change"
+    },
+    {
+     "id": "m6-u15-6",
+     "text": "珍惜",
+     "roman": "zhen1 xi1",
+     "english": "to cherish"
+    },
+    {
+     "id": "m6-u15-7",
+     "text": "顺其自然",
+     "roman": "shun4 qi2 zi4 ran2",
+     "english": "to let things take their course"
+    },
+    {
+     "id": "m6-u15-8",
+     "text": "回头看",
+     "roman": "hui2 tou2 kan4",
+     "english": "looking back"
+    }
+   ],
+   "phrases": [],
+   "dialogue": [
+    {
+     "id": "m6-u15-d1",
+     "speaker": "them",
+     "text": "你学中文多久了",
+     "roman": "ni3 xue2 zhong1 wen2 duo1 jiu3 le5",
+     "english": "How long have you been learning Chinese?"
+    },
+    {
+     "id": "m6-u15-d2",
+     "speaker": "you",
+     "text": "快两年了",
+     "roman": "kuai4 liang3 nian2 le5",
+     "english": "Almost two years."
+    },
+    {
+     "id": "m6-u15-d3",
+     "speaker": "them",
+     "text": "学中文改变了你什么",
+     "roman": "xue2 zhong1 wen2 gai3 bian4 le5 ni3 shen2 me5",
+     "english": "How has learning Chinese changed you?"
+    },
+    {
+     "id": "m6-u15-d4",
+     "speaker": "you",
+     "text": "让我认识了很多朋友",
+     "roman": "rang4 wo3 ren4 shi5 le5 hen3 duo1 peng2 you5",
+     "english": "I've made lots of friends through it."
+    },
+    {
+     "id": "m6-u15-d5",
+     "speaker": "them",
+     "text": "你以后有什么目标",
+     "roman": "ni3 yi3 hou4 you3 shen2 me5 mu4 biao1",
+     "english": "What are your goals for the future?"
+    },
+    {
+     "id": "m6-u15-d6",
+     "speaker": "you",
+     "text": "我想去中国工作",
+     "roman": "wo3 xiang3 qu4 zhong1 guo2 gong1 zuo4",
+     "english": "I'd like to work in China."
+    },
+    {
+     "id": "m6-u15-d7",
+     "speaker": "them",
+     "text": "如果不成功呢",
+     "roman": "ru2 guo3 bu4 cheng2 gong1 ne5",
+     "english": "And if it doesn't work out?"
+    },
+    {
+     "id": "m6-u15-d8",
+     "speaker": "you",
+     "text": "那就顺其自然吧",
+     "roman": "na4 jiu4 shun4 qi2 zi4 ran2 ba5",
+     "english": "Then I'll let things take their course."
+    },
+    {
+     "id": "m6-u15-d9",
+     "speaker": "them",
+     "text": "你说得真好",
+     "roman": "ni3 shuo1 de5 zhen1 hao3",
+     "english": "Well said."
+    },
+    {
+     "id": "m6-u15-d10",
+     "speaker": "you",
+     "text": "回头看都是好的经历",
+     "roman": "hui2 tou2 kan4 dou1 shi4 hao3 de5 jing1 li4",
+     "english": "Looking back, it's all good experience."
+    }
+   ]
+  }
+ ]
+}

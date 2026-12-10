@@ -1,0 +1,419 @@
+# Mandarin Stage 6 · Advanced (design §5): near-native nuance; specialised topics, written vs spoken style, sayings and poems, wordplay, open conversation. Build: npm run content:build
+H|6|Advanced|m6|15
+S|symptom|咳嗽|ke2 sou5|been coughing
+S|symptom|头疼|tou2 teng2|had a headache
+S|symptom|发烧|fa1 shao1|had a fever
+S|symptom|拉肚子|la1 du4 zi3|had diarrhoea
+S|symptom|失眠|shi1 mian2|had insomnia
+S|symptom|喉咙疼|hou2 long2 teng2|had a sore throat
+S|duration|一个星期|yi1 ge4 xing1 qi1|a week
+S|duration|两个星期|liang3 ge4 xing1 qi1|two weeks
+S|duration|两天|liang3 tian1|two days
+S|duration|三天|san1 tian1|three days
+S|duration|一个月|yi1 ge4 yue4|a month
+S|duration|好几天|hao3 ji3 tian1|several days
+S|theme|爱情|ai4 qing2|love
+S|theme|友情|you3 qing2|friendship
+S|theme|家庭|jia1 ting2|family
+S|theme|成长|cheng2 zhang3|growing up
+S|theme|自由|zi4 you2|freedom
+S|theme|战争|zhan4 zheng1|war
+S|theme|孤独|gu1 du2|loneliness
+U|Medicine|Symptoms in detail, tests and treatment.
+I|症状|zheng4 zhuang4|symptom
+I|咳嗽|ke2 sou5|to cough
+I|过敏|guo4 min3|allergy; to be allergic
+I|检查|jian3 cha2|examination; to examine
+I|验血|yan4 xue4|blood test
+I|处方|chu3 fang1|prescription
+I|副作用|fu4 zuo4 yong4|side effect
+I|手术|shou3 shu4|operation
+P|我对青霉素过敏|wo3 dui4 qing1 mei2 su4 guo4 min3|I'm allergic to penicillin
+P|这个药有副作用吗|zhe4 ge5 yao4 you3 fu4 zuo4 yong4 ma5|does this medicine have side effects?
+T|你有什么症状|ni3 you3 shen2 me5 zheng4 zhuang4|What are your symptoms?
+Y|我咳嗽了一个星期|wo3 ke2 sou5 le5 yi1 ge4 xing1 qi1|Say what's wrong and for how long.
+O|我{symptom}了{duration}|wo3 {symptom} le5 {duration}
+O|{symptom}了{duration}|{symptom} le5 {duration}
+O|我一直{symptom}|wo3 yi1 zhi2 {symptom}
+O|{duration}了|{duration} le5
+T|你对什么药过敏吗|ni3 dui4 shen2 me5 yao4 guo4 min3 ma5|Are you allergic to any medicines?
+Y|我对青霉素过敏|wo3 dui4 qing1 mei2 su4 guo4 min3|Answer for you: any allergies?
+O|我对青霉素过敏|wo3 dui4 qing1 mei2 su4 guo4 min3
+O|对青霉素过敏|dui4 qing1 mei2 su4 guo4 min3
+O|没有|mei2 you3
+O|我没有过敏|wo3 mei2 you3 guo4 min3
+O|不过敏|bu4 guo4 min3
+O|我对阿司匹林过敏|wo3 dui4 a1 si1 pi3 lin2 guo4 min3
+T|先去验血吧|xian1 qu4 yan4 xue4 ba5|Go for a blood test first.
+Y|要等多久|yao4 deng3 duo1 jiu3|How long is the wait?
+U|Law and rights|Contracts, deposits and your rights as a tenant.
+I|法律|fa3 lü4|law
+I|律师|lü4 shi1|lawyer
+I|权利|quan2 li4|right(s)
+I|押金|ya1 jin1|deposit
+I|违约|wei2 yue1|to breach a contract
+I|签字|qian1 zi4|to sign
+I|条款|tiao2 kuan3|clause
+I|起诉|qi3 su4|to sue
+P|房东不退押金|fang2 dong1 bu4 tui4 ya1 jin1|the landlord won't return the deposit
+P|合同上写得很清楚|he2 tong5 shang4 xie3 de5 hen3 qing1 chu5|it's written clearly in the contract
+T|你遇到什么问题了|ni3 yu4 dao4 shen2 me5 wen4 ti2 le5|What's the problem?
+Y|房东不退押金|fang2 dong1 bu4 tui4 ya1 jin1|The landlord won't return my deposit.
+T|你签合同了吗|ni3 qian1 he2 tong5 le5 ma5|Did you sign a contract?
+Y|签了|qian1 le5|Answer for you: did you sign?
+O|签了|qian1 le5
+O|我签了|wo3 qian1 le5
+O|签字了|qian1 zi4 le5
+O|还没签|hai2 mei2 qian1
+O|没签|mei2 qian1
+T|那你可以找律师|na4 ni3 ke3 yi3 zhao3 lü4 shi1|Then you can get a lawyer.
+Y|合同上写得很清楚|he2 tong5 shang4 xie3 de5 hen3 qing1 chu5|It's written clearly in the contract.
+U|Tech at work|Code, bugs, updates and security.
+I|程序|cheng2 xu4|program
+I|代码|dai4 ma3|code
+I|漏洞|lou4 dong4|bug; security hole
+I|更新|geng1 xin1|to update
+I|上线|shang4 xian4|to go live
+I|测试|ce4 shi4|to test
+I|服务器|fu2 wu4 qi4|server
+I|安全|an1 quan2|security; safe
+P|系统出问题了|xi4 tong3 chu1 wen4 ti2 le5|the system's gone wrong
+P|今晚能上线吗|jin1 wan3 neng2 shang4 xian4 ma5|can it go live tonight?
+T|新版本什么时候上线|xin1 ban3 ben3 shen2 me5 shi2 hou5 shang4 xian4|When does the new version go live?
+Y|测试以后就上线|ce4 shi4 yi3 hou4 jiu4 shang4 xian4|Answer for you: when?
+O|测试以后就上线|ce4 shi4 yi3 hou4 jiu4 shang4 xian4
+O|今晚|jin1 wan3
+O|明天|ming2 tian1
+O|下个星期|xia4 ge4 xing1 qi1
+O|还不确定|hai2 bu4 que4 ding4
+O|还要测试|hai2 yao4 ce4 shi4
+T|服务器又出问题了|fu2 wu4 qi4 you4 chu1 wen4 ti2 le5|The server's playing up again.
+Y|可能有漏洞|ke3 neng2 you3 lou4 dong4|There might be a bug.
+T|那赶快更新吧|na4 gan3 kuai4 geng1 xin1 ba5|Then update it, quick.
+Y|好我马上处理|hao3 wo3 ma3 shang4 chu3 li3|OK, I'll deal with it right away.
+U|Money matters|Prices, interest rates and saving: talking about it, not advice.
+I|物价|wu4 jia4|prices (of goods)
+I|通货膨胀|tong1 huo4 peng2 zhang4|inflation
+I|利息|li4 xi1|interest
+I|投资|tou2 zi1|to invest
+I|股票|gu3 piao4|shares; stocks
+I|风险|feng1 xian3|risk
+I|贷款|dai4 kuan3|loan
+I|理财|li3 cai2|to manage your money
+P|物价越来越贵|wu4 jia4 yue4 lai2 yue4 gui4|everything keeps getting more expensive
+P|投资有风险|tou2 zi1 you3 feng1 xian3|investing carries risk
+T|最近物价怎么样|zui4 jin4 wu4 jia4 zen3 me5 yang4|How are prices these days?
+Y|物价越来越贵|wu4 jia4 yue4 lai2 yue4 gui4|Everything keeps getting more expensive.
+T|你平时怎么理财|ni3 ping2 shi2 zen3 me5 li3 cai2|How do you manage your money?
+Y|我就存钱|wo3 jiu4 cun2 qian2|Answer for you: how do you manage it?
+O|我就存钱|wo3 jiu4 cun2 qian2
+O|存钱|cun2 qian2
+O|存银行|cun2 yin2 hang2
+O|买点股票|mai3 dian3 gu3 piao4
+O|我不太会理财|wo3 bu4 tai4 hui4 li3 cai2
+O|我不懂理财|wo3 bu4 dong3 li3 cai2
+T|股票风险太大了|gu3 piao4 feng1 xian3 tai4 da4 le5|Shares are too risky.
+Y|是啊投资有风险|shi4 a5 tou2 zi1 you3 feng1 xian3|Yes, investing carries risk.
+U|Written and spoken style|The same idea in formal written style and in everyday speech.
+I|因此|yin1 ci3|therefore (written)
+I|是否|shi4 fou3|whether (written)
+I|尚未|shang4 wei4|not yet (written)
+I|即将|ji2 jiang1|about to (written)
+I|此外|ci3 wai4|in addition (written)
+I|进行|jin4 xing2|to carry out
+I|目前|mu4 qian2|at present
+I|口语|kou3 yu3|spoken language
+P|会议即将开始|hui4 yi4 ji2 jiang1 kai1 shi3|the meeting is about to begin
+P|目前尚未确定|mu4 qian2 shang4 wei4 que4 ding4|it hasn't been confirmed yet
+T|即将开始口语怎么说|ji2 jiang1 kai1 shi3 kou3 yu3 zen3 me5 shuo1|How do you say 即将开始 in speech?
+Y|会议马上开始|hui4 yi4 ma3 shang4 kai1 shi3|The meeting's about to start.
+T|尚未呢|shang4 wei4 ne5|And 尚未?
+Y|就是还没|jiu4 shi4 hai2 mei2|It just means 还没.
+T|是否呢|shi4 fou3 ne5|And 是否?
+Y|就是是不是|jiu4 shi4 shi4 bu4 shi4|It just means 是不是.
+U|Classic sayings|Proverbs people quote in conversation.
+I|活到老学到老|huo2 dao4 lao3 xue2 dao4 lao3|you're never too old to learn
+I|塞翁失马|sai4 weng1 shi1 ma3|a blessing in disguise
+I|有志者事竟成|you3 zhi4 zhe3 shi4 jing4 cheng2|where there's a will, there's a way
+I|三人行必有我师|san1 ren2 xing2 bi4 you3 wo3 shi1|everyone has something to teach you
+I|一分耕耘一分收获|yi1 fen1 geng1 yun2 yi1 fen1 shou1 huo4|you reap what you sow
+I|知足常乐|zhi1 zu2 chang2 le4|contentment brings happiness
+I|欲速则不达|yu4 su4 ze2 bu4 da2|more haste, less speed
+I|天下没有免费的午餐|tian1 xia4 mei2 you3 mian3 fei4 de5 wu3 can1|there's no such thing as a free lunch
+P|我常说活到老学到老|wo3 chang2 shuo1 huo2 dao4 lao3 xue2 dao4 lao3|I always say you're never too old to learn
+P|别急欲速则不达|bie2 ji2 yu4 su4 ze2 bu4 da2|don't rush: more haste, less speed
+T|我丢了工作很难过|wo3 diu1 le5 gong1 zuo4 hen3 nan2 guo4|I've lost my job, I'm really upset.
+Y|塞翁失马|sai4 weng1 shi1 ma3|Comfort them.
+O|塞翁失马|sai4 weng1 shi1 ma3
+O|别难过塞翁失马|bie2 nan2 guo4 sai4 weng1 shi1 ma3
+O|塞翁失马焉知非福|sai4 weng1 shi1 ma3 yan1 zhi1 fei1 fu2
+O|别难过|bie2 nan2 guo4
+O|会好的|hui4 hao3 de5
+O|会有更好的|hui4 you3 geng4 hao3 de5
+T|我想快点学好中文|wo3 xiang3 kuai4 dian3 xue2 hao3 zhong1 wen2|I want to get good at Chinese fast.
+Y|别急欲速则不达|bie2 ji2 yu4 su4 ze2 bu4 da2|Don't rush: more haste, less speed.
+T|你怎么还在学习|ni3 zen3 me5 hai2 zai4 xue2 xi2|How come you're still studying?
+Y|活到老学到老|huo2 dao4 lao3 xue2 dao4 lao3|You're never too old to learn.
+U|Poetry|Lines from Tang poems everyone knows.
+I|唐诗|tang2 shi1|Tang poetry
+I|诗人|shi1 ren2|poet
+I|李白|li3 bai2|Li Bai
+I|床前明月光|chuang2 qian2 ming2 yue4 guang1|before my bed, bright moonlight
+I|疑是地上霜|yi2 shi4 di4 shang4 shuang1|I took it for frost on the ground
+I|举头望明月|ju3 tou2 wang4 ming2 yue4|I raise my head to the bright moon
+I|低头思故乡|di1 tou2 si1 gu4 xiang1|I lower it and think of home
+I|静夜思|jing4 ye4 si1|Quiet Night Thoughts (by Li Bai)
+P|这首诗是李白写的|zhe4 shou3 shi1 shi4 li3 bai2 xie3 de5|this poem was written by Li Bai
+P|我会背这首诗|wo3 hui4 bei4 zhe4 shou3 shi1|I can recite this poem
+T|你会背唐诗吗|ni3 hui4 bei4 tang2 shi1 ma5|Can you recite any Tang poems?
+Y|会背几首|hui4 bei4 ji3 shou3|Answer for you: can you?
+O|会背几首|hui4 bei4 ji3 shou3
+O|我会背几首|wo3 hui4 bei4 ji3 shou3
+O|会一点|hui4 yi1 dian3
+O|会|hui4
+O|不会|bu4 hui4
+O|会背静夜思|hui4 bei4 jing4 ye4 si1
+O|就会一首|jiu4 hui4 yi1 shou3
+T|床前明月光|chuang2 qian2 ming2 yue4 guang1|Before my bed, bright moonlight…
+Y|疑是地上霜|yi2 shi4 di4 shang4 shuang1|…I took it for frost on the ground.
+T|举头望明月|ju3 tou2 wang4 ming2 yue4|I raise my head to the bright moon…
+Y|低头思故乡|di1 tou2 si1 gu4 xiang1|…I lower it and think of home.
+U|Jokes and wordplay|Puns, homophones and lucky sounds.
+I|谐音|xie2 yin1|homophone
+I|双关|shuang1 guan1|pun
+I|笑话|xiao4 hua5|joke
+I|吉利|ji2 li4|lucky
+I|不吉利|bu4 ji2 li4|unlucky
+I|年年有余|nian2 nian2 you3 yu2|plenty every year (余 sounds like 鱼, fish)
+I|分梨|fen1 li2|to share a pear (sounds like 分离, parting)
+I|送钟|song4 zhong1|to give a clock (sounds like 送终, seeing someone off to death)
+P|为什么不能分梨吃|wei4 shen2 me5 bu4 neng2 fen1 li2 chi1|why shouldn't you share a pear?
+P|因为分梨和分离是谐音|yin1 wei4 fen1 li2 he2 fen1 li2 shi4 xie2 yin1|because 分梨 (share a pear) sounds like 分离 (part forever)
+T|为什么不能分梨吃|wei4 shen2 me5 bu4 neng2 fen1 li2 chi1|Why shouldn't you share a pear?
+Y|因为分梨和分离是谐音|yin1 wei4 fen1 li2 he2 fen1 li2 shi4 xie2 yin1|Because 分梨 sounds like 分离.
+T|过年为什么吃鱼|guo4 nian2 wei4 shen2 me5 chi1 yu2|Why do people eat fish at New Year?
+Y|年年有余|nian2 nian2 you3 yu2|Answer for you: why?
+O|年年有余|nian2 nian2 you3 yu2
+O|因为年年有余|yin1 wei4 nian2 nian2 you3 yu2
+O|因为鱼和余是谐音|yin1 wei4 yu2 he2 yu2 shi4 xie2 yin1
+O|吉利|ji2 li4
+O|因为吉利|yin1 wei4 ji2 li4
+T|可以送朋友钟吗|ke3 yi3 song4 peng2 you5 zhong1 ma5|Can you give a friend a clock?
+Y|不行不吉利|bu4 xing2 bu4 ji2 li4|Answer for you: can you?
+O|不行不吉利|bu4 xing2 bu4 ji2 li4
+O|不行|bu4 xing2
+O|不可以|bu4 ke3 yi3
+O|不吉利|bu4 ji2 li4
+O|送钟听起来像送终|song4 zhong1 ting1 qi3 lai5 xiang4 song4 zhong1
+U|Shades of feeling|Subtle feelings: awkward, torn, wronged, nostalgic.
+I|尴尬|gan1 ga4|awkward
+I|纠结|jiu1 jie2|torn; unable to decide
+I|委屈|wei3 qu5|hurt; wronged
+I|想家|xiang3 jia1|homesick
+I|感慨|gan3 kai3|moved; reflective
+I|佩服|pei4 fu2|to admire
+I|后悔|hou4 hui3|to regret
+I|怀念|huai2 nian4|to miss (the past)
+P|我真不想离开|wo3 zhen1 bu4 xiang3 li2 kai1|I really don't want to leave
+P|我有点纠结|wo3 you3 dian3 jiu1 jie2|I'm a bit torn
+T|你要离开北京了吗|ni3 yao4 li2 kai1 bei3 jing1 le5 ma5|Are you leaving Beijing?
+Y|是啊真不想离开|shi4 a5 zhen1 bu4 xiang3 li2 kai1|Yes, I really don't want to go.
+T|你在纠结什么|ni3 zai4 jiu1 jie2 shen2 me5|What are you torn about?
+Y|不知道该不该换工作|bu4 zhi1 dao4 gai1 bu4 gai1 huan4 gong1 zuo4|Whether or not to change jobs.
+T|你后悔来北京吗|ni3 hou4 hui3 lai2 bei3 jing1 ma5|Do you regret coming to Beijing?
+Y|不后悔|bu4 hou4 hui3|Answer for you: any regrets?
+O|不后悔|bu4 hou4 hui3
+O|我不后悔|wo3 bu4 hou4 hui3
+O|一点也不后悔|yi1 dian3 ye3 bu4 hou4 hui3
+O|有点后悔|you3 dian3 hou4 hui3
+O|后悔|hou4 hui3
+O|说不清楚|shuo1 bu4 qing1 chu5
+U|City life|Traffic, public transport and green space.
+I|堵车|du3 che1|traffic jam
+I|高峰期|gao1 feng1 qi1|rush hour
+I|公共交通|gong1 gong4 jiao1 tong1|public transport
+I|绿化|lü4 hua4|greenery
+I|规划|gui1 hua4|planning
+I|市民|shi4 min2|residents
+I|设施|she4 shi1|facilities
+I|改善|gai3 shan4|to improve
+P|高峰期堵车很严重|gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4|the traffic's terrible at rush hour
+P|公共交通越来越方便|gong1 gong4 jiao1 tong1 yue4 lai2 yue4 fang1 bian4|public transport keeps getting better
+T|你们城市交通怎么样|ni3 men5 cheng2 shi4 jiao1 tong1 zen3 me5 yang4|What's the traffic like in your city?
+Y|高峰期堵车很严重|gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4|Answer for you: what's it like?
+O|高峰期堵车很严重|gao1 feng1 qi1 du3 che1 hen3 yan2 zhong4
+O|经常堵车|jing1 chang2 du3 che1
+O|还不错|hai2 bu4 cuo4
+O|很方便|hen3 fang1 bian4
+O|公共交通很方便|gong1 gong4 jiao1 tong1 hen3 fang1 bian4
+O|地铁很方便|di4 tie3 hen3 fang1 bian4
+O|不太好|bu4 tai4 hao3
+T|政府应该怎么改善|zheng4 fu3 ying1 gai1 zen3 me5 gai3 shan4|What should the government do about it?
+Y|多发展公共交通|duo1 fa1 zhan3 gong1 gong4 jiao1 tong1|Invest more in public transport.
+U|Literature and themes|Characters, symbols and what a book is really about.
+I|作者|zuo4 zhe3|author
+I|人物|ren2 wu4|character
+I|主题|zhu3 ti2|theme
+I|象征|xiang4 zheng1|to symbolise; symbol
+I|描写|miao2 xie3|to describe; to portray
+I|深刻|shen1 ke4|profound
+I|情节|qing2 jie2|plot
+I|反映|fan3 ying4|to reflect
+P|这本书反映了社会问题|zhe4 ben3 shu1 fan3 ying4 le5 she4 hui4 wen4 ti2|this book reflects social problems
+P|这个人物写得很深刻|zhe4 ge5 ren2 wu4 xie3 de5 hen3 shen1 ke4|this character is portrayed with real depth
+T|这本小说的主题是什么|zhe4 ben3 xiao3 shuo1 de5 zhu3 ti2 shi4 shen2 me5|What's the theme of this novel?
+Y|主题是爱情|zhu3 ti2 shi4 ai4 qing2|Say what the theme is.
+O|主题是{theme}|zhu3 ti2 shi4 {theme}
+O|{theme}|{theme}
+O|讲的是{theme}|jiang3 de5 shi4 {theme}
+O|是{theme}|shi4 {theme}
+T|你喜欢哪个人物|ni3 xi3 huan5 na3 ge4 ren2 wu4|Which character do you like?
+Y|我喜欢主角|wo3 xi3 huan5 zhu3 jue2|Answer for you: which one?
+O|我喜欢主角|wo3 xi3 huan5 zhu3 jue2
+O|主角|zhu3 jue2
+O|我最喜欢主角|wo3 zui4 xi3 huan5 zhu3 jue2
+O|都不太喜欢|dou1 bu4 tai4 xi3 huan5
+O|每个都写得很好|mei3 ge4 dou1 xie3 de5 hen3 hao3
+T|结局象征什么|jie2 ju2 xiang4 zheng1 shen2 me5|What does the ending symbolise?
+Y|象征新的开始|xiang4 zheng1 xin1 de5 kai1 shi3|A new beginning.
+U|Education debates|Exams, tutoring and what school is for.
+I|教育|jiao4 yu4|education
+I|考试|kao3 shi4|exam
+I|补习班|bu3 xi2 ban1|tutoring classes
+I|成绩|cheng2 ji4|grades; results
+I|兴趣|xing4 qu4|interest
+I|能力|neng2 li4|ability
+I|创造力|chuang4 zao4 li4|creativity
+I|负担|fu4 dan1|burden
+P|孩子的学习负担太重|hai2 zi5 de5 xue2 xi2 fu4 dan1 tai4 zhong4|children's study load is too heavy
+P|成绩不是最重要的|cheng2 ji4 bu4 shi4 zui4 zhong4 yao4 de5|grades aren't the most important thing
+T|你觉得补习班有用吗|ni3 jue2 de5 bu3 xi2 ban1 you3 yong4 ma5|Do you think tutoring classes are useful?
+Y|我觉得没什么用|wo3 jue2 de5 mei2 shen2 me5 yong4|Answer for you: are they useful?
+O|我觉得没什么用|wo3 jue2 de5 mei2 shen2 me5 yong4
+O|没什么用|mei2 shen2 me5 yong4
+O|我觉得有用|wo3 jue2 de5 you3 yong4
+O|有用|you3 yong4
+O|有一点用|you3 yi1 dian3 yong4
+O|看情况|kan4 qing2 kuang4
+T|那什么最重要|na4 shen2 me5 zui4 zhong4 yao4|Then what matters most?
+Y|兴趣和能力最重要|xing4 qu4 he2 neng2 li4 zui4 zhong4 yao4|Interest and ability matter most.
+U|Changing careers|Quitting, switching jobs, starting your own business.
+I|辞职|ci2 zhi2|to resign
+I|跳槽|tiao4 cao2|to change jobs
+I|创业|chuang4 ye4|to start a business
+I|老板|lao3 ban3|boss
+I|机会|ji1 hui4|opportunity
+I|梦想|meng4 xiang3|dream
+I|稳定|wen3 ding4|stable
+I|冒险|mao4 xian3|to take a risk
+P|我打算辞职创业|wo3 da3 suan4 ci2 zhi2 chuang4 ye4|I'm going to quit and start my own business
+P|这是一个好机会|zhe4 shi4 yi1 ge4 hao3 ji1 hui4|this is a good opportunity
+T|听说你辞职了|ting1 shuo1 ni3 ci2 zhi2 le5|I heard you quit.
+Y|对我打算创业|dui4 wo3 da3 suan4 chuang4 ye4|Yes, I'm going to start my own business.
+T|你不怕冒险吗|ni3 bu4 pa4 mao4 xian3 ma5|Aren't you afraid of the risk?
+Y|不怕这是我的梦想|bu4 pa4 zhe4 shi4 wo3 de5 meng4 xiang3|Answer for you: are you afraid?
+O|不怕这是我的梦想|bu4 pa4 zhe4 shi4 wo3 de5 meng4 xiang3
+O|不怕|bu4 pa4
+O|不太怕|bu4 tai4 pa4
+O|有点怕|you3 dian3 pa4
+O|当然怕|dang1 ran2 pa4
+O|怕但是想试试|pa4 dan4 shi4 xiang3 shi4 shi5
+T|祝你成功|zhu4 ni3 cheng2 gong1|I wish you success.
+Y|谢谢你的支持|xie4 xie5 ni3 de5 zhi1 chi2|Thanks for your support.
+U|Saying no tactfully|Soften, decline and put things off politely.
+I|委婉|wei3 wan3|tactful
+I|不太方便|bu4 tai4 fang1 bian4|not very convenient
+I|再看看|zai4 kan4 kan5|let me see
+I|心领了|xin1 ling3 le5|I appreciate the thought
+I|有机会再说|you3 ji1 hui4 zai4 shuo1|let's see when there's a chance
+I|考虑考虑|kao3 lü4 kao3 lü4|to think it over
+I|好意|hao3 yi4|kind offer
+I|实在|shi2 zai4|really; honestly
+P|你的好意我心领了|ni3 de5 hao3 yi4 wo3 xin1 ling3 le5|thank you, I appreciate the thought
+P|实在不好意思|shi2 zai4 bu4 hao3 yi4 si5|I'm really sorry
+T|周末来我家吃饭吧|zhou1 mo4 lai2 wo3 jia1 chi1 fan4 ba5|Come over for dinner at the weekend.
+Y|你的好意我心领了|ni3 de5 hao3 yi4 wo3 xin1 ling3 le5|Answer for you: accept or decline tactfully.
+O|你的好意我心领了|ni3 de5 hao3 yi4 wo3 xin1 ling3 le5
+O|实在不好意思|shi2 zai4 bu4 hao3 yi4 si5
+O|我考虑考虑|wo3 kao3 lü4 kao3 lü4
+O|有机会再说|you3 ji1 hui4 zai4 shuo1
+O|不太方便|bu4 tai4 fang1 bian4
+O|好啊谢谢|hao3 a5 xie4 xie5
+O|好啊|hao3 a5
+T|那下次吧|na4 xia4 ci4 ba5|Next time, then.
+Y|好有机会再说|hao3 you3 ji1 hui4 zai4 shuo1|Sure, when there's a chance.
+U|Open conversation|A whole conversation: life, choices and the future.
+I|人生|ren2 sheng1|life
+I|选择|xuan3 ze2|choice
+I|经历|jing1 li4|experience (lived)
+I|目标|mu4 biao1|goal
+I|改变|gai3 bian4|to change
+I|珍惜|zhen1 xi1|to cherish
+I|顺其自然|shun4 qi2 zi4 ran2|to let things take their course
+I|回头看|hui2 tou2 kan4|looking back
+T|你学中文多久了|ni3 xue2 zhong1 wen2 duo1 jiu3 le5|How long have you been learning Chinese?
+Y|快两年了|kuai4 liang3 nian2 le5|Almost two years.
+T|学中文改变了你什么|xue2 zhong1 wen2 gai3 bian4 le5 ni3 shen2 me5|How has learning Chinese changed you?
+Y|让我认识了很多朋友|rang4 wo3 ren4 shi5 le5 hen3 duo1 peng2 you5|I've made lots of friends through it.
+T|你以后有什么目标|ni3 yi3 hou4 you3 shen2 me5 mu4 biao1|What are your goals for the future?
+Y|我想去中国工作|wo3 xiang3 qu4 zhong1 guo2 gong1 zuo4|I'd like to work in China.
+T|如果不成功呢|ru2 guo3 bu4 cheng2 gong1 ne5|And if it doesn't work out?
+Y|那就顺其自然吧|na4 jiu4 shun4 qi2 zi4 ran2 ba5|Then I'll let things take their course.
+T|你说得真好|ni3 shuo1 de5 zhen1 hao3|Well said.
+Y|回头看都是好的经历|hui2 tou2 kan4 dou1 shi4 hao3 de5 jing1 li4|Looking back, it's all good experience.
+ST|A visit to the doctor|Chen Jing can't shake her cough.
+SS|陈静咳嗽了两个星期|chen2 jing4 ke2 sou5 le5 liang3 ge4 xing1 qi1|Chen Jing had been coughing for two weeks.
+SS|她去医院挂号看病|ta1 qu4 yi1 yuan4 gua4 hao4 kan4 bing4|She went to the hospital to see a doctor.
+SS|医生让她先验血|yi1 sheng1 rang4 ta1 xian1 yan4 xue4|The doctor sent her for a blood test first.
+SS|检查结果没什么问题|jian3 cha2 jie2 guo3 mei2 shen2 me5 wen4 ti2|The results showed nothing wrong.
+SS|医生说是过敏|yi1 sheng1 shuo1 shi4 guo4 min3|The doctor said it was an allergy.
+SS|给她开了一些药|gei3 ta1 kai1 le5 yi1 xie1 yao4|He prescribed her some medicine.
+SS|一个星期以后她好了|yi1 ge4 xing1 qi1 yi3 hou4 ta1 hao3 le5|A week later she was better.
+SQ|陈静咳嗽了多久|chen2 jing4 ke2 sou5 le5 duo1 jiu3|How long had Chen Jing been coughing?
+SA|两个星期|liang3 ge4 xing1 qi1
+SA|咳嗽了两个星期|ke2 sou5 le5 liang3 ge4 xing1 qi1
+SA|她咳嗽了两个星期|ta1 ke2 sou5 le5 liang3 ge4 xing1 qi1
+SA|两周|liang3 zhou1
+SQ|医生让她先做什么|yi1 sheng1 rang4 ta1 xian1 zuo4 shen2 me5|What did the doctor tell her to do first?
+SA|验血|yan4 xue4
+SA|先验血|xian1 yan4 xue4
+SA|去验血|qu4 yan4 xue4
+SA|医生让她先验血|yi1 sheng1 rang4 ta1 xian1 yan4 xue4
+SQ|医生说是什么问题|yi1 sheng1 shuo1 shi4 shen2 me5 wen4 ti2|What did the doctor say the problem was?
+SA|过敏|guo4 min3
+SA|是过敏|shi4 guo4 min3
+SA|医生说是过敏|yi1 sheng1 shuo1 shi4 guo4 min3
+SA|她过敏了|ta1 guo4 min3 le5
+SQ|她什么时候好了|ta1 shen2 me5 shi2 hou5 hao3 le5|When did she get better?
+SA|一个星期以后|yi1 ge4 xing1 qi1 yi3 hou4
+SA|一个星期后|yi1 ge4 xing1 qi1 hou4
+SA|一周以后|yi1 zhou1 yi3 hou4
+SA|一个星期以后她好了|yi1 ge4 xing1 qi1 yi3 hou4 ta1 hao3 le5
+ST|A poem at Mid-Autumn|Grandpa teaches Xiaoming a poem.
+SS|中秋节晚上月亮很圆|zhong1 qiu1 jie2 wan3 shang5 yue4 liang4 hen3 yuan2|On Mid-Autumn night the moon was full.
+SS|爷爷带小明去赏月|ye2 ye5 dai4 xiao3 ming2 qu4 shang3 yue4|Grandpa took Xiaoming out to look at the moon.
+SS|爷爷教他背静夜思|ye2 ye5 jiao4 ta1 bei4 jing4 ye4 si1|Grandpa taught him to recite Quiet Night Thoughts.
+SS|小明很快就会背了|xiao3 ming2 hen3 kuai4 jiu4 hui4 bei4 le5|Xiaoming soon knew it by heart.
+SS|他问爷爷故乡在哪里|ta1 wen4 ye2 ye5 gu4 xiang1 zai4 na3 li5|He asked Grandpa where his hometown was.
+SS|爷爷说在很远的南方|ye2 ye5 shuo1 zai4 hen3 yuan3 de5 nan2 fang1|Grandpa said it was far away in the south.
+SS|小明说以后陪爷爷回去|xiao3 ming2 shuo1 yi3 hou4 pei2 ye2 ye5 hui2 qu4|Xiaoming said one day he'd go back with him.
+SQ|那天是什么节|na4 tian1 shi4 shen2 me5 jie2|What festival was it?
+SA|中秋节|zhong1 qiu1 jie2
+SA|是中秋节|shi4 zhong1 qiu1 jie2
+SA|那天是中秋节|na4 tian1 shi4 zhong1 qiu1 jie2
+SA|中秋|zhong1 qiu1
+SQ|爷爷教他背什么|ye2 ye5 jiao4 ta1 bei4 shen2 me5|What did Grandpa teach him to recite?
+SA|静夜思|jing4 ye4 si1
+SA|背静夜思|bei4 jing4 ye4 si1
+SA|一首诗|yi1 shou3 shi1
+SA|爷爷教他背静夜思|ye2 ye5 jiao4 ta1 bei4 jing4 ye4 si1
+SQ|爷爷的故乡在哪里|ye2 ye5 de5 gu4 xiang1 zai4 na3 li5|Where is Grandpa's hometown?|ye2 ye5 de5 gu4 xiang1 zai4 na2 li5
+SA|南方|nan2 fang1
+SA|在南方|zai4 nan2 fang1
+SA|很远的南方|hen3 yuan3 de5 nan2 fang1
+SA|在很远的南方|zai4 hen3 yuan3 de5 nan2 fang1
+SQ|小明以后想做什么|xiao3 ming2 yi3 hou4 xiang3 zuo4 shen2 me5|What does Xiaoming want to do one day?
+SA|陪爷爷回去|pei2 ye2 ye5 hui2 qu4
+SA|陪爷爷回故乡|pei2 ye2 ye5 hui2 gu4 xiang1
+SA|回故乡|hui2 gu4 xiang1
+SA|他想陪爷爷回去|ta1 xiang3 pei2 ye2 ye5 hui2 qu4

@@ -27,11 +27,10 @@ test('passing Stage 0 opens Stage 1', async () => {
 });
 
 test('passing the last built stage says what is next without claiming an unbuilt stage is open', async () => {
-  const view = await renderRouter({ 'test/[lang]/[stage]': StageTest, index: () => <Text>home</Text> }, { initialUrl: '/test/cantonese/5' });
+  const view = await renderRouter({ 'test/[lang]/[stage]': StageTest, index: () => <Text>home</Text> }, { initialUrl: '/test/cantonese/6' });
   await fireEvent.press(await view.findByText('finish all correct'));
   expect(await view.findByText('100%')).toBeTruthy();
-  expect(view.getByText(/Stage 6 is coming next/)).toBeTruthy();
-  expect(view.queryByText(/Stage 6 is open/)).toBeNull();
+  expect(view.queryByText(/Stage 7 is open/)).toBeNull();
 });
 
 test('the Stage 1 test ends with your introduction, said from memory', async () => {

@@ -1,0 +1,420 @@
+# Cantonese Stage 6 · Advanced (design §5): near-native nuance; specialised topics, written vs spoken Cantonese, sayings and poems, lucky sounds, open conversation. Build: npm run content:build
+H|6|Advanced|c6|15
+S|symptom|咳|kat1|been coughing
+S|symptom|頭痛|tau4 tung3|had a headache
+S|symptom|發燒|faat3 siu1|had a fever
+S|symptom|肚屙|tou5 o1|had diarrhoea
+S|symptom|鼻塞|bei6 sak1|had a blocked nose
+S|symptom|喉嚨痛|hau4 lung4 tung3|had a sore throat
+S|duration|一個星期|jat1 go3 sing1 kei4|a week
+S|duration|兩個星期|loeng5 go3 sing1 kei4|two weeks
+S|duration|兩日|loeng5 jat6|two days
+S|duration|三日|saam1 jat6|three days
+S|duration|一個月|jat1 go3 jyut6|a month
+S|duration|好幾日|hou2 gei2 jat6|several days
+S|theme|愛情|oi3 cing4|love
+S|theme|友情|jau5 cing4|friendship
+S|theme|家庭|gaa1 ting4|family
+S|theme|成長|sing4 zoeng2|growing up
+S|theme|自由|zi6 jau4|freedom
+S|theme|戰爭|zin3 zang1|war
+S|theme|孤獨|gu1 duk6|loneliness
+U|Medicine|Symptoms in detail, tests and treatment.
+I|症狀|zing3 zong6|symptom
+I|咳|kat1|to cough
+I|敏感|man5 gam2|allergic
+I|檢查|gim2 caa4|examination; to examine
+I|驗血|jim6 hyut3|blood test
+I|處方|cyu2 fong1|prescription
+I|副作用|fu3 zok3 jung6|side effect
+I|做手術|zou6 sau2 seot6|to have an operation
+P|我對盤尼西林敏感|ngo5 deoi3 pun4 nei4 sai1 lam4 man5 gam2|I'm allergic to penicillin
+P|呢隻藥有冇副作用|ni1 zek3 joek6 jau5 mou5 fu3 zok3 jung6|does this medicine have side effects?
+T|你有咩症狀|nei5 jau5 me1 zing3 zong6|What are your symptoms?
+Y|我咳咗一個星期|ngo5 kat1 zo2 jat1 go3 sing1 kei4|Say what's wrong and for how long.
+O|我{symptom}咗{duration}|ngo5 {symptom} zo2 {duration}
+O|{symptom}咗{duration}|{symptom} zo2 {duration}
+O|我一直{symptom}|ngo5 jat1 zik6 {symptom}
+O|{duration}喇|{duration} laa3
+T|你對咩藥敏感|nei5 deoi3 me1 joek6 man5 gam2|Are you allergic to any medicines?
+Y|我對盤尼西林敏感|ngo5 deoi3 pun4 nei4 sai1 lam4 man5 gam2|Answer for you: any allergies?
+O|我對盤尼西林敏感|ngo5 deoi3 pun4 nei4 sai1 lam4 man5 gam2
+O|對盤尼西林敏感|deoi3 pun4 nei4 sai1 lam4 man5 gam2
+O|冇|mou5
+O|我冇敏感|ngo5 mou5 man5 gam2
+O|唔敏感|m4 man5 gam2
+T|你先去驗血啦|nei5 sin1 heoi3 jim6 hyut3 laa1|Go for a blood test first.
+Y|要等幾耐|jiu3 dang2 gei2 noi6|How long is the wait?
+U|Law and rights|Contracts, deposits and your rights as a tenant.
+I|法律|faat3 leot6|law
+I|律師|leot6 si1|lawyer
+I|權利|kyun4 lei6|right(s)
+I|按金|on3 gam1|deposit
+I|違約|wai4 joek3|to breach a contract
+I|簽名|cim1 meng2|to sign
+I|條款|tiu4 fun2|clause
+I|告|gou3|to sue
+P|業主唔退按金|jip6 zyu2 m4 teoi3 on3 gam1|the landlord won't return the deposit
+P|合約寫得好清楚|hap6 joek3 se2 dak1 hou2 cing1 co2|it's written clearly in the contract
+T|你遇到咩問題|nei5 jyu6 dou3 me1 man6 tai4|What's the problem?
+Y|業主唔退按金|jip6 zyu2 m4 teoi3 on3 gam1|The landlord won't return my deposit.
+T|你有冇簽合約|nei5 jau5 mou5 cim1 hap6 joek3|Did you sign a contract?
+Y|簽咗|cim1 zo2|Answer for you: did you sign?
+O|簽咗|cim1 zo2
+O|我簽咗|ngo5 cim1 zo2
+O|簽咗名|cim1 zo2 meng2
+O|仲未簽|zung6 mei6 cim1
+O|未簽|mei6 cim1
+O|冇簽|mou5 cim1
+T|咁你可以搵律師|gam3 nei5 ho2 ji5 wan2 leot6 si1|Then you can get a lawyer.
+Y|合約寫得好清楚|hap6 joek3 se2 dak1 hou2 cing1 co2|It's written clearly in the contract.
+U|Tech at work|Code, bugs, updates and security.
+I|程式|cing4 sik1|program
+I|代碼|doi6 maa5|code
+I|漏洞|lau6 dung6|bug; security hole
+I|更新|gang1 san1|to update
+I|上線|soeng5 sin3|to go live
+I|測試|caak1 si3|to test
+I|伺服器|si6 fuk6 hei3|server
+I|保安|bou2 on1|security
+P|系統出咗問題|hai6 tung2 ceot1 zo2 man6 tai4|the system's gone wrong
+P|今晚可唔可以上線|gam1 maan5 ho2 m4 ho2 ji5 soeng5 sin3|can it go live tonight?
+T|新版本幾時上線|san1 baan2 bun2 gei2 si4 soeng5 sin3|When does the new version go live?
+Y|測試好就上線|caak1 si3 hou2 zau6 soeng5 sin3|Answer for you: when?
+O|測試好就上線|caak1 si3 hou2 zau6 soeng5 sin3
+O|今晚|gam1 maan5
+O|聽日|ting1 jat6
+O|下個星期|haa6 go3 sing1 kei4
+O|仲未確定|zung6 mei6 kok3 ding6
+O|仲要測試|zung6 jiu3 caak1 si3
+T|伺服器又出咗問題|si6 fuk6 hei3 jau6 ceot1 zo2 man6 tai4|The server's playing up again.
+Y|可能有漏洞|ho2 nang4 jau5 lau6 dung6|There might be a bug.
+T|咁快啲更新啦|gam3 faai3 di1 gang1 san1 laa1|Then update it, quick.
+Y|好我而家處理|hou2 ngo5 ji4 gaa1 cyu5 lei5|OK, I'll deal with it right away.
+U|Money matters|Prices, interest and saving: talking about it, not advice.
+I|物價|mat6 gaa3|prices (of goods)
+I|通脹|tung1 zoeng3|inflation
+I|利息|lei6 sik1|interest
+I|投資|tau4 zi1|to invest
+I|股票|gu2 piu3|shares; stocks
+I|風險|fung1 him2|risk
+I|儲錢|cou5 cin2|to save money
+I|理財|lei5 coi4|to manage your money
+P|啲嘢越嚟越貴|di1 je5 jyut6 lai4 jyut6 gwai3|everything keeps getting more expensive
+P|投資有風險|tau4 zi1 jau5 fung1 him2|investing carries risk
+T|最近物價點呀|zeoi3 gan6 mat6 gaa3 dim2 aa3|How are prices these days?
+Y|啲嘢越嚟越貴|di1 je5 jyut6 lai4 jyut6 gwai3|Everything keeps getting more expensive.
+T|你平時點樣理財|nei5 ping4 si4 dim2 joeng2 lei5 coi4|How do you manage your money?
+Y|我淨係儲錢|ngo5 zing6 hai6 cou5 cin2|Answer for you: how do you manage it?
+O|我淨係儲錢|ngo5 zing6 hai6 cou5 cin2
+O|儲錢|cou5 cin2
+O|存銀行|cyun4 ngan4 hong4
+O|買啲股票|maai5 di1 gu2 piu3
+O|我唔識理財|ngo5 m4 sik1 lei5 coi4
+O|我唔係好識理財|ngo5 m4 hai6 hou2 sik1 lei5 coi4
+T|股票風險太大喇|gu2 piu3 fung1 him2 taai3 daai6 laa3|Shares are too risky.
+Y|係呀投資有風險|hai6 aa3 tau4 zi1 jau5 fung1 him2|Yes, investing carries risk.
+U|Written and spoken|Written Chinese versus how Hong Kong people actually say it.
+I|書面語|syu1 min2 jyu5|written language
+I|口語|hau2 jyu5|spoken language
+I|因此|jan1 ci2|therefore (written)
+I|是否|si6 fau2|whether (written)
+I|尚未|soeng6 mei6|not yet (written)
+I|即將|zik1 zoeng1|about to (written)
+I|此外|ci2 ngoi6|in addition (written)
+I|目前|muk6 cin4|at present
+P|會議即將開始|wui6 ji5 zik1 zoeng1 hoi1 ci2|the meeting is about to begin (written)
+P|目前尚未確定|muk6 cin4 soeng6 mei6 kok3 ding6|it hasn't been confirmed yet (written)
+T|會議即將開始口語點講|wui6 ji5 zik1 zoeng1 hoi1 ci2 hau2 jyu5 dim2 gong2|How do you say 會議即將開始 in speech?
+Y|會議就快開始|wui6 ji5 zau6 faai3 hoi1 ci2|The meeting's about to start.
+T|尚未呢|soeng6 mei6 ne1|And 尚未?
+Y|即係仲未|zik1 hai6 zung6 mei6|It means 仲未.
+T|是否呢|si6 fau2 ne1|And 是否?
+Y|即係係唔係|zik1 hai6 hai6 m4 hai6|It means 係唔係.
+U|Classic sayings|Proverbs and sayings people quote in Hong Kong.
+I|活到老學到老|wut6 dou3 lou5 hok6 dou3 lou5|you're never too old to learn
+I|塞翁失馬|coi3 jung1 sat1 maa5|a blessing in disguise
+I|有志者事竟成|jau5 zi3 ze2 si6 ging2 sing4|where there's a will, there's a way
+I|知足常樂|zi1 zuk1 soeng4 lok6|contentment brings happiness
+I|欲速則不達|juk6 cuk1 zak1 bat1 daat6|more haste, less speed
+I|天下冇免費午餐|tin1 haa6 mou5 min5 fai3 ng5 caan1|there's no such thing as a free lunch
+I|食得是福|sik6 dak1 si6 fuk1|being able to eat is a blessing
+I|船到橋頭自然直|syun4 dou3 kiu4 tau4 zi6 jin4 zik6|it'll all work out in the end
+P|我成日話活到老學到老|ngo5 seng4 jat6 waa6 wut6 dou3 lou5 hok6 dou3 lou5|I always say you're never too old to learn
+P|唔好急欲速則不達|m4 hou2 gap1 juk6 cuk1 zak1 bat1 daat6|don't rush: more haste, less speed
+T|我冇咗份工好唔開心|ngo5 mou5 zo2 fan6 gung1 hou2 m4 hoi1 sam1|I've lost my job, I'm really down.
+Y|塞翁失馬|coi3 jung1 sat1 maa5|Comfort them.
+O|塞翁失馬|coi3 jung1 sat1 maa5
+O|船到橋頭自然直|syun4 dou3 kiu4 tau4 zi6 jin4 zik6
+O|塞翁失馬焉知非福|coi3 jung1 sat1 maa5 jin1 zi1 fei1 fuk1
+O|唔好唔開心|m4 hou2 m4 hoi1 sam1
+O|唔使擔心|m4 sai2 daam1 sam1
+O|會好嘅|wui5 hou2 ge3
+T|我想快啲學好廣東話|ngo5 soeng2 faai3 di1 hok6 hou2 gwong2 dung1 waa2|I want to get good at Cantonese fast.
+Y|唔好急欲速則不達|m4 hou2 gap1 juk6 cuk1 zak1 bat1 daat6|Don't rush: more haste, less speed.
+T|你點解仲讀緊書|nei5 dim2 gaai2 zung6 duk6 gan2 syu1|How come you're still studying?
+Y|活到老學到老|wut6 dou3 lou5 hok6 dou3 lou5|You're never too old to learn.
+U|Poetry|A Tang poem everyone knows, read in Cantonese.
+I|唐詩|tong4 si1|Tang poetry
+I|詩人|si1 jan4|poet
+I|李白|lei5 baak6|Li Bai
+I|床前明月光|cong4 cin4 ming4 jyut6 gwong1|before my bed, bright moonlight
+I|疑是地上霜|ji4 si6 dei6 soeng6 soeng1|I took it for frost on the ground
+I|舉頭望明月|geoi2 tau4 mong6 ming4 jyut6|I raise my head to the bright moon
+I|低頭思故鄉|dai1 tau4 si1 gu3 hoeng1|I lower it and think of home
+I|靜夜思|zing6 je6 si1|Quiet Night Thoughts (by Li Bai)
+P|呢首詩係李白寫嘅|ni1 sau2 si1 hai6 lei5 baak6 se2 ge3|this poem was written by Li Bai
+P|我識背呢首詩|ngo5 sik1 bui3 ni1 sau2 si1|I can recite this poem
+T|你識唔識背唐詩|nei5 sik1 m4 sik1 bui3 tong4 si1|Can you recite any Tang poems?
+Y|識背幾首|sik1 bui3 gei2 sau2|Answer for you: can you?
+O|識背幾首|sik1 bui3 gei2 sau2
+O|我識背幾首|ngo5 sik1 bui3 gei2 sau2
+O|識少少|sik1 siu2 siu2
+O|識|sik1
+O|唔識|m4 sik1
+O|識背靜夜思|sik1 bui3 zing6 je6 si1
+O|淨係識一首|zing6 hai6 sik1 jat1 sau2
+T|床前明月光|cong4 cin4 ming4 jyut6 gwong1|Before my bed, bright moonlight…
+Y|疑是地上霜|ji4 si6 dei6 soeng6 soeng1|…I took it for frost on the ground.
+T|舉頭望明月|geoi2 tau4 mong6 ming4 jyut6|I raise my head to the bright moon…
+Y|低頭思故鄉|dai1 tau4 si1 gu3 hoeng1|…I lower it and think of home.
+U|Lucky sounds|Homophones, good omens and what not to give.
+I|諧音|haai4 jam1|homophone
+I|笑話|siu3 waa2|joke
+I|意頭|ji3 tau4|omen
+I|好意頭|hou2 ji3 tau4|lucky; a good omen
+I|唔好意頭|m4 hou2 ji3 tau4|unlucky; a bad omen
+I|髮菜|faat3 coi3|black moss (sounds like 發財, get rich)
+I|生菜|saang1 coi3|lettuce (sounds like 生財, make money)
+I|送鐘|sung3 zung1|to give a clock (sounds like 送終, seeing someone off to death)
+P|點解新年要食髮菜|dim2 gaai2 san1 nin4 jiu3 sik6 faat3 coi3|why do people eat black moss at New Year?
+P|年年有餘|nin4 nin4 jau5 jyu4|plenty every year (餘 sounds like 魚, fish)
+P|因為髮菜同發財係諧音|jan1 wai6 faat3 coi3 tung4 faat3 coi4 hai6 haai4 jam1|because 髮菜 sounds like 發財 (get rich)
+T|點解新年要食髮菜|dim2 gaai2 san1 nin4 jiu3 sik6 faat3 coi3|Why do people eat black moss at New Year?
+Y|因為髮菜同發財係諧音|jan1 wai6 faat3 coi3 tung4 faat3 coi4 hai6 haai4 jam1|Because 髮菜 sounds like 發財.
+T|新年點解食魚|san1 nin4 dim2 gaai2 sik6 jyu4|Why eat fish at New Year?
+Y|年年有餘|nin4 nin4 jau5 jyu4|Answer for you: why?
+O|年年有餘|nin4 nin4 jau5 jyu4
+O|因為年年有餘|jan1 wai6 nin4 nin4 jau5 jyu4
+O|好意頭|hou2 ji3 tau4
+O|因為好意頭|jan1 wai6 hou2 ji3 tau4
+O|因為魚同餘係諧音|jan1 wai6 jyu4 tung4 jyu4 hai6 haai4 jam1
+T|可唔可以送鐘俾朋友|ho2 m4 ho2 ji5 sung3 zung1 bei2 pang4 jau5|Can you give a friend a clock?
+Y|唔得唔好意頭|m4 dak1 m4 hou2 ji3 tau4|Answer for you: can you?
+O|唔得唔好意頭|m4 dak1 m4 hou2 ji3 tau4
+O|唔得|m4 dak1
+O|唔可以|m4 ho2 ji5
+O|唔好意頭|m4 hou2 ji3 tau4
+O|送鐘聽落似送終|sung3 zung1 teng1 lok6 ci5 sung3 zung1
+U|Shades of feeling|Subtle feelings: awkward, torn, wronged, nostalgic.
+I|尷尬|gaam3 gaai3|awkward
+I|掙扎|zang1 zaat3|torn; struggling
+I|委屈|wai2 wat1|hurt; wronged
+I|捨唔得|se2 m4 dak1|can't bear to part with
+I|感慨|gam2 koi3|moved; reflective
+I|佩服|pui3 fuk6|to admire
+I|後悔|hau6 fui3|to regret
+I|懷念|waai4 nim6|to miss (the past)
+P|我真係捨唔得走|ngo5 zan1 hai6 se2 m4 dak1 zau2|I really don't want to leave
+P|我有啲掙扎|ngo5 jau5 di1 zang1 zaat3|I'm a bit torn
+T|你要離開香港喇|nei5 jiu3 lei4 hoi1 hoeng1 gong2 laa3|You're leaving Hong Kong?
+Y|係呀真係捨唔得|hai6 aa3 zan1 hai6 se2 m4 dak1|Yes, I really don't want to go.
+T|你掙扎緊乜嘢|nei5 zang1 zaat3 gan2 mat1 je5|What are you torn about?
+Y|唔知應唔應該轉工|m4 zi1 jing1 m4 jing1 goi1 zyun3 gung1|Whether or not to change jobs.
+T|你後唔後悔嚟香港|nei5 hau6 m4 hau6 fui3 lai4 hoeng1 gong2|Do you regret coming to Hong Kong?
+Y|唔後悔|m4 hau6 fui3|Answer for you: any regrets?
+O|唔後悔|m4 hau6 fui3
+O|我唔後悔|ngo5 m4 hau6 fui3
+O|一啲都唔後悔|jat1 di1 dou1 m4 hau6 fui3
+O|有啲後悔|jau5 di1 hau6 fui3
+O|後悔|hau6 fui3
+O|講唔清|gong2 m4 cing1
+U|City life|Traffic, public transport and green space.
+I|塞車|sak1 ce1|traffic jam
+I|繁忙時間|faan4 mong4 si4 gaan3|rush hour
+I|公共交通|gung1 gung6 gaau1 tung1|public transport
+I|綠化|luk6 faa3|greenery
+I|規劃|kwai1 waak6|planning
+I|市民|si5 man4|residents
+I|設施|cit3 si1|facilities
+I|改善|goi2 sin6|to improve
+P|繁忙時間塞車好嚴重|faan4 mong4 si4 gaan3 sak1 ce1 hou2 jim4 zung6|the traffic's terrible at rush hour
+P|公共交通越嚟越方便|gung1 gung6 gaau1 tung1 jyut6 lai4 jyut6 fong1 bin6|public transport keeps getting better
+T|你哋嗰度交通點呀|nei5 dei6 go2 dou6 gaau1 tung1 dim2 aa3|What's the traffic like where you live?
+Y|繁忙時間塞車好嚴重|faan4 mong4 si4 gaan3 sak1 ce1 hou2 jim4 zung6|Answer for you: what's it like?
+O|繁忙時間塞車好嚴重|faan4 mong4 si4 gaan3 sak1 ce1 hou2 jim4 zung6
+O|成日塞車|seng4 jat6 sak1 ce1
+O|幾好|gei2 hou2
+O|好方便|hou2 fong1 bin6
+O|公共交通好方便|gung1 gung6 gaau1 tung1 hou2 fong1 bin6
+O|地鐵好方便|dei6 tit3 hou2 fong1 bin6
+O|唔係幾好|m4 hai6 gei2 hou2
+T|政府應該點樣改善|zing3 fu2 jing1 goi1 dim2 joeng2 goi2 sin6|What should the government do about it?
+Y|多啲發展公共交通|do1 di1 faat3 zin2 gung1 gung6 gaau1 tung1|Invest more in public transport.
+U|Literature and themes|Characters, symbols and what a book is really about.
+I|作者|zok3 ze2|author
+I|人物|jan4 mat2|character
+I|主題|zyu2 tai4|theme
+I|象徵|zoeng6 zing1|to symbolise; symbol
+I|描寫|miu4 se2|to describe; to portray
+I|深刻|sam1 haak1|profound
+I|情節|cing4 zit3|plot
+I|反映|faan2 jing2|to reflect
+P|呢本書反映咗社會問題|ni1 bun2 syu1 faan2 jing2 zo2 se5 wui2 man6 tai4|this book reflects social problems
+P|呢個人物寫得好深刻|ni1 go3 jan4 mat2 se2 dak1 hou2 sam1 haak1|this character is portrayed with real depth
+T|呢本小說嘅主題係乜嘢|ni1 bun2 siu2 syut3 ge3 zyu2 tai4 hai6 mat1 je5|What's the theme of this novel?
+Y|主題係愛情|zyu2 tai4 hai6 oi3 cing4|Say what the theme is.
+O|主題係{theme}|zyu2 tai4 hai6 {theme}
+O|{theme}|{theme}
+O|講{theme}|gong2 {theme}
+O|係{theme}|hai6 {theme}
+T|你鍾意邊個人物|nei5 zung1 ji3 bin1 go3 jan4 mat2|Which character do you like?
+Y|我鍾意主角|ngo5 zung1 ji3 zyu2 gok3|Answer for you: which one?
+O|我鍾意主角|ngo5 zung1 ji3 zyu2 gok3
+O|主角|zyu2 gok3
+O|我最鍾意主角|ngo5 zeoi3 zung1 ji3 zyu2 gok3
+O|都唔係好鍾意|dou1 m4 hai6 hou2 zung1 ji3
+O|個個都寫得好好|go3 go3 dou1 se2 dak1 hou2 hou2
+T|個結局象徵乜嘢|go3 git3 guk6 zoeng6 zing1 mat1 je5|What does the ending symbolise?
+Y|象徵新嘅開始|zoeng6 zing1 san1 ge3 hoi1 ci2|A new beginning.
+U|Education debates|Exams, tutoring and what school is for.
+I|教育|gaau3 juk6|education
+I|考試|haau2 si5|exam
+I|補習社|bou2 zaap6 se5|tutoring centre
+I|成績|sing4 zik1|grades; results
+I|功課|gung1 fo3|homework
+I|能力|nang4 lik6|ability
+I|創意|cong3 ji3|creativity
+I|負擔|fu6 daam1|burden
+P|啲細路嘅功課太多|di1 sai3 lou6 ge3 gung1 fo3 taai3 do1|children have too much homework
+P|成績唔係最重要|sing4 zik1 m4 hai6 zeoi3 zung6 jiu3|grades aren't the most important thing
+T|你覺得補習社有冇用|nei5 gok3 dak1 bou2 zaap6 se5 jau5 mou5 jung6|Do you think tutoring centres are useful?
+Y|我覺得冇乜用|ngo5 gok3 dak1 mou5 mat1 jung6|Answer for you: are they useful?
+O|我覺得冇乜用|ngo5 gok3 dak1 mou5 mat1 jung6
+O|冇乜用|mou5 mat1 jung6
+O|我覺得有用|ngo5 gok3 dak1 jau5 jung6
+O|有用|jau5 jung6
+O|有少少用|jau5 siu2 siu2 jung6
+O|睇情況|tai2 cing4 fong3
+T|咁乜嘢最重要|gam3 mat1 je5 zeoi3 zung6 jiu3|Then what matters most?
+Y|興趣同能力最重要|hing3 ceoi3 tung4 nang4 lik6 zeoi3 zung6 jiu3|Interest and ability matter most.
+U|Changing careers|Quitting, switching jobs, starting your own business.
+I|辭職|ci4 zik1|to resign
+I|轉工|zyun3 gung1|to change jobs
+I|創業|cong3 jip6|to start a business
+I|老闆|lou5 baan2|boss
+I|機會|gei1 wui6|opportunity
+I|夢想|mung6 soeng2|dream
+I|穩定|wan2 ding6|stable
+I|冒險|mou6 him2|to take a risk
+P|我打算辭職創業|ngo5 daa2 syun3 ci4 zik1 cong3 jip6|I'm going to quit and start my own business
+P|呢個係一個好機會|ni1 go3 hai6 jat1 go3 hou2 gei1 wui6|this is a good opportunity
+T|聽講你辭咗職|teng1 gong2 nei5 ci4 zo2 zik1|I heard you quit.
+Y|係呀我打算創業|hai6 aa3 ngo5 daa2 syun3 cong3 jip6|Yes, I'm going to start my own business.
+T|你唔怕冒險咩|nei5 m4 paa3 mou6 him2 me1|Aren't you afraid of the risk?
+Y|唔怕呢個係我嘅夢想|m4 paa3 ni1 go3 hai6 ngo5 ge3 mung6 soeng2|Answer for you: are you afraid?
+O|唔怕呢個係我嘅夢想|m4 paa3 ni1 go3 hai6 ngo5 ge3 mung6 soeng2
+O|唔怕|m4 paa3
+O|唔係好怕|m4 hai6 hou2 paa3
+O|有啲怕|jau5 di1 paa3
+O|梗係怕啦|gang2 hai6 paa3 laa1
+O|怕但係都想試|paa3 daan6 hai6 dou1 soeng2 si3
+T|祝你成功|zuk1 nei5 sing4 gung1|I wish you success.
+Y|多謝你嘅支持|do1 ze6 nei5 ge3 zi1 ci4|Thanks for your support.
+U|Saying no tactfully|Soften, decline and put things off politely.
+I|婉轉|jyun2 zyun2|tactful
+I|唔係幾方便|m4 hai6 gei2 fong1 bin6|not very convenient
+I|再諗諗|zoi3 nam2 nam2|to think it over
+I|心領|sam1 ling5|to appreciate the thought
+I|有機會先|jau5 gei1 wui6 sin1|maybe another time
+I|好意|hou2 ji3|kind offer
+I|改日先|goi2 jat6 sin1|another day, then
+I|真係唔好意思|zan1 hai6 m4 hou2 ji3 si1|I'm really sorry
+P|你嘅好意我心領|nei5 ge3 hou2 ji3 ngo5 sam1 ling5|thank you, I appreciate the thought
+P|真係唔好意思|zan1 hai6 m4 hou2 ji3 si1|I'm really sorry
+T|週末嚟我屋企食飯啦|zau1 mut6 lai4 ngo5 uk1 kei2 sik6 faan6 laa1|Come over for dinner at the weekend.
+Y|你嘅好意我心領|nei5 ge3 hou2 ji3 ngo5 sam1 ling5|Answer for you: accept or decline tactfully.
+O|你嘅好意我心領|nei5 ge3 hou2 ji3 ngo5 sam1 ling5
+O|真係唔好意思|zan1 hai6 m4 hou2 ji3 si1
+O|我再諗諗|ngo5 zoi3 nam2 nam2
+O|有機會先|jau5 gei1 wui6 sin1
+O|唔係幾方便|m4 hai6 gei2 fong1 bin6
+O|好呀多謝|hou2 aa3 do1 ze6
+O|好呀|hou2 aa3
+T|咁下次啦|gam3 haa6 ci3 laa1|Next time, then.
+Y|好呀有機會先|hou2 aa3 jau5 gei1 wui6 sin1|Sure, another time.
+U|Open conversation|A whole conversation: life, choices and the future.
+I|人生|jan4 sang1|life
+I|選擇|syun2 zaak6|choice
+I|經歷|ging1 lik6|experience (lived)
+I|目標|muk6 biu1|goal
+I|改變|goi2 bin3|to change
+I|珍惜|zan1 sik1|to cherish
+I|順其自然|seon6 kei4 zi6 jin4|to let things take their course
+I|回頭睇|wui4 tau4 tai2|looking back
+T|你學廣東話幾耐喇|nei5 hok6 gwong2 dung1 waa2 gei2 noi6 laa3|How long have you been learning Cantonese?
+Y|就快兩年喇|zau6 faai3 loeng5 nin4 laa3|Almost two years.
+T|學廣東話改變咗你乜嘢|hok6 gwong2 dung1 waa2 goi2 bin3 zo2 nei5 mat1 je5|How has learning Cantonese changed you?
+Y|我識咗好多朋友|ngo5 sik1 zo2 hou2 do1 pang4 jau5|I've made lots of friends.
+T|你將來有咩目標|nei5 zoeng1 loi4 jau5 me1 muk6 biu1|What are your goals for the future?
+Y|我想喺香港搵工|ngo5 soeng2 hai2 hoeng1 gong2 wan2 gung1|I'd like to find work in Hong Kong.
+T|如果唔成功呢|jyu4 gwo2 m4 sing4 gung1 ne1|And if it doesn't work out?
+Y|咁就順其自然啦|gam3 zau6 seon6 kei4 zi6 jin4 laa1|Then I'll let things take their course.
+T|你講得真好|nei5 gong2 dak1 zan1 hou2|Well said.
+Y|回頭睇都係好經歷|wui4 tau4 tai2 dou1 hai6 hou2 ging1 lik6|Looking back, it's all good experience.
+ST|A visit to the doctor|Chan Ching can't shake her cough.
+SS|陳靜咳咗兩個星期|can4 zing6 kat1 zo2 loeng5 go3 sing1 kei4|Chan Ching had been coughing for two weeks.
+SS|佢去診所睇醫生|keoi5 heoi3 can2 so2 tai2 ji1 sang1|She went to a clinic to see a doctor.
+SS|醫生叫佢先驗血|ji1 sang1 giu3 keoi5 sin1 jim6 hyut3|The doctor sent her for a blood test first.
+SS|檢查結果冇乜問題|gim2 caa4 git3 gwo2 mou5 mat1 man6 tai4|The results showed nothing wrong.
+SS|醫生話係敏感|ji1 sang1 waa6 hai6 man5 gam2|The doctor said it was an allergy.
+SS|開咗啲藥俾佢|hoi1 zo2 di1 joek6 bei2 keoi5|He prescribed her some medicine.
+SS|一個星期之後佢好返|jat1 go3 sing1 kei4 zi1 hau6 keoi5 hou2 faan1|A week later she was better.
+SQ|陳靜咳咗幾耐|can4 zing6 kat1 zo2 gei2 noi6|How long had Chan Ching been coughing?
+SA|兩個星期|loeng5 go3 sing1 kei4
+SA|咳咗兩個星期|kat1 zo2 loeng5 go3 sing1 kei4
+SA|佢咳咗兩個星期|keoi5 kat1 zo2 loeng5 go3 sing1 kei4
+SA|兩個禮拜|loeng5 go3 lai5 baai3
+SQ|醫生叫佢先做乜嘢|ji1 sang1 giu3 keoi5 sin1 zou6 mat1 je5|What did the doctor tell her to do first?
+SA|驗血|jim6 hyut3
+SA|先驗血|sin1 jim6 hyut3
+SA|去驗血|heoi3 jim6 hyut3
+SA|醫生叫佢先驗血|ji1 sang1 giu3 keoi5 sin1 jim6 hyut3
+SQ|醫生話係咩問題|ji1 sang1 waa6 hai6 me1 man6 tai4|What did the doctor say the problem was?
+SA|敏感|man5 gam2
+SA|係敏感|hai6 man5 gam2
+SA|佢敏感|keoi5 man5 gam2
+SA|醫生話係敏感|ji1 sang1 waa6 hai6 man5 gam2
+SQ|佢幾時好返|keoi5 gei2 si4 hou2 faan1|When did she get better?
+SA|一個星期之後|jat1 go3 sing1 kei4 zi1 hau6
+SA|一個星期後|jat1 go3 sing1 kei4 hau6
+SA|一個禮拜之後|jat1 go3 lai5 baai3 zi1 hau6
+SA|一個星期之後佢好返|jat1 go3 sing1 kei4 zi1 hau6 keoi5 hou2 faan1
+ST|A poem at Mid-Autumn|Grandpa teaches Siu Ming a poem.
+SS|中秋節夜晚個月好圓|zung1 cau1 zit3 je6 maan5 go3 jyut6 hou2 jyun4|On Mid-Autumn night the moon was full.
+SS|爺爺帶小明去賞月|je4 je2 daai3 siu2 ming4 heoi3 soeng2 jyut2|Grandpa took Siu Ming out to look at the moon.
+SS|爺爺教佢背靜夜思|je4 je2 gaau3 keoi5 bui3 zing6 je6 si1|Grandpa taught him to recite Quiet Night Thoughts.
+SS|小明好快就識背|siu2 ming4 hou2 faai3 zau6 sik1 bui3|Siu Ming soon knew it by heart.
+SS|佢問爺爺故鄉喺邊度|keoi5 man6 je4 je2 gu3 hoeng1 hai2 bin1 dou6|He asked Grandpa where his hometown was.
+SS|爺爺話喺好遠嘅鄉下|je4 je2 waa6 hai2 hou2 jyun5 ge3 hoeng1 haa2|Grandpa said it was a village far away.
+SS|小明話以後陪爺爺返去|siu2 ming4 waa6 ji5 hau6 pui4 je4 je2 faan1 heoi3|Siu Ming said one day he'd go back with him.
+SQ|嗰日係咩節|go2 jat6 hai6 me1 zit3|What festival was it?
+SA|中秋節|zung1 cau1 zit3
+SA|係中秋節|hai6 zung1 cau1 zit3
+SA|嗰日係中秋節|go2 jat6 hai6 zung1 cau1 zit3
+SA|中秋|zung1 cau1
+SQ|爺爺教佢背咩|je4 je2 gaau3 keoi5 bui3 me1|What did Grandpa teach him to recite?
+SA|靜夜思|zing6 je6 si1
+SA|背靜夜思|bui3 zing6 je6 si1
+SA|一首詩|jat1 sau2 si1
+SA|爺爺教佢背靜夜思|je4 je2 gaau3 keoi5 bui3 zing6 je6 si1
+SQ|爺爺嘅故鄉喺邊度|je4 je2 ge3 gu3 hoeng1 hai2 bin1 dou6|Where is Grandpa's hometown?
+SA|鄉下|hoeng1 haa2
+SA|好遠|hou2 jyun5
+SA|好遠嘅鄉下|hou2 jyun5 ge3 hoeng1 haa2
+SA|喺好遠嘅鄉下|hai2 hou2 jyun5 ge3 hoeng1 haa2
+SQ|小明以後想做咩|siu2 ming4 ji5 hau6 soeng2 zou6 me1|What does Siu Ming want to do one day?
+SA|陪爺爺返去|pui4 je4 je2 faan1 heoi3
+SA|陪爺爺去鄉下|pui4 je4 je2 heoi3 hoeng1 haa2
+SA|去鄉下|heoi3 hoeng1 haa2
+SA|佢想陪爺爺返去|keoi5 soeng2 pui4 je4 je2 faan1 heoi3

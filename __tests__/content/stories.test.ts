@@ -2,7 +2,7 @@ import { getStages, getStory } from '../../src/content/course';
 import { checkRomanisation } from '../../src/content/course/verify';
 import type { Language } from '../../src/types';
 
-const LATER = (['mandarin', 'cantonese'] as Language[]).flatMap((l) => [1, 2, 3, 4, 5].map((n) => [l, n] as [Language, number]));
+const LATER = (['mandarin', 'cantonese'] as Language[]).flatMap((l) => [1, 2, 3, 4, 5, 6].map((n) => [l, n] as [Language, number]));
 describe.each(LATER)('%s Stage %i stories', (lang, n) => {
   const stage = getStages(lang).find((s) => s.stage === n)!;
   const all = stage.stories.flatMap((s) => [...s.sentences, ...s.questions.flatMap((q) => [q.item, ...q.answers])]);
