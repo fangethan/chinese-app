@@ -52,3 +52,14 @@ export async function cantoneseCode(): Promise<string | null> {
     return null;
   }
 }
+
+/** Whether this language pair is downloaded for offline translation; null where iOS can't translate. */
+export async function translationInstalled(from: TranslationLang, to: TranslationLang): Promise<boolean | null> {
+  if (!supportedIOS()) return null;
+  try {
+    const status = await onGetLanguageAvailability({ sourceLangCode: from, targetLangCode: to });
+    return status === 'unsupported' ? null : status === 'installed';
+  } catch {
+    return null;
+  }
+}

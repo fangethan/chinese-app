@@ -28,7 +28,7 @@ const PHRASES: Record<string, DictEntry> = Object.fromEntries(([
   keys.map((k) => [k, { simplified, traditional, pinyin, english: [english] }])));
 
 /** Little words that carry no meaning on their own in an order or question. */
-const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to', 'is', 'are', 'be', 'at', 'in', 'on', 'my', 'me', 'it', 'please', 'thanks']);
+const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to', 'is', 'are', 'be', 'at', 'in', 'on', 'my', 'me', 'it', 'please', 'pls', 'plz', 'thanks', 'thx']);
 
 const MAX_PHRASE = 4;
 

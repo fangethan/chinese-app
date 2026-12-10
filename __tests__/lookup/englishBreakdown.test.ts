@@ -28,3 +28,7 @@ test('spelling suggestions prefer a close word of the same shape', () => {
   expect(suggestSpelling('chiken')).toBe('chicken');
   expect(suggestSpelling('xqzv')).toBeNull();
 });
+
+test('"pls" is treated like please (skipped), not as an unknown word', () => {
+  expect(summary('two milk tea pls').some((p) => p.startsWith('pls'))).toBe(false);
+});

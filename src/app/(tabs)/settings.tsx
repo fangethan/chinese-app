@@ -4,7 +4,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
 import { currentUpdateState } from '../../updates/updateInfo';
 import { loadProfile } from '../../state/calibration';
-import { installedVoices } from '../../speech/voice';
+import { offlineReadiness, translationTarget, type LangReadiness } from '../../offline/readiness';
+import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
 import { useTheme } from '../../ui/theme';
 import type { Language } from '../../types';
@@ -16,16 +17,25 @@ export default function Settings() {
   const t = useTheme();
   const [install, setInstall] = useState<InstallInfo | null>(null);
   const [calibrated, setCalibrated] = useState<Record<string, boolean>>({});
-  const [voices, setVoices] = useState<Record<string, { name: string } | null> | null>(null);
-  const [howTo, setHowTo] = useState<Language | null>(null);
+  const [ready, setReady] = useState<Record<Language, LangReadiness> | null>(null);
+  /** Which "how to fix" is open, e.g. "cantonese:voice". */
+  const [howTo, setHowTo] = useState<string | null>(null);
+  const [downloadFailed, setDownloadFailed] = useState<Language | null>(null);
   useFocusEffect(useCallback(() => {
     let alive = true;
     loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
     Promise.all(LANGS.map(({ lang }) => loadProfile(lang).then((p) => [lang, !!p] as const)))
       .then((r) => { if (alive) setCalibrated(Object.fromEntries(r)); }).catch(() => {});
-    installedVoices().then((v) => { if (alive) setVoices(v); }).catch(() => { if (alive) setVoices(null); });
+    offlineReadiness().then((r) => { if (alive) setReady(r); }).catch(() => {});
     return () => { alive = false; };
   }, []));
+
+  const downloadTranslation = async (lang: Language) => {
+    setDownloadFailed(null);
+    const ok = await prepareTranslation('en', await translationTarget(lang)).catch(() => false);
+    if (!ok) setDownloadFailed(lang);
+    setReady(await offlineReadiness().catch(() => ready));
+  };
 
   const now = new Date();
   const left = install ? signingDaysLeft(install, now) : null;
@@ -65,18 +75,44 @@ export default function Settings() {
       ), lang)))}
       <Text style={[styles.note, { color: t.muted }]}>Calibrating takes 20 seconds and makes tone checking fit your voice.</Text>
 
-      {section('Voices on this iPhone', LANGS.map(({ lang, name }) => row(name, voices === null ? (
-        <Text style={{ color: t.muted, fontSize: 16 }}>…</Text>
-      ) : voices[lang] ? (
-        <Text style={{ color: t.good, fontSize: 16 }}>✓ {voices[lang]!.name}</Text>
-      ) : (
-        <View style={{ gap: 4 }}>
-          <Text style={{ color: t.bad, fontSize: 16 }}>✗ Missing: Sheng can’t speak {name}</Text>
-          {howTo === lang
-            ? <Text style={{ color: t.muted, lineHeight: 20 }}>{noVoiceCopy(lang)}</Text>
-            : link('How to add it ›', () => setHowTo(lang), `How to add a ${name} voice`)}
-        </View>
-      ), lang)))}
+      {section('Ready for offline (e.g. on a plane)', LANGS.map(({ lang, name }) => {
+        const r = ready?.[lang];
+        const line = (ok: boolean | null, text: string, fixKey?: string, fixLabel?: string, fix?: ReactNode, action?: ReactNode) => (
+          <View style={{ gap: 2 }}>
+            <View style={styles.split}>
+              <Text style={{ color: ok ? t.good : ok === false ? t.bad : t.muted, fontSize: 15, flex: 1 }}>{text}</Text>
+              {action ?? (fixKey && howTo !== fixKey && link('How ›', () => setHowTo(fixKey), fixLabel))}
+            </View>
+            {fixKey && howTo === fixKey && <Text style={{ color: t.muted, lineHeight: 20 }}>{fix}</Text>}
+          </View>
+        );
+        return (
+          <View key={lang} style={{ gap: 6 }}>
+            <Text style={{ color: t.text, fontSize: 16, fontWeight: '600' }}>{name}</Text>
+            {!r ? <Text style={{ color: t.muted }}>…</Text> : (
+              <>
+                {r.voice
+                  ? line(true, `✓ Voice: ${r.voice}`)
+                  : line(false, '✗ Voice', `${lang}:voice`, `How to add a ${name} voice`, noVoiceCopy(lang))}
+                {r.sounds === null
+                  ? line(null, '? Sound checking: reinstall Sheng from your Mac to check')
+                  : r.sounds
+                    ? line(true, '✓ Sound checking')
+                    : line(false, '✗ Sound checking (tones still checked)', `${lang}:sounds`, `How to get ${name} sound checking offline`,
+                      `Turn on Settings → General → Keyboard → Enable Dictation, and add the Chinese (${lang === 'mandarin' ? 'Simplified' : 'Cantonese'}) keyboard. On Wi-Fi, iPhone then downloads offline dictation. Some iPhones can’t do this for every language; your tones are always checked.`)}
+                {r.translation === null
+                  ? line(null, '– Sentence translation needs iOS 18 or newer')
+                  : r.translation
+                    ? line(true, '✓ Sentence translation')
+                    : line(false, '✗ Sentence translation', undefined, undefined, undefined,
+                      link('Download ›', () => { void downloadTranslation(lang); }, `Download ${name} translation`))}
+                {downloadFailed === lang && <Text style={{ color: t.bad }}>Couldn’t download. Connect to Wi-Fi and try again.</Text>}
+              </>
+            )}
+          </View>
+        );
+      }))}
+      <Text style={[styles.note, { color: t.muted }]}>Lessons, review, your progress and the dictionary always work offline.</Text>
 
       {section('This copy of Sheng', (
         <>

@@ -3,10 +3,19 @@ import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-let mockVoices: Record<string, { name: string } | null> = { mandarin: { name: 'Tingting' }, cantonese: null };
-jest.mock('../../src/speech/voice', () => ({
-  ...jest.requireActual('../../src/speech/voice'),
-  installedVoices: async () => mockVoices,
+type R = { voice: string | null; sounds: boolean | null; translation: boolean | null };
+let mockReady: Record<string, R> = {
+  mandarin: { voice: 'Tingting', sounds: true, translation: true },
+  cantonese: { voice: null, sounds: false, translation: false },
+};
+jest.mock('../../src/offline/readiness', () => ({
+  offlineReadiness: async () => mockReady,
+  translationTarget: async (l: string) => (l === 'mandarin' ? 'zh-Hans' : 'zh-Hant'),
+}));
+const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../src/lookup/translate', () => ({
+  prepareTranslation: (...a: unknown[]) => mockPrepare(...a),
+  cantoneseCode: async () => null,
 }));
 
 import Settings from '../../src/app/(tabs)/settings';
@@ -14,7 +23,13 @@ import Credits from '../../src/app/credits';
 
 const Stub = () => <Text>stub</Text>;
 const routes = { settings: Settings, diagnostics: Stub, calibrate: Stub, credits: Credits };
-beforeEach(() => { void AsyncStorage.clear(); mockVoices = { mandarin: { name: 'Tingting' }, cantonese: null }; });
+beforeEach(() => {
+  void AsyncStorage.clear();
+  mockReady = {
+    mandarin: { voice: 'Tingting', sounds: true, translation: true },
+    cantonese: { voice: null, sounds: false, translation: false },
+  };
+});
 
 test('shows which languages are calibrated, with a way to (re)do each', async () => {
   await AsyncStorage.setItem('profile.mandarin', JSON.stringify({ any: 1 }));
@@ -25,13 +40,26 @@ test('shows which languages are calibrated, with a way to (re)do each', async ()
   expect(view.getByLabelText('Calibrate Mandarin again')).toBeTruthy();
 });
 
-test('shows which iPhone voices are installed, and how to add a missing one', async () => {
+test('Ready for offline: what works on a plane, per language, with how to fix what doesn’t', async () => {
   const view = await renderRouter(routes, { initialUrl: '/settings' });
-  expect(await view.findByText('✓ Tingting')).toBeTruthy();
-  expect(view.getByText(/✗ Missing/)).toBeTruthy();
-  expect(view.queryByText(/Chinese \(Hong Kong\)/)).toBeNull();
-  await fireEvent.press(view.getByText('How to add it ›'));
+  expect(await view.findByText('✓ Voice: Tingting')).toBeTruthy();
+  expect(view.getByText('✓ Sound checking')).toBeTruthy();
+  expect(view.getByText('✓ Sentence translation')).toBeTruthy();
+  expect(view.getByText('✗ Voice')).toBeTruthy();
+  expect(view.getByText('✗ Sound checking (tones still checked)')).toBeTruthy();
+  expect(view.getByText('✗ Sentence translation')).toBeTruthy();
+  await fireEvent.press(view.getByLabelText('How to add a Cantonese voice'));
   expect(view.getByText(/Chinese \(Hong Kong\)/)).toBeTruthy();
+  await fireEvent.press(view.getByLabelText('How to get Cantonese sound checking offline'));
+  expect(view.getByText(/Dictation/)).toBeTruthy();
+  await fireEvent.press(view.getByLabelText('Download Cantonese translation'));
+  expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hant');
+});
+
+test('sound checking that this build can’t confirm asks for a reinstall instead of guessing', async () => {
+  mockReady.mandarin.sounds = null;
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  expect(await view.findByText(/\? Sound checking: reinstall Sheng from your Mac to check/)).toBeTruthy();
 });
 
 test('says when this copy stops working, as a date', async () => {

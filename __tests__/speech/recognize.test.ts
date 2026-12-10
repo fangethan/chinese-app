@@ -119,8 +119,25 @@ test('end without any result fails every char', async () => {
 
 test.each([
   ['network', { ok: false, reason: 'offline' }],
-  ['not-allowed', { ok: false, reason: 'not-allowed' }],
   ['service-not-allowed', { ok: false, reason: 'unavailable' }],
+])('error %s, and the on-phone retry fails too, maps to %j', async (code, outcome) => {
+  const p = run(() => rec.__emit('error', { error: code, message: '' }));
+  await started(2);
+  rec.__emit('error', { error: 'language-not-supported', message: '' });
+  expect(await p).toEqual(outcome);
+});
+
+test('offline: retries with Apple’s on-phone recognizer, and uses what it heard', async () => {
+  const p = run(() => rec.__emit('error', { error: 'network', message: '' }));
+  await started(2);
+  expect(mod.start.mock.calls[0][0].requiresOnDeviceRecognition).toBe(false);
+  expect(mod.start.mock.calls[1][0].requiresOnDeviceRecognition).toBe(true);
+  final('你好');
+  expect(await p).toMatchObject({ ok: true, heard: '你好' });
+});
+
+test.each([
+  ['not-allowed', { ok: false, reason: 'not-allowed' }],
   ['language-not-supported', { ok: false, reason: 'unsupported' }],
   ['busy', { ok: false, reason: 'error' }],
   ['unknown', { ok: false, reason: 'error' }],

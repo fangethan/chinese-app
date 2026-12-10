@@ -6,3 +6,11 @@ const ShengOcr = requireNativeModule('ShengOcr');
 export function recognizeChinese(uri: string): Promise<string[]> {
   return ShengOcr.recognizeChinese(uri);
 }
+
+/**
+ * Whether Apple can recognize this language on the phone (offline). null on builds from before this check
+ * existed (they need a reinstall to answer).
+ */
+export function speechWorksOffline(locale: string): boolean | null {
+  return typeof ShengOcr.speechWorksOffline === 'function' ? !!ShengOcr.speechWorksOffline(locale) : null;
+}

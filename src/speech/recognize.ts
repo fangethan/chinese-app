@@ -37,6 +37,19 @@ function fromError(code: ExpoSpeechRecognitionErrorCode, ref: string, heard: str
 export async function checkSounds(
   wavUri: string, referenceText: string, lang: Language, timeoutMs = 15000,
 ): Promise<SoundOutcome> {
+  const first = await runCheck(wavUri, referenceText, lang, timeoutMs, false);
+  // Offline (e.g. on a plane): try Apple's on-phone recognizer, which works when the iPhone has
+  // this language's dictation model. If it can't, keep the original reason ("tones only").
+  if (!first.ok && (first.reason === 'offline' || first.reason === 'unavailable')) {
+    const onPhone = await runCheck(wavUri, referenceText, lang, timeoutMs, true);
+    if (onPhone.ok) return onPhone;
+  }
+  return first;
+}
+
+async function runCheck(
+  wavUri: string, referenceText: string, lang: Language, timeoutMs: number, onDevice: boolean,
+): Promise<SoundOutcome> {
   current?.cancel();
   let cancelled = false;
   const self = { cancel: () => { cancelled = true; } };
@@ -98,7 +111,7 @@ export async function checkSounds(
         interimResults: false,
         maxAlternatives: 1,
         addsPunctuation: false,
-        requiresOnDeviceRecognition: false,
+        requiresOnDeviceRecognition: onDevice,
       });
     } catch {
       finish({ ok: false, reason: 'error' });
