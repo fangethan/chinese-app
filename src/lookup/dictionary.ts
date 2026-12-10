@@ -1,4 +1,5 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
+import { loadCantonese, lookupCantonese } from './cantonese';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -76,6 +77,7 @@ export function loadDictionary(): Promise<void> {
     // Lazy: the dictionary data is only read when Look it up is first used.
     const raw = require('../../assets/dict/cedict.json') as Raw[];
     await build(raw);
+    loadCantonese();
   })().catch((e: unknown) => {
     loading = null; // a later call can try again
     throw e;
@@ -165,6 +167,8 @@ function rank(q: string): { e: DictEntry; s: number }[] {
 export function lookupChinese(word: string): DictEntry[] {
   if (!entries) return [];
   const all = (byHead.get(word) ?? []).map((i) => entries![i]);
+  // Not in the Mandarin dictionary: a spoken Cantonese word (走冰, 乜嘢…) from CC-Canto.
+  if (all.length === 0) return lookupCantonese(word);
   const rank = (e: DictEntry) =>
     (PREFERRED_READING[word] === e.pinyin ? 0 : 10)
     + (/^[a-zü]/.test(e.pinyin) ? 0 : 5) // proper nouns (capitalised pinyin) last

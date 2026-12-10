@@ -94,7 +94,7 @@ test('the word-by-word answer can be heard as a whole, in Mandarin and in Canton
   await fireEvent.press(await view.findByLabelText('Say it all in Mandarin'));
   expect(mockSpeakModel).toHaveBeenLastCalledWith('我要桃子乌龙奶茶少冰少糖', 'mandarin', { slow: false });
   await fireEvent.press(view.getByLabelText('Say it all in Cantonese slowly'));
-  expect(mockSpeakModel).toHaveBeenLastCalledWith('我要桃子烏龍奶茶少冰少糖', 'cantonese', { slow: true });
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('我要桃子烏龍奶茶少冰少甜', 'cantonese', { slow: true }) // what Cantonese speakers say;
 });
 
 test('no "translation isn’t available" text above the words', async () => {

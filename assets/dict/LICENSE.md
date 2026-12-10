@@ -15,3 +15,20 @@ Made by `scripts/build-dictionaries.mjs` from the `cedict-json` package (release
   "surname …", "CL: …", "abbr. for …", "erhua variant of …"); entries left with no gloss were dropped.
 - Rewrote `u:` in pinyin as `ü`.
 - Stored as compact JSON arrays `[simplified, traditional, pinyin, "gloss/gloss"]`.
+
+# Cantonese dictionary data licence
+
+`cccanto.json` and `canto-readings.json` are adaptations of **CC-Canto** and the **CC-CEDICT Cantonese readings**,
+copyright (c) 2015-16 Pleco Software Incorporated (https://cantonese.org/download.html: `cccanto-170202.zip` and
+`cccedict-canto-readings-150923.zip`), licensed under **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**:
+https://creativecommons.org/licenses/by-sa/3.0/
+
+These adaptations are shared under the same licence (CC BY-SA 3.0), not the app's MIT licence.
+
+## Changes
+
+Made by `scripts/build-cantonese-dict.mjs` (run it on the unzipped downloads):
+
+- `cccanto.json`: every CC-Canto entry with a gloss, as `[traditional, simplified, pinyin, jyutping, "gloss/gloss"]`
+  (pinyin lower-cased; trailing `# …` source notes removed).
+- `canto-readings.json`: only the readings that differ from what `to-jyutping` would give, as `{ traditional: jyutping }`.

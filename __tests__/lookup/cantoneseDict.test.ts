@@ -1,0 +1,34 @@
+// Loads the Mandarin and Cantonese dictionaries.
+jest.setTimeout(60000);
+import { loadDictionary, lookupChinese, searchEnglish } from '../../src/lookup/dictionary';
+import { cantoneseFor, jyutpingOf } from '../../src/lookup/cantonese';
+
+beforeAll(async () => { await loadDictionary(); });
+
+const canto = (mandarin: string) => cantoneseFor(lookupChinese(mandarin)[0]);
+
+test('everyday words show what Cantonese speakers actually say', () => {
+  expect(canto('什么')).toEqual({ text: '乜嘢', jyutping: 'mat1 je5', spoken: true });
+  expect(canto('他')).toEqual({ text: '佢', jyutping: 'keoi5', spoken: true });
+  expect(canto('吃')).toEqual({ text: '食', jyutping: 'sik6', spoken: true });
+  expect(canto('看')).toMatchObject({ text: '睇', spoken: true });
+  expect(canto('没有')).toMatchObject({ text: '冇', spoken: true });
+  expect(canto('去冰')).toMatchObject({ text: '走冰', jyutping: 'zau2 bing1', spoken: true });
+});
+
+test('a word Cantonese shares with Mandarin is spoken too, when the Cantonese dictionary has it', () => {
+  expect(cantoneseFor(searchEnglish('porridge')[0])).toEqual({ text: '粥', jyutping: 'zuk1', spoken: true });
+});
+
+test('otherwise the written form, labelled as written', () => {
+  expect(canto('图书馆')).toMatchObject({ text: '圖書館', spoken: false });
+});
+
+test('Cantonese-only words can be looked up in Chinese', () => {
+  const e = lookupChinese('走冰')[0];
+  expect(e.english.join('/')).toMatch(/without ice/);
+});
+
+test('readings come from CC-Canto where the guesser gets them wrong', () => {
+  expect(jyutpingOf('便宜')).toBe('pin4 ji4');
+});

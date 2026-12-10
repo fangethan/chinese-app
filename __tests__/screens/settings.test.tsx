@@ -75,5 +75,6 @@ test('Report a problem opens Diagnostics; credits live on their own page', async
   expect(await view.findByText('Report a problem ›')).toBeTruthy();
   expect(view.queryByText(/CC-CEDICT/)).toBeNull();
   await fireEvent.press(view.getByText('About & credits ›'));
-  expect(await view.findByText(/CC-CEDICT/)).toBeTruthy();
+  expect((await view.findAllByText(/CC-CEDICT/)).length).toBeGreaterThan(0);
+  expect(view.getByText(/CC-Canto/)).toBeTruthy();
 });

@@ -1,5 +1,6 @@
 import ToJyutpingModule from 'to-jyutping';
 import type { DictEntry } from './dictionary';
+import { CANTONESE_WORDS } from './cantoneseWords';
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
@@ -10,14 +11,49 @@ export interface CantoneseForm {
   spoken: boolean;
 }
 
+/** CC-Canto (Pleco, CC BY-SA 3.0): spoken Cantonese words and corrected readings, loaded with the dictionary. */
+type CantoRaw = [string, string, string, string, string];
+let cantoByHead: Map<string, DictEntry[]> | null = null;
+let readingFixes: Record<string, string> = {};
+
+/** Load the Cantonese dictionary (called by loadDictionary). */
+export function loadCantonese(): void {
+  if (cantoByHead) return;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const words = require('../../assets/dict/cccanto.json') as CantoRaw[];
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  readingFixes = require('../../assets/dict/canto-readings.json') as Record<string, string>;
+  const map = new Map<string, DictEntry[]>();
+  for (const [traditional, simplified, pinyin, jyutping, gloss] of words) {
+    const e: DictEntry & { jyutping: string } = { traditional, simplified, pinyin, english: gloss.split('/'), jyutping };
+    for (const k of new Set([traditional, simplified])) {
+      const l = map.get(k);
+      if (l) l.push(e); else map.set(k, [e]);
+    }
+  }
+  cantoByHead = map;
+}
+
+/** Spoken-Cantonese dictionary entries for a headword (Traditional or Simplified). */
+export function lookupCantonese(word: string): DictEntry[] {
+  return cantoByHead?.get(word) ?? [];
+}
+
 /** Jyutping for Chinese text, syllables separated by spaces; '' if any character is unknown. */
 export function jyutpingOf(text: string): string {
+  if (readingFixes[text]) return readingFixes[text];
   const list = ToJyutping.getJyutpingList(text) as [string, string | null][];
   if (list.some(([, j]) => !j)) return '';
   return list.map(([, j]) => j).join(' ');
 }
 
-/** Cantonese side of a result. Until the Cantonese dictionary is added: the written form, labelled as such. */
+/**
+ * Cantonese side of a result: the word Cantonese speakers actually say (everyday swaps like 什么 → 乜嘢, or the
+ * same word when CC-Canto lists it), else the written form read in Cantonese, labelled as such.
+ */
 export function cantoneseFor(e: DictEntry): CantoneseForm {
+  const swap = CANTONESE_WORDS[e.simplified];
+  if (swap) return { text: swap, jyutping: jyutpingOf(swap), spoken: true };
+  if (lookupCantonese(e.traditional).length > 0) return { text: e.traditional, jyutping: jyutpingOf(e.traditional), spoken: true };
   return { text: e.traditional, jyutping: jyutpingOf(e.traditional), spoken: false };
 }

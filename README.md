@@ -97,4 +97,7 @@ Recordings stay in `strictness-fixtures/`, which is gitignored.
 
 - **CC-CEDICT** (MDBG), the Mandarin dictionary in Look it up: CC BY-SA 4.0. The adapted copy in
   `assets/dict/` stays under CC BY-SA 4.0, not the app's MIT licence. See `assets/dict/LICENSE.md` for the changes.
+- **CC-Canto** and the **CC-CEDICT Cantonese readings** (Pleco Software), spoken Cantonese words and readings in Look
+  it up: CC BY-SA 3.0. The adapted copies in `assets/dict/` stay under CC BY-SA 3.0; see `assets/dict/LICENSE.md`.
+  Rebuild with `node scripts/build-cantonese-dict.mjs <folder with the unzipped downloads>`.
 - **to-jyutping** (BSD-2-Clause) for Cantonese readings.

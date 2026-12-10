@@ -4,7 +4,8 @@ import { Stack } from 'expo-router';
 import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
-import { jyutpingOf } from '../../lookup/cantonese';
+import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
+import type { DictEntry as Entry } from '../../lookup/dictionary';
 import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
@@ -30,6 +31,12 @@ type View_ =
 /** A language pair whose translation model isn't downloaded yet. */
 type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
+
+/** The Cantonese reading under a word; when Cantonese says it differently, the Cantonese word too (粵 少甜 siu2 tim4). */
+function cantoneseLine(e: Entry): string {
+  const c = cantoneseFor(e);
+  return c.text === e.traditional || c.text === e.simplified ? c.jyutping : `粵 ${c.text} ${c.jyutping}`;
+}
 
 const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
@@ -176,7 +183,7 @@ export default function Lookup() {
     return (
     <View style={{ gap: 6 }}>
       <Text style={[styles.label, { color: t.muted }]}>Word by word</Text>
-      {known.length > 0 && sayRow(known.map((p) => p.entry!.simplified).join(''), known.map((p) => p.entry!.traditional).join(''))}
+      {known.length > 0 && sayRow(known.map((p) => p.entry!.simplified).join(''), known.map((p) => cantoneseFor(p.entry!).text).join(''))}
       <View style={styles.breakdown}>
         {pieces.map((p, i) => (
           <Tap
@@ -191,7 +198,7 @@ export default function Lookup() {
               <>
                 <Text style={{ color: t.text, fontSize: 22 }}>{p.entry.simplified}</Text>
                 <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(p.entry.pinyin)}</Text>
-                <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(p.entry.traditional)}</Text>
+                <Text style={{ color: t.muted, fontSize: 12 }}>{cantoneseLine(p.entry)}</Text>
               </>
             ) : <Text style={{ color: t.muted, fontSize: 12, fontStyle: 'italic' }}>not in the dictionary</Text>}
           </Tap>
