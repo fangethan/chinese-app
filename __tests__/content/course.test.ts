@@ -111,8 +111,8 @@ describe('dialogues and stage test lines', () => {
   });
 });
 
-const TITLES: Record<number, string> = { 1: 'Survival', 2: 'Everyday' };
-const LATER = LANGS.flatMap((l) => [1, 2].map((n) => [l, n] as [Language, number]));
+const TITLES: Record<number, string> = { 1: 'Survival', 2: 'Everyday', 3: 'Conversational' };
+const LATER = LANGS.flatMap((l) => [1, 2, 3].map((n) => [l, n] as [Language, number]));
 
 describe.each(LATER)('%s Stage %i', (lang, n) => {
   const stage = getStages(lang).find((s) => s.stage === n)!;

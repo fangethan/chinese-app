@@ -1,0 +1,547 @@
+# Mandarin Stage 3 · Conversational (design §5): sustain a casual chat; complements and connectives. Build: npm run content:build
+H|3|Conversational|m3|15
+S|hobby|看书|kan4 shu1|reading
+S|hobby|听音乐|ting1 yin1 yue4|listening to music
+S|hobby|看电影|kan4 dian4 ying3|watching films
+S|hobby|打篮球|da3 lan2 qiu2|playing basketball
+S|hobby|游泳|you2 yong3|swimming
+S|hobby|跑步|pao3 bu4|running
+S|hobby|做饭|zuo4 fan4|cooking
+S|hobby|唱歌|chang4 ge1|singing
+S|hobby|旅游|lü3 you2|travelling
+S|hobby|爬山|pa2 shan1|hiking
+S|hobby|打游戏|da3 you2 xi4|playing video games
+S|hobby|运动|yun4 dong4|exercising
+S|plan|在家休息|zai4 jia1 xiu1 xi5|rest at home
+S|plan|去爬山|qu4 pa2 shan1|go hiking
+S|plan|去看电影|qu4 kan4 dian4 ying3|go to the cinema
+S|plan|去买东西|qu4 mai3 dong1 xi5|go shopping
+S|plan|见朋友|jian4 peng2 you5|see friends
+S|plan|去旅游|qu4 lü3 you2|go travelling
+S|plan|去游泳|qu4 you2 yong3|go swimming
+S|plan|加班|jia1 ban1|work overtime
+S|place|日本|ri4 ben3|Japan
+S|place|中国|zhong1 guo2|China
+S|place|北京|bei3 jing1|Beijing
+S|place|上海|shang4 hai3|Shanghai
+S|place|香港|xiang1 gang3|Hong Kong
+S|place|台湾|tai2 wan1|Taiwan
+S|place|美国|mei3 guo2|America
+S|place|英国|ying1 guo2|Britain
+S|place|法国|fa3 guo2|France
+S|place|泰国|tai4 guo2|Thailand
+S|place|韩国|han2 guo2|Korea
+S|duration|一个星期|yi1 ge4 xing1 qi1|a week
+S|duration|两个星期|liang3 ge4 xing1 qi1|two weeks
+S|duration|一个月|yi1 ge4 yue4|a month
+S|duration|三天|san1 tian1|three days
+S|duration|四天|si4 tian1|four days
+S|duration|五天|wu3 tian1|five days
+S|duration|十天|shi2 tian1|ten days
+S|job|工程师|gong1 cheng2 shi1|an engineer
+S|job|老师|lao3 shi1|a teacher
+S|job|学生|xue2 sheng5|a student
+S|job|医生|yi1 sheng1|a doctor
+S|job|护士|hu4 shi5|a nurse
+S|job|司机|si1 ji1|a driver
+S|job|经理|jing1 li3|a manager
+S|job|厨师|chu2 shi1|a chef
+S|feeling|很开心|hen3 kai1 xin1|happy
+S|feeling|很累|hen3 lei4|tired
+S|feeling|有点累|you3 dian3 lei4|a bit tired
+S|feeling|很忙|hen3 mang2|busy
+S|feeling|还好|hai2 hao3|OK
+S|feeling|很好|hen3 hao3|good
+S|feeling|不太好|bu4 tai4 hao3|not great
+S|feeling|有点紧张|you3 dian3 jin3 zhang1|a bit nervous
+S|feeling|很无聊|hen3 wu2 liao2|bored
+S|city|北京|bei3 jing1|Beijing
+S|city|上海|shang4 hai3|Shanghai
+S|city|广州|guang3 zhou1|Guangzhou
+S|city|深圳|shen1 zhen4|Shenzhen
+S|city|香港|xiang1 gang3|Hong Kong
+S|city|伦敦|lun2 dun1|London
+S|count|一|yi1|one
+S|count|两|liang3|two
+S|count|三|san1|three
+S|count|四|si4|four
+S|taste|很甜|hen3 tian2|very sweet
+S|taste|有点甜|you3 dian3 tian2|a bit sweet
+S|taste|很咸|hen3 xian2|very salty
+S|taste|有点咸|you3 dian3 xian2|a bit salty
+S|taste|有点酸|you3 dian3 suan1|a bit sour
+S|taste|有点辣|you3 dian3 la4|a bit spicy
+S|taste|很辣|hen3 la4|very spicy
+S|taste|很清淡|hen3 qing1 dan4|light
+S|taste|太油腻了|tai4 you2 ni4 le5|too greasy
+U|Hobbies and sport|Talk about what you like doing in your free time.
+I|爱好|ai4 hao4|hobby
+I|有时候|you3 shi2 hou5|sometimes
+I|运动|yun4 dong4|sport; exercise
+I|跑步|pao3 bu4|to run
+I|游泳|you2 yong3|to swim
+I|打篮球|da3 lan2 qiu2|to play basketball
+I|看电影|kan4 dian4 ying3|to watch a film
+I|听音乐|ting1 yin1 yue4|to listen to music
+P|你有什么爱好|ni3 you3 shen2 me5 ai4 hao4|what are your hobbies?
+P|我喜欢跑步|wo3 xi3 huan5 pao3 bu4|I like running
+T|你有什么爱好|ni3 you3 shen2 me5 ai4 hao4|What are your hobbies?
+Y|我喜欢听音乐|wo3 xi3 huan5 ting1 yin1 yue4|Say what you like doing.
+O|我喜欢{hobby}|wo3 xi3 huan5 {hobby}
+O|{hobby}|{hobby}
+O|我平时喜欢{hobby}|wo3 ping2 shi2 xi3 huan5 {hobby}
+O|我很喜欢{hobby}|wo3 hen3 xi3 huan5 {hobby}
+T|你常常运动吗|ni3 chang2 chang5 yun4 dong4 ma5|Do you often exercise?
+Y|有时候跑步|you3 shi2 hou5 pao3 bu4|Answer for you: do you exercise?
+O|有时候{hobby}|you3 shi2 hou5 {hobby}
+O|我有时候{hobby}|wo3 you3 shi2 hou5 {hobby}
+O|常常{hobby}|chang2 chang2 {hobby}
+O|我常常{hobby}|wo3 chang2 chang2 {hobby}
+O|我常常运动|wo3 chang2 chang2 yun4 dong4
+O|有时候|you3 shi2 hou5
+O|不常|bu4 chang2
+O|我不常运动|wo3 bu4 chang2 yun4 dong4
+O|很少|hen3 shao3
+T|周末一起去游泳吧|zhou1 mo4 yi1 qi3 qu4 you2 yong3 ba5|Let's go swimming together at the weekend.
+Y|好啊|hao3 a5|Sure!
+U|Plans and invitations|Make plans, invite, accept or say no politely.
+I|打算|da3 suan4|to plan to
+I|休息|xiu1 xi5|to rest
+I|聚会|ju4 hui4|party; get-together
+I|一定来|yi1 ding4 lai2|I'll definitely come
+I|没问题|mei2 wen4 ti2|no problem
+I|恐怕|kong3 pa4|I'm afraid (that)
+I|下次吧|xia4 ci4 ba5|maybe next time
+I|改天|gai3 tian1|another day
+P|你周末打算做什么|ni3 zhou1 mo4 da3 suan4 zuo4 shen2 me5|what are you planning this weekend?
+P|恐怕不行下次吧|kong3 pa4 bu4 xing2 xia4 ci4 ba5|I'm afraid I can't; next time
+T|你周末打算做什么|ni3 zhou1 mo4 da3 suan4 zuo4 shen2 me5|What are you doing this weekend?
+Y|我打算在家休息|wo3 da3 suan4 zai4 jia1 xiu1 xi5|Say what you're planning.
+O|我打算{plan}|wo3 da3 suan4 {plan}
+O|打算{plan}|da3 suan4 {plan}
+O|{plan}|{plan}
+O|我想{plan}|wo3 xiang3 {plan}
+O|还没想好|hai2 mei2 xiang3 hao3
+O|没什么打算|mei2 shen2 me5 da3 suan4
+T|明天有个聚会你来吗|ming2 tian1 you3 ge4 ju4 hui4 ni3 lai2 ma5|There's a party tomorrow. Are you coming?
+Y|一定来|yi1 ding4 lai2|Answer for you: will you come?
+O|一定来|yi1 ding4 lai2
+O|我一定来|wo3 yi1 ding4 lai2
+O|好啊|hao3 a5
+O|没问题|mei2 wen4 ti2
+O|恐怕不行|kong3 pa4 bu4 xing2
+O|下次吧|xia4 ci4 ba5
+O|恐怕不行下次吧|kong3 pa4 bu4 xing2 xia4 ci4 ba5
+O|改天吧|gai3 tian1 ba5
+T|太好了明天见|tai4 hao3 le5 ming2 tian1 jian4|Great, see you tomorrow.
+Y|明天见|ming2 tian1 jian4|See you tomorrow.
+U|Travel stories|Where you went, for how long, and what it was like.
+I|旅游|lü3 you2|to travel
+I|护照|hu4 zhao4|passport
+I|行李|xing2 li5|luggage
+I|风景|feng1 jing3|scenery
+I|拍照|pai1 zhao4|to take photos
+I|好玩|hao3 wan2|fun
+I|玩得很开心|wan2 de5 hen3 kai1 xin1|had a great time
+I|多久|duo1 jiu3|how long
+P|你去哪里旅游了|ni3 qu4 na3 li5 lü3 you2 le5|where did you go on your trip?|ni3 qu4 na2 li5 lü3 you2 le5
+P|风景特别漂亮|feng1 jing3 te4 bie2 piao4 liang5|the scenery was really beautiful
+T|你去哪里旅游了|ni3 qu4 na3 li5 lü3 you2 le5|Where did you go on your trip?|ni3 qu4 na2 li5 lü3 you2 le5
+Y|我去了日本|wo3 qu4 le5 ri4 ben3|Say where you went.
+O|我去了{place}|wo3 qu4 le5 {place}
+O|去了{place}|qu4 le5 {place}
+O|{place}|{place}
+O|我去{place}了|wo3 qu4 {place} le5
+O|我去{place}旅游了|wo3 qu4 {place} lü3 you2 le5
+T|去了多久|qu4 le5 duo1 jiu3|How long did you go for?
+Y|一个星期|yi1 ge4 xing1 qi1|Say how long.
+O|{duration}|{duration}
+O|去了{duration}|qu4 le5 {duration}
+O|玩了{duration}|wan2 le5 {duration}
+O|我去了{duration}|wo3 qu4 le5 {duration}
+T|好玩吗|hao3 wan2 ma5|Was it fun?
+Y|玩得很开心|wan2 de5 hen3 kai1 xin1|Answer for you: was it fun?
+O|玩得很开心|wan2 de5 hen3 kai1 xin1
+O|很好玩|hen3 hao3 wan2
+O|好玩|hao3 wan2
+O|特别好玩|te4 bie2 hao3 wan2
+O|还可以|hai2 ke3 yi3
+O|风景特别漂亮|feng1 jing3 te4 bie2 piao4 liang5
+O|不太好玩|bu4 tai4 hao3 wan2
+U|Work and study|Your job, your studies, and how they're going.
+I|工作|gong1 zuo4|work; job
+I|公司|gong1 si1|company
+I|工程师|gong1 cheng2 shi1|engineer
+I|同事|tong2 shi4|colleague
+I|大学|da4 xue2|university
+I|专业|zhuan1 ye4|subject (at university)
+I|加班|jia1 ban1|to work overtime
+I|最近|zui4 jin4|recently; lately
+P|你做什么工作|ni3 zuo4 shen2 me5 gong1 zuo4|what do you do?
+P|我在公司上班|wo3 zai4 gong1 si1 shang4 ban1|I work at a company
+T|你做什么工作|ni3 zuo4 shen2 me5 gong1 zuo4|What do you do?
+Y|我是工程师|wo3 shi4 gong1 cheng2 shi1|Say what you do.
+O|我是{job}|wo3 shi4 {job}
+O|{job}|{job}
+O|我在公司上班|wo3 zai4 gong1 si1 shang4 ban1
+O|我在上大学|wo3 zai4 shang4 da4 xue2
+O|我还在上学|wo3 hai2 zai4 shang4 xue2
+O|我现在没有工作|wo3 xian4 zai4 mei2 you3 gong1 zuo4
+T|工作忙吗|gong1 zuo4 mang2 ma5|Is work busy?
+Y|最近很忙常常加班|zui4 jin4 hen3 mang2 chang2 chang2 jia1 ban1|Answer for you: is work busy?
+O|最近很忙常常加班|zui4 jin4 hen3 mang2 chang2 chang2 jia1 ban1
+O|很忙|hen3 mang2
+O|最近很忙|zui4 jin4 hen3 mang2
+O|常常加班|chang2 chang2 jia1 ban1
+O|还好|hai2 hao3
+O|不太忙|bu4 tai4 mang2
+O|不忙|bu4 mang2
+T|辛苦了|xin1 ku3 le5|That sounds hard work.
+Y|还好谢谢|hai2 hao3 xie4 xie5|It's OK, thanks.
+U|Friends and dating|Friends, partners, and how you met.
+I|朋友|peng2 you5|friend
+I|好朋友|hao3 peng2 you5|good friend
+I|男朋友|nan2 peng2 you5|boyfriend
+I|女朋友|nü3 peng2 you5|girlfriend
+I|认识|ren4 shi5|to know (someone); to meet
+I|约会|yue1 hui4|a date; to go on a date
+I|结婚|jie2 hun1|to get married
+I|单身|dan1 shen1|single
+P|你们怎么认识的|ni3 men5 zen3 me5 ren4 shi5 de5|how did you two meet?
+P|我们是大学同学|wo3 men5 shi4 da4 xue2 tong2 xue2|we were at university together
+T|你结婚了吗|ni3 jie2 hun1 le5 ma5|Are you married?
+Y|还没结婚|hai2 mei2 jie2 hun1|Answer for you: are you married?
+O|还没结婚|hai2 mei2 jie2 hun1
+O|我还没结婚|wo3 hai2 mei2 jie2 hun1
+O|结婚了|jie2 hun1 le5
+O|我结婚了|wo3 jie2 hun1 le5
+O|还没有|hai2 mei2 you3
+O|没有|mei2 you3
+O|我单身|wo3 dan1 shen1
+O|我是单身|wo3 shi4 dan1 shen1
+O|我有女朋友|wo3 you3 nü3 peng2 you5
+O|我有男朋友|wo3 you3 nan2 peng2 you5
+T|你们怎么认识的|ni3 men5 zen3 me5 ren4 shi5 de5|How did you two meet?
+Y|我们是大学同学|wo3 men5 shi4 da4 xue2 tong2 xue2|We were at university together.
+T|真好|zhen1 hao3|How lovely.
+Y|谢谢|xie4 xie5|Thanks.
+U|Feelings|Say how you feel and why.
+I|开心|kai1 xin1|happy
+I|累|lei4|tired
+I|担心|dan1 xin1|worried
+I|生气|sheng1 qi4|angry
+I|紧张|jin3 zhang1|nervous
+I|难过|nan2 guo4|sad
+I|无聊|wu2 liao2|bored
+I|有点|you3 dian3|a bit
+P|你怎么了|ni3 zen3 me5 le5|what's the matter?
+P|我有点紧张|wo3 you3 dian3 jin3 zhang1|I'm a bit nervous
+T|你今天怎么样|ni3 jin1 tian1 zen3 me5 yang4|How are you today?
+Y|我很开心|wo3 hen3 kai1 xin1|Say how you feel today.
+O|我{feeling}|wo3 {feeling}
+O|{feeling}|{feeling}
+O|今天{feeling}|jin1 tian1 {feeling}
+O|我今天{feeling}|wo3 jin1 tian1 {feeling}
+T|你怎么了|ni3 zen3 me5 le5|What's the matter?
+Y|我有点紧张|wo3 you3 dian3 jin3 zhang1|I'm a bit nervous.
+T|别担心|bie2 dan1 xin1|Don't worry.
+Y|谢谢你|xie4 xie5 ni3|Thank you.
+U|Renting and home|Find a flat, ask about the rent, describe your home.
+I|租房子|zu1 fang2 zi5|to rent a flat
+I|房租|fang2 zu1|rent
+I|客厅|ke4 ting1|living room
+I|卧室|wo4 shi4|bedroom
+I|厨房|chu2 fang2|kitchen
+I|搬家|ban1 jia1|to move house
+I|安静|an1 jing4|quiet
+I|离地铁很近|li2 di4 tie3 hen3 jin4|close to the metro
+P|房租一个月多少钱|fang2 zu1 yi1 ge4 yue4 duo1 shao3 qian2|how much is the rent a month?
+P|有几个卧室|you3 ji3 ge4 wo4 shi4|how many bedrooms are there?
+T|你住在哪里|ni3 zhu4 zai4 na3 li5|Where do you live?|ni3 zhu4 zai4 na2 li5
+Y|我住在北京|wo3 zhu4 zai4 bei3 jing1|Say where you live.
+O|我住在{city}|wo3 zhu4 zai4 {city}
+O|住在{city}|zhu4 zai4 {city}
+O|{city}|{city}
+O|在{city}|zai4 {city}
+T|你家有几个卧室|ni3 jia1 you3 ji3 ge4 wo4 shi4|How many bedrooms does your home have?
+Y|两个卧室|liang3 ge4 wo4 shi4|Say how many bedrooms.
+O|{count}个卧室|{count} ge4 wo4 shi4
+O|{count}个|{count} ge4
+O|有{count}个|you3 {count} ge4
+O|有{count}个卧室|you3 {count} ge4 wo4 shi4
+O|我家有{count}个卧室|wo3 jia1 you3 {count} ge4 wo4 shi4
+T|离地铁近吗|li2 di4 tie3 jin4 ma5|Is it close to the metro?
+Y|离地铁很近|li2 di4 tie3 hen3 jin4|Answer for you: is it close to the metro?
+O|离地铁很近|li2 di4 tie3 hen3 jin4
+O|很近|hen3 jin4
+O|不远|bu4 yuan3
+O|有点远|you3 dian3 yuan3
+O|很远|hen3 yuan3
+O|不太近|bu4 tai4 jin4
+O|离地铁有点远|li2 di4 tie3 you3 dian3 yuan3
+U|Festivals|Spring Festival, Mid-Autumn and holidays.
+I|春节|chun1 jie2|Spring Festival
+I|中秋节|zhong1 qiu1 jie2|Mid-Autumn Festival
+I|过年|guo4 nian2|to celebrate New Year
+I|放假|fang4 jia4|to have a holiday
+I|红包|hong2 bao1|red envelope
+I|月饼|yue4 bing3|mooncake
+I|回家|hui2 jia1|to go home
+I|新年快乐|xin1 nian2 kuai4 le4|Happy New Year
+P|春节你回家吗|chun1 jie2 ni3 hui2 jia1 ma5|are you going home for Spring Festival?
+P|祝你新年快乐|zhu4 ni3 xin1 nian2 kuai4 le4|wishing you a happy New Year
+T|新年快乐|xin1 nian2 kuai4 le4|Happy New Year!
+Y|新年快乐|xin1 nian2 kuai4 le4|Happy New Year!
+T|春节你回家吗|chun1 jie2 ni3 hui2 jia1 ma5|Are you going home for Spring Festival?
+Y|我回家过年|wo3 hui2 jia1 guo4 nian2|Answer for you: are you going home?
+O|我回家过年|wo3 hui2 jia1 guo4 nian2
+O|回家|hui2 jia1
+O|我回家|wo3 hui2 jia1
+O|回|hui2
+O|不回|bu4 hui2
+O|不回家|bu4 hui2 jia1
+O|我不回家|wo3 bu4 hui2 jia1
+O|今年不回家|jin1 nian2 bu4 hui2 jia1
+T|你吃过月饼吗|ni3 chi1 guo4 yue4 bing3 ma5|Have you ever had mooncake?
+Y|吃过|chi1 guo4|Answer for you: have you had mooncake?
+O|吃过|chi1 guo4
+O|我吃过|wo3 chi1 guo4
+O|吃过月饼|chi1 guo4 yue4 bing3
+O|我吃过月饼|wo3 chi1 guo4 yue4 bing3
+O|没吃过|mei2 chi1 guo4
+O|我没吃过|wo3 mei2 chi1 guo4
+O|还没吃过|hai2 mei2 chi1 guo4
+U|Food culture|Tastes, local dishes and eating habits.
+I|味道|wei4 dao4|taste; flavour
+I|甜|tian2|sweet
+I|咸|xian2|salty
+I|酸|suan1|sour
+I|清淡|qing1 dan4|light (not rich)
+I|油腻|you2 ni4|greasy
+I|尝尝|chang2 chang5|to have a taste
+I|特色菜|te4 se4 cai4|speciality dish
+P|这个菜味道怎么样|zhe4 ge5 cai4 wei4 dao4 zen3 me5 yang4|how does this dish taste?
+P|你尝尝|ni3 chang2 chang5|have a taste
+T|这是特色菜你尝尝|zhe4 shi4 te4 se4 cai4 ni3 chang2 chang5|This is a speciality here, have a taste.
+Y|好香啊|hao3 xiang1 a5|It smells great!
+T|味道怎么样|wei4 dao4 zen3 me5 yang4|How does it taste?
+Y|有点甜|you3 dian3 tian2|Say how it tastes.
+O|{taste}|{taste}
+O|味道{taste}|wei4 dao4 {taste}
+O|很好吃|hen3 hao3 chi1
+O|好吃|hao3 chi1
+O|还可以|hai2 ke3 yi3
+O|味道很好|wei4 dao4 hen3 hao3
+T|你喜欢吃辣的吗|ni3 xi3 huan5 chi1 la4 de5 ma5|Do you like spicy food?
+Y|我喜欢吃辣的|wo3 xi3 huan5 chi1 la4 de5|Answer for you: do you like spicy food?
+O|我喜欢吃辣的|wo3 xi3 huan5 chi1 la4 de5
+O|喜欢|xi3 huan5
+O|我喜欢|wo3 xi3 huan5
+O|不喜欢|bu4 xi3 huan5
+O|不太喜欢|bu4 tai4 xi3 huan5
+O|我不喜欢吃辣的|wo3 bu4 xi3 huan5 chi1 la4 de5
+O|我喜欢清淡的|wo3 xi3 huan5 qing1 dan4 de5
+O|一点点|yi1 dian3 dian3
+U|Complaining and apologising|Say sorry, complain politely, and sort it out.
+I|不好意思|bu4 hao3 yi4 si5|excuse me; sorry
+I|对不起|dui4 bu4 qi3|sorry
+I|没关系|mei2 guan1 xi5|that's all right
+I|坏了|huai4 le5|broken
+I|换一个|huan4 yi1 ge4|to swap it for another
+I|退款|tui4 kuan3|refund
+I|等了很久|deng3 le5 hen3 jiu3|waited a long time
+I|太慢了|tai4 man4 le5|too slow
+P|不好意思这个坏了|bu4 hao3 yi4 si5 zhe4 ge5 huai4 le5|excuse me, this is broken
+P|可以换一个吗|ke3 yi3 huan4 yi1 ge4 ma5|could I swap it?
+T|有什么问题吗|you3 shen2 me5 wen4 ti2 ma5|Is something wrong?
+Y|不好意思这个坏了|bu4 hao3 yi4 si5 zhe4 ge5 huai4 le5|Excuse me, this is broken.
+T|你要换一个还是退款|ni3 yao4 huan4 yi1 ge4 hai2 shi4 tui4 kuan3|Would you like a new one or a refund?
+Y|换一个|huan4 yi1 ge4|Answer for you: a new one or a refund?
+O|换一个|huan4 yi1 ge4
+O|我要换一个|wo3 yao4 huan4 yi1 ge4
+O|换一个吧|huan4 yi1 ge4 ba5
+O|退款|tui4 kuan3
+O|我要退款|wo3 yao4 tui4 kuan3
+O|可以退款吗|ke3 yi3 tui4 kuan3 ma5
+T|好的真对不起|hao3 de5 zhen1 dui4 bu4 qi3|Of course, I'm so sorry.
+Y|没关系谢谢|mei2 guan1 xi5 xie4 xie5|That's all right, thanks.
+U|Connectives|Because, so, but, if, although.
+I|因为|yin1 wei4|because
+I|所以|suo3 yi3|so; therefore
+I|但是|dan4 shi4|but
+I|虽然|sui1 ran2|although
+I|如果|ru2 guo3|if
+I|而且|er2 qie3|and also
+I|还是|hai2 shi4|or (in questions)
+I|或者|huo4 zhe3|or
+P|因为下雨所以我不去|yin1 wei4 xia4 yu3 suo3 yi3 wo3 bu4 qu4|because it's raining, I'm not going
+P|虽然很贵但是很好|sui1 ran2 hen3 gui4 dan4 shi4 hen3 hao3|it's expensive, but it's good
+T|你明天去公园吗|ni3 ming2 tian1 qu4 gong1 yuan2 ma5|Are you going to the park tomorrow?
+Y|如果不下雨就去|ru2 guo3 bu4 xia4 yu3 jiu4 qu4|Answer for you: are you going?
+O|如果不下雨就去|ru2 guo3 bu4 xia4 yu3 jiu4 qu4
+O|如果有空就去|ru2 guo3 you3 kong4 jiu4 qu4
+O|去|qu4
+O|我去|wo3 qu4
+O|不去|bu4 qu4
+O|我不去|wo3 bu4 qu4
+O|因为下雨所以不去|yin1 wei4 xia4 yu3 suo3 yi3 bu4 qu4
+T|这家饭馆怎么样|zhe4 jia1 fan4 guan3 zen3 me5 yang4|What's this restaurant like?
+Y|虽然很贵但是很好吃|sui1 ran2 hen3 gui4 dan4 shi4 hen3 hao3 chi1|Answer for you: what's it like?
+O|虽然很贵但是很好吃|sui1 ran2 hen3 gui4 dan4 shi4 hen3 hao3 chi1
+O|很好吃|hen3 hao3 chi1
+O|不错|bu4 cuo4
+O|还可以|hai2 ke3 yi3
+O|很贵|hen3 gui4
+O|便宜而且好吃|pian2 yi5 er2 qie3 hao3 chi1
+O|又便宜又好吃|you4 pian2 yi5 you4 hao3 chi1
+O|不太好吃|bu4 tai4 hao3 chi1
+T|你喝茶还是咖啡|ni3 he1 cha2 hai2 shi4 ka1 fei1|Tea or coffee?
+Y|喝茶|he1 cha2|Answer for you: tea or coffee?
+O|喝茶|he1 cha2
+O|茶|cha2
+O|我喝茶|wo3 he1 cha2
+O|喝咖啡|he1 ka1 fei1
+O|咖啡|ka1 fei1
+O|我喝咖啡|wo3 he1 ka1 fei1
+O|都可以|dou1 ke3 yi3
+O|茶或者咖啡都可以|cha2 huo4 zhe3 ka1 fei1 dou1 ke3 yi3
+U|Telling a story in order|First, then, afterwards, finally.
+I|先|xian1|first
+I|然后|ran2 hou4|then
+I|后来|hou4 lai2|afterwards
+I|最后|zui4 hou4|in the end
+I|那天|na4 tian1|that day
+I|突然|tu1 ran2|suddenly
+I|丢了|diu1 le5|lost
+I|找到了|zhao3 dao4 le5|found
+P|先吃饭然后看电影|xian1 chi1 fan4 ran2 hou4 kan4 dian4 ying3|first we eat, then we watch a film
+P|发生了什么事|fa1 sheng1 le5 shen2 me5 shi4|what happened?
+T|昨天发生了什么事|zuo2 tian1 fa1 sheng1 le5 shen2 me5 shi4|What happened yesterday?
+Y|我的手机丢了|wo3 de5 shou3 ji1 diu1 le5|My phone got lost.
+T|然后呢|ran2 hou4 ne5|And then?
+Y|后来找到了|hou4 lai2 zhao3 dao4 le5|Afterwards I found it.
+T|在哪里找到的|zai4 na3 li5 zhao3 dao4 de5|Where did you find it?|zai4 na2 li5 zhao3 dao4 de5
+Y|就在饭馆里|jiu4 zai4 fan4 guan3 li5|Right there in the restaurant.
+T|太好了|tai4 hao3 le5|Great!
+Y|最后我请朋友吃饭|zui4 hou4 wo3 qing3 peng2 you5 chi1 fan4|In the end I took my friend out for a meal.
+U|Polite requests|Ask nicely: could you, sorry to trouble you, please help.
+I|麻烦你|ma2 fan5 ni3|sorry to trouble you
+I|帮忙|bang1 mang2|to help
+I|帮我|bang1 wo3|help me
+I|能不能|neng2 bu4 neng2|could you
+I|请稍等|qing3 shao1 deng3|please wait a moment
+I|慢一点|man4 yi1 dian3|a bit slower
+I|开门|kai1 men2|to open the door
+I|不用|bu4 yong4|no need
+P|麻烦你帮我拍张照|ma2 fan5 ni3 bang1 wo3 pai1 zhang1 zhao4|could you take a photo for me?
+P|能不能说慢一点|neng2 bu4 neng2 shuo1 man4 yi1 dian3|could you speak a bit slower?
+T|你好有什么事吗|ni3 hao3 you3 shen2 me5 shi4 ma5|Hi, can I help?
+Y|麻烦你帮我拍张照|ma2 fan5 ni3 bang1 wo3 pai1 zhang1 zhao4|Could you take a photo for me?
+T|没问题|mei2 wen4 ti2|No problem.
+Y|谢谢你的帮忙|xie4 xie5 ni3 de5 bang1 mang2|Thanks for your help.
+T|要我帮忙吗|yao4 wo3 bang1 mang2 ma5|Do you need a hand?
+Y|不用谢谢|bu4 yong4 xie4 xie5|Answer for you: do you need help?
+O|不用谢谢|bu4 yong4 xie4 xie5
+O|不用|bu4 yong4
+O|不用了谢谢|bu4 yong4 le5 xie4 xie5
+O|好的谢谢|hao3 de5 xie4 xie5
+O|麻烦你了|ma2 fan5 ni3 le5
+O|要|yao4
+O|谢谢你|xie4 xie5 ni3
+U|Phone calls|Answer, say who it is, call back.
+I|喂|wei4|hello (on the phone)
+I|哪位|na3 wei4|who (polite)
+I|打错了|da3 cuo4 le5|wrong number
+I|听不清楚|ting1 bu4 qing1 chu5|can't hear clearly
+I|信号不好|xin4 hao4 bu4 hao3|bad signal
+I|回电话|hui2 dian4 hua4|to call back
+I|晚点|wan3 dian3|a bit later
+I|留言|liu2 yan2|to leave a message
+P|请问是哪位|qing3 wen4 shi4 na3 wei4|may I ask who's calling?
+P|我晚点给你回电话|wo3 wan3 dian3 gei3 ni3 hui2 dian4 hua4|I'll call you back later
+T|喂请问是哪位|wei4 qing3 wen4 shi4 na3 wei4|Hello, who's calling?
+Y|我是王明|wo3 shi4 wang2 ming2|It's Wang Ming.
+T|信号不好听不清楚|xin4 hao4 bu4 hao3 ting1 bu4 qing1 chu5|The signal's bad, I can't hear you.
+Y|我晚点给你回电话|wo3 wan3 dian3 gei3 ni3 hui2 dian4 hua4|I'll call you back later.
+T|你打错了|ni3 da3 cuo4 le5|You've got the wrong number.
+Y|对不起|dui4 bu4 qi3|Answer for you: say sorry.
+O|对不起|dui4 bu4 qi3
+O|不好意思|bu4 hao3 yi4 si5
+O|对不起打错了|dui4 bu4 qi3 da3 cuo4 le5
+O|不好意思打错了|bu4 hao3 yi4 si5 da3 cuo4 le5
+U|A two-minute chat|A whole conversation: catching up with a friend.
+I|好久不见|hao3 jiu3 bu4 jian4|long time no see
+I|最近怎么样|zui4 jin4 zen3 me5 yang4|how have you been?
+I|还不错|hai2 bu4 cuo4|not bad
+I|有点忙|you3 dian3 mang2|a bit busy
+I|爬山|pa2 shan1|to go hiking
+I|早上|zao3 shang5|morning
+I|地铁站|di4 tie3 zhan4|metro station
+I|到时候见|dao4 shi2 hou5 jian4|see you then
+T|好久不见|hao3 jiu3 bu4 jian4|Long time no see!
+Y|好久不见最近怎么样|hao3 jiu3 bu4 jian4 zui4 jin4 zen3 me5 yang4|Long time no see! How have you been?
+T|还不错你呢|hai2 bu4 cuo4 ni3 ne5|Not bad, and you?
+Y|最近有点忙|zui4 jin4 you3 dian3 mang2|A bit busy lately.
+T|周末有什么打算|zhou1 mo4 you3 shen2 me5 da3 suan4|Any plans for the weekend?
+Y|我打算去爬山|wo3 da3 suan4 qu4 pa2 shan1|I'm planning to go hiking.
+T|我也想去|wo3 ye3 xiang3 qu4|I'd like to come too.
+Y|好啊我们一起去吧|hao3 a5 wo3 men5 yi1 qi3 qu4 ba5|Great, let's go together.
+T|几点见|ji3 dian3 jian4|What time shall we meet?
+Y|早上八点在地铁站见|zao3 shang5 ba1 dian3 zai4 di4 tie3 zhan4 jian4|Eight in the morning, at the metro station.
+T|好的到时候见|hao3 de5 dao4 shi2 hou5 jian4|OK, see you then!
+ST|A weekend in Shanghai|Wang Ming visits a friend.
+SS|上个周末王明去了上海|shang4 ge4 zhou1 mo4 wang2 ming2 qu4 le5 shang4 hai3|Last weekend Wang Ming went to Shanghai.
+SS|他坐火车去的|ta1 zuo4 huo3 che1 qu4 de5|He went by train.
+SS|他的大学同学住在上海|ta1 de5 da4 xue2 tong2 xue2 zhu4 zai4 shang4 hai3|His university friend lives in Shanghai.
+SS|他们先去吃了小笼包|ta1 men5 xian1 qu4 chi1 le5 xiao3 long2 bao1|First they went for soup dumplings.
+SS|然后在外滩拍照|ran2 hou4 zai4 wai4 tan1 pai1 zhao4|Then they took photos on the Bund.
+SS|虽然下雨了但是很好玩|sui1 ran2 xia4 yu3 le5 dan4 shi4 hen3 hao3 wan2|It rained, but it was fun.
+SS|他们玩得很开心|ta1 men5 wan2 de5 hen3 kai1 xin1|They had a great time.
+SQ|王明去了哪里|wang2 ming2 qu4 le5 na3 li5|Where did Wang Ming go?|wang2 ming2 qu4 le5 na2 li5
+SA|上海|shang4 hai3
+SA|去了上海|qu4 le5 shang4 hai3
+SA|他去了上海|ta1 qu4 le5 shang4 hai3
+SA|王明去了上海|wang2 ming2 qu4 le5 shang4 hai3
+SQ|他怎么去的|ta1 zen3 me5 qu4 de5|How did he get there?
+SA|坐火车|zuo4 huo3 che1
+SA|坐火车去的|zuo4 huo3 che1 qu4 de5
+SA|他坐火车去的|ta1 zuo4 huo3 che1 qu4 de5
+SA|火车|huo3 che1
+SQ|他们先吃了什么|ta1 men5 xian1 chi1 le5 shen2 me5|What did they eat first?
+SA|小笼包|xiao3 long2 bao1
+SA|吃了小笼包|chi1 le5 xiao3 long2 bao1
+SA|先吃了小笼包|xian1 chi1 le5 xiao3 long2 bao1
+SA|他们先吃了小笼包|ta1 men5 xian1 chi1 le5 xiao3 long2 bao1
+SQ|天气怎么样|tian1 qi4 zen3 me5 yang4|What was the weather like?
+SA|下雨了|xia4 yu3 le5
+SA|下雨|xia4 yu3
+SA|天气不好|tian1 qi4 bu4 hao3
+SA|那天下雨了|na4 tian1 xia4 yu3 le5
+ST|Lin Na's new flat|Lin Na moves house.
+SS|林娜最近搬家了|lin2 na4 zui4 jin4 ban1 jia1 le5|Lin Na moved house recently.
+SS|她的新房子有两个卧室|ta1 de5 xin1 fang2 zi5 you3 liang3 ge4 wo4 shi4|Her new flat has two bedrooms.
+SS|房子离地铁很近|fang2 zi5 li2 di4 tie3 hen3 jin4|The flat is close to the metro.
+SS|附近也很安静|fu4 jin4 ye3 hen3 an1 jing4|And the area is quiet.
+SS|可是厨房有点小|ke3 shi4 chu2 fang2 you3 dian3 xiao3|But the kitchen is a bit small.
+SS|周末她请朋友来吃饭|zhou1 mo4 ta1 qing3 peng2 you5 lai2 chi1 fan4|At the weekend she had friends round for dinner.
+SS|大家都很喜欢她的新家|da4 jia1 dou1 hen3 xi3 huan5 ta1 de5 xin1 jia1|Everyone loved her new home.
+SQ|她的房子有几个卧室|ta1 de5 fang2 zi5 you3 ji3 ge4 wo4 shi4|How many bedrooms does her flat have?
+SA|两个|liang3 ge4
+SA|两个卧室|liang3 ge4 wo4 shi4
+SA|有两个卧室|you3 liang3 ge4 wo4 shi4
+SA|她的房子有两个卧室|ta1 de5 fang2 zi5 you3 liang3 ge4 wo4 shi4
+SQ|房子离地铁远吗|fang2 zi5 li2 di4 tie3 yuan3 ma5|Is the flat far from the metro?
+SA|不远|bu4 yuan3
+SA|很近|hen3 jin4
+SA|离地铁很近|li2 di4 tie3 hen3 jin4
+SA|不远很近|bu4 yuan3 hen3 jin4
+SQ|厨房怎么样|chu2 fang2 zen3 me5 yang4|What's the kitchen like?
+SA|有点小|you3 dian3 xiao3
+SA|厨房有点小|chu2 fang2 you3 dian3 xiao3
+SA|很小|hen3 xiao3
+SA|不太大|bu4 tai4 da4
+SQ|周末她做了什么|zhou1 mo4 ta1 zuo4 le5 shen2 me5|What did she do at the weekend?
+SA|请朋友来吃饭|qing3 peng2 you5 lai2 chi1 fan4
+SA|请朋友吃饭|qing3 peng2 you5 chi1 fan4
+SA|她请朋友来吃饭|ta1 qing3 peng2 you5 lai2 chi1 fan4
+SA|请朋友来家里吃饭|qing3 peng2 you5 lai2 jia1 li5 chi1 fan4

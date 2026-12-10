@@ -1,0 +1,550 @@
+# Cantonese Stage 3 · Conversational (design §5): keep a casual chat going in Hong Kong; 咗 緊 過, connectives, particles 啦 喎 囉 㗎. Build: npm run content:build
+H|3|Conversational|c3|15
+S|hobby|睇書|tai2 syu1|reading
+S|hobby|聽歌|teng1 go1|listening to music
+S|hobby|睇戲|tai2 hei3|watching films
+S|hobby|打籃球|daa2 laam4 kau4|playing basketball
+S|hobby|游水|jau4 seoi2|swimming
+S|hobby|跑步|paau2 bou6|running
+S|hobby|煮飯|zyu2 faan6|cooking
+S|hobby|唱歌|coeng3 go1|singing
+S|hobby|去旅行|heoi3 leoi5 hang4|travelling
+S|hobby|行山|haang4 saan1|hiking
+S|hobby|打機|daa2 gei1|playing video games
+S|hobby|做運動|zou6 wan6 dung6|exercising
+S|plan|喺屋企休息|hai2 uk1 kei2 jau1 sik1|rest at home
+S|plan|去行山|heoi3 haang4 saan1|go hiking
+S|plan|去睇戲|heoi3 tai2 hei3|go to the cinema
+S|plan|去行街|heoi3 haang4 gaai1|go shopping
+S|plan|見朋友|gin3 pang4 jau5|see friends
+S|plan|去旅行|heoi3 leoi5 hang4|go travelling
+S|plan|去游水|heoi3 jau4 seoi2|go swimming
+S|plan|加班|gaa1 baan1|work overtime
+S|place|日本|jat6 bun2|Japan
+S|place|台灣|toi4 waan1|Taiwan
+S|place|北京|bak1 ging1|Beijing
+S|place|上海|soeng6 hoi2|Shanghai
+S|place|澳門|ou3 mun2|Macau
+S|place|美國|mei5 gwok3|America
+S|place|英國|jing1 gwok3|Britain
+S|place|法國|faat3 gwok3|France
+S|place|泰國|taai3 gwok3|Thailand
+S|place|韓國|hon4 gwok3|Korea
+S|duration|一個星期|jat1 go3 sing1 kei4|a week
+S|duration|兩個星期|loeng5 go3 sing1 kei4|two weeks
+S|duration|一個月|jat1 go3 jyut6|a month
+S|duration|三日|saam1 jat6|three days
+S|duration|四日|sei3 jat6|four days
+S|duration|五日|ng5 jat6|five days
+S|duration|十日|sap6 jat6|ten days
+S|job|工程師|gung1 cing4 si1|an engineer
+S|job|老師|lou5 si1|a teacher
+S|job|學生|hok6 saang1|a student
+S|job|醫生|ji1 sang1|a doctor
+S|job|護士|wu6 si6|a nurse
+S|job|司機|si1 gei1|a driver
+S|job|經理|ging1 lei5|a manager
+S|job|廚師|cyu4 si1|a chef
+S|feeling|好開心|hou2 hoi1 sam1|happy
+S|feeling|好攰|hou2 gui6|tired
+S|feeling|有啲攰|jau5 di1 gui6|a bit tired
+S|feeling|好忙|hou2 mong4|busy
+S|feeling|幾好|gei2 hou2|pretty good
+S|feeling|好好|hou2 hou2|very good
+S|feeling|麻麻哋|maa4 maa2 dei2|so-so
+S|feeling|有啲緊張|jau5 di1 gan2 zoeng1|a bit nervous
+S|feeling|好悶|hou2 mun6|bored
+S|district|香港|hoeng1 gong2|Hong Kong
+S|district|旺角|wong6 gok3|Mong Kok
+S|district|沙田|saa1 tin4|Sha Tin
+S|district|銅鑼灣|tung4 lo4 waan1|Causeway Bay
+S|district|觀塘|gun1 tong4|Kwun Tong
+S|district|荃灣|cyun4 waan1|Tsuen Wan
+S|district|將軍澳|zoeng1 gwan1 ou3|Tseung Kwan O
+S|district|屯門|tyun4 mun4|Tuen Mun
+S|count|一|jat1|one
+S|count|兩|loeng5|two
+S|count|三|saam1|three
+S|count|四|sei3|four
+S|taste|好甜|hou2 tim4|very sweet
+S|taste|有啲甜|jau5 di1 tim4|a bit sweet
+S|taste|好鹹|hou2 haam4|very salty
+S|taste|有啲鹹|jau5 di1 haam4|a bit salty
+S|taste|有啲酸|jau5 di1 syun1|a bit sour
+S|taste|有啲辣|jau5 di1 laat6|a bit spicy
+S|taste|好辣|hou2 laat6|very spicy
+S|taste|好清淡|hou2 cing1 daam6|light
+S|taste|太油膩|taai3 jau4 nei6|too greasy
+U|Hobbies and sport|Talk about what you like doing in your free time.
+I|興趣|hing3 ceoi3|hobby; interest
+I|有時|jau5 si4|sometimes
+I|成日|seng4 jat6|often; all the time
+I|做運動|zou6 wan6 dung6|to exercise
+I|跑步|paau2 bou6|to run
+I|游水|jau4 seoi2|to swim
+I|睇戲|tai2 hei3|to watch a film
+I|聽歌|teng1 go1|to listen to music
+P|你有咩興趣|nei5 jau5 me1 hing3 ceoi3|what are your hobbies?
+P|我鍾意跑步|ngo5 zung1 ji3 paau2 bou6|I like running
+T|你有咩興趣呀|nei5 jau5 me1 hing3 ceoi3 aa3|What are your hobbies?
+Y|我鍾意聽歌|ngo5 zung1 ji3 teng1 go1|Say what you like doing.
+O|我鍾意{hobby}|ngo5 zung1 ji3 {hobby}
+O|{hobby}|{hobby}
+O|我平時鍾意{hobby}|ngo5 ping4 si4 zung1 ji3 {hobby}
+O|我好鍾意{hobby}|ngo5 hou2 zung1 ji3 {hobby}
+T|你平時做唔做運動呀|nei5 ping4 si4 zou6 m4 zou6 wan6 dung6 aa3|Do you exercise?
+Y|有時跑步|jau5 si4 paau2 bou6|Answer for you: do you exercise?
+O|有時{hobby}|jau5 si4 {hobby}
+O|我有時{hobby}|ngo5 jau5 si4 {hobby}
+O|成日{hobby}|seng4 jat6 {hobby}
+O|我成日{hobby}|ngo5 seng4 jat6 {hobby}
+O|我成日做運動|ngo5 seng4 jat6 zou6 wan6 dung6
+O|有時|jau5 si4
+O|好少|hou2 siu2
+O|我好少做運動|ngo5 hou2 siu2 zou6 wan6 dung6
+O|唔做|m4 zou6
+T|週末一齊去游水啦|zau1 mut6 jat1 cai4 heoi3 jau4 seoi2 laa1|Let's go swimming together at the weekend.
+Y|好呀|hou2 aa3|Sure!
+U|Plans and invitations|Make plans, invite, accept or say no politely.
+I|打算|daa2 syun3|to plan to
+I|休息|jau1 sik1|to rest
+I|派對|paai3 deoi3|party
+I|一定嚟|jat1 ding6 lai4|I'll definitely come
+I|冇問題|mou5 man6 tai4|no problem
+I|唔得閒|m4 dak1 haan4|not free; busy
+I|下次啦|haa6 ci3 laa1|maybe next time
+I|改日|goi2 jat6|another day
+P|你週末打算做咩|nei5 zau1 mut6 daa2 syun3 zou6 me1|what are you planning this weekend?
+P|唔好意思我唔得閒|m4 hou2 ji3 si1 ngo5 m4 dak1 haan4|sorry, I'm not free
+T|你週末打算做咩呀|nei5 zau1 mut6 daa2 syun3 zou6 me1 aa3|What are you doing this weekend?
+Y|我打算喺屋企休息|ngo5 daa2 syun3 hai2 uk1 kei2 jau1 sik1|Say what you're planning.
+O|我打算{plan}|ngo5 daa2 syun3 {plan}
+O|打算{plan}|daa2 syun3 {plan}
+O|{plan}|{plan}
+O|我想{plan}|ngo5 soeng2 {plan}
+O|未諗好|mei6 nam2 hou2
+O|冇乜打算|mou5 mat1 daa2 syun3
+T|聽日有派對你嚟唔嚟|ting1 jat6 jau5 paai3 deoi3 nei5 lai4 m4 lai4|There's a party tomorrow. Are you coming?
+Y|一定嚟|jat1 ding6 lai4|Answer for you: will you come?
+O|一定嚟|jat1 ding6 lai4
+O|我一定嚟|ngo5 jat1 ding6 lai4
+O|好呀|hou2 aa3
+O|冇問題|mou5 man6 tai4
+O|唔得閒|m4 dak1 haan4
+O|下次啦|haa6 ci3 laa1
+O|唔好意思我唔得閒|m4 hou2 ji3 si1 ngo5 m4 dak1 haan4
+O|改日啦|goi2 jat6 laa1
+T|好呀聽日見|hou2 aa3 ting1 jat6 gin3|Great, see you tomorrow.
+Y|聽日見|ting1 jat6 gin3|See you tomorrow.
+U|Travel stories|Where you went, for how long, and what it was like.
+I|旅行|leoi5 hang4|to travel
+I|護照|wu6 ziu3|passport
+I|行李|hang4 lei5|luggage
+I|風景|fung1 ging2|scenery
+I|影相|jing2 soeng2|to take photos
+I|好玩|hou2 waan2|fun
+I|玩得好開心|waan2 dak1 hou2 hoi1 sam1|had a great time
+I|幾耐|gei2 noi6|how long
+P|你去咗邊度旅行|nei5 heoi3 zo2 bin1 dou6 leoi5 hang4|where did you go on your trip?
+P|我去咗日本旅行|ngo5 heoi3 zo2 jat6 bun2 leoi5 hang4|I went to Japan
+T|你去咗邊度旅行呀|nei5 heoi3 zo2 bin1 dou6 leoi5 hang4 aa3|Where did you go on your trip?
+Y|我去咗日本|ngo5 heoi3 zo2 jat6 bun2|Say where you went.
+O|我去咗{place}|ngo5 heoi3 zo2 {place}
+O|去咗{place}|heoi3 zo2 {place}
+O|{place}|{place}
+O|我去咗{place}旅行|ngo5 heoi3 zo2 {place} leoi5 hang4
+O|去{place}|heoi3 {place}
+T|去咗幾耐呀|heoi3 zo2 gei2 noi6 aa3|How long did you go for?
+Y|一個星期|jat1 go3 sing1 kei4|Say how long.
+O|{duration}|{duration}
+O|去咗{duration}|heoi3 zo2 {duration}
+O|玩咗{duration}|waan2 zo2 {duration}
+O|我去咗{duration}|ngo5 heoi3 zo2 {duration}
+T|好唔好玩呀|hou2 m4 hou2 waan2 aa3|Was it fun?
+Y|玩得好開心|waan2 dak1 hou2 hoi1 sam1|Answer for you: was it fun?
+O|玩得好開心|waan2 dak1 hou2 hoi1 sam1
+O|好好玩|hou2 hou2 waan2
+O|好玩|hou2 waan2
+O|幾好玩|gei2 hou2 waan2
+O|麻麻哋|maa4 maa2 dei2
+O|啲風景好靚|di1 fung1 ging2 hou2 leng3
+O|唔係幾好玩|m4 hai6 gei2 hou2 waan2
+U|Work and study|Your job, your studies, and how they're going.
+I|工作|gung1 zok3|work; job
+I|公司|gung1 si1|company
+I|工程師|gung1 cing4 si1|engineer
+I|同事|tung4 si6|colleague
+I|大學|daai6 hok6|university
+I|讀書|duk6 syu1|to study
+I|加班|gaa1 baan1|to work overtime
+I|最近|zeoi3 gan6|recently; lately
+P|你做咩工作㗎|nei5 zou6 me1 gung1 zok3 gaa3|what do you do?
+P|我喺公司返工|ngo5 hai2 gung1 si1 faan1 gung1|I work at a company
+T|你做咩工作㗎|nei5 zou6 me1 gung1 zok3 gaa3|What do you do?
+Y|我係工程師|ngo5 hai6 gung1 cing4 si1|Say what you do.
+O|我係{job}|ngo5 hai6 {job}
+O|{job}|{job}
+O|我喺公司返工|ngo5 hai2 gung1 si1 faan1 gung1
+O|我讀緊大學|ngo5 duk6 gan2 daai6 hok6
+O|我仲讀緊書|ngo5 zung6 duk6 gan2 syu1
+O|我而家冇返工|ngo5 ji4 gaa1 mou5 faan1 gung1
+T|返工忙唔忙呀|faan1 gung1 mong4 m4 mong4 aa3|Is work busy?
+Y|最近好忙成日加班|zeoi3 gan6 hou2 mong4 seng4 jat6 gaa1 baan1|Answer for you: is work busy?
+O|最近好忙成日加班|zeoi3 gan6 hou2 mong4 seng4 jat6 gaa1 baan1
+O|好忙|hou2 mong4
+O|最近好忙|zeoi3 gan6 hou2 mong4
+O|成日加班|seng4 jat6 gaa1 baan1
+O|幾好|gei2 hou2
+O|唔係好忙|m4 hai6 hou2 mong4
+O|唔忙|m4 mong4
+O|麻麻哋|maa4 maa2 dei2
+T|咁辛苦呀|gam3 san1 fu2 aa3|That sounds hard work.
+Y|都幾好多謝|dou1 gei2 hou2 do1 ze6|It's not bad, thanks.
+U|Friends and dating|Friends, partners, and how you met.
+I|朋友|pang4 jau5|friend
+I|好朋友|hou2 pang4 jau5|good friend
+I|男朋友|naam4 pang4 jau5|boyfriend
+I|女朋友|neoi5 pang4 jau5|girlfriend
+I|識|sik1|to know (someone)
+I|拍拖|paak3 to1|to go out (dating)
+I|結婚|git3 fan1|to get married
+I|單身|daan1 san1|single
+P|你哋點識㗎|nei5 dei6 dim2 sik1 gaa3|how did you two meet?
+P|我哋係大學同學|ngo5 dei6 hai6 daai6 hok6 tung4 hok6|we were at university together
+T|你結咗婚未呀|nei5 git3 zo2 fan1 mei6 aa3|Are you married?
+Y|仲未結婚|zung6 mei6 git3 fan1|Answer for you: are you married?
+O|仲未結婚|zung6 mei6 git3 fan1
+O|我仲未結婚|ngo5 zung6 mei6 git3 fan1
+O|結咗婚|git3 zo2 fan1
+O|我結咗婚|ngo5 git3 zo2 fan1
+O|未呀|mei6 aa3
+O|未|mei6
+O|我單身|ngo5 daan1 san1
+O|我係單身|ngo5 hai6 daan1 san1
+O|我拍緊拖|ngo5 paak3 gan2 to1
+O|我有女朋友|ngo5 jau5 neoi5 pang4 jau5
+O|我有男朋友|ngo5 jau5 naam4 pang4 jau5
+T|你哋點識㗎|nei5 dei6 dim2 sik1 gaa3|How did you two meet?
+Y|我哋係大學同學|ngo5 dei6 hai6 daai6 hok6 tung4 hok6|We were at university together.
+T|好好呀|hou2 hou2 aa3|How lovely.
+Y|多謝|do1 ze6|Thanks.
+U|Feelings|Say how you feel and why.
+I|開心|hoi1 sam1|happy
+I|攰|gui6|tired
+I|擔心|daam1 sam1|worried
+I|嬲|nau1|angry
+I|緊張|gan2 zoeng1|nervous
+I|唔開心|m4 hoi1 sam1|unhappy; sad
+I|悶|mun6|bored
+I|有啲|jau5 di1|a bit
+P|你做咩事呀|nei5 zou6 me1 si6 aa3|what's the matter?
+P|我有啲緊張|ngo5 jau5 di1 gan2 zoeng1|I'm a bit nervous
+T|你今日點呀|nei5 gam1 jat6 dim2 aa3|How are you today?
+Y|我好開心|ngo5 hou2 hoi1 sam1|Say how you feel today.
+O|我{feeling}|ngo5 {feeling}
+O|{feeling}|{feeling}
+O|今日{feeling}|gam1 jat6 {feeling}
+O|我今日{feeling}|ngo5 gam1 jat6 {feeling}
+T|你做咩事呀|nei5 zou6 me1 si6 aa3|What's the matter?
+Y|我有啲緊張|ngo5 jau5 di1 gan2 zoeng1|I'm a bit nervous.
+T|唔使擔心|m4 sai2 daam1 sam1|Don't worry.
+Y|多謝你|do1 ze6 nei5|Thank you.
+U|Renting and home|Find a flat, ask about the rent, describe your home.
+I|租屋|zou1 uk1|to rent a flat
+I|租金|zou1 gam1|rent
+I|業主|jip6 zyu2|landlord
+I|客廳|haak3 teng1|living room
+I|廚房|cyu4 fong2|kitchen
+I|搬屋|bun1 uk1|to move house
+I|好靜|hou2 zing6|very quiet
+I|地鐵站附近|dei6 tit3 zaam6 fu6 gan6|near the MTR station
+P|租金一個月幾多錢|zou1 gam1 jat1 go3 jyut6 gei2 do1 cin2|how much is the rent a month?
+P|有幾多間房|jau5 gei2 do1 gaan1 fong2|how many bedrooms are there?
+T|你住喺邊度呀|nei5 zyu6 hai2 bin1 dou6 aa3|Where do you live?
+Y|我住喺香港|ngo5 zyu6 hai2 hoeng1 gong2|Say where you live.
+O|我住喺{district}|ngo5 zyu6 hai2 {district}
+O|住喺{district}|zyu6 hai2 {district}
+O|{district}|{district}
+O|喺{district}|hai2 {district}
+T|你屋企有幾多間房|nei5 uk1 kei2 jau5 gei2 do1 gaan1 fong2|How many bedrooms does your home have?
+Y|兩間房|loeng5 gaan1 fong2|Say how many bedrooms.
+O|{count}間房|{count} gaan1 fong2
+O|{count}間|{count} gaan1
+O|有{count}間|jau5 {count} gaan1
+O|有{count}間房|jau5 {count} gaan1 fong2
+O|我屋企有{count}間房|ngo5 uk1 kei2 jau5 {count} gaan1 fong2
+T|離地鐵站遠唔遠呀|lei4 dei6 tit3 zaam6 jyun5 m4 jyun5 aa3|Is it far from the MTR?
+Y|唔遠就喺地鐵站附近|m4 jyun5 zau6 hai2 dei6 tit3 zaam6 fu6 gan6|Answer for you: is it far from the MTR?
+O|唔遠就喺地鐵站附近|m4 jyun5 zau6 hai2 dei6 tit3 zaam6 fu6 gan6
+O|唔遠|m4 jyun5
+O|就喺地鐵站附近|zau6 hai2 dei6 tit3 zaam6 fu6 gan6
+O|好遠|hou2 jyun5
+O|有啲遠|jau5 di1 jyun5
+O|唔係好遠|m4 hai6 hou2 jyun5
+U|Festivals|Lunar New Year, Mid-Autumn and holidays.
+I|新年|san1 nin4|(Lunar) New Year
+I|中秋節|zung1 cau1 zit3|Mid-Autumn Festival
+I|過年|gwo3 nin4|to celebrate New Year
+I|放假|fong3 gaa3|to have a holiday
+I|利是|lai6 si6|red packet
+I|月餅|jyut6 beng2|mooncake
+I|拜年|baai3 nin4|to visit for New Year
+I|恭喜發財|gung1 hei2 faat3 coi4|Happy New Year (wishing you wealth)
+P|恭喜發財利是逗來|gung1 hei2 faat3 coi4 lai6 si6 dau6 loi4|Happy New Year, red packets please! (the classic reply)
+P|新年快樂|san1 nin4 faai3 lok6|Happy New Year
+T|恭喜發財|gung1 hei2 faat3 coi4|Happy New Year!
+Y|恭喜發財利是逗來|gung1 hei2 faat3 coi4 lai6 si6 dau6 loi4|Happy New Year, red packets please!
+T|過年你做咩呀|gwo3 nin4 nei5 zou6 me1 aa3|What are you doing for New Year?
+Y|去拜年|heoi3 baai3 nin4|Answer for you: what are you doing?
+O|去拜年|heoi3 baai3 nin4
+O|拜年|baai3 nin4
+O|返屋企|faan1 uk1 kei2
+O|去旅行|heoi3 leoi5 hang4
+O|喺屋企休息|hai2 uk1 kei2 jau1 sik1
+O|冇乜嘢做|mou5 mat1 je5 zou6
+O|同屋企人食飯|tung4 uk1 kei2 jan4 sik6 faan6
+T|你食過月餅未呀|nei5 sik6 gwo3 jyut6 beng2 mei6 aa3|Have you had mooncake yet?
+Y|食過|sik6 gwo3|Answer for you: have you had mooncake?
+O|食過|sik6 gwo3
+O|我食過|ngo5 sik6 gwo3
+O|食過月餅|sik6 gwo3 jyut6 beng2
+O|未食過|mei6 sik6 gwo3
+O|我未食過|ngo5 mei6 sik6 gwo3
+O|仲未食過|zung6 mei6 sik6 gwo3
+O|冇食過|mou5 sik6 gwo3
+U|Food culture|Tastes, local dishes and eating habits.
+I|味道|mei6 dou6|taste; flavour
+I|甜|tim4|sweet
+I|鹹|haam4|salty
+I|酸|syun1|sour
+I|清淡|cing1 daam6|light (not rich)
+I|油膩|jau4 nei6|greasy
+I|試吓|si3 haa5|to have a try
+I|招牌菜|ziu1 paai4 coi3|signature dish
+P|呢個餸味道點呀|ni1 go3 sung3 mei6 dou6 dim2 aa3|how does this dish taste?
+P|你試吓|nei5 si3 haa5|have a try
+T|呢個係招牌菜你試吓|ni1 go3 hai6 ziu1 paai4 coi3 nei5 si3 haa5|This is our signature dish, have a try.
+Y|好香呀|hou2 hoeng1 aa3|It smells great!
+T|味道點呀|mei6 dou6 dim2 aa3|How does it taste?
+Y|有啲甜|jau5 di1 tim4|Say how it tastes.
+O|{taste}|{taste}
+O|味道{taste}|mei6 dou6 {taste}
+O|好好食|hou2 hou2 sik6
+O|好食|hou2 sik6
+O|幾好食|gei2 hou2 sik6
+O|麻麻哋|maa4 maa2 dei2
+O|味道好好|mei6 dou6 hou2 hou2
+T|你鍾唔鍾意食辣㗎|nei5 zung1 m4 zung1 ji3 sik6 laat6 gaa3|Do you like spicy food?
+Y|我鍾意食辣|ngo5 zung1 ji3 sik6 laat6|Answer for you: do you like spicy food?
+O|我鍾意食辣|ngo5 zung1 ji3 sik6 laat6
+O|鍾意|zung1 ji3
+O|我鍾意|ngo5 zung1 ji3
+O|唔鍾意|m4 zung1 ji3
+O|唔係好鍾意|m4 hai6 hou2 zung1 ji3
+O|我唔食得辣|ngo5 m4 sik6 dak1 laat6
+O|我鍾意清淡啲|ngo5 zung1 ji3 cing1 daam6 di1
+O|少少辣|siu2 siu2 laat6
+U|Complaining and apologising|Say sorry, complain politely, and sort it out.
+I|唔好意思|m4 hou2 ji3 si1|excuse me; sorry
+I|對唔住|deoi3 m4 zyu6|sorry
+I|唔緊要|m4 gan2 jiu3|that's all right
+I|壞咗|waai6 zo2|broken
+I|換過個|wun6 gwo3 go3|to swap it for another
+I|退錢|teoi3 cin2|refund
+I|等咗好耐|dang2 zo2 hou2 noi6|waited ages
+I|太慢|taai3 maan6|too slow
+P|唔好意思呢個壞咗|m4 hou2 ji3 si1 ni1 go3 waai6 zo2|excuse me, this is broken
+P|可唔可以換過個|ho2 m4 ho2 ji5 wun6 gwo3 go3|could I swap it?
+T|有咩問題呀|jau5 me1 man6 tai4 aa3|Is something wrong?
+Y|唔好意思呢個壞咗|m4 hou2 ji3 si1 ni1 go3 waai6 zo2|Excuse me, this is broken.
+T|你想換過個定係退錢|nei5 soeng2 wun6 gwo3 go3 ding6 hai6 teoi3 cin2|Would you like a new one or a refund?
+Y|換過個|wun6 gwo3 go3|Answer for you: a new one or a refund?
+O|換過個|wun6 gwo3 go3
+O|我想換過個|ngo5 soeng2 wun6 gwo3 go3
+O|換過個啦|wun6 gwo3 go3 laa1
+O|退錢|teoi3 cin2
+O|我想退錢|ngo5 soeng2 teoi3 cin2
+O|可唔可以退錢|ho2 m4 ho2 ji5 teoi3 cin2
+T|好真係對唔住|hou2 zan1 hai6 deoi3 m4 zyu6|Of course, I'm so sorry.
+Y|唔緊要唔該|m4 gan2 jiu3 m4 goi1|That's all right, thanks.
+U|Connectives|Because, so, but, if, although.
+I|因為|jan1 wai6|because
+I|所以|so2 ji5|so; therefore
+I|但係|daan6 hai6|but
+I|雖然|seoi1 jin4|although
+I|如果|jyu4 gwo2|if
+I|仲有|zung6 jau5|and also
+I|定係|ding6 hai6|or (in questions)
+I|或者|waak6 ze2|or
+P|因為落雨所以我唔去|jan1 wai6 lok6 jyu5 so2 ji5 ngo5 m4 heoi3|because it's raining, I'm not going
+P|雖然好貴但係好正|seoi1 jin4 hou2 gwai3 daan6 hai6 hou2 zeng3|it's expensive, but it's great
+T|你聽日去唔去公園呀|nei5 ting1 jat6 heoi3 m4 heoi3 gung1 jyun2 aa3|Are you going to the park tomorrow?
+Y|如果唔落雨就去|jyu4 gwo2 m4 lok6 jyu5 zau6 heoi3|Answer for you: are you going?
+O|如果唔落雨就去|jyu4 gwo2 m4 lok6 jyu5 zau6 heoi3
+O|如果得閒就去|jyu4 gwo2 dak1 haan4 zau6 heoi3
+O|去|heoi3
+O|我去|ngo5 heoi3
+O|唔去|m4 heoi3
+O|我唔去|ngo5 m4 heoi3
+O|因為落雨所以唔去|jan1 wai6 lok6 jyu5 so2 ji5 m4 heoi3
+T|呢間餐廳點呀|ni1 gaan1 caan1 teng1 dim2 aa3|What's this restaurant like?
+Y|雖然好貴但係好好食|seoi1 jin4 hou2 gwai3 daan6 hai6 hou2 hou2 sik6|Answer for you: what's it like?
+O|雖然好貴但係好好食|seoi1 jin4 hou2 gwai3 daan6 hai6 hou2 hou2 sik6
+O|好好食|hou2 hou2 sik6
+O|幾好|gei2 hou2
+O|麻麻哋|maa4 maa2 dei2
+O|好貴|hou2 gwai3
+O|又平又好食|jau6 peng4 jau6 hou2 sik6
+O|唔係好好食|m4 hai6 hou2 hou2 sik6
+O|好正|hou2 zeng3
+T|你飲茶定係咖啡呀|nei5 jam2 caa4 ding6 hai6 gaa3 fe1 aa3|Tea or coffee?
+Y|飲茶|jam2 caa4|Answer for you: tea or coffee?
+O|飲茶|jam2 caa4
+O|茶|caa4
+O|我飲茶|ngo5 jam2 caa4
+O|咖啡|gaa3 fe1
+O|飲咖啡|jam2 gaa3 fe1
+O|我飲咖啡|ngo5 jam2 gaa3 fe1
+O|都得|dou1 dak1
+O|茶或者咖啡都得|caa4 waak6 ze2 gaa3 fe1 dou1 dak1
+U|Telling a story in order|First, then, afterwards, in the end.
+I|先|sin1|first
+I|跟住|gan1 zyu6|then; next
+I|後來|hau6 loi4|afterwards
+I|最後|zeoi3 hau6|in the end
+I|嗰日|go2 jat6|that day
+I|突然|dat6 jin4|suddenly
+I|唔見咗|m4 gin3 zo2|gone missing; lost
+I|搵到|wan2 dou2|to find
+P|先食飯跟住睇戲|sin1 sik6 faan6 gan1 zyu6 tai2 hei3|first we eat, then we watch a film
+P|發生咩事|faat3 sang1 me1 si6|what happened?
+P|我部手機唔見咗|ngo5 bou6 sau2 gei1 m4 gin3 zo2|my phone's gone missing (部: for machines)
+T|琴日發生咩事呀|kam4 jat6 faat3 sang1 me1 si6 aa3|What happened yesterday?
+Y|我部手機唔見咗|ngo5 bou6 sau2 gei1 m4 gin3 zo2|My phone went missing.
+T|跟住呢|gan1 zyu6 ne1|And then?
+Y|後來搵到|hau6 loi4 wan2 dou2|Afterwards I found it.
+T|喺邊度搵到㗎|hai2 bin1 dou6 wan2 dou2 gaa3|Where did you find it?
+Y|就喺間餐廳度|zau6 hai2 gaan1 caan1 teng1 dou6|Right there in the restaurant.
+T|好彩|hou2 coi2|Lucky!
+Y|最後我請朋友食飯|zeoi3 hau6 ngo5 ceng2 pang4 jau5 sik6 faan6|In the end I took my friend out for a meal.
+U|Polite requests|Ask nicely: could you, sorry to trouble you, please help.
+I|唔該你|m4 goi1 nei5|excuse me; would you mind
+I|幫手|bong1 sau2|to help
+I|幫我|bong1 ngo5|help me
+I|麻煩你|maa4 faan4 nei5|sorry to trouble you
+I|等陣|dang2 zan6|wait a moment
+I|講慢啲|gong2 maan6 di1|speak a bit slower
+I|開門|hoi1 mun4|to open the door
+I|唔使|m4 sai2|no need
+P|唔該幫我影相|m4 goi1 bong1 ngo5 jing2 soeng2|could you take a photo for me?
+P|可唔可以講慢啲|ho2 m4 ho2 ji5 gong2 maan6 di1|could you speak a bit slower?
+T|有咩事呀|jau5 me1 si6 aa3|Yes? What is it?
+Y|唔該幫我影相|m4 goi1 bong1 ngo5 jing2 soeng2|Could you take a photo for me?
+T|冇問題|mou5 man6 tai4|No problem.
+Y|多謝你幫手|do1 ze6 nei5 bong1 sau2|Thanks for your help.
+T|使唔使幫手呀|sai2 m4 sai2 bong1 sau2 aa3|Do you need a hand?
+Y|唔使喇唔該|m4 sai2 laa3 m4 goi1|Answer for you: do you need help?
+O|唔使喇唔該|m4 sai2 laa3 m4 goi1
+O|唔使|m4 sai2
+O|唔使唔該|m4 sai2 m4 goi1
+O|好呀唔該|hou2 aa3 m4 goi1
+O|麻煩你|maa4 faan4 nei5
+O|麻煩晒|maa4 faan4 saai3
+O|多謝你|do1 ze6 nei5
+U|Phone calls|Answer, say who it is, call back.
+I|邊位|bin1 wai2|who (polite)
+I|打錯|daa2 co3|to dial the wrong number
+I|聽唔清楚|teng1 m4 cing1 co2|can't hear clearly
+I|收得唔好|sau1 dak1 m4 hou2|bad reception
+I|覆電話|fuk1 din6 waa2|to call back
+I|遲啲|ci4 di1|a bit later
+I|留口訊|lau4 hau2 seon3|to leave a message
+I|唔喺度|m4 hai2 dou6|not in; not here
+P|請問邊位|ceng2 man6 bin1 wai2|may I ask who's calling?
+P|我遲啲覆你電話|ngo5 ci4 di1 fuk1 nei5 din6 waa2|I'll call you back later
+T|請問邊位呀|ceng2 man6 bin1 wai2 aa3|Who's calling, please?
+Y|我係王明|ngo5 hai6 wong4 ming4|It's Wong Ming.
+T|收得唔好聽唔清楚|sau1 dak1 m4 hou2 teng1 m4 cing1 co2|The reception's bad, I can't hear you.
+Y|我遲啲覆你電話|ngo5 ci4 di1 fuk1 nei5 din6 waa2|I'll call you back later.
+T|你打錯咗喎|nei5 daa2 co3 zo2 wo3|You've got the wrong number, you know.
+Y|對唔住|deoi3 m4 zyu6|Answer for you: say sorry.
+O|對唔住|deoi3 m4 zyu6
+O|唔好意思|m4 hou2 ji3 si1
+O|對唔住打錯咗|deoi3 m4 zyu6 daa2 co3 zo2
+O|唔好意思打錯咗|m4 hou2 ji3 si1 daa2 co3 zo2
+U|A two-minute chat|A whole conversation: catching up with a friend.
+I|好耐冇見|hou2 noi6 mou5 gin3|long time no see
+I|最近點呀|zeoi3 gan6 dim2 aa3|how have you been?
+I|幾好|gei2 hou2|pretty good
+I|有啲忙|jau5 di1 mong4|a bit busy
+I|行山|haang4 saan1|to go hiking
+I|朝早|ziu1 zou2|morning
+I|地鐵站|dei6 tit3 zaam6|MTR station
+I|到時見|dou3 si4 gin3|see you then
+T|好耐冇見|hou2 noi6 mou5 gin3|Long time no see!
+Y|好耐冇見最近點呀|hou2 noi6 mou5 gin3 zeoi3 gan6 dim2 aa3|Long time no see! How have you been?
+T|幾好呀你呢|gei2 hou2 aa3 nei5 ne1|Pretty good, and you?
+Y|最近有啲忙|zeoi3 gan6 jau5 di1 mong4|A bit busy lately.
+T|週末有咩打算|zau1 mut6 jau5 me1 daa2 syun3|Any plans for the weekend?
+Y|我打算去行山|ngo5 daa2 syun3 heoi3 haang4 saan1|I'm planning to go hiking.
+T|我都想去|ngo5 dou1 soeng2 heoi3|I'd like to come too.
+Y|好呀我哋一齊去啦|hou2 aa3 ngo5 dei6 jat1 cai4 heoi3 laa1|Great, let's go together.
+T|幾點見|gei2 dim2 gin3|What time shall we meet?
+Y|朝早八點喺地鐵站見|ziu1 zou2 baat3 dim2 hai2 dei6 tit3 zaam6 gin3|Eight in the morning, at the MTR station.
+T|好呀到時見|hou2 aa3 dou3 si4 gin3|OK, see you then!
+ST|A weekend in Macau|Wong Ming visits a friend.
+SS|上個週末王明去咗澳門|soeng6 go3 zau1 mut6 wong4 ming4 heoi3 zo2 ou3 mun2|Last weekend Wong Ming went to Macau.
+SS|佢搭船去嘅|keoi5 daap3 syun4 heoi3 ge3|He went by ferry.
+SS|佢嘅大學同學住喺澳門|keoi5 ge3 daai6 hok6 tung4 hok6 zyu6 hai2 ou3 mun2|His university friend lives in Macau.
+SS|佢哋先去食葡撻|keoi5 dei6 sin1 heoi3 sik6 pou4 taat1|First they went for egg tarts.
+SS|跟住去大三巴影相|gan1 zyu6 heoi3 daai6 saam1 baa1 jing2 soeng2|Then they took photos at the Ruins of St Paul's.
+SS|雖然落雨但係好好玩|seoi1 jin4 lok6 jyu5 daan6 hai6 hou2 hou2 waan2|It rained, but it was great fun.
+SS|佢哋玩得好開心|keoi5 dei6 waan2 dak1 hou2 hoi1 sam1|They had a great time.
+SQ|王明去咗邊度|wong4 ming4 heoi3 zo2 bin1 dou6|Where did Wong Ming go?
+SA|澳門|ou3 mun2
+SA|去咗澳門|heoi3 zo2 ou3 mun2
+SA|佢去咗澳門|keoi5 heoi3 zo2 ou3 mun2
+SA|王明去咗澳門|wong4 ming4 heoi3 zo2 ou3 mun2
+SQ|佢點去澳門|keoi5 dim2 heoi3 ou3 mun2|How did he get to Macau?
+SA|搭船|daap3 syun4
+SA|搭船去|daap3 syun4 heoi3
+SA|佢搭船去|keoi5 daap3 syun4 heoi3
+SA|佢搭船去澳門|keoi5 daap3 syun4 heoi3 ou3 mun2
+SQ|佢哋先食咗乜嘢|keoi5 dei6 sin1 sik6 zo2 mat1 je5|What did they eat first?
+SA|葡撻|pou4 taat1
+SA|食葡撻|sik6 pou4 taat1
+SA|食咗葡撻|sik6 zo2 pou4 taat1
+SA|佢哋先食咗葡撻|keoi5 dei6 sin1 sik6 zo2 pou4 taat1
+SQ|天氣點呀|tin1 hei3 dim2 aa3|What was the weather like?
+SA|落雨|lok6 jyu5
+SA|落咗雨|lok6 zo2 jyu5
+SA|天氣唔好|tin1 hei3 m4 hou2
+SA|嗰日落雨|go2 jat6 lok6 jyu5
+ST|Lam Na's new flat|Lam Na moves house.
+SS|林娜最近搬咗屋|lam4 naa4 zeoi3 gan6 bun1 zo2 uk1|Lam Na moved house recently.
+SS|佢新屋有兩間房|keoi5 san1 uk1 jau5 loeng5 gaan1 fong2|Her new flat has two bedrooms.
+SS|間屋就喺地鐵站附近|gaan1 uk1 zau6 hai2 dei6 tit3 zaam6 fu6 gan6|The flat is right by the MTR station.
+SS|附近又好靜|fu6 gan6 jau6 hou2 zing6|And the area is quiet.
+SS|不過廚房有啲細|bat1 gwo3 cyu4 fong2 jau5 di1 sai3|But the kitchen is a bit small.
+SS|週末佢請朋友嚟食飯|zau1 mut6 keoi5 ceng2 pang4 jau5 lai4 sik6 faan6|At the weekend she had friends round for dinner.
+SS|大家都好鍾意佢嘅新屋|daai6 gaa1 dou1 hou2 zung1 ji3 keoi5 ge3 san1 uk1|Everyone loved her new home.
+SQ|佢新屋有幾多間房|keoi5 san1 uk1 jau5 gei2 do1 gaan1 fong2|How many bedrooms does her flat have?
+SA|兩間|loeng5 gaan1
+SA|兩間房|loeng5 gaan1 fong2
+SA|有兩間房|jau5 loeng5 gaan1 fong2
+SA|佢新屋有兩間房|keoi5 san1 uk1 jau5 loeng5 gaan1 fong2
+SQ|間屋遠唔遠地鐵站|gaan1 uk1 jyun5 m4 jyun5 dei6 tit3 zaam6|Is the flat far from the MTR?
+SA|唔遠|m4 jyun5
+SA|就喺地鐵站附近|zau6 hai2 dei6 tit3 zaam6 fu6 gan6
+SA|喺地鐵站附近|hai2 dei6 tit3 zaam6 fu6 gan6
+SA|唔係好遠|m4 hai6 hou2 jyun5
+SQ|廚房點呀|cyu4 fong2 dim2 aa3|What's the kitchen like?
+SA|有啲細|jau5 di1 sai3
+SA|廚房有啲細|cyu4 fong2 jau5 di1 sai3
+SA|好細|hou2 sai3
+SA|唔係好大|m4 hai6 hou2 daai6
+SQ|週末佢做咗乜嘢|zau1 mut6 keoi5 zou6 zo2 mat1 je5|What did she do at the weekend?
+SA|請朋友嚟食飯|ceng2 pang4 jau5 lai4 sik6 faan6
+SA|請朋友食飯|ceng2 pang4 jau5 sik6 faan6
+SA|佢請朋友嚟食飯|keoi5 ceng2 pang4 jau5 lai4 sik6 faan6
+SA|請朋友嚟屋企食飯|ceng2 pang4 jau5 lai4 uk1 kei2 sik6 faan6

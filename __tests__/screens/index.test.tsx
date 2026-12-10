@@ -26,7 +26,8 @@ test('shows Stage 0 with the first unit open and the rest locked, plus Free prac
   expect(view.getAllByLabelText('Stage test, locked')).toHaveLength(1); // only the current stage is unfolded
   expect(view.getByText(/Stage 1 · Survival/)).toBeTruthy();
   expect(view.getByText(/Stage 2 · Everyday/)).toBeTruthy();
-  expect(view.getByText(/Stage 3 · Conversational: coming next/)).toBeTruthy();
+  expect(view.getByText(/Stage 3 · Conversational/)).toBeTruthy();
+  expect(view.getByText(/Stage 4 · Independent: coming next/)).toBeTruthy();
 });
 
 test('a finished unit shows as done and opens the next one', async () => {
