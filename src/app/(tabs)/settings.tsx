@@ -1,5 +1,5 @@
 import { useCallback, useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
 import { currentUpdateState } from '../../updates/updateInfo';
@@ -8,6 +8,7 @@ import { offlineReadiness, translationTarget, type LangReadiness } from '../../o
 import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
 import { useTheme } from '../../ui/theme';
+import { Tap } from '../../ui/Tap';
 import type { Language } from '../../types';
 
 const LANGS: { lang: Language; name: string }[] = [{ lang: 'mandarin', name: 'Mandarin' }, { lang: 'cantonese', name: 'Cantonese' }];
@@ -60,9 +61,9 @@ export default function Settings() {
     </View>
   );
   const link = (label: string, onPress: () => void, a11y?: string) => (
-    <Pressable accessibilityRole="button" accessibilityLabel={a11y ?? label} onPress={onPress} hitSlop={8}>
+    <Tap accessibilityRole="button" accessibilityLabel={a11y ?? label} onPress={onPress} hitSlop={8}>
       <Text style={{ color: t.accent, fontSize: 16 }}>{label}</Text>
-    </Pressable>
+    </Tap>
   );
 
   return (

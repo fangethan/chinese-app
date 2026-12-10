@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { CourseUnit } from '../content/course';
 import { speakModel } from '../speech/voice';
 import { useTheme } from '../ui/theme';
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
+import { AudioButton } from '../ui/AudioButton';
 
 /**
  * Use it: a mini-conversation. Sheng says the other person's lines; the learner answers
@@ -42,12 +43,8 @@ export function UseItExercise({ unit, lineId, onResult, onBusyChange }: {
       ))}
       {prompt && (
         <View style={styles.row}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Play their line" onPress={() => speakModel(prompt.item.text, lang).catch(() => {})} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
-            <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear them again</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Play their line slowly" onPress={() => speakModel(prompt.item.text, lang, { slow: true }).catch(() => {})} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
-            <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
-          </Pressable>
+          <AudioButton label="▶ Hear them again" accessibilityLabel="Play their line" play={() => speakModel(prompt.item.text, lang)} />
+          <AudioButton label="🐢 Slow" accessibilityLabel="Play their line slowly" play={() => speakModel(prompt.item.text, lang, { slow: true })} />
         </View>
       )}
       <Text style={{ color: t.muted, textAlign: 'center' }}>

@@ -5,7 +5,7 @@ import { Link } from 'expo-router';
 import type { PracticeItem } from '../content/types';
 import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
-import { playUri, stopPlayback } from '../audio/play';
+import { playUriToEnd, stopPlayback } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
@@ -22,6 +22,8 @@ import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
 import { matchAnswer } from '../lessons/openAnswer';
 import { logEvent } from '../diagnostics/log';
+import { AudioButton } from '../ui/AudioButton';
+import { Tap } from '../ui/Tap';
 import { transcriptOutcome } from '../feedback/transcript';
 import { confusionsFrom } from '../weakspots/confusions';
 import { recordAttempt } from '../weakspots/store';
@@ -61,7 +63,6 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   const { width } = useWindowDimensions();
   const rec = useRecorder();
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
-  const [modelBusy, setModelBusy] = useState(false);
   const [modelError, setModelError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(mode !== 'recall' && !answers);
   /** Answer your way, switched to the example (no transcript to tell which answer was said). */
@@ -102,7 +103,6 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
   const playModel = async () => {
     takeSpeaker();
-    setModelBusy(true);
     setModelError(null);
     try {
       await speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang);
@@ -111,8 +111,6 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       setModelError(e instanceof VoiceUnavailable ? noVoiceCopy(lang)
         : e instanceof VoiceDidNotStart ? 'The voice didn’t play. Turn the volume up and try again.'
         : 'The native voice couldn’t play. Try again.');
-    } finally {
-      setModelBusy(false);
     }
   };
 
@@ -258,17 +256,20 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {openMessage && <Text style={[styles.message, { color: t.text }]}>{openMessage}</Text>}
 
       <View style={styles.buttons}>
-        {revealed && <Btn label={modelBusy ? 'Loading…' : '▶ Native'} onPress={playModel} disabled={modelBusy} />}
-        {revealed && <Btn label="🐢 Slow" accessibilityLabel="Play slowly" onPress={() => { takeSpeaker(); speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }).catch(() => {}); }} />}
-        {phase.kind === 'result' && <Btn label="▶ Mine" onPress={() => { takeSpeaker(); playUri(phase.recordingUri); }} />}
+        {revealed && <AudioButton label="▶ Native" play={playModel} />}
+        {revealed && <AudioButton label="🐢 Slow" accessibilityLabel="Play slowly" play={() => { takeSpeaker(); return speakModel(phase.kind === 'result' ? phase.target.text : item.text, lang, { slow: true }); }} />}
+        {phase.kind === 'result' && <AudioButton label="▶ Mine" play={() => { takeSpeaker(); return playUriToEnd(phase.recordingUri); }} />}
         {phase.kind === 'result' && mode === 'shadow' && (
           // Shadowing: the native line, then yours straight after, to compare (design §7p).
-          <Btn label="▶ Both" onPress={() => {
+          <AudioButton label="▶ Both" play={async (stillOn) => {
             const uri = phase.recordingUri;
             const run = takeSpeaker();
-            speakModel(phase.target.text, lang)
-              .then(() => { if (alive.current && run === playRun.current) playUri(uri); })
-              .catch(() => { if (alive.current) setModelError('The voice didn’t play. Turn the volume up and try again.'); });
+            try {
+              await speakModel(phase.target.text, lang);
+              if (stillOn() && alive.current && run === playRun.current) await playUriToEnd(uri);
+            } catch {
+              if (alive.current) setModelError('The voice didn’t play. Turn the volume up and try again.');
+            }
           }} />
         )}
       </View>
@@ -349,15 +350,15 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 function Btn({ label, onPress, disabled, accessibilityLabel }: { label: string; onPress: () => void; disabled?: boolean; accessibilityLabel?: string }) {
   const t = useTheme();
   return (
-    <Pressable
+    <Tap
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [styles.btn, { borderColor: t.line, backgroundColor: t.card, opacity: pressed || disabled ? 0.6 : 1 }]}
+      style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}
     >
       <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
-    </Pressable>
+    </Tap>
   );
 }
 

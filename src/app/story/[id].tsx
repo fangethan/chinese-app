@@ -9,6 +9,8 @@ import { speakModel, speakParts } from '../../speech/voice';
 import { recordStory } from '../../state/progress';
 import { useTheme } from '../../ui/theme';
 import { PrimaryButton } from '../../ui/PrimaryButton';
+import { AudioButton } from '../../ui/AudioButton';
+import { Tap } from '../../ui/Tap';
 
 /** Storytime (design §7l): listen to a short story, then answer questions about it aloud. */
 export default function StoryScreen() {
@@ -48,7 +50,7 @@ export default function StoryScreen() {
       {step === 'listen' && (
         <>
           <View style={styles.row}>
-            <Btn label="▶ Play the story" onPress={() => { speakParts(story.sentences.map((s) => ({ text: s.text, lang }))).catch(() => {}); }} />
+            <AudioButton accent label="▶ Play the story" play={() => speakParts(story.sentences.map((s) => ({ text: s.text, lang })))} />
             <Btn label={showWords ? 'Hide words' : 'Show words'} onPress={() => setShowWords((v) => !v)} />
           </View>
           <Text style={{ color: t.muted, textAlign: 'center' }}>Listen first. Tap a sentence for its English.</Text>
@@ -60,8 +62,8 @@ export default function StoryScreen() {
                   : <Text style={{ color: t.muted }}>Sentence {i + 1}</Text>}
                 {english.has(s.id) && <Text style={{ color: t.muted, marginTop: 2 }}>{s.english}</Text>}
               </Pressable>
-              <Btn label="▶" accessibilityLabel={`Play sentence ${i + 1}`} onPress={() => { speakModel(s.text, lang).catch(() => {}); }} />
-              <Btn label="🐢 Slow" accessibilityLabel={`Play sentence ${i + 1} slowly`} onPress={() => { speakModel(s.text, lang, { slow: true }).catch(() => {}); }} />
+              <AudioButton label="▶" accessibilityLabel={`Play sentence ${i + 1}`} play={() => speakModel(s.text, lang)} />
+              <AudioButton label="🐢 Slow" accessibilityLabel={`Play sentence ${i + 1} slowly`} play={() => speakModel(s.text, lang, { slow: true })} />
             </View>
           ))}
           <PrimaryButton label="Answer the questions" onPress={() => setStep('questions')} />
@@ -107,8 +109,8 @@ function Question({ q }: { q: StoryQuestion }) {
     <View style={{ gap: 8, alignItems: 'center' }}>
       <Text style={[styles.han, { color: t.text }]}>{q.item.text}</Text>
       <View style={styles.row}>
-        <Btn label="▶ Ask again" onPress={() => { speakModel(q.item.text, lang).catch(() => {}); }} />
-        <Btn label="🐢 Slow" accessibilityLabel="Ask slowly" onPress={() => { speakModel(q.item.text, lang, { slow: true }).catch(() => {}); }} />
+        <AudioButton label="▶ Ask again" play={() => speakModel(q.item.text, lang)} />
+        <AudioButton label="🐢 Slow" accessibilityLabel="Ask slowly" play={() => speakModel(q.item.text, lang, { slow: true })} />
       </View>
     </View>
   );
@@ -117,9 +119,9 @@ function Question({ q }: { q: StoryQuestion }) {
 function Btn({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
+    <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
       <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
-    </Pressable>
+    </Tap>
   );
 }
 

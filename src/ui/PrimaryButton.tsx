@@ -1,13 +1,14 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { Tap } from './Tap';
 import { useTheme } from './theme';
 
 /** The app's main call-to-action button (Continue, Start, Back to course…). */
 export function PrimaryButton({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
   const t = useTheme();
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.button, { backgroundColor: t.accent }]}>
+    <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.button, { backgroundColor: t.accent }]}>
       <Text style={styles.label}>{label}</Text>
-    </Pressable>
+    </Tap>
   );
 }
 

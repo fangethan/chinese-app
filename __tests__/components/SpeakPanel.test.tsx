@@ -12,7 +12,10 @@ jest.mock('../../src/audio/useRecorder', () => ({
   MicDenied: class extends Error {},
   useRecorder: () => ({ start: async () => {}, stop: async () => 'file:///rec.wav', recording: false, permission: 'granted' }),
 }));
-jest.mock('../../src/audio/play', () => ({ playUri: jest.fn(), stopPlayback: jest.fn() }));
+jest.mock('../../src/audio/play', () => {
+  const playUri = jest.fn();
+  return { playUri, playUriToEnd: jest.fn(async (uri: string) => { playUri(uri); }), stopPlayback: jest.fn() };
+});
 const mockSpeakParts = jest.fn(async (..._a: unknown[]) => {});
 const mockSpeakModel = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/speech/voice', () => {
@@ -336,12 +339,14 @@ test('▶ Mine during ▶ Both plays yours once, not again when the voice ends',
   expect(play.playUri).toHaveBeenCalledTimes(1);
 });
 
-test('▶ Both tapped twice plays your recording once, after the last voice', async () => {
+test('▶ Both shows ■ while playing; tapping it again stops, so your recording doesn’t play after all', async () => {
   const { view, play, pending } = await shadowWithResult();
   await fireEvent.press(view.getByText('▶ Both'));
-  await fireEvent.press(view.getByText('▶ Both'));
+  expect(view.getByText('■ Both')).toBeTruthy();
+  await fireEvent.press(view.getByText('■ Both'));
   await act(async () => pending.forEach((r) => r()));
-  expect(play.playUri).toHaveBeenCalledTimes(1);
+  expect(play.playUri).not.toHaveBeenCalled();
+  expect(view.getByText('▶ Both')).toBeTruthy();
 });
 
 test('leaving the panel also stops your recording playing', async () => {

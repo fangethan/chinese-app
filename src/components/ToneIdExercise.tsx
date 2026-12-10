@@ -6,6 +6,7 @@ import { speakModel } from '../speech/voice';
 import { romanizeWithTone } from '../tones/describe';
 import { useTheme } from '../ui/theme';
 import type { SpeakResult } from './SpeakPanel';
+import { AudioButton } from '../ui/AudioButton';
 
 /**
  * Hear it: listen, then pick each syllable's tone. Graded against the tones as spoken
@@ -41,12 +42,8 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
       {/* An ear test: the characters (which a reader may know) appear only after Check. */}
       <Text style={[styles.hanzi, { color: t.text }]}>{checked === null ? '？' : item.text}</Text>
       <View style={styles.row}>
-        <Pressable accessibilityRole="button" onPress={() => speakModel(item.text, lang).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
-          <Text style={{ color: t.text, fontWeight: '600' }}>▶ Hear it again</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel="Play slowly" onPress={() => speakModel(item.text, lang, { slow: true }).catch(() => {})} style={[styles.again, { borderColor: t.line, backgroundColor: t.card }]}>
-          <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
-        </Pressable>
+        <AudioButton label="▶ Hear it again" play={() => speakModel(item.text, lang)} />
+        <AudioButton label="🐢 Slow" accessibilityLabel="Play slowly" play={() => speakModel(item.text, lang, { slow: true })} />
       </View>
 
       {item.spoken.map((s, i) => (

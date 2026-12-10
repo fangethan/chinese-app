@@ -8,6 +8,8 @@ import { jyutpingOf } from '../../lookup/cantonese';
 import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
+import { AudioButton } from '../../ui/AudioButton';
+import { Tap } from '../../ui/Tap';
 import type { Language } from '../../types';
 import { LookupResult, pinyinMarks } from '../../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
@@ -149,7 +151,7 @@ export default function Lookup() {
 
   const say = (text: string, lang: Language, slow: boolean) => {
     setSayError(null);
-    speakModel(text, lang, { slow }).catch((e: unknown) => {
+    return speakModel(text, lang, { slow }).catch((e: unknown) => {
       logEvent('voice', { lang, where: 'lookup-all', error: e instanceof Error ? e.message : String(e) });
       setSayError(e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.');
     });
@@ -160,12 +162,8 @@ export default function Lookup() {
       <View style={styles.sayRow}>
         {([['mandarin', 'Mandarin', mandarin], ['cantonese', 'Cantonese', cantonese]] as const).map(([lang, name, text]) => (
           <View key={lang} style={styles.sayPair}>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Say it all in ${name}`} onPress={() => say(text, lang, false)} style={[styles.sayBtn, { borderColor: t.accent }]}>
-              <Text style={{ color: t.accent, fontWeight: '700' }}>▶ {name}</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Say it all in ${name} slowly`} onPress={() => say(text, lang, true)} style={[styles.sayBtn, { borderColor: t.line }]}>
-              <Text style={{ color: t.text, fontWeight: '600' }}>🐢 Slow</Text>
-            </Pressable>
+            <AudioButton accent label={`▶ ${name}`} accessibilityLabel={`Say it all in ${name}`} play={() => say(text, lang, false)} />
+            <AudioButton label="🐢 Slow" accessibilityLabel={`Say it all in ${name} slowly`} play={() => say(text, lang, true)} />
           </View>
         ))}
       </View>
@@ -181,7 +179,7 @@ export default function Lookup() {
       {known.length > 0 && sayRow(known.map((p) => p.entry!.simplified).join(''), known.map((p) => p.entry!.traditional).join(''))}
       <View style={styles.breakdown}>
         {pieces.map((p, i) => (
-          <Pressable
+          <Tap
             key={`${p.english}-${i}`}
             accessibilityRole="button"
             disabled={!p.entry}
@@ -196,7 +194,7 @@ export default function Lookup() {
                 <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(p.entry.traditional)}</Text>
               </>
             ) : <Text style={{ color: t.muted, fontSize: 12, fontStyle: 'italic' }}>not in the dictionary</Text>}
-          </Pressable>
+          </Tap>
         ))}
       </View>
       <Text style={{ color: t.muted, fontSize: 12 }}>Tap a word for more. Names and brands stay as they are.</Text>
@@ -207,7 +205,7 @@ export default function Lookup() {
   const breakdown = (text: string) => (
     <View style={styles.breakdown}>
       {segment(text).map((s, i) => (
-        <Pressable
+        <Tap
           key={`${s.word}-${i}`}
           disabled={!s.entry}
           onPress={() => setOpen(s.entry)}
@@ -217,7 +215,7 @@ export default function Lookup() {
           {s.entry && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
           {s.entry && <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(s.entry.traditional)}</Text>}
           {s.entry && <Text style={{ color: t.text, fontSize: 12 }} numberOfLines={1}>{s.entry.english[0]}</Text>}
-        </Pressable>
+        </Tap>
       ))}
     </View>
   );
@@ -344,7 +342,6 @@ const styles = StyleSheet.create({
   piece: { borderWidth: 1, borderRadius: 10, padding: 8, alignItems: 'center', minWidth: 64, maxWidth: 140 },
   sayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   sayPair: { flexDirection: 'row', gap: 6 },
-  sayBtn: { borderWidth: 1.5, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
   translation: { fontSize: 24 },
   line: { borderWidth: 1, borderRadius: 12, padding: 12 },

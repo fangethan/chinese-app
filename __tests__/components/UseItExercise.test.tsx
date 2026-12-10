@@ -3,6 +3,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 const mockSpeakModel = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/speech/voice', () => ({
   speakModel: (...a: unknown[]) => mockSpeakModel(...a),
+  stopSpeaking: jest.fn(),
   VoiceUnavailable: class extends Error {},
 }));
 jest.mock('../../src/components/SpeakPanel', () => ({

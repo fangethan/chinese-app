@@ -6,6 +6,7 @@ import { cantoneseFor } from '../lookup/cantonese';
 import { speakModel, VoiceUnavailable } from '../speech/voice';
 import { noVoiceCopy } from '../feedback/copy';
 import { logEvent } from '../diagnostics/log';
+import { AudioButton } from '../ui/AudioButton';
 import { romanizeWithTone } from '../tones/describe';
 import { useTheme } from '../ui/theme';
 import type { Language, Tone } from '../types';
@@ -39,15 +40,13 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
   const [voiceError, setVoiceError] = useState<Partial<Record<Language, string>>>({});
   const play = (lang: Language, slow: boolean) => {
     setVoiceError((e) => ({ ...e, [lang]: undefined }));
-    speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch((e: unknown) => {
+    return speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch((e: unknown) => {
       logEvent('voice', { lang, where: 'lookup', error: e instanceof Error ? e.message : String(e) });
       setVoiceError((v) => ({ ...v, [lang]: e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.' }));
     });
   };
-  const small = (label: string, a11y: string, onPress: () => void) => (
-    <Pressable key={a11y} accessibilityRole="button" accessibilityLabel={a11y} onPress={onPress} style={[styles.small, { borderColor: t.line }]}>
-      <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
-    </Pressable>
+  const small = (label: string, a11y: string, onPress: () => Promise<unknown>) => (
+    <AudioButton key={a11y} small label={label} accessibilityLabel={a11y} play={onPress} />
   );
 
   return (
