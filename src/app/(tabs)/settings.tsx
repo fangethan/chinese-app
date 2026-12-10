@@ -9,13 +9,17 @@ import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
 import { useTheme } from '../../ui/theme';
 import { Tap } from '../../ui/Tap';
+import { setAppearance, useAppearance } from '../../state/appearance';
 import type { Language } from '../../types';
+
+const APPEARANCE_LABEL = { system: 'System', light: 'Light', dark: 'Dark' } as const;
 
 const LANGS: { lang: Language; name: string }[] = [{ lang: 'mandarin', name: 'Mandarin' }, { lang: 'cantonese', name: 'Cantonese' }];
 
 /** Settings as status at a glance (UX review): your voice, the iPhone's voices, this copy of the app, help. */
 export default function Settings() {
   const t = useTheme();
+  const appearance = useAppearance();
   const [install, setInstall] = useState<InstallInfo | null>(null);
   const [calibrated, setCalibrated] = useState<Record<string, boolean>>({});
   const [ready, setReady] = useState<Record<Language, LangReadiness> | null>(null);
@@ -75,6 +79,26 @@ export default function Settings() {
         </View>
       ), lang)))}
       <Text style={[styles.note, { color: t.muted }]}>Calibrating takes 20 seconds and makes tone checking fit your voice.</Text>
+
+      {section('Appearance', (
+        <View accessibilityRole="radiogroup" style={[styles.segment, { backgroundColor: t.bg, borderColor: t.line }]}>
+          {(['system', 'light', 'dark'] as const).map((c) => {
+            const on = appearance === c;
+            return (
+              <Tap
+                key={c}
+                accessibilityRole="radio"
+                accessibilityLabel={`Appearance: ${APPEARANCE_LABEL[c]}`}
+                accessibilityState={{ checked: on }}
+                onPress={() => { void setAppearance(c); }}
+                style={[styles.segmentItem, on && { backgroundColor: t.card, borderColor: t.line }]}
+              >
+                <Text style={{ color: on ? t.text : t.muted, fontWeight: on ? '700' : '500' }}>{APPEARANCE_LABEL[c]}</Text>
+              </Tap>
+            );
+          })}
+        </View>
+      ))}
 
       {section('Ready for offline (e.g. on a plane)', LANGS.map(({ lang, name }) => {
         const r = ready?.[lang];
@@ -146,5 +170,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: 14, padding: 14, gap: 12 },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   split: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  segment: { flexDirection: 'row', borderWidth: 1, borderRadius: 10, padding: 3, gap: 3 },
+  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: 'transparent' },
   note: { marginTop: -10, marginLeft: 4, lineHeight: 20 },
 });

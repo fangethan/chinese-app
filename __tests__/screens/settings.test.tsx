@@ -78,3 +78,16 @@ test('Report a problem opens Diagnostics; credits live on their own page', async
   expect((await view.findAllByText(/CC-CEDICT/)).length).toBeGreaterThan(0);
   expect(view.getByText(/CC-Canto/)).toBeTruthy();
 });
+
+test('Appearance: pick System, Light or Dark', async () => {
+  const { Appearance } = require('react-native');
+  const set = jest.spyOn(Appearance, 'setColorScheme').mockImplementation(() => {});
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  await fireEvent.press(await view.findByLabelText('Appearance: Dark'));
+  expect(set).toHaveBeenLastCalledWith('dark');
+  expect(view.getByLabelText('Appearance: Dark').props.accessibilityState).toMatchObject({ checked: true });
+  await fireEvent.press(view.getByLabelText('Appearance: System'));
+  expect(set).toHaveBeenLastCalledWith('unspecified');
+  expect(view.getByLabelText('Appearance: System').props.accessibilityRole).toBe('radio');
+  set.mockRestore();
+});

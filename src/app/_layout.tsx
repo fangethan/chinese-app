@@ -1,16 +1,28 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, Text } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
 import { CrashScreen } from '../diagnostics/CrashScreen';
 import { startDiagnostics } from '../diagnostics/startup';
+import { appearanceLoaded } from '../state/appearance';
+
+// Start reading the saved Light/Dark choice as soon as the app loads.
+const appearanceReady = appearanceLoaded();
 
 /** A crash anywhere below shows a calm screen and is recorded (Settings → Diagnostics). */
 export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const t = useTheme();
-  useEffect(() => { startDiagnostics(); }, []);
+  // Draw nothing until the saved look is applied, so Light/Dark never flashes the other scheme at launch.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    startDiagnostics();
+    let alive = true;
+    void appearanceReady.then(() => { if (alive) setReady(true); });
+    return () => { alive = false; };
+  }, []);
+  if (!ready) return null;
   return (
     <Stack
       screenOptions={{
