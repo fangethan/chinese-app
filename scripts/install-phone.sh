@@ -3,6 +3,11 @@
 # over Tailscale built in. Device: first argument or SHENG_DEVICE (kept out of the repo).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Build from a clean copy of GitHub's master (merged code only), the same way updates are published.
+if [ -z "${HONEYTALK_CLEAN_COPY:-}" ]; then
+  export HONEYTALK_CLEAN_COPY=1
+  exec bash scripts/in-clean-master.sh scripts/install-phone.sh "$@"
+fi
 DEVICE="${1:-${SHENG_DEVICE:-}}"
 source scripts/sheng-env.sh
 export LANG=en_US.UTF-8
