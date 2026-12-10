@@ -27,7 +27,18 @@ test('Stage 1 gives zh enough words for a drill', () => {
 });
 
 test('a weak spot with fewer than 3 course words gets no drill', () => {
-  expect(buildWeakSpotUnit('mandarin', ['final:iong>ong'], empty, seq)).toBeNull();
+  // A final that only one or two course words contain, found from the course so the test holds as stages are added.
+  const words = new Map<string, Set<string>>();
+  for (const it of getStages('mandarin').flatMap((s) => s.units.flatMap((u) => u.items))) {
+    for (const s of it.spoken) {
+      const { final } = splitSyllable('mandarin', s.base);
+      if (!words.has(final)) words.set(final, new Set());
+      words.get(final)!.add(it.text);
+    }
+  }
+  const rare = [...words].find(([, texts]) => texts.size < 3)?.[0];
+  expect(rare).toBeDefined();
+  expect(buildWeakSpotUnit('mandarin', [`final:${rare}>x`], empty, seq)).toBeNull();
 });
 
 test('prefers words from units already reached', () => {
