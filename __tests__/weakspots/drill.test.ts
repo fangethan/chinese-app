@@ -42,11 +42,14 @@ test('a weak spot with fewer than 3 course words gets no drill', () => {
 });
 
 test('prefers words from units already reached', () => {
-  const u3 = getStages('mandarin')[0].units[2]; // Tones 2 and 3
+  const stages = getStages('mandarin');
+  const u3 = stages[0].units[2]; // Tones 2 and 3
   const unit = buildWeakSpotUnit('mandarin', ['tone:3>2'], { ...empty, doneUnits: [u3.id] }, seq)!;
-  const reachedIds = new Set(u3.items.map((i) => i.id));
-  const fromReached = unit.items.filter((i) => reachedIds.has(i.id)).length;
-  expect(fromReached).toBe(Math.min(unit.items.length, u3.items.filter((i) => i.spoken.some((s) => s.tone === 3)).length));
+  const ids = (units: { items: { id: string }[] }[]) => new Set(units.flatMap((u) => u.items.map((i) => i.id)));
+  const done = ids([u3]);
+  const locked = ids(stages.slice(2).flatMap((s) => s.units)); // Stage 2 on waits for the Stage 1 test
+  expect(unit.items.some((i) => done.has(i.id))).toBe(true);
+  expect(unit.items.some((i) => locked.has(i.id))).toBe(false);
 });
 
 test('null when fewer than 3 course words contain it', () => {

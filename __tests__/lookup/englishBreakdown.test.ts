@@ -32,3 +32,9 @@ test('spelling suggestions prefer a close word of the same shape', () => {
 test('"pls" is treated like please (skipped), not as an unknown word', () => {
   expect(summary('two milk tea pls').some((p) => p.startsWith('pls'))).toBe(false);
 });
+
+test('a contraction typed with the iPhone\'s curly apostrophe stays one word: "don’t" is 不, not "don" + "t"', () => {
+  const parts = summary('I don’t want to pay you');
+  expect(parts).toEqual(expect.arrayContaining(["don't=不", 'want to=想要', 'pay=付钱', 'you=你']));
+  expect(parts.some((x) => /^(don|t)=/.test(x))).toBe(false);
+});

@@ -270,7 +270,6 @@ export default function Lookup() {
         placeholder="Type English or Chinese, e.g. porridge"
         placeholderTextColor={t.muted}
         returnKeyType="search"
-        autoCorrect={false}
         style={[styles.input, { color: t.text, borderColor: t.line, backgroundColor: t.card }]}
       />
       <View style={styles.photoRow}>

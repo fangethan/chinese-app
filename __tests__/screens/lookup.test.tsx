@@ -47,6 +47,11 @@ async function search(view: Awaited<ReturnType<typeof renderRouter>>, q: string)
   await fireEvent(view.getByLabelText('Search'), 'submitEditing');
 }
 
+test('the search box follows the iPhone\'s autocorrect, so "dont" becomes "don\'t"', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  expect(view.getByLabelText('Search').props.autoCorrect).not.toBe(false);
+});
+
 test('English word → Mandarin and Cantonese with pronunciation', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'porridge');

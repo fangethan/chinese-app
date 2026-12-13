@@ -49,9 +49,9 @@ export async function markUnitDone(
 export const isUnitDone = (p: Progress, unitId: string): boolean =>
   p.doneUnits.includes(unitId) || p.fastTracked.includes(unitId);
 
-/** Stage 0 is always open; later stages open at ≥ 80% on the previous stage's test. */
+/** Stages 0 (just the tones) and 1 are always open; later stages open at ≥ 80% on the previous stage's test. */
 export const isStageUnlocked = (p: Progress, stage: number): boolean =>
-  stage === 0 || !!p.tests[stage - 1]?.passed;
+  stage <= 1 || !!p.tests[stage - 1]?.passed;
 
 /** Units open in order, once their stage is open. */
 export function isUnitUnlocked(p: Progress, stage: CourseStage, unit: CourseUnit): boolean {

@@ -33,12 +33,13 @@ test('stage test opens only when every unit is done', () => {
   expect(isStageTestUnlocked(p({ doneUnits: ['a', 'b'], fastTracked: ['c'] }), stage0)).toBe(true);
 });
 
-test('stage 1 opens at 80% or more on the stage 0 test', () => {
+test('stages 0 (tones) and 1 are open from the start; later stages open at 80% on the previous test', () => {
   expect(isStageUnlocked(p(), 0)).toBe(true);
-  expect(isStageUnlocked(p({ tests: { 0: { score: 75, passed: false } } }), 1)).toBe(false);
-  expect(isStageUnlocked(p({ tests: { 0: { score: 80, passed: true } } }), 1)).toBe(true);
-  expect(isUnitUnlocked(p({ tests: { 0: { score: 80, passed: true } } }), stage1, stage1.units[0])).toBe(true);
-  expect(isUnitUnlocked(p(), stage1, stage1.units[0])).toBe(false);
+  expect(isStageUnlocked(p(), 1)).toBe(true);
+  expect(isUnitUnlocked(p(), stage1, stage1.units[0])).toBe(true);
+  expect(isStageUnlocked(p(), 2)).toBe(false);
+  expect(isStageUnlocked(p({ tests: { 1: { score: 75, passed: false } } }), 2)).toBe(false);
+  expect(isStageUnlocked(p({ tests: { 1: { score: 80, passed: true } } }), 2)).toBe(true);
 });
 
 test('saving: unit done, stage test (pass is kept even after a lower retake), fast-track', async () => {
