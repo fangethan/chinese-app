@@ -13,6 +13,9 @@ import { Tap } from '../../ui/Tap';
 import type { Language } from '../../types';
 import { LookupResult, pinyinMarks } from '../../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
+import { mandarinReading } from '../../content/course/verify';
+import { SecondaryButton } from '../../ui/SecondaryButton';
+import { myWordItems } from '../../review/deck';
 import { useTheme } from '../../ui/theme';
 import { logEvent } from '../../diagnostics/log';
 
@@ -21,7 +24,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[] }
+  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -48,6 +51,17 @@ const asWord = (e: DictEntry): MyWord => ({
   simplified: e.simplified, traditional: e.traditional, pinyin: e.pinyin, jyutping: jyutpingOf(e.traditional), english: e.english[0] ?? '',
 });
 
+/**
+ * A whole translated sentence as one saved item, without punctuation or spaces, so it can be practised in review.
+ * Undefined when review couldn't use it in either language (too long, Latin letters, digits).
+ */
+const asPhrase = (english: string, mandarin: string, cantonese: string): MyWord | undefined => {
+  const clean = (text: string) => text.replace(/[\p{P}\s]/gu, '');
+  const [m, c] = [clean(mandarin), clean(cantonese)];
+  const phrase = { simplified: m, traditional: c, pinyin: mandarinReading(m).join(' '), jyutping: jyutpingOf(c), english };
+  return (['mandarin', 'cantonese'] as const).some((lang) => myWordItems(lang, [phrase]).length > 0) ? phrase : undefined;
+};
+
 /** Look it up (design §7h): English or Chinese in, or a photo of Chinese text; pronunciation in both languages. */
 export default function Lookup() {
   const t = useTheme();
@@ -72,8 +86,15 @@ export default function Lookup() {
   const needs = (r: TranslateResult, from: string, to: string): Download[] =>
     !r.ok && r.reason === 'needs-download' ? [{ from, to, label: labelFor(to) }] : [];
 
-  const isSaved = (e: DictEntry) => myWords.some((w) => w.simplified === e.simplified && w.pinyin === e.pinyin);
+  const isSaved = (e: Pick<MyWord, 'simplified' | 'pinyin'>) => myWords.some((w) => w.simplified === e.simplified && w.pinyin === e.pinyin);
   const toggle = async (e: DictEntry) => setMyWords(await toggleMyWord(asWord(e)));
+  const savePhrase = (p: MyWord) => (
+    <SecondaryButton
+      label={isSaved(p) ? '★ Saved' : '☆ Save phrase'}
+      accessibilityLabel={isSaved(p) ? 'Remove phrase from My words' : 'Save phrase to My words'}
+      onPress={async () => setMyWords(await toggleMyWord(p))}
+    />
+  );
 
   const showChinese = async (text: string, id = ++request.current) => {
     setBusy(true);
@@ -120,7 +141,8 @@ export default function Lookup() {
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces: breakDownEnglish(text) });
+      const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces: breakDownEnglish(text), phrase });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -275,6 +297,7 @@ export default function Lookup() {
           {view.mandarin.ok && breakdown(view.mandarin.text)}
           {view.cantonese.ok && translation('Cantonese', view.cantonese)}
           {view.mandarin.ok && view.cantonese.ok && sayRow(view.mandarin.text, view.cantonese.text)}
+          {view.phrase && savePhrase(view.phrase)}
           {!view.mandarin.ok && wordByWord(view.pieces)}
         </View>
       )}
