@@ -15,8 +15,9 @@ blocks it, and so does the local pre-push hook.
    - **CI**: typecheck, lint, content in sync, all tests.
    - **CodeQL**: security scan of the code.
    - **Dependency review**: no new dependency with a known high or critical vulnerability.
-   - **Claude review** (advisory): security and privacy, CI status, correctness, code quality, ending in a verdict.
-     Fix what it finds or reply to it. Copilot or any other reviewer can be requested on the PR too.
+   - **Claude review**: the external reviewer. It checks security, correctness, simplicity and reuse, and
+     efficiency against the code standard in `AGENTS.md`, and ends with a verdict. "❌ Needs changes" fails the
+     check. Fix the valid comments on the branch and reply to the rest; the review re-runs on every push.
 6. **Squash-merge** on GitHub (`gh pr merge --squash --delete-branch`). The PR becomes one commit on `master`.
 7. **Ship to the phone**: `npm run release`. It builds from a clean copy of GitHub's `master`, so only merged code
    ships, whatever branch you're on. Native changes (`app.json`, `modules/`, new native packages) need
@@ -24,10 +25,9 @@ blocks it, and so does the local pre-push hook.
 
 ## Quality bar
 
-- Tests first: new behaviour comes with a test that failed before the change.
-- Keep the codebase consistently clean: refine nearby code you touch, remove dead code, follow existing patterns.
-- No secrets or personal details in the repo (emails, device names, Tailscale names/IPs, signing keys).
-  GitHub secret scanning with push protection is on and will block a push that contains a known secret.
+Follow the **Code standard** in `AGENTS.md`: reuse before writing, the smallest change that works, efficient on the
+phone, secure and private, tested. GitHub secret scanning with push protection is on and blocks a push that contains
+a known secret.
 
 ## One-time setup for the Claude review
 
