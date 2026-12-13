@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 import { useLanguage } from '../../state/language';
 import { isUnitDone, useProgress } from '../../state/progress';
@@ -21,12 +21,14 @@ export default function PracticeTab() {
   const weakKeys = weak ? topWeakSpots(weak, 2) : [];
   const showWeak = !!progress && weakKeys.length > 0 && !!buildWeakSpotUnit(lang, weakKeys, progress, () => 0);
 
-  const card = (key: string, title: string, sub: string, href: string, accent?: string, extra?: React.ReactNode) => (
+  /** A Practice card; `href` null = locked (shown dimmed, not pressable). */
+  const card = (key: string, title: string, sub: string, href: string | null, accent?: string, extra?: React.ReactNode) => (
     <Pressable
       key={key}
       accessibilityRole="button"
-      onPress={() => router.push(href as never)}
-      style={({ pressed }) => [styles.card, { backgroundColor: t.card, borderColor: accent ?? t.line, opacity: pressed ? 0.7 : 1 }]}
+      disabled={!href}
+      onPress={() => href && router.push(href as never)}
+      style={({ pressed }) => [styles.card, { backgroundColor: t.card, borderColor: accent ?? t.line, opacity: !href ? 0.6 : pressed ? 0.7 : 1 }]}
     >
       <Text style={[styles.title, { color: t.text }]}>{title}</Text>
       <Text style={{ color: t.muted, marginTop: 4, lineHeight: 20 }}>{sub}</Text>
@@ -50,13 +52,9 @@ export default function PracticeTab() {
       {progress && getScenarios(lang).map((s) => {
         const missing = (s.requires ?? []).filter((id) => !isUnitDone(progress, id));
         const title = `${ICON[s.index] ?? ''} ${s.title}`.trim();
-        if (missing.length === 0) return card(s.id, title, s.goal, `/unit/${s.id}/play?part=conversation`);
-        return (
-          <View key={s.id} style={[styles.card, { backgroundColor: t.card, borderColor: t.line, opacity: 0.6 }]}>
-            <Text style={[styles.title, { color: t.text }]}>🔒 {s.title}</Text>
-            <Text style={{ color: t.muted, marginTop: 4, lineHeight: 20 }}>Opens after: {missing.map((id) => getUnit(id)?.title).join(', ')}</Text>
-          </View>
-        );
+        return missing.length === 0
+          ? card(s.id, title, s.goal, `/unit/${s.id}/play?part=conversation`)
+          : card(s.id, `🔒 ${s.title}`, `Opens after: ${missing.map((id) => getUnit(id)?.title).join(', ')}`, null);
       })}
     </ScrollView>
   );
