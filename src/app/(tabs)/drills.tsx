@@ -1,7 +1,8 @@
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useLanguage } from '../../state/language';
-import { useProgress } from '../../state/progress';
+import { isUnitDone, useProgress } from '../../state/progress';
+import { getScenarios, getUnit } from '../../content/course';
 import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { useWeakSpots } from '../../weakspots/useWeakSpots';
 import { useReviewSummary } from '../../review/queue';
@@ -45,12 +46,28 @@ export default function PracticeTab() {
         weakKeys.map((k) => <Text key={k} style={{ color: t.muted, marginTop: 2 }}>• {describeWeakSpot(k, lang)}</Text>))}
       {card('shadow', 'Shadowing', 'Listen, then speak along with the native audio, line by line.', `/shadow/${lang}`)}
       {card('free', 'Free practice', 'Pick any word or phrase and say it as often as you like.', '/practice')}
+      {progress && <Text style={[styles.label, { color: t.muted }]}>Scenarios</Text>}
+      {progress && getScenarios(lang).map((s) => {
+        const missing = (s.requires ?? []).filter((id) => !isUnitDone(progress, id));
+        const title = `${ICON[s.index] ?? ''} ${s.title}`.trim();
+        if (missing.length === 0) return card(s.id, title, s.goal, `/unit/${s.id}/play?part=conversation`);
+        return (
+          <View key={s.id} style={[styles.card, { backgroundColor: t.card, borderColor: t.line, opacity: 0.6 }]}>
+            <Text style={[styles.title, { color: t.text }]}>🔒 {s.title}</Text>
+            <Text style={{ color: t.muted, marginTop: 4, lineHeight: 20 }}>Opens after: {missing.map((id) => getUnit(id)?.title).join(', ')}</Text>
+          </View>
+        );
+      })}
     </ScrollView>
   );
 }
+
+/** Scenario icons, in content order: Restaurant, Taxi, Family dinner. */
+const ICON = ['🍜', '🚕', '👨‍👩‍👧'];
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   card: { borderWidth: 1.5, borderRadius: 16, padding: 16 },
   title: { fontSize: 18, fontWeight: '700' },
+  label: { fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', marginTop: 8 },
 });

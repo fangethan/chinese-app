@@ -39,3 +39,26 @@ test('Daily review card shows how many words are due', async () => {
   const view = await renderRouter(routes, { initialUrl: '/drills' });
   expect(await view.findByText(`Daily review · ${entries.length} due`)).toBeTruthy();
 });
+
+test('Scenarios: locked until their lessons are done, saying which lessons open them', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/drills' });
+  expect(await view.findByText('🔒 Restaurant')).toBeTruthy();
+  expect(view.getByText('Opens after: Order a drink, At a restaurant, Shopping and paying')).toBeTruthy();
+  expect(view.getByText('🔒 Taxi')).toBeTruthy();
+  expect(view.getByText('🔒 Family dinner')).toBeTruthy();
+});
+
+test('a scenario whose lessons are done opens its conversation', async () => {
+  await AsyncStorage.setItem('progress.mandarin', JSON.stringify({ doneUnits: ['m1-u15', 'm2-u3', 'm2-u1'] }));
+  const view = await renderRouter({ ...routes, 'unit/[id]/play': Stub }, { initialUrl: '/drills' });
+  const { fireEvent } = jest.requireActual('@testing-library/react-native');
+  await fireEvent.press(await view.findByText('🍜 Restaurant'));
+  expect(view).toHavePathname('/unit/ms-u1/play');
+  expect(view).toHaveSearchParams({ id: 'ms-u1', part: 'conversation' });
+});
+
+test('with Cantonese chosen, the Cantonese scenarios show their Cantonese lessons', async () => {
+  await AsyncStorage.setItem('ui.language', 'cantonese');
+  const view = await renderRouter(routes, { initialUrl: '/drills' });
+  expect(await view.findByText(`Opens after: ${['c1-u15', 'c2-u3', 'c2-u1'].map((id) => require('../../src/content/course').getUnit(id).title).join(', ')}`)).toBeTruthy();
+});

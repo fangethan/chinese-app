@@ -344,5 +344,31 @@
   "text": "活到老學到老",
   "tatoeba": 5221171,
   "english": []
+ },
+ "cs-u1-d12": {
+  "text": "唔使喇唔該",
+  "tatoeba": 421820,
+  "english": [
+   "No, thank you."
+  ]
+ },
+ "cs-u1-d16": {
+  "text": "得",
+  "tatoeba": 12278332,
+  "english": []
+ },
+ "cs-u1-d4": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "cs-u1-d9": {
+  "text": "飲乜嘢呀",
+  "tatoeba": 3600747,
+  "english": [
+   "What would you like to drink?"
+  ]
  }
 }

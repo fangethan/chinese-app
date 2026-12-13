@@ -53,8 +53,9 @@ jest.mock('../../src/content/course', () => {
   ]);
   const talk = { ...unit, id: 'tc', dialogue: [{ speaker: 'them', item: q }, { speaker: 'you', item: l }] };
   const after = { ...unit, id: 'tu2', index: 1, title: 'Second unit' };
+  const scenario = { ...talk, id: 'ts', title: 'Restaurant', requires: ['tu'] };
   return {
-    getUnit: (id: string) => ({ tu: unit, tc: talk, tu2: after } as Record<string, unknown>)[id],
+    getUnit: (id: string) => ({ tu: unit, tc: talk, tu2: after, ts: scenario } as Record<string, unknown>)[id],
     getStages: () => [{ stage: 0, title: 'S', units: [unit, after], stories: [] }],
   };
 });
@@ -184,3 +185,10 @@ test('practising just the conversation asks only your lines and never changes th
 });
 
 void Pressable;
+
+test('a scenario ends with Back to Practice, and never changes the course', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/ts/play?part=conversation' });
+  await answerNext(view);
+  expect(await view.findByText('Back to Practice')).toBeTruthy();
+  expect(mockMarkUnitDone).not.toHaveBeenCalled();
+});
