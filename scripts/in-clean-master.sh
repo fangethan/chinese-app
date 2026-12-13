@@ -10,7 +10,9 @@ WT="$(mktemp -d -t honeytalk-master)"
 cleanup() { rm -rf "$WT"; git -C "$ROOT" worktree prune; }
 trap cleanup EXIT
 git worktree add --detach "$WT" origin/master >/dev/null 2>&1
-ln -s "$ROOT/node_modules" "$WT/node_modules"
+# A clone (APFS copy-on-write: fast, no extra space), not a symlink. Through a symlink, Expo Router works out the
+# screens folder from node_modules' real location and finds none, so builds shipped a blank app with no screens.
+cp -cR "$ROOT/node_modules" "$WT/node_modules"
 # So publishing can warn when the phone was installed with different native parts.
 if [ -f "$ROOT/updates/.installed-runtime" ]; then mkdir -p "$WT/updates" && cp "$ROOT/updates/.installed-runtime" "$WT/updates/"; fi
 echo "Using GitHub's master: $(git -C "$WT" log --oneline -1 | cut -c1-72)"
