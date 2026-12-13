@@ -1,4 +1,5 @@
-import { courseLines, meaningAgrees, sentenceCheckFailures } from '../../src/content/checks';
+import { courseLines, dictionaryAgrees, meaningAgrees, notDictionaryWords, sameAsMandarin, sentenceCheckFailures } from '../../src/content/checks';
+import { loadDictionary } from '../../src/lookup/dictionary';
 
 test('course lines: every word, phrase, conversation line and story line, each once', () => {
   const lines = courseLines('mandarin');
@@ -51,5 +52,30 @@ describe('sentenceCheckFailures', () => {
   });
   test('words need no review entry; answers and sentences do', () => {
     expect(sentenceCheckFailures(lines, apple, {}, { s: review.s })).toEqual([expect.stringMatching(/^a: not reviewed/)]);
+  });
+});
+
+describe('dictionary and register checks (CC-CEDICT, CC-Canto)', () => {
+  beforeAll(() => loadDictionary(), 30000);
+
+  test('a vocabulary item must be made of dictionary words (catches a wrong character)', () => {
+    const lines = [
+      { id: 'ok', text: '喝水', english: 'drink water', word: true }, // 喝 + 水
+      { id: 'canto', text: '乜嘢', english: 'what', word: true }, // a CC-Canto word
+      { id: 'typo', text: '喝乣', english: 'drink water', word: true }, // 乣: in neither dictionary
+      { id: 'sentence', text: '喝乣', english: 'drink water' }, // only vocabulary is checked here
+    ];
+    expect(notDictionaryWords(lines)).toEqual(['typo: 喝乣 is not made of dictionary words (乣)']);
+  });
+
+  test('the dictionary meaning can confirm a word', () => {
+    expect(dictionaryAgrees({ id: 'x', text: '茶', english: 'tea', word: true })).toBe(true);
+    expect(dictionaryAgrees({ id: 'x', text: '茶', english: 'coffee', word: true })).toBe(false);
+  });
+
+  test('a Cantonese line identical to its Mandarin line is flagged for a register ruling', () => {
+    const m = [{ id: 'm2-u1-d2', text: '我想买这个', english: '' }, { id: 'm2-u1-d3', text: '三十块', english: '' }];
+    const c = [{ id: 'c2-u1-d2', text: '我想買呢個', english: '' }, { id: 'c2-u1-d3', text: '三十塊', english: '' }];
+    expect(sameAsMandarin(m, c)).toEqual(['c2-u1-d3']);
   });
 });

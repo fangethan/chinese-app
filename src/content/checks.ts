@@ -1,5 +1,6 @@
 import type { Language } from '../types';
 import { getScenarios, getStages, type CourseUnit } from './course';
+import { lookupChinese, segment } from '../lookup/dictionary';
 
 /**
  * One course line as the sentence checks see it (design 2026-12-14). Accepted answers have no English;
@@ -62,11 +63,13 @@ type Results<T> = Record<string, { text: string } & T>;
 
 /**
  * The sentence-check gate: why each line fails, as "<id>: <reason>". A line passes when Apple's back-translation
- * of its current text agrees with its English (or a person wrote it on Tatoeba, or a ruling explains the
- * difference), and every non-word line has a review verdict ("ok" or "ruling: …") for its current text.
+ * of its current text agrees with its English (or a person wrote it on Tatoeba, or `confirms` — the dictionary
+ * meaning — agrees, or a ruling explains the difference), and every non-word line has a review verdict
+ * ("ok" or "ruling: …") for its current text.
  */
 export function sentenceCheckFailures(
   lines: CheckLine[], apple: Results<{ apple: string }>, human: Results<{ tatoeba: number }>, review: Results<{ verdict: string }>,
+  confirms: (l: CheckLine) => boolean = () => false,
 ): string[] {
   const out: string[] = [];
   for (const l of lines) {
@@ -75,11 +78,45 @@ export function sentenceCheckFailures(
     const ruled = !!r?.verdict.startsWith('ruling: ');
     if (l.english !== undefined) {
       if (!a) out.push(`${l.id}: not back-translated (${l.text})`);
-      else if (!meaningAgrees(a.apple, l.english) && human[l.id]?.text !== l.text && !ruled) {
+      else if (!meaningAgrees(a.apple, l.english) && human[l.id]?.text !== l.text && !ruled && !confirms(l)) {
         out.push(`${l.id}: meaning differs: ${l.text} = "${l.english}", Apple says "${a.apple}"`);
       }
     }
     if (!l.word && !(r && (r.verdict === 'ok' || ruled))) out.push(`${l.id}: not reviewed (${l.text})`);
   }
   return out;
+}
+
+const HAN = /\p{Script=Han}/u;
+
+/**
+ * Vocabulary items that aren't made of CC-CEDICT / CC-Canto words, e.g. a wrong or mistyped character.
+ * Phrases like 喝水 pass as 喝 + 水. Needs loadDictionary() first.
+ */
+export function notDictionaryWords(lines: CheckLine[]): string[] {
+  return lines.filter((l) => l.word).flatMap((l) => {
+    const unknown = segment(l.text).filter((p) => !p.entry && HAN.test(p.word)).map((p) => p.word);
+    return unknown.length ? [`${l.id}: ${l.text} is not made of dictionary words (${unknown.join('')})`] : [];
+  });
+}
+
+/** Whether a dictionary meaning of the word agrees with its English (a second opinion beside Apple's). */
+export function dictionaryAgrees(l: CheckLine): boolean {
+  return !!l.english && lookupChinese(l.text).some((e) => e.english.some((g) => meaningAgrees(g, l.english!)));
+}
+
+/** Simplified form, character by character, so 三十塊 and 三十块 compare equal. */
+const simplified = (text: string) => [...text].map((c) => lookupChinese(c).find((e) => e.traditional === c)?.simplified ?? c).join('');
+
+/**
+ * Register check: Cantonese sentence lines written exactly like their Mandarin counterpart (same unit, same
+ * place). Often fine (三點半), but it can mean Standard Written Chinese read aloud instead of spoken Cantonese,
+ * so each needs a ruling in the review. Lines pair by id: c2-u1-d3 ↔ m2-u1-d3.
+ */
+export function sameAsMandarin(mandarin: CheckLine[], cantonese: CheckLine[]): string[] {
+  const m = new Map(mandarin.map((l) => [l.id, l.text]));
+  return cantonese
+    .filter((l) => !l.word && l.english !== undefined && [...l.text].length > 1)
+    .filter((l) => { const twin = m.get(`m${l.id.slice(1)}`); return !!twin && simplified(twin) === simplified(l.text); })
+    .map((l) => l.id);
 }

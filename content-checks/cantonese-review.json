@@ -225,7 +225,7 @@
  },
  "c1-u1-d3": {
   "text": "你好嗎",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u1-d4": {
   "text": "我好好多謝",
@@ -273,7 +273,7 @@
  },
  "c1-u1-p1": {
   "text": "你好嗎",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u1-p2": {
   "text": "我好好",
@@ -285,7 +285,7 @@
  },
  "c1-u10-d2": {
   "text": "三點半",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u10-d3": {
   "text": "唔該",
@@ -297,7 +297,7 @@
  },
  "c1-u10-p2": {
   "text": "三點半",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u11-d1": {
   "text": "今日星期幾",
@@ -425,7 +425,7 @@
  },
  "c1-u11-d4": {
   "text": "十月一號",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u11-p1": {
   "text": "今日星期幾",
@@ -625,7 +625,7 @@
  },
  "c1-u14-d2": {
   "text": "你好我叫王明",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u14-d3": {
   "text": "你係邊度人",
@@ -697,7 +697,7 @@
  },
  "c1-u2-d2": {
   "text": "我叫王明",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u2-d3": {
   "text": "你係唔係老師",
@@ -717,11 +717,11 @@
  },
  "c1-u3-d1": {
   "text": "一二三四五",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u3-d2": {
   "text": "六七八九",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u3-d3": {
   "text": "十",
@@ -729,11 +729,11 @@
  },
  "c1-u3-p1": {
   "text": "一二三四五",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u3-p2": {
   "text": "六七八九",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u4-d1": {
   "text": "幾多錢",
@@ -793,7 +793,7 @@
  },
  "c1-u6-d2": {
   "text": "我有一個哥哥",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u6-d2-a1": {
   "text": "有",
@@ -1021,7 +1021,7 @@
  },
  "c1-u8-d3": {
   "text": "我要兩個",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c1-u8-d4": {
   "text": "好",
@@ -1493,7 +1493,7 @@
  },
  "c2-u11-d4": {
   "text": "兩晚",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c2-u11-d4-a1": {
   "text": "一晚",
@@ -1805,7 +1805,7 @@
  },
  "c2-u14-d2": {
   "text": "我去過",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c2-u14-d2-a1": {
   "text": "我去過",
@@ -1897,7 +1897,7 @@
  },
  "c2-u14-p1": {
   "text": "我去過北京",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c2-u14-p2": {
   "text": "我第一次嚟",
@@ -1917,11 +1917,11 @@
  },
  "c2-u15-d4": {
   "text": "好主意",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c2-u15-d5": {
   "text": "幾點見面",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c2-u15-d6": {
   "text": "十點喺門口見",
@@ -3785,7 +3785,7 @@
  },
  "c3-u15-d9": {
   "text": "幾點見",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c3-u2-d1": {
   "text": "你週末打算做咩呀",
@@ -4201,7 +4201,7 @@
  },
  "c3-u3-d4": {
   "text": "一個星期",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c3-u3-d4-a1": {
   "text": "一個星期",
@@ -5901,7 +5901,7 @@
  },
  "c4-u14-d2": {
   "text": "我反對",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c4-u14-d2-a1": {
   "text": "我反對",
@@ -6197,7 +6197,7 @@
  },
  "c4-u3-d1": {
   "text": "請你自我介紹一下",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c4-u3-d2": {
   "text": "我叫王明係工程師",
@@ -6209,7 +6209,7 @@
  },
  "c4-u3-d4": {
   "text": "我有三年工作經驗",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c4-u3-d4-a1": {
   "text": "我有一年工作經驗",
@@ -6489,11 +6489,11 @@
  },
  "c4-u3-p1": {
   "text": "請你自我介紹一下",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c4-u3-p2": {
   "text": "我有三年工作經驗",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c4-u4-d1": {
   "text": "你好有咩可以幫你",
@@ -6505,7 +6505,7 @@
  },
  "c4-u4-d3": {
   "text": "請輸入密碼",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c4-u4-d4": {
   "text": "好呀",
@@ -6517,7 +6517,7 @@
  },
  "c4-u4-d6": {
   "text": "我想換錢",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c4-u4-d6-a1": {
   "text": "我想換錢",
@@ -6753,7 +6753,7 @@
  },
  "c4-u6-d2": {
   "text": "一個星期兩次",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c4-u6-d2-a1": {
   "text": "一個星期一次",
@@ -7789,7 +7789,7 @@
  },
  "c5-u12-d6": {
   "text": "好主意",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c5-u12-p1": {
   "text": "香港有好多傳統文化",
@@ -7841,7 +7841,7 @@
  },
  "c5-u13-p1": {
   "text": "只要努力就會成功",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c5-u13-p2": {
   "text": "唔理幾忙都要食飯",
@@ -7893,7 +7893,7 @@
  },
  "c5-u14-d5": {
   "text": "有道理",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c5-u14-d6": {
   "text": "不過都要小心",
@@ -8133,7 +8133,7 @@
  },
  "c5-u3-d2": {
   "text": "我有幾點意見",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c5-u3-d3": {
   "text": "請講",
@@ -8221,7 +8221,7 @@
  },
  "c5-u5-d2": {
   "text": "胸有成竹",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c5-u5-d2-a1": {
   "text": "胸有成竹",
@@ -8669,7 +8669,7 @@
  },
  "c5-u9-d2": {
   "text": "首先我介紹一下背景",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c5-u9-d3": {
   "text": "數據顯示咩",
@@ -8681,7 +8681,7 @@
  },
  "c5-u9-d5": {
   "text": "最後呢",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c5-u9-d6": {
   "text": "大家有冇問題",
@@ -8689,7 +8689,7 @@
  },
  "c5-u9-p1": {
   "text": "首先我介紹一下背景",
-  "verdict": "ok"
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
  },
  "c5-u9-p2": {
   "text": "大家有冇問題",
@@ -8809,7 +8809,7 @@
  },
  "c6-s2-2": {
   "text": "爺爺帶小明去賞月",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c6-s2-3": {
   "text": "爺爺教佢背靜夜思",
@@ -9605,7 +9605,7 @@
  },
  "c6-u13-d5": {
   "text": "祝你成功",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c6-u13-d6": {
   "text": "多謝你嘅支持",
@@ -9613,7 +9613,7 @@
  },
  "c6-u13-p1": {
   "text": "我打算辭職創業",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c6-u13-p2": {
   "text": "呢個係一個好機會",
@@ -9805,7 +9805,7 @@
  },
  "c6-u3-d4": {
   "text": "可能有漏洞",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c6-u3-d5": {
   "text": "咁快啲更新啦",
@@ -9877,7 +9877,7 @@
  },
  "c6-u4-p2": {
   "text": "投資有風險",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "c6-u5-d1": {
   "text": "會議即將開始口語點講",
@@ -9889,7 +9889,7 @@
  },
  "c6-u5-d3": {
   "text": "尚未呢",
-  "verdict": "ok"
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
  },
  "c6-u5-d4": {
   "text": "即係仲未",
@@ -9897,7 +9897,7 @@
  },
  "c6-u5-d5": {
   "text": "是否呢",
-  "verdict": "ok"
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
  },
  "c6-u5-d6": {
   "text": "即係係唔係",
@@ -9905,11 +9905,11 @@
  },
  "c6-u5-p1": {
   "text": "會議即將開始",
-  "verdict": "ok"
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
  },
  "c6-u5-p2": {
   "text": "目前尚未確定",
-  "verdict": "ok"
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
  },
  "c6-u6-d1": {
   "text": "我冇咗份工好唔開心",
@@ -9917,7 +9917,7 @@
  },
  "c6-u6-d2": {
   "text": "塞翁失馬",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u6-d2-a1": {
   "text": "塞翁失馬",
@@ -9957,7 +9957,7 @@
  },
  "c6-u6-d6": {
   "text": "活到老學到老",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u6-p1": {
   "text": "我成日話活到老學到老",
@@ -10005,19 +10005,19 @@
  },
  "c6-u7-d3": {
   "text": "床前明月光",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u7-d4": {
   "text": "疑是地上霜",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u7-d5": {
   "text": "舉頭望明月",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u7-d6": {
   "text": "低頭思故鄉",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u7-p1": {
   "text": "呢首詩係李白寫嘅",
@@ -10041,7 +10041,7 @@
  },
  "c6-u8-d4": {
   "text": "年年有餘",
-  "verdict": "ok"
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
  },
  "c6-u8-d4-a1": {
   "text": "年年有餘",
@@ -10233,7 +10233,7 @@
  },
  "cs-u1-d2": {
   "text": "兩位",
-  "verdict": "ok"
+  "verdict": "ruling: same words in everyday spoken Cantonese"
  },
  "cs-u1-d2-a1": {
   "text": "兩位",
