@@ -92,6 +92,12 @@ jobs:
             | grep -o 'Verdict: .*' | tail -1)
           echo "${verdict:-No verdict posted}"
           case "$verdict" in
-            "") echo "::error::The review posted no verdict."; exit 1 ;;
+            "")
+              # The action won't review a PR that edits this workflow; it gets reviewed by re-running after merge.
+              if gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qx '.github/workflows/claude-review.yml'; then
+                echo "::notice::This PR edits the review workflow, so it can't review itself. Re-run this job after merging."
+                exit 0
+              fi
+              echo "::error::The review posted no verdict."; exit 1 ;;
             *"Needs changes"*) echo "::error::Claude review: needs changes. Fix the comments and push."; exit 1 ;;
           esac
