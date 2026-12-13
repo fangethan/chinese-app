@@ -199,7 +199,7 @@ O|因為年年有餘|jan1 wai6 nin4 nin4 jau5 jyu4
 O|好意頭|hou2 ji3 tau4
 O|因為好意頭|jan1 wai6 hou2 ji3 tau4
 O|因為魚同餘係諧音|jan1 wai6 jyu4 tung4 jyu4 hai6 haai4 jam1
-T|可唔可以送鐘俾朋友|ho2 m4 ho2 ji5 sung3 zung1 bei2 pang4 jau5|Can you give a friend a clock?
+T|可唔可以送鐘畀朋友|ho2 m4 ho2 ji5 sung3 zung1 bei2 pang4 jau5|Can you give a friend a clock?
 Y|唔得唔好意頭|m4 dak1 m4 hou2 ji3 tau4|Answer for you: can you?
 O|唔得唔好意頭|m4 dak1 m4 hou2 ji3 tau4
 O|唔得|m4 dak1
@@ -368,7 +368,7 @@ SS|佢去診所睇醫生|keoi5 heoi3 can2 so2 tai2 ji1 sang1|She went to a clini
 SS|醫生叫佢先驗血|ji1 sang1 giu3 keoi5 sin1 jim6 hyut3|The doctor sent her for a blood test first.
 SS|檢查結果冇乜問題|gim2 caa4 git3 gwo2 mou5 mat1 man6 tai4|The results showed nothing wrong.
 SS|醫生話係敏感|ji1 sang1 waa6 hai6 man5 gam2|The doctor said it was an allergy.
-SS|開咗啲藥俾佢|hoi1 zo2 di1 joek6 bei2 keoi5|He prescribed her some medicine.
+SS|開咗啲藥畀佢|hoi1 zo2 di1 joek6 bei2 keoi5|He prescribed her some medicine.
 SS|一個星期之後佢好返|jat1 go3 sing1 kei4 zi1 hau6 keoi5 hou2 faan1|A week later she was better.
 SQ|陳靜咳咗幾耐|can4 zing6 kat1 zo2 gei2 noi6|How long had Chan Ching been coughing?
 SA|兩個星期|loeng5 go3 sing1 kei4

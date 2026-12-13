@@ -332,7 +332,7 @@
     },
     {
      "id": "c4-s1-4",
-     "text": "佢個銀包俾人偷咗",
+     "text": "佢個銀包畀人偷咗",
      "roman": "keoi5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
      "english": "his wallet had been stolen."
     },
@@ -344,7 +344,7 @@
     },
     {
      "id": "c4-s1-6",
-     "text": "第二日警察打電話俾佢",
+     "text": "第二日警察打電話畀佢",
      "roman": "dai6 ji6 jat6 ging2 caat3 daa2 din6 waa2 bei2 keoi5",
      "english": "The next day the police called him."
     },
@@ -382,7 +382,7 @@
     },
     {
      "id": "c4-s1-q2",
-     "text": "佢乜嘢俾人偷咗",
+     "text": "佢乜嘢畀人偷咗",
      "roman": "keoi5 mat1 je5 bei2 jan4 tau1 zo2",
      "english": "What was stolen?",
      "answers": [
@@ -399,7 +399,7 @@
        "roman": "go3 ngan4 baau1"
       },
       {
-       "text": "銀包俾人偷咗",
+       "text": "銀包畀人偷咗",
        "roman": "ngan4 baau1 bei2 jan4 tau1 zo2"
       }
      ]
@@ -2098,11 +2098,11 @@
   {
    "id": "c4-u11",
    "title": "The passive",
-   "goal": "Things that happened to you, with 俾.",
+   "goal": "Things that happened to you, with 畀.",
    "items": [
     {
      "id": "c4-u11-1",
-     "text": "俾人",
+     "text": "畀人",
      "roman": "bei2 jan4",
      "english": "by someone (passive)"
     },
@@ -2152,13 +2152,13 @@
    "phrases": [
     {
      "id": "c4-u11-p1",
-     "text": "我個銀包俾人偷咗",
+     "text": "我個銀包畀人偷咗",
      "roman": "ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
      "english": "my wallet's been stolen"
     },
     {
      "id": "c4-u11-p2",
-     "text": "個蛋糕俾細佬食晒",
+     "text": "個蛋糕畀細佬食晒",
      "roman": "go3 daan6 gou1 bei2 sai3 lou2 sik6 saai3",
      "english": "my little brother ate all the cake"
     }
@@ -2174,7 +2174,7 @@
     {
      "id": "c4-u11-d2",
      "speaker": "you",
-     "text": "我個銀包俾人偷咗",
+     "text": "我個銀包畀人偷咗",
      "roman": "ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2",
      "english": "My wallet's been stolen."
     },

@@ -62,7 +62,7 @@ S|count|五|ng5|five
 U|Shopping and paying|Buy things, ask for cheaper, pay by card or Octopus.
 I|買嘢|maai5 je5|to go shopping
 I|平啲|peng4 di1|cheaper
-I|俾錢|bei2 cin2|to pay
+I|畀錢|bei2 cin2|to pay
 I|碌卡|luk1 kaat1|to pay by card
 I|現金|jin6 gam1|cash
 I|可唔可以|ho2 m4 ho2 ji5|can I?; may I?
@@ -101,7 +101,7 @@ I|拎走|ling1 zau2|to take away
 I|好肚餓|hou2 tou5 ngo6|very hungry
 I|食飽|sik6 baau2|full
 P|我哋想叫嘢食|ngo5 dei6 soeng2 giu3 je5 sik6|we'd like to order
-P|唔該俾個餐牌我|m4 goi1 bei2 go3 caan1 paai2 ngo5|the menu, please
+P|唔該畀個餐牌我|m4 goi1 bei2 go3 caan1 paai2 ngo5|the menu, please
 P|去飲茶|heoi3 jam2 caa4|to go for yum cha
 T|幾位呀|gei2 wai2 aa3|How many of you?
 Y|兩位|loeng5 wai2|Say how many of you there are.
@@ -257,10 +257,10 @@ I|等等|dang2 dang2|wait a moment
 I|冇電|mou5 din6|the battery's dead
 I|再講一次|zoi3 gong2 jat1 ci3|say it again
 P|你電話號碼幾多號|nei5 din6 waa2 hou6 maa5 gei2 do1 hou6|what's your phone number?
-P|我打俾你|ngo5 daa2 bei2 nei5|I'll call you
+P|我打畀你|ngo5 daa2 bei2 nei5|I'll call you
 T|你電話號碼幾多號|nei5 din6 waa2 hou6 maa5 gei2 do1 hou6|What's your phone number?
 Y|等等|dang2 dang2|Wait a moment.
-T|我打俾你|ngo5 daa2 bei2 nei5|I'll call you.
+T|我打畀你|ngo5 daa2 bei2 nei5|I'll call you.
 Y|好呀唔該|hou2 aa3 m4 goi1|OK, thanks.
 U|Hotels and bookings|Check in, nights, breakfast, check out.
 I|間房|gaan1 fong2|a room
@@ -415,7 +415,7 @@ SS|白色嗰對八十蚊|baak6 sik1 go2 deoi3 baat3 sap6 man1|The white pair is 
 SS|黑色嗰對五十蚊|hak1 sik1 go2 deoi3 ng5 sap6 man1|The black pair is 50 dollars.
 SS|黑色嗰對平啲|hak1 sik1 go2 deoi3 peng4 di1|The black pair is cheaper.
 SS|不過佢買咗白色嗰對|bat1 gwo3 keoi5 maai5 zo2 baak6 sik1 go2 deoi3|But she bought the white pair.
-SS|佢用八達通俾錢|keoi5 jung6 baat3 daat6 tung1 bei2 cin2|She paid with her Octopus card.
+SS|佢用八達通畀錢|keoi5 jung6 baat3 daat6 tung1 bei2 cin2|She paid with her Octopus card.
 SQ|小美想買乜嘢|siu2 mei5 soeng2 maai5 mat1 je5|What does Siu Mei want to buy?
 SA|買鞋|maai5 haai4
 SA|佢想買鞋|keoi5 soeng2 maai5 haai4
