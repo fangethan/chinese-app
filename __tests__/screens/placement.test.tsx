@@ -36,6 +36,17 @@ test('asks to calibrate first when Cantonese calibration is missing', async () =
   expect(view.queryByText(/^answer /)).toBeNull();
 });
 
+test('while calibration is still loading, shows neither the check nor the calibrate prompt (no flash)', async () => {
+  const getItem = jest.mocked(AsyncStorage.getItem);
+  const real = getItem.getMockImplementation();
+  getItem.mockImplementation(() => new Promise(() => {}));
+  try {
+    const view = await renderRouter({ placement: Placement, calibrate: Stub }, { initialUrl: '/placement' });
+    expect(view.queryByText(/Say each word/)).toBeNull();
+    expect(view.queryByText(/Calibrate your Cantonese voice first/)).toBeNull();
+  } finally { getItem.mockImplementation(real); }
+});
+
 test('runs the check and fast-tracks only the units fully right', async () => {
   await AsyncStorage.setItem('profile.cantonese', JSON.stringify({ centerHz: 180, stPerChao: 2.2, calibrated: true }));
   mockOutcomeFor = (id) => (id === 'y2' ? 'wrong' : 'correct');
