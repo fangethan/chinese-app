@@ -40,6 +40,25 @@ All changes go through a feature branch and a pull request; never commit or push
 Follow `CONTRIBUTING.md`: branch → small commits (stage files by name, never `git add .`) → push → `gh pr create`
 → CI, CodeQL, dependency review and the Claude review pass → squash-merge → `npm run release` from `master`.
 
+The Claude review is the external reviewer. Don't merge until every comment it makes is addressed and its thread
+resolved (GitHub enforces resolved threads): fix the valid ones on the same branch (the review re-runs on every
+push); for one that isn't valid, reply on that thread explaining why, then resolve it. A "❌ Needs changes" verdict
+also blocks the merge.
+
+## Code standard
+
+Simplicity comes first. Both the author and the Claude review hold every change to this:
+
+- **Reuse before writing.** Look for an existing component, hook or helper (`src/ui`, `src/state`, `src/speech`,
+  `src/lookup`, …) and use or extend it. Never add a near-copy of code that already exists.
+- **Smallest change that works.** No options, abstractions, files or settings "for later". Remove code the change
+  makes dead. Touch only what the change needs.
+- **No new dependency** when Expo, React Native or existing code already does the job.
+- **Efficient on the phone.** No repeated work in render, needless re-renders, unbounded storage, or large data
+  (the dictionaries) processed on every call.
+- **Secure and private.** Nothing about the learner leaves the phone; no secrets or personal details in the repo.
+- **Tested.** New behaviour has a test that fails without the change.
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
