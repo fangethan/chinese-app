@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
 import { File } from 'expo-file-system';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
@@ -9,6 +9,7 @@ import { medianHz, profileFromCalibration } from '../pitch/normalize';
 import { saveProfile } from '../state/calibration';
 import { useTheme } from '../ui/theme';
 import type { Language } from '../types';
+import { Tap } from '../ui/Tap';
 
 const PROMPTS: Record<Language, { high: [string, string]; low: [string, string] }> = {
   mandarin: { high: ['衣', 'yī'], low: ['衣', 'yī'] },
@@ -63,7 +64,7 @@ export default function Calibrate() {
     return (
       <View style={[styles.page, { backgroundColor: t.bg }]}>
         <Text style={{ color: t.text, textAlign: 'center' }}>HoneyTalk needs the microphone to calibrate.</Text>
-        <Pressable onPress={() => Linking.openSettings()}><Text style={{ color: t.accent }}>Open Settings</Text></Pressable>
+        <Tap onPress={() => Linking.openSettings()}><Text style={{ color: t.accent }}>Open Settings</Text></Tap>
       </View>
     );
   }
@@ -74,13 +75,13 @@ export default function Calibrate() {
       <Text style={[styles.hanzi, { color: t.text }]}>{char}</Text>
       <Text style={{ color: t.text, fontSize: 20 }}>{roman}</Text>
       <Text style={[styles.instr, { color: t.text }]}>Hold it for a second, {instruction}</Text>
-      <Pressable
+      <Tap
         onPress={onPress}
         disabled={busy}
         style={[styles.mic, { backgroundColor: rec.recording ? t.bad : t.accent }]}
       >
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={[styles.micText, { color: rec.recording ? '#fff' : t.onAccent }]}>{rec.recording ? '■ Stop' : '● Record'}</Text>}
-      </Pressable>
+      </Tap>
       {message && <Text style={{ color: t.bad, textAlign: 'center' }}>{message}</Text>}
     </View>
   );

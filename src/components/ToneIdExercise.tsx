@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { PracticeItem } from '../content/types';
 import type { Tone } from '../types';
 import { speakModel } from '../speech/voice';
@@ -7,6 +7,7 @@ import { romanizeWithTone } from '../tones/describe';
 import { useTheme } from '../ui/theme';
 import type { SpeakResult } from './SpeakPanel';
 import { AudioButton } from '../ui/AudioButton';
+import { Tap } from '../ui/Tap';
 
 /**
  * Hear it: listen, then pick each syllable's tone. Graded against the tones as spoken
@@ -54,7 +55,7 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
               const picked = picks[i] === tone;
               const isAnswer = checked !== null && s.tone === tone;
               return (
-                <Pressable
+                <Tap
                   key={tone}
                   accessibilityRole="button"
                   accessibilityLabel={`Syllable ${i + 1} tone ${tone}`}
@@ -67,7 +68,7 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
                   }]}
                 >
                   <Text style={{ color: t.text, fontSize: 18 }}>{romanizeWithTone(lang, s.base, tone)}</Text>
-                </Pressable>
+                </Tap>
               );
             })}
           </View>
@@ -75,9 +76,9 @@ export function ToneIdExercise({ item, onResult }: { item: PracticeItem; onResul
       ))}
 
       {checked === null ? (
-        <Pressable accessibilityRole="button" onPress={check} style={[styles.check, { backgroundColor: t.accent, opacity: picks.every((p) => p !== null) ? 1 : 0.5 }]}>
+        <Tap accessibilityRole="button" onPress={check} style={[styles.check, { backgroundColor: t.accent, opacity: picks.every((p) => p !== null) ? 1 : 0.5 }]}>
           <Text style={{ color: t.onAccent, fontWeight: '700', fontSize: 17 }}>Check</Text>
-        </Pressable>
+        </Tap>
       ) : (
         <Text style={[styles.result, { color: checked ? t.good : t.bad }]}>
           {checked ? `✓ ${answer}` : `It’s ${answer}`}

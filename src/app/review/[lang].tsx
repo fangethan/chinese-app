@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { SpeakPanel } from '../../components/SpeakPanel';
 import { useAnswer } from '../../lessons/useAnswer';
@@ -10,6 +10,7 @@ import type { DeckEntry } from '../../review/deck';
 import { useTheme } from '../../ui/theme';
 import type { Language } from '../../types';
 import { PrimaryButton } from '../../ui/PrimaryButton';
+import { Tap } from '../../ui/Tap';
 
 /** One sitting of daily review: up to this many due words. */
 const SESSION_SIZE = 20;
@@ -94,9 +95,9 @@ export default function ReviewScreen() {
           {moreDue > 0 && (
             <PrimaryButton label={`Review more (${moreDue} due)`} onPress={start} />
           )}
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
+          <Tap accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 17 }}>Done</Text>
-          </Pressable>
+          </Tap>
         </>
       )}
     </ScrollView>

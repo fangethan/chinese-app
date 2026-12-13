@@ -1,13 +1,14 @@
-import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
-import { Link, router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text } from 'react-native';
+import { Link, router, Stack, useLocalSearchParams } from 'expo-router';
 import { getUnit } from '../../content/course';
 import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../components/ExerciseRun';
 import type { Exercise } from '../../lessons/session';
-import { loadProfile } from '../../state/calibration';
+import { useIsCalibrated } from '../../state/useIsCalibrated';
 import { fastTrackUnits } from '../../state/progress';
 import { useTheme } from '../../ui/theme';
 import { PrimaryButton } from '../../ui/PrimaryButton';
+import { Tap } from '../../ui/Tap';
 
 /**
  * Cantonese test-out (design §7a): say every word of a unit once, from the English.
@@ -17,15 +18,10 @@ export default function TestOut() {
   const t = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const unit = getUnit(id);
-  const [calibrated, setCalibrated] = useState<boolean | null>(null);
+  const calibrated = useIsCalibrated('cantonese');
   const [result, setResult] = useState<{ passed: boolean; missed: string[]; unchecked: boolean } | null>(null);
   const [exercises] = useState<Exercise[]>(() => (unit?.items ?? []).map((i) => ({ kind: 'recall', itemId: i.id })));
 
-  useFocusEffect(useCallback(() => {
-    let alive = true;
-    loadProfile('cantonese').then((p) => { if (alive) setCalibrated(!!p); });
-    return () => { alive = false; };
-  }, []));
 
   if (!unit) return <Text style={{ padding: 24, color: t.text }}>Unit not found.</Text>;
   if (unit.lang !== 'cantonese') {
@@ -75,9 +71,9 @@ export default function TestOut() {
           {!result.passed && (
             <PrimaryButton label="Do the unit" onPress={() => router.replace(`/unit/${unit.id}`)} />
           )}
-          <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
+          <Tap accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 17 }}>Back to course</Text>
-          </Pressable>
+          </Tap>
         </>
       )}
     </ScrollView>

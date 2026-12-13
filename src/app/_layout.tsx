@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Pressable, Text } from 'react-native';
+import { Text } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
 import { CrashScreen } from '../diagnostics/CrashScreen';
 import { startDiagnostics } from '../diagnostics/startup';
 import { appearanceLoaded } from '../state/appearance';
+import { Tap } from '../ui/Tap';
 
 // Start reading the saved Light/Dark choice as soon as the app loads.
 const appearanceReady = appearanceLoaded();
@@ -32,9 +33,9 @@ export default function RootLayout() {
         contentStyle: { backgroundColor: t.bg },
         // Look it up from inside a lesson too (design §7h); the tab bar covers the rest.
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10}>
+          <Tap accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10}>
             <Text style={{ fontSize: 20 }}>🔍</Text>
-          </Pressable>
+          </Tap>
         ),
       }}
     >

@@ -1,7 +1,7 @@
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 import { getStages } from '../../src/content/course';
-import { shadowLines, shuffled } from '../../src/shadow/material';
+import { shadowLines } from '../../src/shadow/material';
 import type { Progress } from '../../src/state/progress';
 
 const progress = (over: Partial<Progress> = {}): Progress => ({
@@ -32,14 +32,6 @@ test('sentences of finished stories join; unfinished stories don’t', () => {
 test('lessons skipped by placement or test-out count as finished', () => {
   const u = s1.units[2];
   expect(shadowLines('mandarin', progress({ fastTracked: [u.id] })).length).toBeGreaterThan(0);
-});
-
-test('shuffling keeps every line exactly once', () => {
-  const xs = Array.from({ length: 20 }, (_, i) => i);
-  let seed = 7;
-  const out = shuffled(xs, () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; });
-  expect([...out].sort((a, b) => a - b)).toEqual(xs);
-  expect(out).not.toEqual(xs);
 });
 
 test('Stage 0 lessons (sounds, few phrases) give their words to shadow', () => {

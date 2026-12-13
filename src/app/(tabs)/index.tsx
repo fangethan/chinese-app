@@ -14,6 +14,7 @@ import { savedSessionIds } from '../../lessons/savedSession';
 import { loadInstallInfo, signingDaysLeft, type InstallInfo } from '../../updates/install';
 import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
 import type { Language } from '../../types';
+import { Tap } from '../../ui/Tap';
 
 /** The stages after the ones built so far (design §5), shown as what's coming. */
 const COMING: Record<number, string> = { 1: 'Survival', 2: 'Everyday', 3: 'Conversational', 4: 'Independent', 5: 'Fluent', 6: 'Advanced' };
@@ -57,7 +58,7 @@ export default function Home() {
       <View style={styles.today}>
         {learned > 0 && <Text style={{ color: t.muted, flex: 1 }}>{learned} words learned</Text>}
         {review && review.deckSize > 0 && (
-          <Pressable
+          <Tap
             accessibilityRole="button"
             onPress={() => router.push(`/review/${lang}`)}
             style={[styles.chip, { borderColor: review.due > 0 ? t.accent : t.line, backgroundColor: t.card }]}
@@ -65,11 +66,11 @@ export default function Home() {
             <Text style={{ color: review.due > 0 ? t.accent : t.muted, fontWeight: '600' }}>
               {review.due > 0 ? `Review · ${review.due} due` : 'Review · done ✓'}
             </Text>
-          </Pressable>
+          </Tap>
         )}
       </View>
 
-      {!calibrated && (
+      {calibrated === false && (
         <Link href={`/calibrate?lang=${lang}`} asChild>
           <Pressable style={StyleSheet.flatten([styles.tip, { borderColor: t.line }])}>
             <Text style={{ color: t.text, fontWeight: '600' }}>Calibrate your voice</Text>
@@ -142,7 +143,7 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
   const expanded = toggled ?? startOpen;
   const status = test?.passed ? 'passed ✓' : open ? `${doneCount} of ${stage.units.length} lessons` : 'locked 🔒';
   const header = (
-    <Pressable
+    <Tap
       accessibilityRole="button"
       accessibilityLabel={`Stage ${stage.stage} · ${stage.title}, ${expanded ? 'hide' : 'show'} lessons`}
       onPress={() => setToggled(!expanded)}
@@ -160,7 +161,7 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
         )}
       </View>
       <Text style={{ color: t.muted, fontSize: 16 }}>{expanded ? '▾' : '▸'}</Text>
-    </Pressable>
+    </Tap>
   );
   if (!expanded) return header;
   return (
@@ -193,9 +194,9 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
               </View>
             </Pressable>
             {canTestOut && (
-              <Pressable accessibilityRole="button" accessibilityLabel={`Test out of ${u.title}`} onPress={() => router.push(`/testout/${u.id}`)} style={styles.testOut}>
+              <Tap accessibilityRole="button" accessibilityLabel={`Test out of ${u.title}`} onPress={() => router.push(`/testout/${u.id}`)} style={styles.testOut}>
                 <Text style={{ color: t.accent }}>Know these? Test out</Text>
-              </Pressable>
+              </Tap>
             )}
           </View>
         );
@@ -204,7 +205,7 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
         const best = progress.stories[st.id];
         const state = best ? 'done' : testOpen ? 'open' : 'locked';
         return (
-          <Pressable
+          <Tap
             key={st.id}
             accessibilityRole="button"
             accessibilityLabel={`Story: ${st.title}, ${state}`}
@@ -219,10 +220,10 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
                 {best ? `Best score ${best.score}%` : state === 'open' ? st.english : 'Opens when the lessons above are done'}
               </Text>
             </View>
-          </Pressable>
+          </Tap>
         );
       })}
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityLabel={`Stage test, ${test?.passed ? 'passed' : testOpen ? 'open' : 'locked'}`}
         disabled={!testOpen}
@@ -236,7 +237,7 @@ function StageSection({ stage, progress, lang, startOpen }: { stage: CourseStage
             {test ? `Best score ${test.score}%${test.passed ? '' : ' · 80% opens the next stage'}` : 'Score 80% to open the next stage'}
           </Text>
         </View>
-      </Pressable>
+      </Tap>
     </View>
   );
 }

@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
-import { Link, router, Stack, useFocusEffect } from 'expo-router';
+import { Link, router, Stack } from 'expo-router';
 import { getStage } from '../content/course';
 import { fastTrackFrom, placementPlan } from '../lessons/stageTest';
 import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../components/ExerciseRun';
-import { loadProfile } from '../state/calibration';
+import { useIsCalibrated } from '../state/useIsCalibrated';
 import { fastTrackUnits } from '../state/progress';
 import { useTheme } from '../ui/theme';
 import { PrimaryButton } from '../ui/PrimaryButton';
@@ -13,17 +13,10 @@ import { PrimaryButton } from '../ui/PrimaryButton';
 export default function Placement() {
   const t = useTheme();
   const stage = getStage('cantonese', 0);
-  const [calibrated, setCalibrated] = useState<boolean | null>(null);
+  const calibrated = useIsCalibrated('cantonese');
   const [skipped, setSkipped] = useState<string[] | null>(null);
   const [plan] = useState(() => (stage ? placementPlan(stage) : null));
-
   const [unchecked, setUnchecked] = useState(false);
-  // Re-checked when the screen regains focus, e.g. after calibrating.
-  useFocusEffect(useCallback(() => {
-    let alive = true;
-    loadProfile('cantonese').then((p) => { if (alive) setCalibrated(!!p); });
-    return () => { alive = false; };
-  }, []));
 
   if (!stage || !plan) return <Text style={{ padding: 24, color: t.text }}>No placement check available.</Text>;
   const items = stage.units.flatMap((u) => u.items);

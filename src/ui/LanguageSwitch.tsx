@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import type { Language } from '../types';
 import { useTheme } from './theme';
+import { Tap } from './Tap';
 
 const LABELS: Record<Language, string> = { mandarin: '普通话 Mandarin', cantonese: '粵語 Cantonese' };
 
@@ -9,7 +10,7 @@ export function LanguageSwitch({ value, onChange }: { value: Language; onChange:
   return (
     <View style={[styles.row, { backgroundColor: t.line }]}>
       {(['mandarin', 'cantonese'] as Language[]).map((l) => (
-        <Pressable
+        <Tap
           key={l}
           accessibilityRole="button"
           accessibilityState={{ selected: value === l }}
@@ -17,7 +18,7 @@ export function LanguageSwitch({ value, onChange }: { value: Language; onChange:
           style={[styles.opt, value === l && { backgroundColor: t.card }]}
         >
           <Text style={{ color: value === l ? t.text : t.muted, fontWeight: value === l ? '600' : '400' }}>{LABELS[l]}</Text>
-        </Pressable>
+        </Tap>
       ))}
     </View>
   );
