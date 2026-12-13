@@ -199,12 +199,10 @@ export default function Lookup() {
     </View>
   );
 
-  const wordByWord = (pieces: EnglishPiece[]) => {
-    const known = pieces.filter((p) => p.entry);
-    return (
+  // Each word's meaning, in English order: never played or shown as a Chinese sentence (word order differs).
+  const wordByWord = (pieces: EnglishPiece[]) => (
     <View style={{ gap: 6 }}>
-      <Text style={[styles.label, { color: t.muted }]}>Word by word</Text>
-      {known.length > 0 && sayRow(known.map((p) => p.entry!.simplified).join(''), known.map((p) => cantoneseFor(p.entry!).text).join(''))}
+      <Text style={[styles.label, { color: t.muted }]}>Word meanings, in English order — not a sentence</Text>
       <View style={styles.breakdown}>
         {pieces.map((p, i) => (
           <Tap
@@ -227,8 +225,7 @@ export default function Lookup() {
       </View>
       <Text style={{ color: t.muted, fontSize: 12 }}>Tap a word for more. Names and brands stay as they are.</Text>
     </View>
-    );
-  };
+  );
 
   const breakdown = (text: string) => (
     <View style={styles.breakdown}>
