@@ -77,6 +77,7 @@ test('Report a problem opens Diagnostics; credits live on their own page', async
   await fireEvent.press(view.getByText('About & credits ›'));
   expect((await view.findAllByText(/CC-CEDICT/)).length).toBeGreaterThan(0);
   expect(view.getByText(/CC-Canto/)).toBeTruthy();
+  expect(view.getByText(/Tatoeba.*CC BY 2\.0 FR/)).toBeTruthy(); // course sentences are checked against it
 });
 
 test('Appearance: pick System, Light or Dark', async () => {
