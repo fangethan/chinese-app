@@ -4,6 +4,8 @@ import path from 'path';
 import appConfig from '../../app.config';
 
 const certFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cert-')), 'certificate.pem');
+// A throwaway project folder, so the test never overwrites the real .update-cert copy.
+const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'project-'));
 fs.writeFileSync(certFile, 'CERT');
 
 const base = { name: 'Sheng', slug: 'sheng', ios: { infoPlist: { NSMicrophoneUsageDescription: 'x' } } };
@@ -12,7 +14,7 @@ const run = (env: { url?: string; cert?: string }) => {
   const old = { url: process.env.SHENG_UPDATE_URL, cert: process.env.SHENG_UPDATE_CERT };
   const set = (k: string, v?: string) => { if (v) process.env[k] = v; else delete process.env[k]; };
   set('SHENG_UPDATE_URL', env.url); set('SHENG_UPDATE_CERT', env.cert);
-  try { return appConfig({ config: base } as never); } finally { set('SHENG_UPDATE_URL', old.url); set('SHENG_UPDATE_CERT', old.cert); }
+  try { return appConfig({ config: base, projectRoot } as never); } finally { set('SHENG_UPDATE_URL', old.url); set('SHENG_UPDATE_CERT', old.cert); }
 };
 
 test('updates on: signed updates only, and plain http allowed only for this Mac’s exact name', () => {
@@ -32,7 +34,7 @@ test('the certificate is copied to a fixed place in the project, so every folder
   // Same relative path whatever folder builds the app (a different path would change the native fingerprint
   // and cut the phone off from updates).
   expect(c.updates!.codeSigningCertificate).toBe('./.update-cert/certificate.pem');
-  expect(fs.readFileSync(path.join(process.cwd(), '.update-cert/certificate.pem'), 'utf8')).toBe('CERT');
+  expect(fs.readFileSync(path.join(projectRoot, '.update-cert/certificate.pem'), 'utf8')).toBe('CERT');
 });
 
 test('native changes change the runtime version automatically (fingerprint), so old installs never get code they can’t run', () => {

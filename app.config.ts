@@ -2,11 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-/**
- * Self-hosted updates over Tailscale (design §7n). The update server's address (this Mac's private Tailscale
- * name) and its signing certificate come from the environment at build time (scripts/sheng-env.sh), never
- * from the repo. Without them, updates are off and the app runs its built-in code.
- */
 /** The (public) certificate is part of the native fingerprint by path. A fixed in-project path keeps the
  * fingerprint the same in every folder (main checkout, clean copies), so builds and updates always agree. */
 const PROJECT_CERT = './.update-cert/certificate.pem';
@@ -18,6 +13,11 @@ function projectCertificate(cert: string, projectRoot: string): string {
   return PROJECT_CERT;
 }
 
+/**
+ * Self-hosted updates over Tailscale (design §7n). The update server's address (this Mac's private Tailscale
+ * name) and its signing certificate come from the environment at build time (scripts/sheng-env.sh), never
+ * from the repo. Without them, updates are off and the app runs its built-in code.
+ */
 export default ({ config, projectRoot }: ConfigContext): ExpoConfig => {
   const url = process.env.SHENG_UPDATE_URL;
   const cert = process.env.SHENG_UPDATE_CERT;
