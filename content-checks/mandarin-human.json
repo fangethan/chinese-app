@@ -1,0 +1,1948 @@
+{
+ "m0-u10-1": {
+  "text": "你好",
+  "tatoeba": 4857568,
+  "english": [
+   "Hello!",
+   "Hi.",
+   "Hello."
+  ]
+ },
+ "m0-u10-2": {
+  "text": "很好",
+  "tatoeba": 3648030,
+  "english": [
+   "That's good."
+  ]
+ },
+ "m0-u10-6": {
+  "text": "不是",
+  "tatoeba": 3189864,
+  "english": [
+   "No.",
+   "It's not."
+  ]
+ },
+ "m0-u10-7": {
+  "text": "不要",
+  "tatoeba": 13276147,
+  "english": []
+ },
+ "m0-u10-p1": {
+  "text": "你好吗",
+  "tatoeba": 475781,
+  "english": [
+   "How is it going?",
+   "How are you doing?",
+   "How's it going?",
+   "How are you?",
+   "How're you doing?"
+  ]
+ },
+ "m0-u3-2": {
+  "text": "好",
+  "tatoeba": 5094865,
+  "english": [
+   "Good.",
+   "Wilco."
+  ]
+ },
+ "m0-u3-5": {
+  "text": "来",
+  "tatoeba": 13111627,
+  "english": []
+ },
+ "m0-u4-3": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "m0-u5-1": {
+  "text": "不",
+  "tatoeba": 4970078,
+  "english": [
+   "No!"
+  ]
+ },
+ "m0-u5-2": {
+  "text": "跑",
+  "tatoeba": 13274589,
+  "english": []
+ },
+ "m0-u5-5": {
+  "text": "对",
+  "tatoeba": 4952918,
+  "english": [
+   "That's right.",
+   "Yes!"
+  ]
+ },
+ "m0-u5-7": {
+  "text": "牛",
+  "tatoeba": 10064229,
+  "english": [
+   "Hotshot!",
+   "Impressive!"
+  ]
+ },
+ "m0-u6-4": {
+  "text": "家",
+  "tatoeba": 13138833,
+  "english": [
+   "Home!"
+  ]
+ },
+ "m0-u7-1": {
+  "text": "是",
+  "tatoeba": 7768018,
+  "english": [
+   "Yes."
+  ]
+ },
+ "m0-u7-5": {
+  "text": "吃",
+  "tatoeba": 14023870,
+  "english": [
+   "Eat.",
+   "Chow."
+  ]
+ },
+ "m0-u9-3": {
+  "text": "电话",
+  "tatoeba": 4970120,
+  "english": []
+ },
+ "m0-u9-5": {
+  "text": "学生",
+  "tatoeba": 13274580,
+  "english": []
+ },
+ "m0-u9-7": {
+  "text": "喝水",
+  "tatoeba": 6092433,
+  "english": [
+   "Drink water."
+  ]
+ },
+ "m1-s1-4": {
+  "text": "他会说中文",
+  "tatoeba": 13551020,
+  "english": [
+   "He can speak Chinese."
+  ]
+ },
+ "m1-s1-q2": {
+  "text": "他住在哪里",
+  "tatoeba": 7768199,
+  "english": [
+   "Where does he live?"
+  ]
+ },
+ "m1-s1-q4": {
+  "text": "他是老师吗",
+  "tatoeba": 794632,
+  "english": [
+   "Is he a teacher?"
+  ]
+ },
+ "m1-s2-1": {
+  "text": "今天是星期六",
+  "tatoeba": 661576,
+  "english": [
+   "Today is Saturday."
+  ]
+ },
+ "m1-s2-6": {
+  "text": "太贵了",
+  "tatoeba": 399956,
+  "english": [
+   "It's too expensive!",
+   "This is too expensive!",
+   "That's too expensive!",
+   "Too expensive!",
+   "That's terribly expensive!"
+  ]
+ },
+ "m1-s2-q1": {
+  "text": "今天星期几",
+  "tatoeba": 385098,
+  "english": [
+   "What day is it today?"
+  ]
+ },
+ "m1-u1-1": {
+  "text": "你好",
+  "tatoeba": 4857568,
+  "english": [
+   "Hello!",
+   "Hi.",
+   "Hello."
+  ]
+ },
+ "m1-u1-2": {
+  "text": "您好",
+  "tatoeba": 13174770,
+  "english": [
+   "Hello!"
+  ]
+ },
+ "m1-u1-3": {
+  "text": "早上好",
+  "tatoeba": 335381,
+  "english": [
+   "Good morning!",
+   "Good morning."
+  ]
+ },
+ "m1-u1-4": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "m1-u1-5": {
+  "text": "不客气",
+  "tatoeba": 700670,
+  "english": [
+   "You're welcome."
+  ]
+ },
+ "m1-u1-6": {
+  "text": "对不起",
+  "tatoeba": 472304,
+  "english": [
+   "I'm sorry.",
+   "Excuse me.",
+   "Sorry."
+  ]
+ },
+ "m1-u1-7": {
+  "text": "没关系",
+  "tatoeba": 333730,
+  "english": [
+   "No problem.",
+   "It's OK.",
+   "It doesn't matter."
+  ]
+ },
+ "m1-u1-8": {
+  "text": "再见",
+  "tatoeba": 336477,
+  "english": [
+   "See you again.",
+   "See you around.",
+   "Good-bye!",
+   "See you later!",
+   "Goodbye!",
+   "Bye!",
+   "See you."
+  ]
+ },
+ "m1-u1-d1": {
+  "text": "早上好",
+  "tatoeba": 335381,
+  "english": [
+   "Good morning!",
+   "Good morning."
+  ]
+ },
+ "m1-u1-d2": {
+  "text": "早上好",
+  "tatoeba": 335381,
+  "english": [
+   "Good morning!",
+   "Good morning."
+  ]
+ },
+ "m1-u1-d3": {
+  "text": "你好吗",
+  "tatoeba": 475781,
+  "english": [
+   "How is it going?",
+   "How are you doing?",
+   "How's it going?",
+   "How are you?",
+   "How're you doing?"
+  ]
+ },
+ "m1-u1-d4": {
+  "text": "我很好谢谢",
+  "tatoeba": 868290,
+  "english": [
+   "I'm very well, thank you."
+  ]
+ },
+ "m1-u1-p1": {
+  "text": "你好吗",
+  "tatoeba": 475781,
+  "english": [
+   "How is it going?",
+   "How are you doing?",
+   "How's it going?",
+   "How are you?",
+   "How're you doing?"
+  ]
+ },
+ "m1-u1-p2": {
+  "text": "我很好",
+  "tatoeba": 794004,
+  "english": [
+   "I'm fine."
+  ]
+ },
+ "m1-u10-4": {
+  "text": "今天",
+  "tatoeba": 13658972,
+  "english": []
+ },
+ "m1-u10-d1": {
+  "text": "现在几点",
+  "tatoeba": 6486894,
+  "english": [
+   "What time is it?"
+  ]
+ },
+ "m1-u10-d3": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "m1-u10-p1": {
+  "text": "现在几点",
+  "tatoeba": 6486894,
+  "english": [
+   "What time is it?"
+  ]
+ },
+ "m1-u11-2": {
+  "text": "星期五",
+  "tatoeba": 13274650,
+  "english": []
+ },
+ "m1-u11-d1": {
+  "text": "今天星期几",
+  "tatoeba": 385098,
+  "english": [
+   "What day is it today?"
+  ]
+ },
+ "m1-u11-d3": {
+  "text": "你的生日是几月几号",
+  "tatoeba": 382981,
+  "english": [
+   "When is your birthday?"
+  ]
+ },
+ "m1-u11-p1": {
+  "text": "今天星期几",
+  "tatoeba": 385098,
+  "english": [
+   "What day is it today?"
+  ]
+ },
+ "m1-u11-p2": {
+  "text": "今天几号",
+  "tatoeba": 5363972,
+  "english": [
+   "What's today's date?"
+  ]
+ },
+ "m1-u12-2": {
+  "text": "哪里",
+  "tatoeba": 5214237,
+  "english": [
+   "Where?"
+  ]
+ },
+ "m1-u12-3": {
+  "text": "这里",
+  "tatoeba": 13111576,
+  "english": [
+   "Here."
+  ]
+ },
+ "m1-u12-8": {
+  "text": "请问",
+  "tatoeba": 13174916,
+  "english": [
+   "Excuse me!",
+   "Excuse me, may I ask?"
+  ]
+ },
+ "m1-u12-d2": {
+  "text": "在那里",
+  "tatoeba": 5856785,
+  "english": [
+   "It's over there."
+  ]
+ },
+ "m1-u12-d3": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "m1-u12-p1": {
+  "text": "洗手间在哪里",
+  "tatoeba": 346667,
+  "english": [
+   "Where is the bathroom?"
+  ]
+ },
+ "m1-u13-1": {
+  "text": "喜欢",
+  "tatoeba": 14093235,
+  "english": []
+ },
+ "m1-u13-3": {
+  "text": "看",
+  "tatoeba": 13274588,
+  "english": [
+   "Look!"
+  ]
+ },
+ "m1-u13-7": {
+  "text": "听",
+  "tatoeba": 5095002,
+  "english": [
+   "Listen!"
+  ]
+ },
+ "m1-u13-d1": {
+  "text": "你喜欢什么",
+  "tatoeba": 392840,
+  "english": [
+   "What do you like?",
+   "What are you fond of?"
+  ]
+ },
+ "m1-u13-d3": {
+  "text": "你喜欢看电影吗",
+  "tatoeba": 6120147,
+  "english": [
+   "Do you like to watch movies?"
+  ]
+ },
+ "m1-u13-p2": {
+  "text": "你喜欢什么",
+  "tatoeba": 392840,
+  "english": [
+   "What do you like?",
+   "What are you fond of?"
+  ]
+ },
+ "m1-u14-3": {
+  "text": "工作",
+  "tatoeba": 13150942,
+  "english": [
+   "Work!"
+  ]
+ },
+ "m1-u14-6": {
+  "text": "很高兴认识你",
+  "tatoeba": 493913,
+  "english": [
+   "I am delighted to meet you.",
+   "It's nice meeting you.",
+   "I'm glad to know you.",
+   "It's a pleasure to make your acquaintance.",
+   "Nice to meet you."
+  ]
+ },
+ "m1-u14-d1": {
+  "text": "你好你叫什么名字",
+  "tatoeba": 4881718,
+  "english": []
+ },
+ "m1-u14-d3": {
+  "text": "你是哪国人",
+  "tatoeba": 1163567,
+  "english": [
+   "Which country are you from?",
+   "Where do you come from?"
+  ]
+ },
+ "m1-u14-d4": {
+  "text": "我是美国人",
+  "tatoeba": 4871210,
+  "english": []
+ },
+ "m1-u14-d5": {
+  "text": "你住在哪里",
+  "tatoeba": 136401,
+  "english": [
+   "Where do you live?"
+  ]
+ },
+ "m1-u14-d7": {
+  "text": "很高兴认识你",
+  "tatoeba": 493913,
+  "english": [
+   "I am delighted to meet you.",
+   "It's nice meeting you.",
+   "I'm glad to know you.",
+   "It's a pleasure to make your acquaintance.",
+   "Nice to meet you."
+  ]
+ },
+ "m1-u15-5": {
+  "text": "买单",
+  "tatoeba": 338786,
+  "english": [
+   "The check, please.",
+   "The bill, please."
+  ]
+ },
+ "m1-u15-d3": {
+  "text": "我要一杯咖啡",
+  "tatoeba": 2302310,
+  "english": [
+   "I want a coffee.",
+   "I want to have a cup of coffee."
+  ]
+ },
+ "m1-u2-1": {
+  "text": "我",
+  "tatoeba": 10194940,
+  "english": []
+ },
+ "m1-u2-3": {
+  "text": "是",
+  "tatoeba": 7768018,
+  "english": [
+   "Yes."
+  ]
+ },
+ "m1-u2-7": {
+  "text": "学生",
+  "tatoeba": 13274580,
+  "english": []
+ },
+ "m1-u2-d1": {
+  "text": "你叫什么名字",
+  "tatoeba": 346883,
+  "english": [
+   "What is your name?",
+   "What's your name?"
+  ]
+ },
+ "m1-u2-d2": {
+  "text": "我叫王明",
+  "tatoeba": 13947400,
+  "english": [
+   "My name is 王明.",
+   "My name is Wang Ming."
+  ]
+ },
+ "m1-u2-d3": {
+  "text": "你是老师吗",
+  "tatoeba": 9975134,
+  "english": [
+   "Are you a teacher?"
+  ]
+ },
+ "m1-u2-p1": {
+  "text": "我是学生",
+  "tatoeba": 3713544,
+  "english": [
+   "I'm a school pupil.",
+   "I'm a pupil.",
+   "I am a student.",
+   "I'm a student."
+  ]
+ },
+ "m1-u2-p2": {
+  "text": "你叫什么名字",
+  "tatoeba": 346883,
+  "english": [
+   "What is your name?",
+   "What's your name?"
+  ]
+ },
+ "m1-u3-d1": {
+  "text": "一二三四五",
+  "tatoeba": 12993361,
+  "english": [
+   "One, two, three, four, five."
+  ]
+ },
+ "m1-u3-p1": {
+  "text": "一二三四五",
+  "tatoeba": 12993361,
+  "english": [
+   "One, two, three, four, five."
+  ]
+ },
+ "m1-u4-d1": {
+  "text": "多少钱",
+  "tatoeba": 761442,
+  "english": [
+   "How much is it?",
+   "How much does it cost?",
+   "How much money?",
+   "How much does this cost?",
+   "How much does that cost?",
+   "How much will it be?",
+   "What's the price?",
+   "How much did it cost?",
+   "What is the price?",
+   "How much is that?",
+   "How much is this?",
+   "What is the price for this?",
+   "How much did that cost?",
+   "What did it cost?",
+   "How much was it?",
+   "How much did this cost?",
+   "What did that cost?",
+   "What does it cost?"
+  ]
+ },
+ "m1-u4-d3": {
+  "text": "太贵了",
+  "tatoeba": 399956,
+  "english": [
+   "It's too expensive!",
+   "This is too expensive!",
+   "That's too expensive!",
+   "Too expensive!",
+   "That's terribly expensive!"
+  ]
+ },
+ "m1-u4-d5": {
+  "text": "好的",
+  "tatoeba": 6057700,
+  "english": [
+   "Okay."
+  ]
+ },
+ "m1-u4-p1": {
+  "text": "多少钱",
+  "tatoeba": 761442,
+  "english": [
+   "How much is it?",
+   "How much does it cost?",
+   "How much money?",
+   "How much does this cost?",
+   "How much does that cost?",
+   "How much will it be?",
+   "What's the price?",
+   "How much did it cost?",
+   "What is the price?",
+   "How much is that?",
+   "How much is this?",
+   "What is the price for this?",
+   "How much did that cost?",
+   "What did it cost?",
+   "How much was it?",
+   "How much did this cost?",
+   "What did that cost?",
+   "What does it cost?"
+  ]
+ },
+ "m1-u4-p2": {
+  "text": "太贵了",
+  "tatoeba": 399956,
+  "english": [
+   "It's too expensive!",
+   "This is too expensive!",
+   "That's too expensive!",
+   "Too expensive!",
+   "That's terribly expensive!"
+  ]
+ },
+ "m1-u5-1": {
+  "text": "什么",
+  "tatoeba": 338275,
+  "english": [
+   "What?",
+   "Excuse me?",
+   "Say what?"
+  ]
+ },
+ "m1-u5-2": {
+  "text": "谁",
+  "tatoeba": 5214214,
+  "english": [
+   "Who?"
+  ]
+ },
+ "m1-u5-3": {
+  "text": "为什么",
+  "tatoeba": 378955,
+  "english": [
+   "Why?"
+  ]
+ },
+ "m1-u5-6": {
+  "text": "是吗",
+  "tatoeba": 1120775,
+  "english": [
+   "Is that so?"
+  ]
+ },
+ "m1-u5-7": {
+  "text": "对",
+  "tatoeba": 4952918,
+  "english": [
+   "That's right.",
+   "Yes!"
+  ]
+ },
+ "m1-u5-d1": {
+  "text": "这是什么",
+  "tatoeba": 347292,
+  "english": [
+   "What is this?",
+   "What's this?"
+  ]
+ },
+ "m1-u5-d3": {
+  "text": "是吗",
+  "tatoeba": 1120775,
+  "english": [
+   "Is that so?"
+  ]
+ },
+ "m1-u5-d4": {
+  "text": "对",
+  "tatoeba": 4952918,
+  "english": [
+   "That's right.",
+   "Yes!"
+  ]
+ },
+ "m1-u5-p1": {
+  "text": "这是什么",
+  "tatoeba": 347292,
+  "english": [
+   "What is this?",
+   "What's this?"
+  ]
+ },
+ "m1-u5-p2": {
+  "text": "他是谁",
+  "tatoeba": 347334,
+  "english": [
+   "Who is he?",
+   "Who's he?"
+  ]
+ },
+ "m1-u6-7": {
+  "text": "家",
+  "tatoeba": 13138833,
+  "english": [
+   "Home!"
+  ]
+ },
+ "m1-u6-d4": {
+  "text": "没有",
+  "tatoeba": 1724013,
+  "english": [
+   "Not in there.",
+   "Not here.",
+   "I don't have it.",
+   "I didn't.",
+   "I don't have any."
+  ]
+ },
+ "m1-u7-6": {
+  "text": "说",
+  "tatoeba": 4267407,
+  "english": [
+   "Speak!"
+  ]
+ },
+ "m1-u7-d1": {
+  "text": "你是哪国人",
+  "tatoeba": 1163567,
+  "english": [
+   "Which country are you from?",
+   "Where do you come from?"
+  ]
+ },
+ "m1-u7-d2": {
+  "text": "我是美国人",
+  "tatoeba": 4871210,
+  "english": []
+ },
+ "m1-u7-d3": {
+  "text": "你会说中文吗",
+  "tatoeba": 811843,
+  "english": [
+   "Do you speak Chinese?",
+   "Can you speak Chinese?"
+  ]
+ },
+ "m1-u7-p1": {
+  "text": "你是哪国人",
+  "tatoeba": 1163567,
+  "english": [
+   "Which country are you from?",
+   "Where do you come from?"
+  ]
+ },
+ "m1-u8-2": {
+  "text": "有",
+  "tatoeba": 13119430,
+  "english": []
+ },
+ "m1-u8-3": {
+  "text": "没有",
+  "tatoeba": 1724013,
+  "english": [
+   "Not in there.",
+   "Not here.",
+   "I don't have it.",
+   "I didn't.",
+   "I don't have any."
+  ]
+ },
+ "m1-u8-6": {
+  "text": "那个",
+  "tatoeba": 13111603,
+  "english": []
+ },
+ "m1-u8-8": {
+  "text": "不要",
+  "tatoeba": 13276147,
+  "english": []
+ },
+ "m1-u8-d2": {
+  "text": "有",
+  "tatoeba": 13119430,
+  "english": []
+ },
+ "m1-u8-d4": {
+  "text": "好的",
+  "tatoeba": 6057700,
+  "english": [
+   "Okay."
+  ]
+ },
+ "m1-u8-p1": {
+  "text": "我要这个",
+  "tatoeba": 13751775,
+  "english": [
+   "I want this one."
+  ]
+ },
+ "m1-u9-3": {
+  "text": "咖啡",
+  "tatoeba": 13908297,
+  "english": []
+ },
+ "m1-u9-7": {
+  "text": "吃",
+  "tatoeba": 14023870,
+  "english": [
+   "Eat.",
+   "Chow."
+  ]
+ },
+ "m1-u9-d1": {
+  "text": "你想吃什么",
+  "tatoeba": 419672,
+  "english": [
+   "What do you want to eat?",
+   "What would you like to eat?"
+  ]
+ },
+ "m1-u9-p2": {
+  "text": "很好吃",
+  "tatoeba": 6057678,
+  "english": [
+   "Delicious."
+  ]
+ },
+ "m2-s1-4": {
+  "text": "今天天气很好",
+  "tatoeba": 333127,
+  "english": [
+   "It's fine today.",
+   "Today, the weather is very nice.",
+   "The weather is good today."
+  ]
+ },
+ "m2-u1-7": {
+  "text": "可以",
+  "tatoeba": 2265425,
+  "english": [
+   "That's okay."
+  ]
+ },
+ "m2-u1-d5": {
+  "text": "可以",
+  "tatoeba": 2265425,
+  "english": [
+   "That's okay."
+  ]
+ },
+ "m2-u10-2": {
+  "text": "打电话",
+  "tatoeba": 10961146,
+  "english": [
+   "Make a call."
+  ]
+ },
+ "m2-u10-5": {
+  "text": "等一下",
+  "tatoeba": 5092613,
+  "english": [
+   "Hang on!",
+   "Wait!"
+  ]
+ },
+ "m2-u10-d1": {
+  "text": "你的电话号码是多少",
+  "tatoeba": 1216103,
+  "english": [
+   "What is your phone number?",
+   "What's your phone number?"
+  ]
+ },
+ "m2-u10-d2": {
+  "text": "等一下",
+  "tatoeba": 5092613,
+  "english": [
+   "Hang on!",
+   "Wait!"
+  ]
+ },
+ "m2-u10-p1": {
+  "text": "你的电话号码是多少",
+  "tatoeba": 1216103,
+  "english": [
+   "What is your phone number?",
+   "What's your phone number?"
+  ]
+ },
+ "m2-u11-d6": {
+  "text": "太好了",
+  "tatoeba": 348004,
+  "english": [
+   "Great!"
+  ]
+ },
+ "m2-u12-1": {
+  "text": "一本书",
+  "tatoeba": 13274629,
+  "english": []
+ },
+ "m2-u12-p2": {
+  "text": "你有几本书",
+  "tatoeba": 333472,
+  "english": [
+   "How many books do you have?"
+  ]
+ },
+ "m2-u13-4": {
+  "text": "一样",
+  "tatoeba": 13275133,
+  "english": []
+ },
+ "m2-u13-d2": {
+  "text": "我最喜欢红色",
+  "tatoeba": 9955413,
+  "english": [
+   "My favourite colour is red.",
+   "My favorite color is red."
+  ]
+ },
+ "m2-u14-8": {
+  "text": "吃了吗",
+  "tatoeba": 13274623,
+  "english": [
+   "Did you eat?"
+  ]
+ },
+ "m2-u14-d3": {
+  "text": "你吃了吗",
+  "tatoeba": 6471033,
+  "english": [
+   "Have you eaten?",
+   "Have you eaten yet?",
+   "Have you already eaten?",
+   "Did you eat yet?",
+   "Did you eat already?"
+  ]
+ },
+ "m2-u15-6": {
+  "text": "好主意",
+  "tatoeba": 1830195,
+  "english": [
+   "Good idea!"
+  ]
+ },
+ "m2-u15-d4": {
+  "text": "好主意",
+  "tatoeba": 1830195,
+  "english": [
+   "Good idea!"
+  ]
+ },
+ "m2-u3-6": {
+  "text": "我饿了",
+  "tatoeba": 378886,
+  "english": [
+   "I felt hungry.",
+   "I'm getting hungry.",
+   "I'm hungry!",
+   "Am I hungry!",
+   "I'm hungry.",
+   "I feel hungry.",
+   "I am hungry."
+  ]
+ },
+ "m2-u3-p2": {
+  "text": "请给我菜单",
+  "tatoeba": 713003,
+  "english": [
+   "Please show me the menu.",
+   "Please give me the menu."
+  ]
+ },
+ "m2-u5-d3": {
+  "text": "远吗",
+  "tatoeba": 6559044,
+  "english": [
+   "Is it far?"
+  ]
+ },
+ "m2-u6-d6": {
+  "text": "好的",
+  "tatoeba": 6057700,
+  "english": [
+   "Okay."
+  ]
+ },
+ "m2-u7-2": {
+  "text": "很热",
+  "tatoeba": 13252734,
+  "english": [
+   "It's hot."
+  ]
+ },
+ "m2-u7-3": {
+  "text": "很冷",
+  "tatoeba": 12278472,
+  "english": [
+   "It's so cold.",
+   "It's cold."
+  ]
+ },
+ "m2-u7-d1": {
+  "text": "今天天气怎么样",
+  "tatoeba": 845162,
+  "english": [
+   "What's the weather like today?"
+  ]
+ },
+ "m2-u7-d2": {
+  "text": "今天很热",
+  "tatoeba": 343752,
+  "english": [
+   "It is very hot today.",
+   "It's very hot today.",
+   "Today is very warm.",
+   "It's very warm today.",
+   "Today it's quite hot."
+  ]
+ },
+ "m2-u7-d3": {
+  "text": "明天会下雨",
+  "tatoeba": 1507037,
+  "english": [
+   "Tomorrow it will rain."
+  ]
+ },
+ "m2-u7-p1": {
+  "text": "今天天气怎么样",
+  "tatoeba": 845162,
+  "english": [
+   "What's the weather like today?"
+  ]
+ },
+ "m2-u7-p2": {
+  "text": "明天会下雨",
+  "tatoeba": 1507037,
+  "english": [
+   "Tomorrow it will rain."
+  ]
+ },
+ "m2-u8-d2": {
+  "text": "我头疼",
+  "tatoeba": 946136,
+  "english": [
+   "I have a headache.",
+   "My head aches.",
+   "I've got a headache.",
+   "My head hurts."
+  ]
+ },
+ "m2-u8-p2": {
+  "text": "我头疼",
+  "tatoeba": 946136,
+  "english": [
+   "I have a headache.",
+   "My head aches.",
+   "I've got a headache.",
+   "My head hurts."
+  ]
+ },
+ "m2-u9-1": {
+  "text": "起床",
+  "tatoeba": 771485,
+  "english": [
+   "Get out of bed!"
+  ]
+ },
+ "m2-u9-d1": {
+  "text": "你几点起床",
+  "tatoeba": 424526,
+  "english": [
+   "What time do you get up?",
+   "When do you get up?"
+  ]
+ },
+ "m3-s1-q4": {
+  "text": "天气怎么样",
+  "tatoeba": 3078820,
+  "english": [
+   "What is the weather like?",
+   "What's the weather like?",
+   "How's the weather?",
+   "How is the weather?"
+  ]
+ },
+ "m3-u1-p2": {
+  "text": "我喜欢跑步",
+  "tatoeba": 363979,
+  "english": [
+   "I like to run.",
+   "I like jogging.",
+   "I like running.",
+   "I enjoy running."
+  ]
+ },
+ "m3-u10-1": {
+  "text": "不好意思",
+  "tatoeba": 339975,
+  "english": [
+   "I'm sorry.",
+   "Sorry...",
+   "Excuse me."
+  ]
+ },
+ "m3-u10-2": {
+  "text": "对不起",
+  "tatoeba": 472304,
+  "english": [
+   "I'm sorry.",
+   "Excuse me.",
+   "Sorry."
+  ]
+ },
+ "m3-u10-3": {
+  "text": "没关系",
+  "tatoeba": 333730,
+  "english": [
+   "No problem.",
+   "It's OK.",
+   "It doesn't matter."
+  ]
+ },
+ "m3-u10-d1": {
+  "text": "有什么问题吗",
+  "tatoeba": 1783789,
+  "english": [
+   "Are there any questions?"
+  ]
+ },
+ "m3-u11-2": {
+  "text": "所以",
+  "tatoeba": 13244325,
+  "english": [
+   "And so?"
+  ]
+ },
+ "m3-u11-d5": {
+  "text": "你喝茶还是咖啡",
+  "tatoeba": 4182619,
+  "english": []
+ },
+ "m3-u11-d6": {
+  "text": "喝茶",
+  "tatoeba": 6092434,
+  "english": [
+   "Drink tea."
+  ]
+ },
+ "m3-u12-2": {
+  "text": "然后",
+  "tatoeba": 13244322,
+  "english": [
+   "And then!"
+  ]
+ },
+ "m3-u12-8": {
+  "text": "找到了",
+  "tatoeba": 13884932,
+  "english": []
+ },
+ "m3-u12-d3": {
+  "text": "然后呢",
+  "tatoeba": 407083,
+  "english": [
+   "And then?"
+  ]
+ },
+ "m3-u12-d7": {
+  "text": "太好了",
+  "tatoeba": 348004,
+  "english": [
+   "Great!"
+  ]
+ },
+ "m3-u13-5": {
+  "text": "请稍等",
+  "tatoeba": 353599,
+  "english": [
+   "Please wait a moment.",
+   "Please wait.",
+   "Please hold on a moment.",
+   "Hold on a moment, please."
+  ]
+ },
+ "m3-u13-6": {
+  "text": "慢一点",
+  "tatoeba": 4754645,
+  "english": [
+   "Slow down."
+  ]
+ },
+ "m3-u13-7": {
+  "text": "开门",
+  "tatoeba": 862207,
+  "english": [
+   "Open up."
+  ]
+ },
+ "m3-u13-d3": {
+  "text": "没问题",
+  "tatoeba": 343630,
+  "english": [
+   "No problem."
+  ]
+ },
+ "m3-u13-d5": {
+  "text": "要我帮忙吗",
+  "tatoeba": 5096869,
+  "english": [
+   "Do you want me to help?"
+  ]
+ },
+ "m3-u14-1": {
+  "text": "喂",
+  "tatoeba": 6401432,
+  "english": [
+   "Speaking.",
+   "Hey!",
+   "Hello.",
+   "Hello!"
+  ]
+ },
+ "m3-u14-2": {
+  "text": "哪位",
+  "tatoeba": 13276169,
+  "english": []
+ },
+ "m3-u14-d6": {
+  "text": "对不起",
+  "tatoeba": 472304,
+  "english": [
+   "I'm sorry.",
+   "Excuse me.",
+   "Sorry."
+  ]
+ },
+ "m3-u15-1": {
+  "text": "好久不见",
+  "tatoeba": 771570,
+  "english": [
+   "Long time, no see.",
+   "Long time no see."
+  ]
+ },
+ "m3-u15-2": {
+  "text": "最近怎么样",
+  "tatoeba": 2239090,
+  "english": [
+   "How have you been recently?"
+  ]
+ },
+ "m3-u15-8": {
+  "text": "到时候见",
+  "tatoeba": 824671,
+  "english": [
+   "See you then."
+  ]
+ },
+ "m3-u15-d1": {
+  "text": "好久不见",
+  "tatoeba": 771570,
+  "english": [
+   "Long time, no see.",
+   "Long time no see."
+  ]
+ },
+ "m3-u2-2": {
+  "text": "休息",
+  "tatoeba": 13111617,
+  "english": []
+ },
+ "m3-u2-5": {
+  "text": "没问题",
+  "tatoeba": 343630,
+  "english": [
+   "No problem."
+  ]
+ },
+ "m3-u2-d6": {
+  "text": "明天见",
+  "tatoeba": 4879134,
+  "english": [
+   "See you tomorrow."
+  ]
+ },
+ "m3-u3-2": {
+  "text": "护照",
+  "tatoeba": 13904630,
+  "english": []
+ },
+ "m3-u3-5": {
+  "text": "拍照",
+  "tatoeba": 2887868,
+  "english": [
+   "Let's take a picture."
+  ]
+ },
+ "m3-u3-8": {
+  "text": "多久",
+  "tatoeba": 5113393,
+  "english": []
+ },
+ "m3-u4-1": {
+  "text": "工作",
+  "tatoeba": 13150942,
+  "english": [
+   "Work!"
+  ]
+ },
+ "m3-u4-d1": {
+  "text": "你做什么工作",
+  "tatoeba": 333602,
+  "english": [
+   "What's your job?",
+   "What is your job?"
+  ]
+ },
+ "m3-u4-d5": {
+  "text": "辛苦了",
+  "tatoeba": 1708500,
+  "english": []
+ },
+ "m3-u4-p1": {
+  "text": "你做什么工作",
+  "tatoeba": 333602,
+  "english": [
+   "What's your job?",
+   "What is your job?"
+  ]
+ },
+ "m3-u5-d1": {
+  "text": "你结婚了吗",
+  "tatoeba": 13114029,
+  "english": [
+   "Are you married?"
+  ]
+ },
+ "m3-u5-d5": {
+  "text": "真好",
+  "tatoeba": 348006,
+  "english": [
+   "Great!"
+  ]
+ },
+ "m3-u5-d6": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "m3-u6-7": {
+  "text": "无聊",
+  "tatoeba": 13521821,
+  "english": [
+   "I'm bored."
+  ]
+ },
+ "m3-u6-d1": {
+  "text": "你今天怎么样",
+  "tatoeba": 388517,
+  "english": [
+   "How are you doing today?"
+  ]
+ },
+ "m3-u6-d2": {
+  "text": "我很开心",
+  "tatoeba": 13897323,
+  "english": []
+ },
+ "m3-u6-d3": {
+  "text": "你怎么了",
+  "tatoeba": 7771865,
+  "english": [
+   "What is the matter with you?",
+   "What's the matter with you?",
+   "What's going on with you?",
+   "What's with you?",
+   "What's up with you?"
+  ]
+ },
+ "m3-u6-d4": {
+  "text": "我有点紧张",
+  "tatoeba": 5911701,
+  "english": [
+   "I was a little bit nervous."
+  ]
+ },
+ "m3-u6-d5": {
+  "text": "别担心",
+  "tatoeba": 395933,
+  "english": [
+   "Don't worry.",
+   "Don't worry about it.",
+   "Don't be worried.",
+   "Don't fret."
+  ]
+ },
+ "m3-u6-d6": {
+  "text": "谢谢你",
+  "tatoeba": 374825,
+  "english": [
+   "Thank you!",
+   "Thank you.",
+   "I thank you."
+  ]
+ },
+ "m3-u6-p1": {
+  "text": "你怎么了",
+  "tatoeba": 7771865,
+  "english": [
+   "What is the matter with you?",
+   "What's the matter with you?",
+   "What's going on with you?",
+   "What's with you?",
+   "What's up with you?"
+  ]
+ },
+ "m3-u6-p2": {
+  "text": "我有点紧张",
+  "tatoeba": 5911701,
+  "english": [
+   "I was a little bit nervous."
+  ]
+ },
+ "m3-u7-7": {
+  "text": "安静",
+  "tatoeba": 1180720,
+  "english": [
+   "Be quiet!",
+   "Silence!",
+   "Be still."
+  ]
+ },
+ "m3-u7-d1": {
+  "text": "你住在哪里",
+  "tatoeba": 136401,
+  "english": [
+   "Where do you live?"
+  ]
+ },
+ "m3-u8-7": {
+  "text": "回家",
+  "tatoeba": 3212768,
+  "english": [
+   "Go home."
+  ]
+ },
+ "m3-u8-8": {
+  "text": "新年快乐",
+  "tatoeba": 373237,
+  "english": [
+   "Happy New Year!"
+  ]
+ },
+ "m3-u8-d1": {
+  "text": "新年快乐",
+  "tatoeba": 373237,
+  "english": [
+   "Happy New Year!"
+  ]
+ },
+ "m3-u8-d2": {
+  "text": "新年快乐",
+  "tatoeba": 373237,
+  "english": [
+   "Happy New Year!"
+  ]
+ },
+ "m3-u8-p2": {
+  "text": "祝你新年快乐",
+  "tatoeba": 369131,
+  "english": [
+   "May the new year bring you happiness!"
+  ]
+ },
+ "m4-s1-4": {
+  "text": "他的钱包被偷了",
+  "tatoeba": 9535122,
+  "english": [
+   "He had his wallet stolen."
+  ]
+ },
+ "m4-u1-4": {
+  "text": "同意",
+  "tatoeba": 3952426,
+  "english": [
+   "I agree."
+  ]
+ },
+ "m4-u1-6": {
+  "text": "有道理",
+  "tatoeba": 13117608,
+  "english": [
+   "Yes, that makes sense."
+  ]
+ },
+ "m4-u1-8": {
+  "text": "说实话",
+  "tatoeba": 13736364,
+  "english": [
+   "Let's tell the truth."
+  ]
+ },
+ "m4-u1-d1": {
+  "text": "你觉得这个电影怎么样",
+  "tatoeba": 11837142,
+  "english": [
+   "What do you think of this movie?"
+  ]
+ },
+ "m4-u1-d4": {
+  "text": "我不同意",
+  "tatoeba": 9410028,
+  "english": [
+   "I don't think I agree."
+  ]
+ },
+ "m4-u1-d5": {
+  "text": "为什么",
+  "tatoeba": 378955,
+  "english": [
+   "Why?"
+  ]
+ },
+ "m4-u1-p1": {
+  "text": "你觉得怎么样",
+  "tatoeba": 336719,
+  "english": [
+   "What do you think of it?",
+   "How do you like it?",
+   "What do you think about that?"
+  ]
+ },
+ "m4-u10-2": {
+  "text": "一路平安",
+  "tatoeba": 1216125,
+  "english": [
+   "Bon voyage!",
+   "I wish you a good trip!"
+  ]
+ },
+ "m4-u10-3": {
+  "text": "入乡随俗",
+  "tatoeba": 339720,
+  "english": [
+   "Do in Rome as the Romans do.",
+   "When in Rome, do as the Romans do.",
+   "When in Rome, do as the Romans."
+  ]
+ },
+ "m4-u10-6": {
+  "text": "熟能生巧",
+  "tatoeba": 358986,
+  "english": [
+   "Practice makes perfect."
+  ]
+ },
+ "m4-u10-d6": {
+  "text": "一路平安",
+  "tatoeba": 1216125,
+  "english": [
+   "Bon voyage!",
+   "I wish you a good trip!"
+  ]
+ },
+ "m4-u11-7": {
+  "text": "拿走",
+  "tatoeba": 1231216,
+  "english": [
+   "Take it away."
+  ]
+ },
+ "m4-u11-d1": {
+  "text": "你怎么了",
+  "tatoeba": 7771865,
+  "english": [
+   "What is the matter with you?",
+   "What's the matter with you?",
+   "What's going on with you?",
+   "What's with you?",
+   "What's up with you?"
+  ]
+ },
+ "m4-u11-d2": {
+  "text": "我的钱包被偷了",
+  "tatoeba": 411624,
+  "english": [
+   "I had my wallet stolen."
+  ]
+ },
+ "m4-u11-d4": {
+  "text": "还没有",
+  "tatoeba": 810087,
+  "english": [
+   "Not yet."
+  ]
+ },
+ "m4-u11-p1": {
+  "text": "我的钱包被偷了",
+  "tatoeba": 411624,
+  "english": [
+   "I had my wallet stolen."
+  ]
+ },
+ "m4-u13-d5": {
+  "text": "真的吗",
+  "tatoeba": 806810,
+  "english": [
+   "Really?"
+  ]
+ },
+ "m4-u14-d3": {
+  "text": "为什么",
+  "tatoeba": 378955,
+  "english": [
+   "Why?"
+  ]
+ },
+ "m4-u15-d7": {
+  "text": "天气怎么样",
+  "tatoeba": 3078820,
+  "english": [
+   "What is the weather like?",
+   "What's the weather like?",
+   "How's the weather?",
+   "How is the weather?"
+  ]
+ },
+ "m4-u3-d3": {
+  "text": "你有工作经验吗",
+  "tatoeba": 414038,
+  "english": []
+ },
+ "m4-u4-8": {
+  "text": "密码",
+  "tatoeba": 4970121,
+  "english": []
+ },
+ "m4-u4-d4": {
+  "text": "好的",
+  "tatoeba": 6057700,
+  "english": [
+   "Okay."
+  ]
+ },
+ "m4-u4-p2": {
+  "text": "今天的汇率是多少",
+  "tatoeba": 871097,
+  "english": [
+   "What is the exchange rate today?",
+   "What's the exchange rate today?"
+  ]
+ },
+ "m4-u5-5": {
+  "text": "下载",
+  "tatoeba": 13046526,
+  "english": [
+   "Download."
+  ]
+ },
+ "m4-u5-d3": {
+  "text": "还有别的吗",
+  "tatoeba": 5102215,
+  "english": [
+   "Anything else?"
+  ]
+ },
+ "m4-u6-d4": {
+  "text": "我不抽烟",
+  "tatoeba": 398950,
+  "english": [
+   "I don't smoke."
+  ]
+ },
+ "m5-u1-d2": {
+  "text": "看到了",
+  "tatoeba": 2303103,
+  "english": [
+   "I saw it."
+  ]
+ },
+ "m5-u10-7": {
+  "text": "生活",
+  "tatoeba": 13210538,
+  "english": [
+   "My life."
+  ]
+ },
+ "m5-u12-d1": {
+  "text": "你对什么感兴趣",
+  "tatoeba": 3378220,
+  "english": [
+   "What are you interested in?"
+  ]
+ },
+ "m5-u12-d6": {
+  "text": "好主意",
+  "tatoeba": 1830195,
+  "english": [
+   "Good idea!"
+  ]
+ },
+ "m5-u14-d5": {
+  "text": "有道理",
+  "tatoeba": 13117608,
+  "english": [
+   "Yes, that makes sense."
+  ]
+ },
+ "m5-u3-d3": {
+  "text": "请说",
+  "tatoeba": 829693,
+  "english": []
+ },
+ "m5-u4-2": {
+  "text": "请问您贵姓",
+  "tatoeba": 4563003,
+  "english": [
+   "What is your name?"
+  ]
+ },
+ "m5-u4-4": {
+  "text": "劳驾",
+  "tatoeba": 10492493,
+  "english": []
+ },
+ "m5-u4-5": {
+  "text": "打扰了",
+  "tatoeba": 604480,
+  "english": [
+   "I'm disturbing you."
+  ]
+ },
+ "m5-u4-7": {
+  "text": "搞定",
+  "tatoeba": 13142069,
+  "english": [
+   "Done!"
+  ]
+ },
+ "m5-u4-8": {
+  "text": "没事",
+  "tatoeba": 551441,
+  "english": [
+   "No prob.",
+   "No problem.",
+   "No worries."
+  ]
+ },
+ "m5-u4-d4": {
+  "text": "不客气",
+  "tatoeba": 700670,
+  "english": [
+   "You're welcome."
+  ]
+ },
+ "m5-u5-p2": {
+  "text": "我的房间乱七八糟",
+  "tatoeba": 348622,
+  "english": [
+   "My room is a mess."
+  ]
+ },
+ "m5-u6-5": {
+  "text": "厉害",
+  "tatoeba": 13276175,
+  "english": []
+ },
+ "m5-u7-d6": {
+  "text": "哪里哪里",
+  "tatoeba": 13189784,
+  "english": [
+   "You flatter me!",
+   "Not at all!"
+  ]
+ },
+ "m5-u9-8": {
+  "text": "提问",
+  "tatoeba": 2192708,
+  "english": [
+   "Ask!",
+   "Ask."
+  ]
+ },
+ "m6-u13-d5": {
+  "text": "祝你成功",
+  "tatoeba": 1325321,
+  "english": [
+   "I wish you success."
+  ]
+ },
+ "m6-u15-2": {
+  "text": "选择",
+  "tatoeba": 10981495,
+  "english": [
+   "Choose."
+  ]
+ },
+ "m6-u15-8": {
+  "text": "回头看",
+  "tatoeba": 5102163,
+  "english": [
+   "Look back!"
+  ]
+ },
+ "m6-u6-1": {
+  "text": "活到老学到老",
+  "tatoeba": 503082,
+  "english": [
+   "It is never too late to learn.",
+   "One is never too old to learn.",
+   "No one is too old to learn.",
+   "No one is so old but he can learn.",
+   "No man is so old he cannot learn.",
+   "Nobody is too old to learn.",
+   "It's never too late to learn."
+  ]
+ },
+ "m6-u6-2": {
+  "text": "塞翁失马",
+  "tatoeba": 5049866,
+  "english": [
+   "Every cloud has a silver lining."
+  ]
+ },
+ "m6-u6-3": {
+  "text": "有志者事竟成",
+  "tatoeba": 334632,
+  "english": [
+   "Where there's a will, there's a way.",
+   "Where there is a will, there is a way."
+  ]
+ },
+ "m6-u6-5": {
+  "text": "一分耕耘一分收获",
+  "tatoeba": 806221,
+  "english": [
+   "No pain, no gain.",
+   "No pain no gain.",
+   "No sweet without sweat.",
+   "You can't get ahead if you don't work hard."
+  ]
+ },
+ "m6-u6-6": {
+  "text": "知足常乐",
+  "tatoeba": 332947,
+  "english": [
+   "Happy is the man who is contented."
+  ]
+ },
+ "m6-u6-7": {
+  "text": "欲速则不达",
+  "tatoeba": 806181,
+  "english": [
+   "Haste makes waste."
+  ]
+ },
+ "m6-u6-8": {
+  "text": "天下没有免费的午餐",
+  "tatoeba": 13570951,
+  "english": [
+   "There's no such thing as a free lunch."
+  ]
+ },
+ "m6-u6-d2": {
+  "text": "塞翁失马",
+  "tatoeba": 5049866,
+  "english": [
+   "Every cloud has a silver lining."
+  ]
+ },
+ "m6-u6-d6": {
+  "text": "活到老学到老",
+  "tatoeba": 503082,
+  "english": [
+   "It is never too late to learn.",
+   "One is never too old to learn.",
+   "No one is too old to learn.",
+   "No one is so old but he can learn.",
+   "No man is so old he cannot learn.",
+   "Nobody is too old to learn.",
+   "It's never too late to learn."
+  ]
+ },
+ "m6-u7-7": {
+  "text": "低头思故乡",
+  "tatoeba": 929781,
+  "english": []
+ },
+ "m6-u7-d6": {
+  "text": "低头思故乡",
+  "tatoeba": 929781,
+  "english": []
+ },
+ "m6-u8-6": {
+  "text": "年年有余",
+  "tatoeba": 13670975,
+  "english": []
+ },
+ "m6-u8-d4": {
+  "text": "年年有余",
+  "tatoeba": 13670975,
+  "english": []
+ }
+}

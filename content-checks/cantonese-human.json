@@ -1,0 +1,358 @@
+{
+ "c0-u8-2": {
+  "text": "早晨",
+  "tatoeba": 402878,
+  "english": [
+   "Good morning!"
+  ]
+ },
+ "c0-u8-3": {
+  "text": "多謝",
+  "tatoeba": 382501,
+  "english": [
+   "Thank you!",
+   "Thanks!",
+   "Thanks.",
+   "Thank you."
+  ]
+ },
+ "c0-u8-4": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c1-u1-2": {
+  "text": "早晨",
+  "tatoeba": 402878,
+  "english": [
+   "Good morning!"
+  ]
+ },
+ "c1-u1-3": {
+  "text": "多謝",
+  "tatoeba": 382501,
+  "english": [
+   "Thank you!",
+   "Thanks!",
+   "Thanks.",
+   "Thank you."
+  ]
+ },
+ "c1-u1-4": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c1-u1-7": {
+  "text": "冇問題",
+  "tatoeba": 6486910,
+  "english": [
+   "No problem."
+  ]
+ },
+ "c1-u1-d1": {
+  "text": "早晨",
+  "tatoeba": 402878,
+  "english": [
+   "Good morning!"
+  ]
+ },
+ "c1-u1-d2": {
+  "text": "早晨",
+  "tatoeba": 402878,
+  "english": [
+   "Good morning!"
+  ]
+ },
+ "c1-u1-d3": {
+  "text": "你好嗎",
+  "tatoeba": 924636,
+  "english": [
+   "How are you?"
+  ]
+ },
+ "c1-u1-p1": {
+  "text": "你好嗎",
+  "tatoeba": 924636,
+  "english": [
+   "How are you?"
+  ]
+ },
+ "c1-u10-d3": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c1-u12-2": {
+  "text": "邊度",
+  "tatoeba": 4778612,
+  "english": [
+   "Where?"
+  ]
+ },
+ "c1-u12-d3": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c1-u13-d2": {
+  "text": "我鍾意聽音樂",
+  "tatoeba": 1188096,
+  "english": [
+   "I like listening to music.",
+   "I like to listen to music."
+  ]
+ },
+ "c1-u13-p1": {
+  "text": "我鍾意睇書",
+  "tatoeba": 1188107,
+  "english": [
+   "I love reading books.",
+   "I am fond of reading.",
+   "I like reading books.",
+   "I like reading."
+  ]
+ },
+ "c1-u15-d1": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c1-u15-d5": {
+  "text": "唔使喇唔該",
+  "tatoeba": 421820,
+  "english": [
+   "No, thank you."
+  ]
+ },
+ "c1-u2-4": {
+  "text": "係",
+  "tatoeba": 520146,
+  "english": [
+   "Yes.",
+   "Correct."
+  ]
+ },
+ "c1-u5-3": {
+  "text": "點解",
+  "tatoeba": 1555120,
+  "english": [
+   "Why?"
+  ]
+ },
+ "c1-u5-p2": {
+  "text": "佢係邊個",
+  "tatoeba": 1535757,
+  "english": [
+   "Who's that?"
+  ]
+ },
+ "c2-u1-d5": {
+  "text": "得",
+  "tatoeba": 12278332,
+  "english": []
+ },
+ "c2-u12-d4": {
+  "text": "唔使喇唔該",
+  "tatoeba": 421820,
+  "english": [
+   "No, thank you."
+  ]
+ },
+ "c2-u14-d3": {
+  "text": "食咗飯未呀",
+  "tatoeba": 382315,
+  "english": [
+   "Have you eaten yet?"
+  ]
+ },
+ "c2-u15-6": {
+  "text": "好主意",
+  "tatoeba": 1586408,
+  "english": [
+   "Good idea!",
+   "That's a great idea!"
+  ]
+ },
+ "c2-u15-d4": {
+  "text": "好主意",
+  "tatoeba": 1586408,
+  "english": [
+   "Good idea!",
+   "That's a great idea!"
+  ]
+ },
+ "c2-u7-3": {
+  "text": "好凍",
+  "tatoeba": 6196405,
+  "english": [
+   "It's so cold!"
+  ]
+ },
+ "c2-u7-7": {
+  "text": "好大風",
+  "tatoeba": 6481249,
+  "english": [
+   "It's windy."
+  ]
+ },
+ "c2-u7-d4": {
+  "text": "唔該",
+  "tatoeba": 746077,
+  "english": [
+   "Please."
+  ]
+ },
+ "c3-u13-5": {
+  "text": "等陣",
+  "tatoeba": 1532309,
+  "english": [
+   "Wait, wait just a little while.",
+   "Hold on a second."
+  ]
+ },
+ "c3-u13-d3": {
+  "text": "冇問題",
+  "tatoeba": 6486910,
+  "english": [
+   "No problem."
+  ]
+ },
+ "c3-u13-d6": {
+  "text": "唔使喇唔該",
+  "tatoeba": 421820,
+  "english": [
+   "No, thank you."
+  ]
+ },
+ "c3-u2-5": {
+  "text": "冇問題",
+  "tatoeba": 6486910,
+  "english": [
+   "No problem."
+  ]
+ },
+ "c3-u5-d6": {
+  "text": "多謝",
+  "tatoeba": 382501,
+  "english": [
+   "Thank you!",
+   "Thanks!",
+   "Thanks.",
+   "Thank you."
+  ]
+ },
+ "c3-u6-d5": {
+  "text": "唔使擔心",
+  "tatoeba": 784404,
+  "english": [
+   "Don't worry."
+  ]
+ },
+ "c3-u9-7": {
+  "text": "試吓",
+  "tatoeba": 4706162,
+  "english": [
+   "Try it out."
+  ]
+ },
+ "c3-u9-d5": {
+  "text": "你鍾唔鍾意食辣㗎",
+  "tatoeba": 6477968,
+  "english": [
+   "Do you like spicy food?"
+  ]
+ },
+ "c4-u1-d5": {
+  "text": "點解呀",
+  "tatoeba": 6196441,
+  "english": [
+   "Why?",
+   "Why is that?"
+  ]
+ },
+ "c4-u11-d2": {
+  "text": "我個銀包俾人偷咗",
+  "tatoeba": 6082288,
+  "english": []
+ },
+ "c4-u11-p1": {
+  "text": "我個銀包俾人偷咗",
+  "tatoeba": 6082288,
+  "english": []
+ },
+ "c4-u14-d3": {
+  "text": "點解呀",
+  "tatoeba": 6196441,
+  "english": [
+   "Why?",
+   "Why is that?"
+  ]
+ },
+ "c4-u3-7": {
+  "text": "認真",
+  "tatoeba": 6196397,
+  "english": []
+ },
+ "c4-u6-d3": {
+  "text": "你食唔食煙㗎",
+  "tatoeba": 489158,
+  "english": []
+ },
+ "c4-u7-d4": {
+  "text": "唔使喇唔該",
+  "tatoeba": 421820,
+  "english": [
+   "No, thank you."
+  ]
+ },
+ "c5-u12-d6": {
+  "text": "好主意",
+  "tatoeba": 1586408,
+  "english": [
+   "Good idea!",
+   "That's a great idea!"
+  ]
+ },
+ "c5-u2-d6": {
+  "text": "你講得啱",
+  "tatoeba": 5374525,
+  "english": [
+   "You're right."
+  ]
+ },
+ "c5-u4-5": {
+  "text": "唔該晒",
+  "tatoeba": 382320,
+  "english": [
+   "Thanks!"
+  ]
+ },
+ "c5-u4-d2": {
+  "text": "我姓王",
+  "tatoeba": 4540731,
+  "english": [
+   "My last name is Wang."
+  ]
+ },
+ "c6-u6-1": {
+  "text": "活到老學到老",
+  "tatoeba": 5221171,
+  "english": []
+ },
+ "c6-u6-d6": {
+  "text": "活到老學到老",
+  "tatoeba": 5221171,
+  "english": []
+ }
+}

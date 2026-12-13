@@ -40,7 +40,7 @@ export default function BackTranslateScreen() {
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: 'Back-translate (dev)' }} />
-      <Text style={{ color: t.text }}>Every {lang} course line through Apple's translator, back to English.</Text>
+      <Text style={{ color: t.text }}>Every {lang} course line through Apple’s translator, back to English.</Text>
       <SecondaryButton label="Start" onPress={run} disabled={busy} />
       {!!status && <Text style={{ color: t.text }}>{status}</Text>}
     </ScrollView>

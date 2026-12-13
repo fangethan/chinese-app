@@ -11,5 +11,5 @@ if [ -n "${2:-}" ]; then
 else
   cp "$(xcrun simctl get_app_container booted com.personal.sheng data)/Documents/$file" "content-checks/$lang-apple.json"
 fi
-node -e 'const f=process.argv[1];const j=require("./"+f);require("fs").writeFileSync(f,JSON.stringify(j,Object.keys(j).sort().length?undefined:undefined,1)+"\n")' "content-checks/$lang-apple.json"
+node -e 'const fs=require("fs"),f=process.argv[1],j=JSON.parse(fs.readFileSync(f,"utf8"));fs.writeFileSync(f,JSON.stringify(Object.fromEntries(Object.keys(j).sort().map((k)=>[k,j[k]])),null,1)+"\n")' "content-checks/$lang-apple.json"
 echo "Saved content-checks/$lang-apple.json ($(grep -c '"apple"' "content-checks/$lang-apple.json") lines)"
