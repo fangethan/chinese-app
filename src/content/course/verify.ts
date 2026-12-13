@@ -6,10 +6,13 @@ export interface RomanisationProblem { id: string; text: string; expected: strin
 
 const normMandarin = (s: string) => s.replace(/v/g, 'ü').replace(/0$/, '5');
 
+/** Dictionary pinyin for each character (tone numbers, neutral tone 5, before tone changes): 我们 → wo3 men5. */
+export function mandarinReading(text: string): string[] {
+  return pinyin(text, { toneType: 'num', type: 'array', toneSandhi: false }).map(normMandarin);
+}
+
 function expected(lang: Language, text: string): string[] {
-  if (lang === 'mandarin') {
-    return pinyin(text, { toneType: 'num', type: 'array', toneSandhi: false }).map(normMandarin);
-  }
+  if (lang === 'mandarin') return mandarinReading(text);
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const ToJyutping = require('to-jyutping');
   const tj = ToJyutping.default ?? ToJyutping;

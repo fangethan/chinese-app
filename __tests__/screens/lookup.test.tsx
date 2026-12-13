@@ -150,6 +150,17 @@ test('⭐ saves a word to My words', async () => {
   expect(await view.findByText('My words')).toBeTruthy();
 });
 
+test('a translated phrase can be saved whole to My words, without its punctuation', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我要少冰少糖。' : '我要少冰少糖。' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I want less ice and less sugar');
+  await fireEvent.press(await view.findByLabelText('Save phrase to My words'));
+  expect(view.getByText('★ Saved')).toBeTruthy();
+  const saved = JSON.parse((await AsyncStorage.getItem('mywords'))!);
+  expect(saved[0]).toEqual({ simplified: '我要少冰少糖', traditional: '我要少冰少糖', pinyin: 'wo3 yao4 shao3 bing1 shao3 tang2',
+    jyutping: 'ngo5 jiu3 siu2 bing1 siu2 tong4', english: 'I want less ice and less sugar' });
+});
+
 test('Practise saying it: shown for short dictionary words, hidden for long ones', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'chopsticks');

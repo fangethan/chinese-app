@@ -9,13 +9,13 @@ import type { ReviewCard } from './scheduler';
 /** One reviewable item; `missed`: set aside or missed in a test, so it's due straight away. */
 export interface DeckEntry { item: PracticeItem; missed: boolean }
 
-/** Practisable My words (Chinese characters, up to 6), as items in `lang`. Unreadable ones are left out. */
+/** Practisable My words and phrases (Chinese characters, up to 20), as items in `lang`. Unreadable ones are left out. */
 export function myWordItems(lang: Language, words: MyWord[]): PracticeItem[] {
   const out: PracticeItem[] = [];
   for (const w of words) {
     const text = lang === 'mandarin' ? w.simplified : w.traditional;
     const roman = (lang === 'mandarin' ? w.pinyin : w.jyutping).toLowerCase().replace(/u:/g, 'ü');
-    if (!/^\p{Script=Han}{1,6}$/u.test(text) || !roman.trim()) continue;
+    if (!/^\p{Script=Han}{1,20}$/u.test(text) || !roman.trim()) continue;
     // Erhua (儿 read r5): the speech recognizer usually drops the 儿, so it could never be passed.
     if (/(^|\s)r5(\s|$)/.test(roman)) continue;
     try {

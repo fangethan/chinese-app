@@ -39,14 +39,23 @@ test('skipped units count as done; nothing from units not reached', () => {
   expect(ids).not.toContain(s0.units[5].items[0].id);
 });
 
-test('My words become reviewable items in each language; long or unreadable ones are left out', () => {
+test('My words become reviewable items in each language; overlong or unreadable ones are left out', () => {
   expect(myWordItems('mandarin', [zhou])[0]).toEqual(expect.objectContaining({ text: '粥', lang: 'mandarin' }));
   expect(myWordItems('cantonese', [zhou])[0]).toEqual(expect.objectContaining({ text: '粥', lang: 'cantonese' }));
-  const long = { ...zhou, simplified: '一二三四五六七', traditional: '一二三四五六七', pinyin: 'yi1 er4 san1 si4 wu3 liu4 qi1', jyutping: 'jat1 ji6 saam1 sei3 ng5 luk6 cat1' };
+  const n = (k: number, s: string) => Array(k).fill(s).join(' ');
+  const long = { ...zhou, simplified: '一'.repeat(21), traditional: '一'.repeat(21), pinyin: n(21, 'yi1'), jyutping: n(21, 'jat1') };
   const broken = { ...zhou, simplified: '绿', traditional: '綠', pinyin: 'lu:4', jyutping: '' };
   expect(myWordItems('mandarin', [long])).toEqual([]);
   expect(myWordItems('mandarin', [broken])[0]?.syllables[0].base).toBe('lü'); // CEDICT writes ü as u:
   expect(myWordItems('cantonese', [broken])).toEqual([]);
+});
+
+test('a saved phrase (a whole sentence from Look it up) comes back in review in both languages', () => {
+  const order = { simplified: '我要一杯少冰少糖的乌龙茶', traditional: '我要一杯少冰少糖嘅烏龍茶',
+    pinyin: 'wo3 yao4 yi1 bei1 shao3 bing1 shao3 tang2 de5 wu1 long2 cha2',
+    jyutping: 'ngo5 jiu3 jat1 bui1 siu2 bing1 siu2 tong4 ge3 wu1 lung4 caa4', english: 'An oolong tea, less ice, less sugar' };
+  expect(myWordItems('mandarin', [order])[0]).toEqual(expect.objectContaining({ text: '我要一杯少冰少糖的乌龙茶', english: 'An oolong tea, less ice, less sugar' }));
+  expect(myWordItems('cantonese', [order])[0]?.syllables).toHaveLength(12);
 });
 
 test('syncing adds new cards (learned: later; missed: now) and never resets existing ones', async () => {
