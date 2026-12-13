@@ -24,6 +24,12 @@ const PHRASES: Record<string, DictEntry> = Object.fromEntries(([
   [['no sugar', 'sugar free', 'without sugar'], '无糖', '無糖', 'wu2 tang2', 'no sugar'],
   [['to go', 'take away', 'takeaway', 'take out'], '打包', '打包', 'da3 bao1', 'to go; take away'],
   [['how much', 'how much is it', 'how much is this'], '多少钱', '多少錢', 'duo1 shao5 qian2', 'how much (money)?'],
+  [["don't", 'do not', "doesn't", 'does not'], '不', '不', 'bu4', 'not; don\'t'],
+  [["didn't", 'did not'], '没', '沒', 'mei2', 'didn\'t'],
+  [["isn't", "aren't"], '不是', '不是', 'bu4 shi4', 'is not'],
+  [["can't", 'cannot', 'can not'], '不能', '不能', 'bu4 neng2', 'can\'t'],
+  [["won't", 'will not'], '不会', '不會', 'bu4 hui4', 'won\'t'],
+  [['pay', 'pay for'], '付钱', '付錢', 'fu4 qian2', 'pay'],
 ] as [string[], string, string, string, string][]).flatMap(([keys, simplified, traditional, pinyin, english]) =>
   keys.map((k) => [k, { simplified, traditional, pinyin, english: [english] }])));
 
@@ -33,7 +39,8 @@ const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to'
 const MAX_PHRASE = 4;
 
 export function breakDownEnglish(text: string): EnglishPiece[] {
-  const ws = text.toLowerCase().replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+  // The iPhone keyboard types curly apostrophes: "don’t" must stay one word, not "don" + "t".
+  const ws = text.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
   const out: EnglishPiece[] = [];
   let i = 0;
   while (i < ws.length) {

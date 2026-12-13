@@ -32,3 +32,10 @@ test('Cantonese-only words can be looked up in Chinese', () => {
 test('readings come from CC-Canto where the guesser gets them wrong', () => {
   expect(jyutpingOf('便宜')).toBe('pin4 ji4');
 });
+
+test('"want to", "pay", "won\'t" and "can\'t" are said the Cantonese way', () => {
+  expect(canto('想要')).toEqual({ text: '想', jyutping: 'soeng2', spoken: true });
+  expect(canto('付钱')).toEqual({ text: '畀錢', jyutping: 'bei2 cin2', spoken: true });
+  expect(canto('不会')).toEqual({ text: '唔會', jyutping: 'm4 wui5', spoken: true });
+  expect(canto('不能')).toEqual({ text: '唔可以', jyutping: 'm4 ho2 ji5', spoken: true });
+});
