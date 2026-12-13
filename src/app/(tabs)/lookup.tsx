@@ -15,6 +15,7 @@ import { LookupResult, pinyinMarks } from '../../components/LookupResult';
 import { loadMyWords, toggleMyWord, type MyWord } from '../../state/myWords';
 import { mandarinReading } from '../../content/course/verify';
 import { SecondaryButton } from '../../ui/SecondaryButton';
+import { myWordItems } from '../../review/deck';
 import { useTheme } from '../../ui/theme';
 import { logEvent } from '../../diagnostics/log';
 
@@ -50,11 +51,15 @@ const asWord = (e: DictEntry): MyWord => ({
   simplified: e.simplified, traditional: e.traditional, pinyin: e.pinyin, jyutping: jyutpingOf(e.traditional), english: e.english[0] ?? '',
 });
 
-/** A whole translated sentence as one saved item, without punctuation or spaces, so it can be practised in review. */
-const asPhrase = (english: string, mandarin: string, cantonese: string): MyWord => {
+/**
+ * A whole translated sentence as one saved item, without punctuation or spaces, so it can be practised in review.
+ * Undefined when review couldn't use it in either language (too long, Latin letters, digits).
+ */
+const asPhrase = (english: string, mandarin: string, cantonese: string): MyWord | undefined => {
   const clean = (text: string) => text.replace(/[\p{P}\s]/gu, '');
   const [m, c] = [clean(mandarin), clean(cantonese)];
-  return { simplified: m, traditional: c, pinyin: mandarinReading(m).join(' '), jyutping: jyutpingOf(c), english };
+  const phrase = { simplified: m, traditional: c, pinyin: mandarinReading(m).join(' '), jyutping: jyutpingOf(c), english };
+  return (['mandarin', 'cantonese'] as const).some((lang) => myWordItems(lang, [phrase]).length > 0) ? phrase : undefined;
 };
 
 /** Look it up (design §7h): English or Chinese in, or a photo of Chinese text; pronunciation in both languages. */

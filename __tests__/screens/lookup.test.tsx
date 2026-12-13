@@ -161,6 +161,14 @@ test('a translated phrase can be saved whole to My words, without its punctuatio
     jyutping: 'ngo5 jiu3 siu2 bing1 siu2 tong4', english: 'I want less ice and less sugar' });
 });
 
+test('no Save phrase for a translation review could never use (Latin letters, digits)', async () => {
+  mockTranslate = async () => ({ ok: true, text: '我要一个iPhone 3' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I want an iPhone 3');
+  expect((await view.findAllByText('我要一个iPhone 3')).length).toBe(2);
+  expect(view.queryByLabelText('Save phrase to My words')).toBeNull();
+});
+
 test('Practise saying it: shown for short dictionary words, hidden for long ones', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'chopsticks');
