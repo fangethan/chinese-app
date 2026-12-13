@@ -17,7 +17,8 @@ blocks it, and so does the local pre-push hook.
    - **Dependency review**: no new dependency with a known high or critical vulnerability.
    - **Claude review**: the external reviewer. It checks security, correctness, simplicity and reuse, and
      efficiency against the code standard in `AGENTS.md`, and ends with a verdict. "❌ Needs changes" fails the
-     check. Fix the valid comments on the branch and reply to the rest; the review re-runs on every push.
+     check. Fix the valid comments on the branch; for one that isn't valid, reply on its thread with why. Resolve
+     every thread before merging (GitHub requires it). The review re-runs on every push.
 6. **Squash-merge** on GitHub (`gh pr merge --squash --delete-branch`). The PR becomes one commit on `master`.
 7. **Ship to the phone**: `npm run release`. It builds from a clean copy of GitHub's `master`, so only merged code
    ships, whatever branch you're on. Native changes (`app.json`, `modules/`, new native packages) need

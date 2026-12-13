@@ -40,8 +40,10 @@ All changes go through a feature branch and a pull request; never commit or push
 Follow `CONTRIBUTING.md`: branch → small commits (stage files by name, never `git add .`) → push → `gh pr create`
 → CI, CodeQL, dependency review and the Claude review pass → squash-merge → `npm run release` from `master`.
 
-The Claude review is the external reviewer. Check each comment it makes: fix the valid ones on the same branch
-(the review re-runs on every push) and reply to the rest with the reason. A "❌ Needs changes" verdict blocks the merge.
+The Claude review is the external reviewer. Don't merge until every comment it makes is addressed and its thread
+resolved (GitHub enforces resolved threads): fix the valid ones on the same branch (the review re-runs on every
+push); for one that isn't valid, reply on that thread explaining why, then resolve it. A "❌ Needs changes" verdict
+also blocks the merge.
 
 ## Code standard
 
