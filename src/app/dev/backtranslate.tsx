@@ -35,8 +35,8 @@ export default function BackTranslateScreen() {
     const failed: string[] = [];
     for (const [i, line] of lines.entries()) {
       const r = await translate(line.text, from, 'en');
-      if (!r.ok && i === 0) {
-        setStatus('Download the translator for this language first (Look it up → Download).');
+      if (!r.ok && r.reason !== 'error') {
+        setStatus(`Apple’s translator can’t do this yet (${r.reason}): download the language first (Look it up → Download).`);
         return;
       }
       // A hiccup on one line skips it (left unchecked, so the gate reports it) rather than losing the whole run.

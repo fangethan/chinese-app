@@ -19,7 +19,9 @@ for (const [simplified, traditional] of JSON.parse(fs.readFileSync('assets/dict/
 }
 const norm = (text) => [...text.replace(/[^\p{Script=Han}\p{L}\p{N}]/gu, '')].map((c) => toSimple.get(c) ?? c).join('');
 
-// Course lines with their Chinese, from the built lesson JSON.
+// Course lines with their Chinese, from the built lesson JSON (plain Node can't import the app's courseLines).
+// Accepted answers are left out on purpose: their ids come from the app filling in slots ({food} …), and they
+// have no English to compare; the native-editor review covers them.
 const lines = new Map();
 for (const f of fs.readdirSync('src/content/course').filter((n) => n.startsWith(`${lang}-stage`) && n.endsWith('.json'))) {
   const stage = JSON.parse(fs.readFileSync(path.join('src/content/course', f), 'utf8'));

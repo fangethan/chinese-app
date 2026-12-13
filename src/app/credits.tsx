@@ -13,6 +13,8 @@ export default function Credits() {
       {p('Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).')}
       {p('Spoken Cantonese words and readings: CC-Canto and the CC-CEDICT Cantonese readings by Pleco Software (cantonese.org), modified, shared under CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0).')}
       {p('Cantonese readings: to-jyutping (BSD-2-Clause).')}
+      <Text style={[styles.h, { color: t.text }]}>Checking the course</Text>
+      {p('Course sentences are checked against sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr).')}
       <Text style={[styles.h, { color: t.text }]}>Apple</Text>
       {p('Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
     </ScrollView>

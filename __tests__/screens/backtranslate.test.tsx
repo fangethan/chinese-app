@@ -39,7 +39,7 @@ test('translator not downloaded: says so and saves nothing', async () => {
   mockTranslate = async () => ({ ok: false, reason: 'needs-download' });
   const view = await renderRouter(routes, { initialUrl: '/dev/backtranslate?lang=cantonese' });
   await fireEvent.press(await view.findByText('Start'));
-  expect(await view.findByText(/Download the translator for this language first/)).toBeTruthy();
+  expect(await view.findByText(/download the language first/)).toBeTruthy();
   expect(fs.__files.size).toBe(0);
 });
 
@@ -64,4 +64,13 @@ test('if the translator crashes, the screen says so and Start works again', asyn
   expect(await view.findByText(/Couldn’t finish: boom/)).toBeTruthy();
   await fireEvent.press(view.getByText('Start'));
   expect(calls).toBe(2); // Start wasn't left disabled
+});
+
+test('a one-off error on the first line is skipped, not reported as "download the translator"', async () => {
+  const first = courseLines('mandarin')[0];
+  mockTranslate = async (t) => (t === first.text ? { ok: false, reason: 'error' } : { ok: true, text: `EN:${t}` });
+  const view = await renderRouter(routes, { initialUrl: '/dev/backtranslate?lang=mandarin' });
+  await fireEvent.press(await view.findByText('Start'));
+  expect(await view.findByText(/^Done.*1 failed/, {}, { timeout: 20000 })).toBeTruthy();
+  expect(view.queryByText(/Download the translator/)).toBeNull();
 });
