@@ -72,7 +72,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: unit.title }} />
         <Text style={[styles.done, { color: t.good }]}>Conversation practised ✓</Text>
-        <PrimaryButton label="Back to the lesson" onPress={() => router.back()} />
+        {/* Only scenarios list the lessons they need, so `requires` marks a scenario (opened from Practice). */}
+        <PrimaryButton label={unit.requires ? 'Back to Practice' : 'Back to the lesson'} onPress={() => router.back()} />
       </ScrollView>
     );
   }

@@ -1,0 +1,107 @@
+# Mandarin scenarios (design 2026-12-14): longer real-life role-plays on the Practice tab. R lists the lessons each needs. Build: npm run content:build
+H|99|Scenarios|ms|0
+S|people|两|liang3|two
+S|people|三|san1|three
+S|people|四|si4|four
+S|dish|牛肉面|niu2 rou4 mian4|beef noodles
+S|dish|炒饭|chao3 fan4|fried rice
+S|dish|饺子|jiao3 zi3|dumplings
+S|drink|茶|cha2|tea
+S|drink|可乐|ke3 le4|cola
+S|drink|啤酒|pi2 jiu3|beer
+S|count|三|san1|three
+S|count|四|si4|four
+S|count|五|wu3|five
+U|Restaurant|At a noodle shop with a friend: get a table, order, say how spicy, and pay.
+R|m1-u15,m2-u3,m2-u1
+T|欢迎光临几位|huan1 ying2 guang1 lin2 ji3 wei4|Welcome! How many of you?
+Y|两位|liang3 wei4|Two, please.
+O|{people}位|{people} wei4
+O|{people}个人|{people} ge4 ren2
+T|这边请这是菜单|zhe4 bian1 qing3 zhe4 shi4 cai4 dan1|This way, please. Here's the menu.
+Y|谢谢|xie4 xie5|Thank you.
+T|你们想吃什么|ni3 men5 xiang3 chi1 shen2 me5|What would you like to eat?
+Y|我要一碗牛肉面|wo3 yao4 yi1 wan3 niu2 rou4 mian4|A bowl of beef noodles, please.
+O|我要{dish}|wo3 yao4 {dish}
+O|{dish}|{dish}
+O|我要一碗牛肉面|wo3 yao4 yi1 wan3 niu2 rou4 mian4
+T|要辣的吗|yao4 la4 de5 ma5|Do you want it spicy?
+Y|不要辣|bu4 yao4 la4|Not spicy, please.
+O|不要辣|bu4 yao4 la4
+O|要辣的|yao4 la4 de5
+O|一点点|yi1 dian3 dian3
+O|不要|bu4 yao4
+T|喝什么|he1 shen2 me5|Anything to drink?
+Y|一杯茶|yi1 bei1 cha2|A cup of tea.
+O|一杯{drink}|yi1 bei1 {drink}
+O|我要一杯{drink}|wo3 yao4 yi1 bei1 {drink}
+O|{drink}|{drink}
+T|还要别的吗|hai2 yao4 bie2 de5 ma5|Anything else?
+Y|不要了谢谢|bu4 yao4 le5 xie4 xie5|No, thanks.
+Y|服务员买单|fu2 wu4 yuan2 mai3 dan1|Excuse me, the bill please.
+T|一共八十五块|yi1 gong4 ba1 shi2 wu3 kuai4|That's 85 yuan altogether.
+Y|可以刷卡吗|ke3 yi3 shua1 ka3 ma5|Can I pay by card?
+T|可以|ke3 yi3|Yes, you can.
+Y|谢谢很好吃|xie4 xie5 hen3 hao3 chi1|Thanks, it was delicious.
+U|Taxi|A taxi to the airport: say where, ask the price and the time, chat, and pay.
+R|m2-u6,m1-u4,m1-u7
+T|你好去哪里|ni3 hao3 qu4 na3 li3|Hi, where to?
+Y|请去机场|qing3 qu4 ji1 chang3|The airport, please.
+T|好的|hao3 de5|OK.
+Y|大概多少钱|da4 gai4 duo1 shao3 qian2|Roughly how much will it be?
+T|一百块左右|yi1 bai3 kuai4 zuo3 you4|About 100 yuan.
+Y|要多长时间|yao4 duo1 chang2 shi2 jian1|How long will it take?
+T|四十分钟|si4 shi2 fen1 zhong1|Forty minutes.
+T|你是来旅游的吗|ni3 shi4 lai2 lü3 you2 de5 ma5|Are you here on holiday?
+Y|是的我来旅游|shi4 de5 wo3 lai2 lü3 you2|Yes, I'm on holiday.
+O|是的|shi4 de5
+O|我来旅游|wo3 lai2 lü3 you2
+O|来旅游的|lai2 lü3 you2 de5
+O|不是我来工作|bu4 shi4 wo3 lai2 gong1 zuo4
+O|我来工作|wo3 lai2 gong1 zuo4
+O|来工作的|lai2 gong1 zuo4 de5
+T|你会说中文啊|ni3 hui4 shuo1 zhong1 wen2 a5|You can speak Chinese!
+Y|会说一点|hui4 shuo1 yi1 dian3|A little.
+O|会说一点|hui4 shuo1 yi1 dian3
+O|一点点|yi1 dian3 dian3
+O|我会说一点|wo3 hui4 shuo1 yi1 dian3
+T|到了|dao4 le5|We're here.
+Y|多少钱|duo1 shao3 qian2|How much is it?
+T|一百零五块|yi1 bai3 ling2 wu3 kuai4|105 yuan.
+Y|可以用手机付吗|ke3 yi3 yong4 shou3 ji1 fu4 ma5|Can I pay with my phone?
+T|可以扫这里|ke3 yi3 sao3 zhe4 li3|Sure, scan here.
+Y|谢谢再见|xie4 xie5 zai4 jian4|Thanks, bye.
+U|Family dinner|Dinner with a friend's family: greet them, give a gift, eat, and chat about your family.
+R|m1-u6,m3-u9,m4-u12
+T|欢迎欢迎快请进|huan1 ying2 huan1 ying2 kuai4 qing3 jin4|Welcome, welcome! Come in.
+Y|叔叔阿姨好|shu1 shu5 a1 yi2 hao3|Hello, uncle and auntie.
+Y|这是给你们的|zhe4 shi4 gei3 ni3 men5 de5|This is for you.
+T|你太客气了|ni3 tai4 ke4 qi5 le5|You shouldn't have!
+T|坐吧饭好了|zuo4 ba5 fan4 hao3 le5|Sit down, dinner's ready.
+T|你吃辣吗|ni3 chi1 la4 ma5|Do you eat spicy food?
+Y|我吃一点|wo3 chi1 yi1 dian3|A little.
+O|我吃一点|wo3 chi1 yi1 dian3
+O|吃|chi1
+O|我吃|wo3 chi1
+O|不吃|bu4 chi1
+O|我不吃辣|wo3 bu4 chi1 la4
+O|一点点|yi1 dian3 dian3
+T|多吃点别客气|duo1 chi1 dian3 bie2 ke4 qi5|Have some more, don't be shy.
+Y|谢谢很好吃|xie4 xie5 hen3 hao3 chi1|Thanks, it's delicious.
+T|你家有几口人|ni3 jia1 you3 ji3 kou3 ren2|How many people are in your family?
+Y|我家有四口人|wo3 jia1 you3 si4 kou3 ren2|There are four of us.
+O|我家有{count}口人|wo3 jia1 you3 {count} kou3 ren2
+O|{count}口人|{count} kou3 ren2
+O|{count}个人|{count} ge4 ren2
+T|你父母身体好吗|ni3 fu4 mu3 shen1 ti3 hao3 ma5|Are your parents well?
+Y|他们身体很好|ta1 men5 shen1 ti3 hen3 hao3|They're very well.
+O|他们身体很好|ta1 men5 shen1 ti3 hen3 hao3
+O|身体很好|shen1 ti3 hen3 hao3
+O|很好|hen3 hao3
+O|还不错|hai2 bu4 cuo4
+O|还可以|hai2 ke3 yi3
+O|不太好|bu4 tai4 hao3
+T|再喝点汤吧|zai4 he1 dian3 tang1 ba5|Have some more soup.
+Y|我吃饱了谢谢|wo3 chi1 bao3 le5 xie4 xie5|I'm full, thanks.
+Y|谢谢你们的招待|xie4 xie5 ni3 men5 de5 zhao1 dai4|Thank you for having me.
+T|以后常来玩|yi3 hou4 chang2 lai2 wan2|Come again often.

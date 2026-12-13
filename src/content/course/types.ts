@@ -16,6 +16,8 @@ export interface CourseUnit {
   placementTags?: string[];
   /** Use it: a short conversation; the learner says the "you" lines (Stage 1+). */
   dialogue: DialogueLine[];
+  /** Scenarios only: the lessons that open it. */
+  requires?: string[];
 }
 
 export interface DialogueLine {

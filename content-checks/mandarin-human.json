@@ -1944,5 +1944,88 @@
   "text": "年年有余",
   "tatoeba": 13670975,
   "english": []
+ },
+ "ms-u1-d13": {
+  "text": "服务员买单",
+  "tatoeba": 6158470,
+  "english": [
+   "Waiter, check please.",
+   "Waiter, the check, please.",
+   "Waiter, the bill please.",
+   "Waiter, the check please."
+  ]
+ },
+ "ms-u1-d16": {
+  "text": "可以",
+  "tatoeba": 2265425,
+  "english": [
+   "That's okay."
+  ]
+ },
+ "ms-u1-d4": {
+  "text": "谢谢",
+  "tatoeba": 3594322,
+  "english": [
+   "Thanks!",
+   "'Ppreciate it!"
+  ]
+ },
+ "ms-u1-d5": {
+  "text": "你们想吃什么",
+  "tatoeba": 419674,
+  "english": [
+   "What would you like to eat?"
+  ]
+ },
+ "ms-u2-d12": {
+  "text": "到了",
+  "tatoeba": 13983110,
+  "english": []
+ },
+ "ms-u2-d13": {
+  "text": "多少钱",
+  "tatoeba": 761442,
+  "english": [
+   "How much is it?",
+   "How much does it cost?",
+   "How much money?",
+   "How much does this cost?",
+   "How much does that cost?",
+   "How much will it be?",
+   "What's the price?",
+   "How much did it cost?",
+   "What is the price?",
+   "How much is that?",
+   "How much is this?",
+   "What is the price for this?",
+   "How much did that cost?",
+   "What did it cost?",
+   "How much was it?",
+   "How much did this cost?",
+   "What did that cost?",
+   "What does it cost?"
+  ]
+ },
+ "ms-u2-d3": {
+  "text": "好的",
+  "tatoeba": 6057700,
+  "english": [
+   "Okay."
+  ]
+ },
+ "ms-u2-d6": {
+  "text": "要多长时间",
+  "tatoeba": 5780621,
+  "english": [
+   "How long would it take?"
+  ]
+ },
+ "ms-u3-d10": {
+  "text": "你家有几口人",
+  "tatoeba": 2078356,
+  "english": [
+   "How many people are there in your family?",
+   "How many people are in your family?"
+  ]
  }
 }

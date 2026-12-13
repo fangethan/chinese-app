@@ -6,7 +6,7 @@
  * One line per entry, fields separated by "|":
  *   H|stage|title|prefix|testUnit   header (testUnit: the unit whose "you" lines end the stage test, or 0)
  *   S|slot|text|roman|english[|spoken]   a word for {slot} in answer patterns
- *   U|title|goal                         a unit
+ *   U|title|goal                         a unit;  R|unit id,unit id…  the lessons it needs (scenarios)
  *   I|text|roman|english[|spoken]        an item          P|…  a phrase
  *   T|text|roman|english[|spoken]        their line       Y|…  your line
  *   O|text|roman[|spoken]                an accepted answer pattern for the last "you" line
@@ -26,7 +26,7 @@ const stories = [];
 const withSpoken = (o, spoken) => (spoken ? { ...o, spoken } : o);
 
 /** Minimum fields per line type (after the type itself). */
-const FIELDS = { H: 4, S: 4, U: 2, I: 3, P: 3, T: 3, Y: 3, O: 2, ST: 2, SS: 3, SQ: 3, SA: 2 };
+const FIELDS = { H: 4, S: 4, U: 2, R: 1, I: 3, P: 3, T: 3, Y: 3, O: 2, ST: 2, SS: 3, SQ: 3, SA: 2 };
 
 fs.readFileSync(src, 'utf8').split('\n').forEach((raw, n) => {
   const line = raw.trimEnd();
@@ -47,6 +47,7 @@ fs.readFileSync(src, 'utf8').split('\n').forEach((raw, n) => {
       break;
     case 'S': (slots[f[0]] ??= []).push(withSpoken({ text: f[1], roman: f[2], english: f[3] }, f[4])); break;
     case 'U': units.push({ id: `${header.prefix}-u${units.length + 1}`, title: f[0], goal: f[1], items: [], phrases: [], dialogue: [] }); break;
+    case 'R': unit().requires = f[0].split(',').map((x) => x.trim()); break;
     case 'I': { const u = unit(); u.items.push(withSpoken({ id: `${u.id}-${u.items.length + 1}`, text: f[0], roman: f[1], english: f[2] }, f[3])); break; }
     case 'P': { const u = unit(); u.phrases.push(withSpoken({ id: `${u.id}-p${u.phrases.length + 1}`, text: f[0], roman: f[1], english: f[2] }, f[3])); break; }
     case 'T': case 'Y': {

@@ -33,6 +33,7 @@ const VARIANTS: Record<Language, Record<string, string>> = {
     訂房: 'deng6 fong2', 訂咗房: 'deng6 zo2 fong2', 訂咗: 'deng6 zo2', 間房: 'gaan1 fong2', 退房: 'teoi3 fong2',
     幾位: 'gei2 wai2', 一位: 'jat1 wai2', 兩位: 'loeng5 wai2', 三位: 'saam1 wai2', 四位: 'sei3 wai2', 五位: 'ng5 wai2',
     轉左: 'zyun3 zo2', 轉右: 'zyun3 jau6',
+    唔好客氣: 'm4 hou2 haak3 hei3', // 唔好 "don't"; the guesser reads 好客 "hospitable" (hou3) inside it
   },
 };
 

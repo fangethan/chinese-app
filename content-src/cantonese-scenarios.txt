@@ -1,0 +1,107 @@
+# Cantonese scenarios (design 2026-12-14): longer real-life role-plays on the Practice tab. R lists the lessons each needs. Build: npm run content:build
+H|99|Scenarios|cs|0
+S|people|兩|loeng5|two
+S|people|三|saam1|three
+S|people|四|sei3|four
+S|dish|牛腩麵|ngau4 naam5 min6|beef brisket noodles
+S|dish|雲吞麵|wan4 tan1 min6|wonton noodles
+S|dish|炒飯|caau2 faan6|fried rice
+S|drink|凍檸茶|dung3 ning2 caa4|iced lemon tea
+S|drink|熱奶茶|jit6 naai5 caa4|hot milk tea
+S|drink|可樂|ho2 lok6|cola
+S|count|三|saam1|three
+S|count|四|sei3|four
+S|count|五|ng5|five
+U|Restaurant|At a noodle shop with a friend: get a table, order, say how spicy, and pay.
+R|c1-u15,c2-u3,c2-u1
+T|幾位呀|gei2 wai2 aa3|How many of you?
+Y|兩位|loeng5 wai2|Two, please.
+O|{people}位|{people} wai2
+O|{people}個人|{people} go3 jan4
+T|呢邊坐呢個係餐牌|ni1 bin1 co5 ni1 go3 hai6 caan1 paai2|Sit over here. Here's the menu.
+Y|唔該|m4 goi1|Thanks.
+T|食乜嘢呀|sik6 mat1 je5 aa3|What would you like to eat?
+Y|我要一碗牛腩麵|ngo5 jiu3 jat1 wun2 ngau4 naam5 min6|A bowl of beef brisket noodles, please.
+O|我要{dish}|ngo5 jiu3 {dish}
+O|{dish}|{dish}
+O|我要一碗牛腩麵|ngo5 jiu3 jat1 wun2 ngau4 naam5 min6
+T|要唔要辣|jiu3 m4 jiu3 laat6|Spicy or not?
+Y|走辣|zau2 laat6|No chilli, please.
+O|走辣|zau2 laat6
+O|唔要辣|m4 jiu3 laat6
+O|要辣|jiu3 laat6
+O|少少辣|siu2 siu2 laat6
+T|飲乜嘢呀|jam2 mat1 je5 aa3|What would you like to drink?
+Y|一杯凍檸茶|jat1 bui1 dung3 ning2 caa4|An iced lemon tea.
+O|一杯{drink}|jat1 bui1 {drink}
+O|我要{drink}|ngo5 jiu3 {drink}
+O|{drink}|{drink}
+T|仲要唔要其他嘢|zung6 jiu3 m4 jiu3 kei4 taa1 je5|Anything else?
+Y|唔使喇唔該|m4 sai2 laa3 m4 goi1|No, thanks.
+Y|唔該埋單|m4 goi1 maai4 daan1|Excuse me, the bill please.
+T|一共八十五蚊|jat1 gung6 baat3 sap6 ng5 man1|That's 85 dollars altogether.
+Y|可唔可以碌卡|ho2 m4 ho2 ji5 luk1 kaat1|Can I pay by card?
+T|得|dak1|Sure.
+Y|唔該晒好好食|m4 goi1 saai3 hou2 hou2 sik6|Thanks so much, it was delicious.
+U|Taxi|A taxi to the airport: say where, ask the price and the time, chat, and pay.
+R|c2-u6,c1-u4,c1-u7
+T|去邊度呀|heoi3 bin1 dou6 aa3|Where to?
+Y|唔該去機場|m4 goi1 heoi3 gei1 coeng4|The airport, please.
+T|好|hou2|OK.
+Y|大概幾多錢|daai6 koi3 gei2 do1 cin2|Roughly how much will it be?
+T|三百蚊左右|saam1 baak3 man1 zo2 jau2|About 300 dollars.
+Y|要幾耐|jiu3 gei2 noi6|How long will it take?
+T|半個鐘左右|bun3 go3 zung1 zo2 jau2|About half an hour.
+T|你嚟旅行呀|nei5 lai4 leoi5 hang4 aa3|Are you here on holiday?
+Y|係呀嚟旅行|hai6 aa3 lai4 leoi5 hang4|Yes, I'm on holiday.
+O|係呀|hai6 aa3
+O|嚟旅行|lai4 leoi5 hang4
+O|我嚟旅行|ngo5 lai4 leoi5 hang4
+O|唔係我嚟返工|m4 hai6 ngo5 lai4 faan1 gung1
+O|嚟返工|lai4 faan1 gung1
+O|嚟公幹|lai4 gung1 gon3
+T|你識講廣東話喎|nei5 sik1 gong2 gwong2 dung1 waa2 wo3|You can speak Cantonese!
+Y|識少少|sik1 siu2 siu2|A little.
+O|識少少|sik1 siu2 siu2
+O|少少|siu2 siu2
+O|我識講少少|ngo5 sik1 gong2 siu2 siu2
+T|到喇|dou3 laa3|We're here.
+Y|幾多錢|gei2 do1 cin2|How much is it?
+T|三百二十蚊|saam1 baak3 ji6 sap6 man1|320 dollars.
+Y|可唔可以用八達通|ho2 m4 ho2 ji5 jung6 baat3 daat6 tung1|Can I pay with Octopus?
+T|可以|ho2 ji5|Sure.
+Y|唔該晒拜拜|m4 goi1 saai3 baai1 baai3|Thanks so much, bye.
+U|Family dinner|Dinner with a friend's family: greet them, give a gift, eat, and chat about your family.
+R|c1-u6,c3-u9,c4-u12
+T|歡迎歡迎快啲入嚟|fun1 jing4 fun1 jing4 faai3 di1 jap6 lai4|Welcome, welcome! Come on in.
+Y|叔叔姨姨好|suk1 suk1 ji1 ji1 hou2|Hello, uncle and auntie.
+Y|呢份係畀你哋嘅|ni1 fan6 hai6 bei2 nei5 dei6 ge3|This is for you.
+T|你太客氣喇|nei5 taai3 haak3 hei3 laa3|You shouldn't have!
+T|坐啦食得飯喇|co5 laa1 sik6 dak1 faan6 laa3|Sit down, dinner's ready.
+T|你食唔食得辣|nei5 sik6 m4 sik6 dak1 laat6|Can you eat spicy food?
+Y|食少少|sik6 siu2 siu2|A little.
+O|食少少|sik6 siu2 siu2
+O|食得|sik6 dak1
+O|我食得辣|ngo5 sik6 dak1 laat6
+O|唔食得|m4 sik6 dak1
+O|我唔食得辣|ngo5 m4 sik6 dak1 laat6
+O|少少|siu2 siu2
+T|唔好客氣多啲食|m4 hou2 haak3 hei3 do1 di1 sik6|Don't be shy, eat more.
+Y|唔該好好食|m4 goi1 hou2 hou2 sik6|Thanks, it's delicious.
+T|你屋企有幾多個人|nei5 uk1 kei2 jau5 gei2 do1 go3 jan4|How many people are in your family?
+Y|我屋企有四個人|ngo5 uk1 kei2 jau5 sei3 go3 jan4|There are four of us.
+O|我屋企有{count}個人|ngo5 uk1 kei2 jau5 {count} go3 jan4
+O|{count}個人|{count} go3 jan4
+O|{count}個|{count} go3
+T|你爸爸媽媽身體好唔好呀|nei5 baa4 baa1 maa4 maa1 san1 tai2 hou2 m4 hou2 aa3|Are your parents well?
+Y|佢哋身體好好|keoi5 dei6 san1 tai2 hou2 hou2|They're very well.
+O|佢哋身體好好|keoi5 dei6 san1 tai2 hou2 hou2
+O|身體好好|san1 tai2 hou2 hou2
+O|好好|hou2 hou2
+O|幾好|gei2 hou2
+O|都幾好|dou1 gei2 hou2
+O|麻麻哋|maa4 maa2 dei2
+T|飲多碗湯啦|jam2 do1 wun2 tong1 laa1|Have another bowl of soup.
+Y|我好飽喇唔該|ngo5 hou2 baau2 laa3 m4 goi1|I'm full, thanks.
+Y|多謝你哋請我食飯|do1 ze6 nei5 dei6 ceng2 ngo5 sik6 faan6|Thank you for having me for dinner.
+T|得閒多啲嚟玩|dak1 haan4 do1 di1 lai4 waan2|Come and visit more often when you're free.

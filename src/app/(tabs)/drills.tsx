@@ -1,7 +1,8 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 import { useLanguage } from '../../state/language';
-import { useProgress } from '../../state/progress';
+import { isUnitDone, useProgress } from '../../state/progress';
+import { getScenarios, getUnit } from '../../content/course';
 import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { useWeakSpots } from '../../weakspots/useWeakSpots';
 import { useReviewSummary } from '../../review/queue';
@@ -20,12 +21,14 @@ export default function PracticeTab() {
   const weakKeys = weak ? topWeakSpots(weak, 2) : [];
   const showWeak = !!progress && weakKeys.length > 0 && !!buildWeakSpotUnit(lang, weakKeys, progress, () => 0);
 
-  const card = (key: string, title: string, sub: string, href: string, accent?: string, extra?: React.ReactNode) => (
+  /** A Practice card; `href` null = locked (shown dimmed, not pressable). */
+  const card = (key: string, title: string, sub: string, href: string | null, accent?: string, extra?: React.ReactNode) => (
     <Pressable
       key={key}
       accessibilityRole="button"
-      onPress={() => router.push(href as never)}
-      style={({ pressed }) => [styles.card, { backgroundColor: t.card, borderColor: accent ?? t.line, opacity: pressed ? 0.7 : 1 }]}
+      disabled={!href}
+      onPress={() => href && router.push(href as never)}
+      style={({ pressed }) => [styles.card, { backgroundColor: t.card, borderColor: accent ?? t.line, opacity: !href ? 0.6 : pressed ? 0.7 : 1 }]}
     >
       <Text style={[styles.title, { color: t.text }]}>{title}</Text>
       <Text style={{ color: t.muted, marginTop: 4, lineHeight: 20 }}>{sub}</Text>
@@ -45,12 +48,24 @@ export default function PracticeTab() {
         weakKeys.map((k) => <Text key={k} style={{ color: t.muted, marginTop: 2 }}>• {describeWeakSpot(k, lang)}</Text>))}
       {card('shadow', 'Shadowing', 'Listen, then speak along with the native audio, line by line.', `/shadow/${lang}`)}
       {card('free', 'Free practice', 'Pick any word or phrase and say it as often as you like.', '/practice')}
+      {progress && <Text style={[styles.label, { color: t.muted }]}>Scenarios</Text>}
+      {progress && getScenarios(lang).map((s) => {
+        const missing = (s.requires ?? []).filter((id) => !isUnitDone(progress, id));
+        const title = `${ICON[s.index] ?? ''} ${s.title}`.trim();
+        return missing.length === 0
+          ? card(s.id, title, s.goal, `/unit/${s.id}/play?part=conversation`)
+          : card(s.id, `🔒 ${s.title}`, `Opens after: ${missing.map((id) => getUnit(id)?.title).join(', ')}`, null);
+      })}
     </ScrollView>
   );
 }
+
+/** Scenario icons, in content order: Restaurant, Taxi, Family dinner. */
+const ICON = ['🍜', '🚕', '👨‍👩‍👧'];
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
   card: { borderWidth: 1.5, borderRadius: 16, padding: 16 },
   title: { fontSize: 18, fontWeight: '700' },
+  label: { fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', marginTop: 8 },
 });
