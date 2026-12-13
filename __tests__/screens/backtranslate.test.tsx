@@ -55,3 +55,13 @@ test('a line the translator fails on is skipped; the rest are still saved, sorte
   expect(Object.keys(saved)).toEqual(Object.keys(saved).sort());
   expect(raw).toContain('\n');
 });
+
+test('if the translator crashes, the screen says so and Start works again', async () => {
+  let calls = 0;
+  mockTranslate = async () => { calls++; throw new Error('boom'); };
+  const view = await renderRouter(routes, { initialUrl: '/dev/backtranslate?lang=mandarin' });
+  await fireEvent.press(await view.findByText('Start'));
+  expect(await view.findByText(/Couldn’t finish: boom/)).toBeTruthy();
+  await fireEvent.press(view.getByText('Start'));
+  expect(calls).toBe(2); // Start wasn't left disabled
+});

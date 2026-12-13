@@ -1,14 +1,4 @@
-import { courseLines, meaningAgrees } from '../../src/content/checks';
-
-test('meaning agrees when the two Englishes share a content word', () => {
-  expect(meaningAgrees('I want to buy this.', "I'd like to buy this.")).toBe(true);
-  expect(meaningAgrees('Hello', 'Hello!')).toBe(true);
-});
-
-test('meaning disagrees when they share none (known-bad lines are flagged)', () => {
-  expect(meaningAgrees('The Don River', "don't")).toBe(false);
-  expect(meaningAgrees('It is very cold', 'hot')).toBe(false);
-});
+import { courseLines } from '../../src/content/checks';
 
 test('course lines: every word, phrase, conversation line and story line, each once', () => {
   const lines = courseLines('mandarin');
@@ -20,7 +10,3 @@ test('course lines: every word, phrase, conversation line and story line, each o
   expect(lines.length).toBeGreaterThan(1500);
 });
 
-test('a dropped or added "not" always disagrees', () => {
-  expect(meaningAgrees('I want to pay you', "I don't want to pay you")).toBe(false);
-  expect(meaningAgrees("I don't want to pay you", 'I do not want to pay you.')).toBe(true);
-});

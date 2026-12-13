@@ -19,6 +19,16 @@ export default function BackTranslateScreen() {
 
   const run = async () => {
     setBusy(true);
+    try {
+      await translateAll();
+    } catch (e) {
+      setStatus(`Couldn’t finish: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const translateAll = async () => {
     const from = lang === 'mandarin' ? 'zh-Hans' : (await cantoneseCode()) ?? 'zh-Hant';
     const lines = courseLines(lang);
     const results: Record<string, { text: string; apple: string }> = {};
@@ -27,7 +37,6 @@ export default function BackTranslateScreen() {
       const r = await translate(line.text, from, 'en');
       if (!r.ok && i === 0) {
         setStatus('Download the translator for this language first (Look it up → Download).');
-        setBusy(false);
         return;
       }
       // A hiccup on one line skips it (left unchecked, so the gate reports it) rather than losing the whole run.
@@ -38,7 +47,6 @@ export default function BackTranslateScreen() {
     const sorted = Object.fromEntries(Object.keys(results).sort().map((id) => [id, results[id]]));
     new File(Paths.document, `backtranslate-${lang}.json`).write(`${JSON.stringify(sorted, null, 1)}\n`);
     setStatus(`Done: ${Object.keys(results).length} lines (${from} → en), ${failed.length} failed${failed.length ? ` (${failed.slice(0, 5).join(', ')}…)` : ''}. Pull them with scripts/pull-backtranslations.sh ${lang}.`);
-    setBusy(false);
   };
 
   return (
