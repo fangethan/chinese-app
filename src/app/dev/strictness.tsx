@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import { Stack } from 'expo-router';
 import { runStrictness, type StrictnessReport } from '../../dev/runStrictness';
 import type { StrictnessEntry } from '../../dev/strictnessCapture';
 import { useTheme } from '../../ui/theme';
+import { Tap } from '../../ui/Tap';
 
 const ORDER = { 'slipped-through': 0, 'wrongly-failed': 1, 'not-judged': 2, ok: 3 } as const;
 const LABEL = { 'slipped-through': 'Mistake passed', 'wrongly-failed': 'Correct attempt failed', 'not-judged': 'Not judged (offline)', ok: 'OK' } as const;
@@ -35,9 +36,9 @@ export default function StrictnessScreen() {
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: 'Strictness check' }} />
-      <Pressable onPress={run} disabled={busy} style={[styles.btn, { backgroundColor: t.accent }]}>
+      <Tap onPress={run} disabled={busy} style={[styles.btn, { backgroundColor: t.accent }]}>
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700' }}>Run on saved recordings</Text>}
-      </Pressable>
+      </Tap>
       {message && <Text style={{ color: t.text }}>{message}</Text>}
       {reports && (
         <Text style={{ color: bad ? t.bad : t.good, fontWeight: '700' }}>

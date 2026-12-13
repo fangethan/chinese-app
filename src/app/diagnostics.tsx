@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { Stack, useFocusEffect } from 'expo-router';
 import { clearLog, formatReport, loadLog, summarize, type DiagEvent } from '../diagnostics/log';
 import { appCodeLabel, currentUpdateState } from '../updates/updateInfo';
 import { useTheme } from '../ui/theme';
+import { Tap } from '../ui/Tap';
 
 /** Settings → Diagnostics: what dictation heard, failures and crashes, kept on this phone. */
 export default function DiagnosticsScreen() {
@@ -44,12 +45,12 @@ export default function DiagnosticsScreen() {
         <Text key={`${e.t}-${i}`} style={{ color: t.muted }}>{e.t.slice(5, 16).replace('T', ' ')} · {e.kind} · {String(e.data.where ?? e.data.error ?? e.data.message ?? '')}</Text>
       ))}
       <View style={styles.row}>
-        <Pressable accessibilityRole="button" onPress={share} style={[styles.btn, { backgroundColor: t.accent }]}>
+        <Tap accessibilityRole="button" onPress={share} style={[styles.btn, { backgroundColor: t.accent }]}>
           <Text style={[styles.btnText, { color: t.onAccent }]}>Share report</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => { void clear(); }} style={[styles.btn, { borderColor: t.line, borderWidth: 1 }]}>
+        </Tap>
+        <Tap accessibilityRole="button" onPress={() => { void clear(); }} style={[styles.btn, { borderColor: t.line, borderWidth: 1 }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>Clear</Text>
-        </Pressable>
+        </Tap>
       </View>
     </ScrollView>
   );

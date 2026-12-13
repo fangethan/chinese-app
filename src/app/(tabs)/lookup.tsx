@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
@@ -252,12 +252,12 @@ export default function Lookup() {
         style={[styles.input, { color: t.text, borderColor: t.line, backgroundColor: t.card }]}
       />
       <View style={styles.photoRow}>
-        <Pressable accessibilityRole="button" onPress={() => fromPhoto('camera')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
+        <Tap accessibilityRole="button" onPress={() => fromPhoto('camera')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>📷 Take photo</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => fromPhoto('library')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
+        </Tap>
+        <Tap accessibilityRole="button" onPress={() => fromPhoto('library')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>🖼 Choose photo</Text>
-        </Pressable>
+        </Tap>
       </View>
       {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
@@ -284,9 +284,9 @@ export default function Lookup() {
           <Text style={{ color: t.text, lineHeight: 20 }}>
             Want it as a whole sentence? Apple’s {downloads.map((d) => d.label).join(' and ')} translation download does that: free, once, then offline.
           </Text>
-          <Pressable accessibilityRole="button" onPress={() => { void downloadAll(); }}>
+          <Tap accessibilityRole="button" onPress={() => { void downloadAll(); }}>
             <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download (free)</Text>
-          </Pressable>
+          </Tap>
           {downloadError && (
             <Text style={{ color: t.bad, lineHeight: 20 }}>Couldn’t download. Connect to Wi-Fi (and turn off Airplane Mode), then try again.</Text>
           )}
@@ -307,9 +307,9 @@ export default function Lookup() {
         <View style={{ gap: 8 }}>
           <Text style={{ color: t.muted }}>Tap a line to see what it says:</Text>
           {view.lines.map((l, i) => (
-            <Pressable key={`${l}-${i}`} accessibilityRole="button" onPress={() => { setQuery(l); void showChinese(l); }} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
+            <Tap key={`${l}-${i}`} accessibilityRole="button" onPress={() => { setQuery(l); void showChinese(l); }} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
               <Text style={{ color: t.text, fontSize: 20 }}>{l}</Text>
-            </Pressable>
+            </Tap>
           ))}
         </View>
       )}
@@ -318,9 +318,9 @@ export default function Lookup() {
       {view.kind === 'camera-denied' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
           <Text style={{ color: t.text, textAlign: 'center' }}>Allow camera access for HoneyTalk to read text from a photo.</Text>
-          <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()}>
+          <Tap accessibilityRole="button" onPress={() => Linking.openSettings()}>
             <Text style={{ color: t.accent, fontWeight: '700' }}>Open Settings</Text>
-          </Pressable>
+          </Tap>
         </View>
       )}
 
@@ -328,9 +328,9 @@ export default function Lookup() {
         <View style={{ gap: 8 }}>
           <Text style={[styles.h, { color: t.text }]}>My words</Text>
           {myWords.map((w) => (
-            <Pressable key={`${w.simplified}|${w.pinyin}`} onPress={() => { setQuery(w.simplified); void run(w.simplified); }} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
+            <Tap key={`${w.simplified}|${w.pinyin}`} onPress={() => { setQuery(w.simplified); void run(w.simplified); }} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
               <Text style={{ color: t.text, fontSize: 18 }}>{w.simplified}  <Text style={{ color: t.muted, fontSize: 14 }}>{pinyinMarks(w.pinyin)} · {w.jyutping} · {w.english}</Text></Text>
-            </Pressable>
+            </Tap>
           ))}
         </View>
       )}

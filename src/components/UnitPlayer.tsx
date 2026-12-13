@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import type { CourseUnit } from '../content/course';
 import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSummary, type Session, type UnitPart } from '../lessons/session';
@@ -13,6 +13,7 @@ import { markUnitDone } from '../state/progress';
 import { unitAfter } from '../lessons/upNext';
 import { useTheme } from '../ui/theme';
 import { PrimaryButton } from '../ui/PrimaryButton';
+import { Tap } from '../ui/Tap';
 
 const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
 
@@ -101,9 +102,9 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         ) : (
           <>
             {after && <PrimaryButton label={`Next lesson: ${after.title}`} onPress={() => router.replace(`/unit/${after.id}`)} />}
-            <Pressable accessibilityRole="button" onPress={() => router.dismissTo('/')} style={{ alignSelf: 'center', padding: 10 }}>
+            <Tap accessibilityRole="button" onPress={() => router.dismissTo('/')} style={{ alignSelf: 'center', padding: 10 }}>
               <Text style={{ color: t.accent, fontSize: 16 }}>Back to the course</Text>
-            </Pressable>
+            </Tap>
           </>
         )}
       </ScrollView>
@@ -128,9 +129,9 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       <View style={lookingBack ? styles.hidden : styles.exercise}>
       {/* Not while recording, and not when it would show the word being asked right now (a peek at the answer). */}
       {previous && !busy && previous.id !== item.id && (
-        <Pressable accessibilityRole="button" onPress={() => setLookingBack(true)} style={styles.back}>
+        <Tap accessibilityRole="button" onPress={() => setLookingBack(true)} style={styles.back}>
           <Text style={{ color: t.accent, fontSize: 16 }}>◀ Previous</Text>
-        </Pressable>
+        </Tap>
       )}
       <Text style={[styles.kind, { color: t.muted }]}>{KIND_LABEL[exercise.kind]}</Text>
 

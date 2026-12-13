@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import type { DictEntry } from '../lookup/dictionary';
 import { cantoneseFor } from '../lookup/cantonese';
@@ -10,6 +10,7 @@ import { AudioButton } from '../ui/AudioButton';
 import { romanizeWithTone } from '../tones/describe';
 import { useTheme } from '../ui/theme';
 import type { Language, Tone } from '../types';
+import { Tap } from '../ui/Tap';
 
 /** Max characters for Practise saying it (the scorer can't split long free text reliably). */
 const PRACTISE_MAX = 6;
@@ -53,9 +54,9 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
     <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
       <View style={styles.head}>
         <Text style={{ color: t.text, flex: 1 }}>{english}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={saved ? 'Remove from My words' : 'Save to My words'} onPress={onToggleSave}>
+        <Tap accessibilityRole="button" accessibilityLabel={saved ? 'Remove from My words' : 'Save to My words'} onPress={onToggleSave}>
           <Text style={{ color: saved ? t.accent : t.text, fontWeight: '600' }}>{saved ? '★ Saved' : '☆ Save'}</Text>
-        </Pressable>
+        </Tap>
       </View>
       <View style={styles.langs}>
         <View style={styles.col}>
@@ -68,9 +69,9 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
           </View>
           {voiceError.mandarin && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.mandarin}</Text>}
           {practisable(entry.simplified, entry.pinyin) && (
-            <Pressable onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
+            <Tap onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
-            </Pressable>
+            </Tap>
           )}
         </View>
         <View style={styles.col}>
@@ -83,9 +84,9 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
           </View>
           {voiceError.cantonese && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.cantonese}</Text>}
           {canto.spoken && practisable(canto.text, canto.jyutping) && (
-            <Pressable onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
+            <Tap onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
-            </Pressable>
+            </Tap>
           )}
         </View>
       </View>

@@ -9,6 +9,7 @@ import { isUnitDone, useProgress } from '../../../state/progress';
 import { romanizeWithTone } from '../../../tones/describe';
 import { useTheme } from '../../../ui/theme';
 import { PrimaryButton } from '../../../ui/PrimaryButton';
+import { Tap } from '../../../ui/Tap';
 
 /** The lesson page: continue or start, and practise any part on its own (design §7m). */
 export default function LessonPage() {
@@ -60,19 +61,19 @@ export default function LessonPage() {
         <>
           <PrimaryButton label="Continue where you left off" onPress={() => play()} />
           <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words through</Text>
-          <Pressable accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
+          <Tap accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 16 }}>Start again</Text>
-          </Pressable>
+          </Tap>
         </>
       ) : (
         <PrimaryButton label={done ? 'Do it again' : 'Start'} onPress={() => play('?fresh=1')} />
       )}
 
       {hasConversation && (
-        <Pressable accessibilityRole="button" onPress={() => play('?part=conversation')} style={[styles.part, { borderColor: t.accent, backgroundColor: t.card }]}>
+        <Tap accessibilityRole="button" onPress={() => play('?part=conversation')} style={[styles.part, { borderColor: t.accent, backgroundColor: t.card }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>Practise the conversation</Text>
           <Text style={{ color: t.muted, marginTop: 2 }}>Just the “Use it” part, as often as you like.</Text>
-        </Pressable>
+        </Tap>
       )}
 
       <Text style={[styles.heading, { color: t.text }]}>Words</Text>
