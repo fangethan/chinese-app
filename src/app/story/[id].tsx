@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { getStory, type StoryQuestion } from '../../content/course';
 import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../components/ExerciseRun';
@@ -11,6 +11,7 @@ import { useTheme } from '../../ui/theme';
 import { PrimaryButton } from '../../ui/PrimaryButton';
 import { AudioButton } from '../../ui/AudioButton';
 import { Tap } from '../../ui/Tap';
+import { SecondaryButton } from '../../ui/SecondaryButton';
 
 /** Storytime (design §7l): listen to a short story, then answer questions about it aloud. */
 export default function StoryScreen() {
@@ -51,17 +52,17 @@ export default function StoryScreen() {
         <>
           <View style={styles.row}>
             <AudioButton accent label="▶ Play the story" play={() => speakParts(story.sentences.map((s) => ({ text: s.text, lang })))} />
-            <Btn label={showWords ? 'Hide words' : 'Show words'} onPress={() => setShowWords((v) => !v)} />
+            <SecondaryButton label={showWords ? 'Hide words' : 'Show words'} onPress={() => setShowWords((v) => !v)} />
           </View>
           <Text style={{ color: t.muted, textAlign: 'center' }}>Listen first. Tap a sentence for its English.</Text>
           {story.sentences.map((s, i) => (
             <View key={s.id} style={[styles.sentence, { backgroundColor: t.card, borderColor: t.line }]}>
-              <Pressable accessibilityRole="button" accessibilityLabel={`Sentence ${i + 1}`} onPress={() => toggleEnglish(s.id)} style={{ flex: 1 }}>
+              <Tap accessibilityRole="button" accessibilityLabel={`Sentence ${i + 1}`} onPress={() => toggleEnglish(s.id)} style={{ flex: 1 }}>
                 {showWords
                   ? <Text style={[styles.han, { color: t.text }]}>{s.text}</Text>
                   : <Text style={{ color: t.muted }}>Sentence {i + 1}</Text>}
                 {english.has(s.id) && <Text style={{ color: t.muted, marginTop: 2 }}>{s.english}</Text>}
-              </Pressable>
+              </Tap>
               <AudioButton label="▶" accessibilityLabel={`Play sentence ${i + 1}`} play={() => speakModel(s.text, lang)} />
               <AudioButton label="🐢 Slow" accessibilityLabel={`Play sentence ${i + 1} slowly`} play={() => speakModel(s.text, lang, { slow: true })} />
             </View>
@@ -116,14 +117,6 @@ function Question({ q }: { q: StoryQuestion }) {
   );
 }
 
-function Btn({ label, onPress, accessibilityLabel }: { label: string; onPress: () => void; accessibilityLabel?: string }) {
-  const t = useTheme();
-  return (
-    <Tap accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}>
-      <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
-    </Tap>
-  );
-}
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 12, paddingBottom: 48 },
@@ -131,6 +124,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'center', gap: 10 },
   sentence: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 14, padding: 12 },
   han: { fontSize: 22, fontWeight: '600' },
-  btn: { borderWidth: 1, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 },
   score: { fontSize: 48, fontWeight: '700', textAlign: 'center', marginTop: 16 },
 });

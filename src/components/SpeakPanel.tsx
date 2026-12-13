@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Linking, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { File } from 'expo-file-system';
 import { Link } from 'expo-router';
 import type { PracticeItem } from '../content/types';
@@ -27,6 +27,7 @@ import { Tap } from '../ui/Tap';
 import { transcriptOutcome } from '../feedback/transcript';
 import { confusionsFrom } from '../weakspots/confusions';
 import { recordAttempt } from '../weakspots/store';
+import { SecondaryButton } from '../ui/SecondaryButton';
 
 type Phase =
   | { kind: 'idle' }
@@ -236,7 +237,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {openMode && phase.kind !== 'result' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
           <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>{hints ? 'Answer your way' : 'Answer aloud'}</Text>
-          {hints && <Btn label="💡 Ideas" onPress={() => setIdeas((v) => !v)} />}
+          {hints && <SecondaryButton label="💡 Ideas" onPress={() => setIdeas((v) => !v)} />}
           {ideas && ideaList.map((a) => (
             <Text key={a.id} style={{ color: t.muted, textAlign: 'center' }}>
               {a.text}  {a.spoken.map((x) => romanizeWithTone(lang, x.base, x.tone)).join(' ')}
@@ -278,10 +279,10 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {once && phase.kind === 'result' && phase.evaluation.kind === 'graded' ? null : rec.permission === 'denied' ? (
         <View style={[styles.notice, { backgroundColor: t.card, borderColor: t.bad }]}>
           <Text style={{ color: t.text }}>HoneyTalk needs the microphone to hear you.</Text>
-          <Btn label="Open Settings" onPress={() => Linking.openSettings()} />
+          <SecondaryButton label="Open Settings" onPress={() => Linking.openSettings()} />
         </View>
       ) : (
-        <Pressable
+        <Tap
           accessibilityRole="button"
           accessibilityLabel={phase.kind === 'recording' ? 'Stop recording' : 'Record'}
           onPress={onRecordPress}
@@ -291,7 +292,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           {phase.kind === 'analyzing'
             ? <ActivityIndicator color="#fff" />
             : <Text style={[styles.micText, { color: phase.kind === 'recording' ? '#fff' : t.onAccent }]}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
-        </Pressable>
+        </Tap>
       )}
 
       {phase.kind === 'error' && <Text style={{ color: t.bad, textAlign: 'center' }}>{phase.message}</Text>}
@@ -299,7 +300,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {phase.kind === 'result' && phase.evaluation.kind === 'retry' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
           <Text style={[styles.message, { color: t.text }]}>{RETRY_COPY[phase.evaluation.reason]}</Text>
-          {phase.evaluation.reason === 'unsure' && lang === 'cantonese' && !calibrated && (
+          {phase.evaluation.reason === 'unsure' && lang === 'cantonese' && calibrated === false && (
             <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>
               Calibrate your voice so Cantonese level tones can be checked
             </Link>
@@ -309,11 +310,11 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       {__DEV__ && phase.kind === 'result' && (
         <View style={styles.buttons}>
-          <Btn
+          <SecondaryButton
             label="Save as correct"
             onPress={() => { void saveStrictnessSample(phase.recordingUri, item.id, 'pass', 'correct', phase.profile); }}
           />
-          <Btn
+          <SecondaryButton
             label="Save as mistake"
             onPress={() => Alert.prompt('What was wrong?', 'e.g. "said ma3", "z instead of zh"', (note) => {
               void saveStrictnessSample(phase.recordingUri, item.id, 'fail', note || 'mistake', phase.profile);
@@ -347,20 +348,6 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   );
 }
 
-function Btn({ label, onPress, disabled, accessibilityLabel }: { label: string; onPress: () => void; disabled?: boolean; accessibilityLabel?: string }) {
-  const t = useTheme();
-  return (
-    <Tap
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      onPress={onPress}
-      disabled={disabled}
-      style={[styles.btn, { borderColor: t.line, backgroundColor: t.card }]}
-    >
-      <Text style={{ color: t.text, fontWeight: '600' }}>{label}</Text>
-    </Tap>
-  );
-}
 
 const styles = StyleSheet.create({
   page: { gap: 14 },
@@ -368,7 +355,6 @@ const styles = StyleSheet.create({
   hanzi: { fontSize: 64, textAlign: 'center', marginTop: 8 },
   roman: { fontSize: 22, textAlign: 'center' },
   buttons: { flexDirection: 'row', justifyContent: 'center', gap: 12 },
-  btn: { borderWidth: 1, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 18 },
   mic: { alignSelf: 'center', borderRadius: 999, paddingVertical: 18, paddingHorizontal: 40, minWidth: 180, alignItems: 'center' },
   micText: { color: '#fff', fontSize: 18, fontWeight: '700' },
   notice: { borderWidth: 1.5, borderRadius: 14, padding: 14, gap: 10, alignItems: 'center' },

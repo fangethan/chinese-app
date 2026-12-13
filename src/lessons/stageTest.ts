@@ -1,16 +1,9 @@
 import type { CourseStage } from '../content/course';
 import type { Exercise, Outcome } from './session';
+import { shuffled } from './shuffled';
 
 const TEST_PER_KIND = 10;
 
-function shuffle<T>(xs: T[], rand: () => number): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 /**
  * Stage test: up to 10 Hear it + 10 Say it on distinct items, alternating (design §7g),
@@ -18,8 +11,8 @@ function shuffle<T>(xs: T[], rand: () => number): T[] {
  */
 export function buildStageTest(stage: CourseStage, rand: () => number = Math.random): Exercise[] {
   const ids = stage.units.flatMap((u) => u.items.map((i) => i.id));
-  const hear = shuffle(ids, rand).slice(0, TEST_PER_KIND);
-  const say = shuffle(ids, rand).slice(0, TEST_PER_KIND);
+  const hear = shuffled(ids, rand).slice(0, TEST_PER_KIND);
+  const say = shuffled(ids, rand).slice(0, TEST_PER_KIND);
   const out: Exercise[] = [];
   for (let i = 0; i < Math.max(hear.length, say.length); i++) {
     if (hear[i]) out.push({ kind: 'tone-id', itemId: hear[i] });

@@ -23,13 +23,3 @@ export function shadowLines(lang: Language, progress: Progress): PracticeItem[] 
   }
   return out;
 }
-
-/** A shuffled copy (Fisher–Yates). */
-export function shuffled<T>(xs: T[], rand: () => number = Math.random): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}

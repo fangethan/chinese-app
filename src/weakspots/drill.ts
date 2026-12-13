@@ -3,6 +3,7 @@ import type { PracticeItem } from '../content/types';
 import { isUnitDone, isUnitUnlocked, type Progress } from '../state/progress';
 import type { Language } from '../types';
 import { describeWeakSpot, splitSyllable } from './confusions';
+import { shuffled } from '../lessons/shuffled';
 
 const MAX_ITEMS = 6;
 const MIN_ITEMS = 3;
@@ -19,11 +20,6 @@ function contains(item: PracticeItem, key: string): boolean {
   });
 }
 
-function shuffle<T>(xs: T[], rand: () => number): T[] {
-  const a = [...xs];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
 
 /**
  * A short drill on the learner's weak spots (design §7i): course words containing them,
@@ -39,7 +35,7 @@ export function buildWeakSpotUnit(lang: Language, keys: string[], progress: Prog
     }
   }
   const seen = new Set<string>();
-  const picked = [...shuffle(reached, rand), ...shuffle(later, rand)]
+  const picked = [...shuffled(reached, rand), ...shuffled(later, rand)]
     .filter((it) => (seen.has(it.text) ? false : (seen.add(it.text), true)))
     .slice(0, MAX_ITEMS);
   if (picked.length < MIN_ITEMS) return null;
