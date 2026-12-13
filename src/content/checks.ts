@@ -68,7 +68,7 @@ type Results<T> = Record<string, { text: string } & T>;
  * ("ok" or "ruling: …") for its current text.
  */
 export function sentenceCheckFailures(
-  lines: CheckLine[], apple: Results<{ apple: string }>, human: Results<{ tatoeba: number }>, review: Results<{ verdict: string }>,
+  lines: CheckLine[], apple: Results<{ apple: string }>, human: Results<{ tatoeba: number; english?: string[] }>, review: Results<{ verdict: string }>,
   confirms: (l: CheckLine) => boolean = () => false,
 ): string[] {
   const out: string[] = [];
