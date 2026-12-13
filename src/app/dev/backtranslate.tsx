@@ -22,18 +22,22 @@ export default function BackTranslateScreen() {
     const from = lang === 'mandarin' ? 'zh-Hans' : (await cantoneseCode()) ?? 'zh-Hant';
     const lines = courseLines(lang);
     const results: Record<string, { text: string; apple: string }> = {};
+    const failed: string[] = [];
     for (const [i, line] of lines.entries()) {
       const r = await translate(line.text, from, 'en');
-      if (!r.ok) {
-        setStatus(i === 0 ? 'Download the translator for this language first (Look it up → Download).' : `Stopped at ${line.id}: ${r.reason}`);
+      if (!r.ok && i === 0) {
+        setStatus('Download the translator for this language first (Look it up → Download).');
         setBusy(false);
         return;
       }
-      results[line.id] = { text: line.text, apple: r.text };
+      // A hiccup on one line skips it (left unchecked, so the gate reports it) rather than losing the whole run.
+      if (r.ok) results[line.id] = { text: line.text, apple: r.text };
+      else failed.push(line.id);
       if (i % 25 === 0) setStatus(`${i + 1} of ${lines.length}`);
     }
-    new File(Paths.document, `backtranslate-${lang}.json`).write(JSON.stringify(results));
-    setStatus(`Done: ${lines.length} lines (${from} → en). Pull them with scripts/pull-backtranslations.sh ${lang}.`);
+    const sorted = Object.fromEntries(Object.keys(results).sort().map((id) => [id, results[id]]));
+    new File(Paths.document, `backtranslate-${lang}.json`).write(`${JSON.stringify(sorted, null, 1)}\n`);
+    setStatus(`Done: ${Object.keys(results).length} lines (${from} → en), ${failed.length} failed${failed.length ? ` (${failed.slice(0, 5).join(', ')}…)` : ''}. Pull them with scripts/pull-backtranslations.sh ${lang}.`);
     setBusy(false);
   };
 

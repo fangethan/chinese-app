@@ -23,7 +23,7 @@ import { courseLines } from '../../src/content/checks';
 
 const fs = jest.requireMock('expo-file-system');
 const routes = { 'dev/backtranslate': BackTranslate };
-beforeEach(() => fs.__files.clear());
+beforeEach(() => { fs.__files.clear(); mockTranslate = async (t) => ({ ok: true, text: `EN:${t}` }); });
 
 test('translates every course line back to English and saves the results', async () => {
   const view = await renderRouter(routes, { initialUrl: '/dev/backtranslate?lang=mandarin' });
@@ -41,4 +41,17 @@ test('translator not downloaded: says so and saves nothing', async () => {
   await fireEvent.press(await view.findByText('Start'));
   expect(await view.findByText(/Download the translator for this language first/)).toBeTruthy();
   expect(fs.__files.size).toBe(0);
+});
+
+test('a line the translator fails on is skipped; the rest are still saved, sorted by id', async () => {
+  const bad = courseLines('mandarin')[5];
+  mockTranslate = async (t) => (t === bad.text ? { ok: false, reason: 'error' } : { ok: true, text: `EN:${t}` });
+  const view = await renderRouter(routes, { initialUrl: '/dev/backtranslate?lang=mandarin' });
+  await fireEvent.press(await view.findByText('Start'));
+  expect(await view.findByText(/^Done.*failed/, {}, { timeout: 20000 })).toBeTruthy();
+  const raw = fs.__files.get('file:///doc/backtranslate-mandarin.json');
+  const saved = JSON.parse(raw);
+  expect(saved[bad.id]).toBeUndefined();
+  expect(Object.keys(saved)).toEqual(Object.keys(saved).sort());
+  expect(raw).toContain('\n');
 });
