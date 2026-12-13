@@ -17,6 +17,8 @@ import mandarin5 from './mandarin-stage5.json';
 import cantonese5 from './cantonese-stage5.json';
 import mandarin6 from './mandarin-stage6.json';
 import cantonese6 from './cantonese-stage6.json';
+import mandarinScenarios from './mandarin-scenarios.json';
+import cantoneseScenarios from './cantonese-scenarios.json';
 
 export type { CourseStage, CourseUnit, DialogueLine, Story, StoryQuestion } from './types';
 
@@ -29,7 +31,7 @@ export type RawStage = {
   /** Word lists for open-answer patterns, e.g. country → 美国, 英国… */
   slots?: Record<string, RawWord[]>;
   stories?: { id: string; title: string; english: string; sentences: Raw[]; questions: (Raw & { answers: AnswerPattern[] })[] }[];
-  units: { id: string; title: string; goal: string; items: Raw[]; phrases?: Raw[]; placementTags?: string[]; dialogue?: RawLine[] }[];
+  units: { id: string; title: string; goal: string; items: Raw[]; phrases?: Raw[]; placementTags?: string[]; dialogue?: RawLine[]; requires?: string[] }[];
 };
 
 export function buildStage(lang: Language, raw: RawStage): CourseStage {
@@ -64,6 +66,7 @@ export function buildStage(lang: Language, raw: RawStage): CourseStage {
       items: buildItems(lang, u.items),
       phrases: buildItems(lang, u.phrases ?? []),
       placementTags: u.placementTags,
+      requires: u.requires,
       dialogue: (u.dialogue ?? []).map((l) => {
         const [item] = buildItems(lang, [{ id: l.id, text: l.text, roman: l.roman, english: l.english, spoken: l.spoken }]);
         return l.open
@@ -79,8 +82,14 @@ const STAGES: Record<Language, CourseStage[]> = {
   cantonese: [buildStage('cantonese', cantonese0 as RawStage), buildStage('cantonese', cantonese1 as RawStage), buildStage('cantonese', cantonese2 as RawStage), buildStage('cantonese', cantonese3 as RawStage), buildStage('cantonese', cantonese4 as RawStage), buildStage('cantonese', cantonese5 as RawStage), buildStage('cantonese', cantonese6 as RawStage)],
 };
 
+/** Scenarios (design 2026-12-14): longer role-plays on the Practice tab, built like a stage of conversation-only units. */
+const SCENARIOS: Record<Language, CourseUnit[]> = {
+  mandarin: buildStage('mandarin', mandarinScenarios as RawStage).units,
+  cantonese: buildStage('cantonese', cantoneseScenarios as RawStage).units,
+};
+
 const UNITS = new Map<string, CourseUnit>(
-  (Object.values(STAGES).flat()).flatMap((s) => s.units.map((u) => [u.id, u] as const)),
+  [...Object.values(STAGES).flat().flatMap((s) => s.units), ...Object.values(SCENARIOS).flat()].map((u) => [u.id, u] as const),
 );
 const ITEMS = new Map<string, PracticeItem>(
   [...UNITS.values()].flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)].map((i) => [i.id, i] as const)),
@@ -91,6 +100,7 @@ const STORIES = new Map<string, Story>(
 );
 
 export const getStages = (lang: Language): CourseStage[] => STAGES[lang];
+export const getScenarios = (lang: Language): CourseUnit[] => SCENARIOS[lang];
 export const getStage = (lang: Language, stage: number): CourseStage | undefined => STAGES[lang].find((s) => s.stage === stage);
 export const getUnit = (id: string): CourseUnit | undefined => UNITS.get(id);
 export const getStory = (id: string): Story | undefined => STORIES.get(id);

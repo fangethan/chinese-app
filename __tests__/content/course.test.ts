@@ -48,6 +48,9 @@ test('course items can be looked up, as can practice items', () => {
 });
 
 describe('checkRomanisation', () => {
+  test('唔好客氣 "don\'t be shy" is m4 hou2, though the guesser reads 好客 "hospitable" (hou3) inside it', () => {
+    expect(checkRomanisation('cantonese', { id: 'x', text: '唔好客氣', roman: 'm4 hou2 haak3 hei3' })).toEqual([]);
+  });
   test('reports a wrong Mandarin tone with the expected reading', () => {
     expect(checkRomanisation('mandarin', { id: 'x', text: '妈', roman: 'ma3' })).toEqual([
       expect.objectContaining({ id: 'x', expected: 'ma1', actual: 'ma3' }),

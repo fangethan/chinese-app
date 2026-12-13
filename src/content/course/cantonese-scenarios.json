@@ -1,0 +1,639 @@
+{
+ "stage": 99,
+ "title": "Scenarios",
+ "test": [],
+ "slots": {
+  "people": [
+   {
+    "text": "兩",
+    "roman": "loeng5",
+    "english": "two"
+   },
+   {
+    "text": "三",
+    "roman": "saam1",
+    "english": "three"
+   },
+   {
+    "text": "四",
+    "roman": "sei3",
+    "english": "four"
+   }
+  ],
+  "dish": [
+   {
+    "text": "牛腩麵",
+    "roman": "ngau4 naam5 min6",
+    "english": "beef brisket noodles"
+   },
+   {
+    "text": "雲吞麵",
+    "roman": "wan4 tan1 min6",
+    "english": "wonton noodles"
+   },
+   {
+    "text": "炒飯",
+    "roman": "caau2 faan6",
+    "english": "fried rice"
+   }
+  ],
+  "drink": [
+   {
+    "text": "凍檸茶",
+    "roman": "dung3 ning2 caa4",
+    "english": "iced lemon tea"
+   },
+   {
+    "text": "熱奶茶",
+    "roman": "jit6 naai5 caa4",
+    "english": "hot milk tea"
+   },
+   {
+    "text": "可樂",
+    "roman": "ho2 lok6",
+    "english": "cola"
+   }
+  ],
+  "count": [
+   {
+    "text": "三",
+    "roman": "saam1",
+    "english": "three"
+   },
+   {
+    "text": "四",
+    "roman": "sei3",
+    "english": "four"
+   },
+   {
+    "text": "五",
+    "roman": "ng5",
+    "english": "five"
+   }
+  ]
+ },
+ "stories": [],
+ "units": [
+  {
+   "id": "cs-u1",
+   "title": "Restaurant",
+   "goal": "At a noodle shop with a friend: get a table, order, say how spicy, and pay.",
+   "items": [],
+   "phrases": [],
+   "dialogue": [
+    {
+     "id": "cs-u1-d1",
+     "speaker": "them",
+     "text": "幾位呀",
+     "roman": "gei2 wai2 aa3",
+     "english": "How many of you?"
+    },
+    {
+     "id": "cs-u1-d2",
+     "speaker": "you",
+     "text": "兩位",
+     "roman": "loeng5 wai2",
+     "english": "Two, please.",
+     "open": [
+      {
+       "text": "{people}位",
+       "roman": "{people} wai2"
+      },
+      {
+       "text": "{people}個人",
+       "roman": "{people} go3 jan4"
+      }
+     ]
+    },
+    {
+     "id": "cs-u1-d3",
+     "speaker": "them",
+     "text": "呢邊坐呢個係餐牌",
+     "roman": "ni1 bin1 co5 ni1 go3 hai6 caan1 paai2",
+     "english": "Sit over here. Here's the menu."
+    },
+    {
+     "id": "cs-u1-d4",
+     "speaker": "you",
+     "text": "唔該",
+     "roman": "m4 goi1",
+     "english": "Thanks."
+    },
+    {
+     "id": "cs-u1-d5",
+     "speaker": "them",
+     "text": "食乜嘢呀",
+     "roman": "sik6 mat1 je5 aa3",
+     "english": "What would you like to eat?"
+    },
+    {
+     "id": "cs-u1-d6",
+     "speaker": "you",
+     "text": "我要一碗牛腩麵",
+     "roman": "ngo5 jiu3 jat1 wun2 ngau4 naam5 min6",
+     "english": "A bowl of beef brisket noodles, please.",
+     "open": [
+      {
+       "text": "我要{dish}",
+       "roman": "ngo5 jiu3 {dish}"
+      },
+      {
+       "text": "{dish}",
+       "roman": "{dish}"
+      },
+      {
+       "text": "我要一碗牛腩麵",
+       "roman": "ngo5 jiu3 jat1 wun2 ngau4 naam5 min6"
+      }
+     ]
+    },
+    {
+     "id": "cs-u1-d7",
+     "speaker": "them",
+     "text": "要唔要辣",
+     "roman": "jiu3 m4 jiu3 laat6",
+     "english": "Spicy or not?"
+    },
+    {
+     "id": "cs-u1-d8",
+     "speaker": "you",
+     "text": "走辣",
+     "roman": "zau2 laat6",
+     "english": "No chilli, please.",
+     "open": [
+      {
+       "text": "走辣",
+       "roman": "zau2 laat6"
+      },
+      {
+       "text": "唔要辣",
+       "roman": "m4 jiu3 laat6"
+      },
+      {
+       "text": "要辣",
+       "roman": "jiu3 laat6"
+      },
+      {
+       "text": "少少辣",
+       "roman": "siu2 siu2 laat6"
+      }
+     ]
+    },
+    {
+     "id": "cs-u1-d9",
+     "speaker": "them",
+     "text": "飲乜嘢呀",
+     "roman": "jam2 mat1 je5 aa3",
+     "english": "What would you like to drink?"
+    },
+    {
+     "id": "cs-u1-d10",
+     "speaker": "you",
+     "text": "一杯凍檸茶",
+     "roman": "jat1 bui1 dung3 ning2 caa4",
+     "english": "An iced lemon tea.",
+     "open": [
+      {
+       "text": "一杯{drink}",
+       "roman": "jat1 bui1 {drink}"
+      },
+      {
+       "text": "我要{drink}",
+       "roman": "ngo5 jiu3 {drink}"
+      },
+      {
+       "text": "{drink}",
+       "roman": "{drink}"
+      }
+     ]
+    },
+    {
+     "id": "cs-u1-d11",
+     "speaker": "them",
+     "text": "仲要唔要其他嘢",
+     "roman": "zung6 jiu3 m4 jiu3 kei4 taa1 je5",
+     "english": "Anything else?"
+    },
+    {
+     "id": "cs-u1-d12",
+     "speaker": "you",
+     "text": "唔使喇唔該",
+     "roman": "m4 sai2 laa3 m4 goi1",
+     "english": "No, thanks."
+    },
+    {
+     "id": "cs-u1-d13",
+     "speaker": "you",
+     "text": "唔該埋單",
+     "roman": "m4 goi1 maai4 daan1",
+     "english": "Excuse me, the bill please."
+    },
+    {
+     "id": "cs-u1-d14",
+     "speaker": "them",
+     "text": "一共八十五蚊",
+     "roman": "jat1 gung6 baat3 sap6 ng5 man1",
+     "english": "That's 85 dollars altogether."
+    },
+    {
+     "id": "cs-u1-d15",
+     "speaker": "you",
+     "text": "可唔可以碌卡",
+     "roman": "ho2 m4 ho2 ji5 luk1 kaat1",
+     "english": "Can I pay by card?"
+    },
+    {
+     "id": "cs-u1-d16",
+     "speaker": "them",
+     "text": "得",
+     "roman": "dak1",
+     "english": "Sure."
+    },
+    {
+     "id": "cs-u1-d17",
+     "speaker": "you",
+     "text": "唔該晒好好食",
+     "roman": "m4 goi1 saai3 hou2 hou2 sik6",
+     "english": "Thanks so much, it was delicious."
+    }
+   ],
+   "requires": [
+    "c1-u15",
+    "c2-u3",
+    "c2-u1"
+   ]
+  },
+  {
+   "id": "cs-u2",
+   "title": "Taxi",
+   "goal": "A taxi to the airport: say where, ask the price and the time, chat, and pay.",
+   "items": [],
+   "phrases": [],
+   "dialogue": [
+    {
+     "id": "cs-u2-d1",
+     "speaker": "them",
+     "text": "去邊度呀",
+     "roman": "heoi3 bin1 dou6 aa3",
+     "english": "Where to?"
+    },
+    {
+     "id": "cs-u2-d2",
+     "speaker": "you",
+     "text": "唔該去機場",
+     "roman": "m4 goi1 heoi3 gei1 coeng4",
+     "english": "The airport, please."
+    },
+    {
+     "id": "cs-u2-d3",
+     "speaker": "them",
+     "text": "好",
+     "roman": "hou2",
+     "english": "OK."
+    },
+    {
+     "id": "cs-u2-d4",
+     "speaker": "you",
+     "text": "大概幾多錢",
+     "roman": "daai6 koi3 gei2 do1 cin2",
+     "english": "Roughly how much will it be?"
+    },
+    {
+     "id": "cs-u2-d5",
+     "speaker": "them",
+     "text": "三百蚊左右",
+     "roman": "saam1 baak3 man1 zo2 jau2",
+     "english": "About 300 dollars."
+    },
+    {
+     "id": "cs-u2-d6",
+     "speaker": "you",
+     "text": "要幾耐",
+     "roman": "jiu3 gei2 noi6",
+     "english": "How long will it take?"
+    },
+    {
+     "id": "cs-u2-d7",
+     "speaker": "them",
+     "text": "半個鐘左右",
+     "roman": "bun3 go3 zung1 zo2 jau2",
+     "english": "About half an hour."
+    },
+    {
+     "id": "cs-u2-d8",
+     "speaker": "them",
+     "text": "你嚟旅行呀",
+     "roman": "nei5 lai4 leoi5 hang4 aa3",
+     "english": "Are you here on holiday?"
+    },
+    {
+     "id": "cs-u2-d9",
+     "speaker": "you",
+     "text": "係呀嚟旅行",
+     "roman": "hai6 aa3 lai4 leoi5 hang4",
+     "english": "Yes, I'm on holiday.",
+     "open": [
+      {
+       "text": "係呀",
+       "roman": "hai6 aa3"
+      },
+      {
+       "text": "嚟旅行",
+       "roman": "lai4 leoi5 hang4"
+      },
+      {
+       "text": "我嚟旅行",
+       "roman": "ngo5 lai4 leoi5 hang4"
+      },
+      {
+       "text": "唔係我嚟返工",
+       "roman": "m4 hai6 ngo5 lai4 faan1 gung1"
+      },
+      {
+       "text": "嚟返工",
+       "roman": "lai4 faan1 gung1"
+      },
+      {
+       "text": "嚟公幹",
+       "roman": "lai4 gung1 gon3"
+      }
+     ]
+    },
+    {
+     "id": "cs-u2-d10",
+     "speaker": "them",
+     "text": "你識講廣東話喎",
+     "roman": "nei5 sik1 gong2 gwong2 dung1 waa2 wo3",
+     "english": "You can speak Cantonese!"
+    },
+    {
+     "id": "cs-u2-d11",
+     "speaker": "you",
+     "text": "識少少",
+     "roman": "sik1 siu2 siu2",
+     "english": "A little.",
+     "open": [
+      {
+       "text": "識少少",
+       "roman": "sik1 siu2 siu2"
+      },
+      {
+       "text": "少少",
+       "roman": "siu2 siu2"
+      },
+      {
+       "text": "我識講少少",
+       "roman": "ngo5 sik1 gong2 siu2 siu2"
+      }
+     ]
+    },
+    {
+     "id": "cs-u2-d12",
+     "speaker": "them",
+     "text": "到喇",
+     "roman": "dou3 laa3",
+     "english": "We're here."
+    },
+    {
+     "id": "cs-u2-d13",
+     "speaker": "you",
+     "text": "幾多錢",
+     "roman": "gei2 do1 cin2",
+     "english": "How much is it?"
+    },
+    {
+     "id": "cs-u2-d14",
+     "speaker": "them",
+     "text": "三百二十蚊",
+     "roman": "saam1 baak3 ji6 sap6 man1",
+     "english": "320 dollars."
+    },
+    {
+     "id": "cs-u2-d15",
+     "speaker": "you",
+     "text": "可唔可以用八達通",
+     "roman": "ho2 m4 ho2 ji5 jung6 baat3 daat6 tung1",
+     "english": "Can I pay with Octopus?"
+    },
+    {
+     "id": "cs-u2-d16",
+     "speaker": "them",
+     "text": "可以",
+     "roman": "ho2 ji5",
+     "english": "Sure."
+    },
+    {
+     "id": "cs-u2-d17",
+     "speaker": "you",
+     "text": "唔該晒拜拜",
+     "roman": "m4 goi1 saai3 baai1 baai3",
+     "english": "Thanks so much, bye."
+    }
+   ],
+   "requires": [
+    "c2-u6",
+    "c1-u4",
+    "c1-u7"
+   ]
+  },
+  {
+   "id": "cs-u3",
+   "title": "Family dinner",
+   "goal": "Dinner with a friend's family: greet them, give a gift, eat, and chat about your family.",
+   "items": [],
+   "phrases": [],
+   "dialogue": [
+    {
+     "id": "cs-u3-d1",
+     "speaker": "them",
+     "text": "歡迎歡迎快啲入嚟",
+     "roman": "fun1 jing4 fun1 jing4 faai3 di1 jap6 lai4",
+     "english": "Welcome, welcome! Come on in."
+    },
+    {
+     "id": "cs-u3-d2",
+     "speaker": "you",
+     "text": "叔叔姨姨好",
+     "roman": "suk1 suk1 ji1 ji1 hou2",
+     "english": "Hello, uncle and auntie."
+    },
+    {
+     "id": "cs-u3-d3",
+     "speaker": "you",
+     "text": "呢份係畀你哋嘅",
+     "roman": "ni1 fan6 hai6 bei2 nei5 dei6 ge3",
+     "english": "This is for you."
+    },
+    {
+     "id": "cs-u3-d4",
+     "speaker": "them",
+     "text": "你太客氣喇",
+     "roman": "nei5 taai3 haak3 hei3 laa3",
+     "english": "You shouldn't have!"
+    },
+    {
+     "id": "cs-u3-d5",
+     "speaker": "them",
+     "text": "坐啦食得飯喇",
+     "roman": "co5 laa1 sik6 dak1 faan6 laa3",
+     "english": "Sit down, dinner's ready."
+    },
+    {
+     "id": "cs-u3-d6",
+     "speaker": "them",
+     "text": "你食唔食得辣",
+     "roman": "nei5 sik6 m4 sik6 dak1 laat6",
+     "english": "Can you eat spicy food?"
+    },
+    {
+     "id": "cs-u3-d7",
+     "speaker": "you",
+     "text": "食少少",
+     "roman": "sik6 siu2 siu2",
+     "english": "A little.",
+     "open": [
+      {
+       "text": "食少少",
+       "roman": "sik6 siu2 siu2"
+      },
+      {
+       "text": "食得",
+       "roman": "sik6 dak1"
+      },
+      {
+       "text": "我食得辣",
+       "roman": "ngo5 sik6 dak1 laat6"
+      },
+      {
+       "text": "唔食得",
+       "roman": "m4 sik6 dak1"
+      },
+      {
+       "text": "我唔食得辣",
+       "roman": "ngo5 m4 sik6 dak1 laat6"
+      },
+      {
+       "text": "少少",
+       "roman": "siu2 siu2"
+      }
+     ]
+    },
+    {
+     "id": "cs-u3-d8",
+     "speaker": "them",
+     "text": "唔好客氣多啲食",
+     "roman": "m4 hou2 haak3 hei3 do1 di1 sik6",
+     "english": "Don't be shy, eat more."
+    },
+    {
+     "id": "cs-u3-d9",
+     "speaker": "you",
+     "text": "唔該好好食",
+     "roman": "m4 goi1 hou2 hou2 sik6",
+     "english": "Thanks, it's delicious."
+    },
+    {
+     "id": "cs-u3-d10",
+     "speaker": "them",
+     "text": "你屋企有幾多個人",
+     "roman": "nei5 uk1 kei2 jau5 gei2 do1 go3 jan4",
+     "english": "How many people are in your family?"
+    },
+    {
+     "id": "cs-u3-d11",
+     "speaker": "you",
+     "text": "我屋企有四個人",
+     "roman": "ngo5 uk1 kei2 jau5 sei3 go3 jan4",
+     "english": "There are four of us.",
+     "open": [
+      {
+       "text": "我屋企有{count}個人",
+       "roman": "ngo5 uk1 kei2 jau5 {count} go3 jan4"
+      },
+      {
+       "text": "{count}個人",
+       "roman": "{count} go3 jan4"
+      },
+      {
+       "text": "{count}個",
+       "roman": "{count} go3"
+      }
+     ]
+    },
+    {
+     "id": "cs-u3-d12",
+     "speaker": "them",
+     "text": "你爸爸媽媽身體好唔好呀",
+     "roman": "nei5 baa4 baa1 maa4 maa1 san1 tai2 hou2 m4 hou2 aa3",
+     "english": "Are your parents well?"
+    },
+    {
+     "id": "cs-u3-d13",
+     "speaker": "you",
+     "text": "佢哋身體好好",
+     "roman": "keoi5 dei6 san1 tai2 hou2 hou2",
+     "english": "They're very well.",
+     "open": [
+      {
+       "text": "佢哋身體好好",
+       "roman": "keoi5 dei6 san1 tai2 hou2 hou2"
+      },
+      {
+       "text": "身體好好",
+       "roman": "san1 tai2 hou2 hou2"
+      },
+      {
+       "text": "好好",
+       "roman": "hou2 hou2"
+      },
+      {
+       "text": "幾好",
+       "roman": "gei2 hou2"
+      },
+      {
+       "text": "都幾好",
+       "roman": "dou1 gei2 hou2"
+      },
+      {
+       "text": "麻麻哋",
+       "roman": "maa4 maa2 dei2"
+      }
+     ]
+    },
+    {
+     "id": "cs-u3-d14",
+     "speaker": "them",
+     "text": "飲多碗湯啦",
+     "roman": "jam2 do1 wun2 tong1 laa1",
+     "english": "Have another bowl of soup."
+    },
+    {
+     "id": "cs-u3-d15",
+     "speaker": "you",
+     "text": "我好飽喇唔該",
+     "roman": "ngo5 hou2 baau2 laa3 m4 goi1",
+     "english": "I'm full, thanks."
+    },
+    {
+     "id": "cs-u3-d16",
+     "speaker": "you",
+     "text": "多謝你哋請我食飯",
+     "roman": "do1 ze6 nei5 dei6 ceng2 ngo5 sik6 faan6",
+     "english": "Thank you for having me for dinner."
+    },
+    {
+     "id": "cs-u3-d17",
+     "speaker": "them",
+     "text": "得閒多啲嚟玩",
+     "roman": "dak1 haan4 do1 di1 lai4 waan2",
+     "english": "Come and visit more often when you're free."
+    }
+   ],
+   "requires": [
+    "c1-u6",
+    "c3-u9",
+    "c4-u12"
+   ]
+  }
+ ]
+}
