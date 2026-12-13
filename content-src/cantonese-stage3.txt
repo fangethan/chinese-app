@@ -533,7 +533,7 @@ SA|兩間|loeng5 gaan1
 SA|兩間房|loeng5 gaan1 fong2
 SA|有兩間房|jau5 loeng5 gaan1 fong2
 SA|佢新屋有兩間房|keoi5 san1 uk1 jau5 loeng5 gaan1 fong2
-SQ|間屋遠唔遠地鐵站|gaan1 uk1 jyun5 m4 jyun5 dei6 tit3 zaam6|Is the flat far from the MTR?
+SQ|間屋離地鐵站遠唔遠|gaan1 uk1 lei4 dei6 tit3 zaam6 jyun5 m4 jyun5|Is the flat far from the MTR?
 SA|唔遠|m4 jyun5
 SA|就喺地鐵站附近|zau6 hai2 dei6 tit3 zaam6 fu6 gan6
 SA|喺地鐵站附近|hai2 dei6 tit3 zaam6 fu6 gan6

@@ -1,4 +1,4 @@
-# Cantonese Stage 4 · Independent (design §5): opinions and stories; advice, idioms, the passive with 俾, comparisons with 過. Build: npm run content:build
+# Cantonese Stage 4 · Independent (design §5): opinions and stories; advice, idioms, the passive with 畀, comparisons with 過. Build: npm run content:build
 H|4|Independent|c4|15
 S|verdict|好好睇|hou2 hou2 tai2|really good
 S|verdict|唔錯|m4 co3|not bad
@@ -312,8 +312,8 @@ T|學廣東話難唔難呀|hok6 gwong2 dung1 waa2 naan4 m4 naan4 aa3|Is learning
 Y|有啲難但係熟能生巧|jau5 di1 naan4 daan6 hai6 suk6 nang4 sang1 haau2|A bit, but practice makes perfect.
 T|我聽日去北京|ngo5 ting1 jat6 heoi3 bak1 ging1|I'm off to Beijing tomorrow.
 Y|一路順風|jat1 lou6 seon6 fung1|Have a safe journey!
-U|The passive|Things that happened to you, with 俾.
-I|俾人|bei2 jan4|by someone (passive)
+U|The passive|Things that happened to you, with 畀.
+I|畀人|bei2 jan4|by someone (passive)
 I|偷|tau1|to steal
 I|食晒|sik6 saai3|to eat it all up
 I|撞|zong6|to bump into; to crash into
@@ -321,10 +321,10 @@ I|鬧|naau6|to scold
 I|整爛|zing2 laan6|to break
 I|攞走|lo2 zau2|to take away
 I|淋濕|lam4 sap1|to get soaked
-P|我個銀包俾人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|my wallet's been stolen
-P|個蛋糕俾細佬食晒|go3 daan6 gou1 bei2 sai3 lou2 sik6 saai3|my little brother ate all the cake
+P|我個銀包畀人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|my wallet's been stolen
+P|個蛋糕畀細佬食晒|go3 daan6 gou1 bei2 sai3 lou2 sik6 saai3|my little brother ate all the cake
 T|你做咩事呀|nei5 zou6 me1 si6 aa3|What's wrong?
-Y|我個銀包俾人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|My wallet's been stolen.
+Y|我個銀包畀人偷咗|ngo5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|My wallet's been stolen.
 T|報咗警未呀|bou3 zo2 ging2 mei6 aa3|Have you called the police?
 Y|仲未|zung6 mei6|Answer for you: have you called the police?
 O|仲未|zung6 mei6
@@ -439,20 +439,20 @@ ST|The stolen wallet|Lee Wah has a bad morning on the MTR.
 SS|琴日李華搭地鐵返工|kam4 jat6 lei5 waa4 daap3 dei6 tit3 faan1 gung1|Yesterday Lee Wah took the MTR to work.
 SS|地鐵入面人山人海|dei6 tit3 jap6 min6 jan4 saan1 jan4 hoi2|The MTR was packed.
 SS|落車嗰陣佢發現|lok6 ce1 go2 zan6 keoi5 faat3 jin6|When he got off, he found that
-SS|佢個銀包俾人偷咗|keoi5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|his wallet had been stolen.
+SS|佢個銀包畀人偷咗|keoi5 go3 ngan4 baau1 bei2 jan4 tau1 zo2|his wallet had been stolen.
 SS|佢即刻去報警|keoi5 zik1 hak1 heoi3 bou3 ging2|He went straight to the police.
-SS|第二日警察打電話俾佢|dai6 ji6 jat6 ging2 caat3 daa2 din6 waa2 bei2 keoi5|The next day the police called him.
+SS|第二日警察打電話畀佢|dai6 ji6 jat6 ging2 caat3 daa2 din6 waa2 bei2 keoi5|The next day the police called him.
 SS|警察搵到個銀包|ging2 caat3 wan2 dou2 go3 ngan4 baau1|The police had found the wallet.
 SQ|李華點樣返工|lei5 waa4 dim2 joeng2 faan1 gung1|How does Lee Wah get to work?
 SA|搭地鐵|daap3 dei6 tit3
 SA|搭地鐵返工|daap3 dei6 tit3 faan1 gung1
 SA|佢搭地鐵返工|keoi5 daap3 dei6 tit3 faan1 gung1
 SA|地鐵|dei6 tit3
-SQ|佢乜嘢俾人偷咗|keoi5 mat1 je5 bei2 jan4 tau1 zo2|What was stolen?
+SQ|佢乜嘢畀人偷咗|keoi5 mat1 je5 bei2 jan4 tau1 zo2|What was stolen?
 SA|銀包|ngan4 baau1
 SA|佢個銀包|keoi5 go3 ngan4 baau1
 SA|個銀包|go3 ngan4 baau1
-SA|銀包俾人偷咗|ngan4 baau1 bei2 jan4 tau1 zo2
+SA|銀包畀人偷咗|ngan4 baau1 bei2 jan4 tau1 zo2
 SQ|佢即刻做咗乜嘢|keoi5 zik1 hak1 zou6 zo2 mat1 je5|What did he do straight away?
 SA|去報警|heoi3 bou3 ging2
 SA|報警|bou3 ging2

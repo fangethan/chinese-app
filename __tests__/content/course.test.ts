@@ -173,3 +173,16 @@ test('graded tones match how natives say these lines', () => {
   expect(tones('m1-u11-d4')).toEqual([2, 4, 1, 4]); // 十月一号: yī in a date
   expect(tones('m1-u12-2')).toEqual([2, 5]); // 哪里 ná li
 });
+
+test('Cantonese writes "give" and the passive with the standard 畀, never the texting shortcut 俾', () => {
+  const lines = getStages('cantonese').flatMap((s) => [
+    ...s.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.flatMap((l) => [l.item, ...(l.answers ?? [])])]),
+    ...s.stories.flatMap((st) => [...st.sentences, ...st.questions.flatMap((q) => [q.item, ...q.answers])]),
+  ]);
+  expect(lines.filter((l) => l.text.includes('俾')).map((l) => l.id)).toEqual([]);
+});
+
+test('"Is the flat far from the MTR?" is in Cantonese word order (離…遠唔遠)', () => {
+  const q = getStages('cantonese')[3].stories.flatMap((s) => s.questions).find((x) => x.item.english === 'Is the flat far from the MTR?');
+  expect(q!.item.text).toBe('間屋離地鐵站遠唔遠');
+});
