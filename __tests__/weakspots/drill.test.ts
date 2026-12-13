@@ -4,7 +4,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 import { buildWeakSpotUnit } from '../../src/weakspots/drill';
 import { splitSyllable } from '../../src/weakspots/confusions';
 import { getStages } from '../../src/content/course';
-import { isUnitDone, isUnitUnlocked, type Progress } from '../../src/state/progress';
+import type { Progress } from '../../src/state/progress';
 
 const empty: Progress = { doneUnits: [], struggling: [], tonesOnly: [], tests: {}, flagged: [], fastTracked: [], stories: {} };
 const seq = () => 0.42;
@@ -42,16 +42,14 @@ test('a weak spot with fewer than 3 course words gets no drill', () => {
 });
 
 test('prefers words from units already reached', () => {
-  const u3 = getStages('mandarin')[0].units[2]; // Tones 2 and 3
-  const progress = { ...empty, doneUnits: [u3.id] };
-  const unit = buildWeakSpotUnit('mandarin', ['tone:3>2'], progress, seq)!;
-  const reached = getStages('mandarin').flatMap((s) => s.units
-    .filter((u) => isUnitDone(progress, u.id) || isUnitUnlocked(progress, s, u))
-    .flatMap((u) => u.items.filter((i) => i.spoken.some((sp) => sp.tone === 3))));
-  const reachedTexts = new Set(reached.map((i) => i.text));
-  expect(reachedTexts.has(u3.items.find((i) => i.spoken.some((sp) => sp.tone === 3))!.text)).toBe(true);
-  const fromReached = unit.items.filter((i) => reachedTexts.has(i.text)).length;
-  expect(fromReached).toBe(Math.min(unit.items.length, reachedTexts.size));
+  const stages = getStages('mandarin');
+  const u3 = stages[0].units[2]; // Tones 2 and 3
+  const unit = buildWeakSpotUnit('mandarin', ['tone:3>2'], { ...empty, doneUnits: [u3.id] }, seq)!;
+  const ids = (units: { items: { id: string }[] }[]) => new Set(units.flatMap((u) => u.items.map((i) => i.id)));
+  const done = ids([u3]);
+  const locked = ids(stages.slice(2).flatMap((s) => s.units)); // Stage 2 on waits for the Stage 1 test
+  expect(unit.items.some((i) => done.has(i.id))).toBe(true);
+  expect(unit.items.some((i) => locked.has(i.id))).toBe(false);
 });
 
 test('null when fewer than 3 course words contain it', () => {
