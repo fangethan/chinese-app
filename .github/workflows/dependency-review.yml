@@ -1,7 +1,7 @@
 name: Dependency review
 
 # Blocks a pull request that adds a dependency with a known high or critical vulnerability,
-# or a licence that isn't free to use.
+# or a licence outside the permissive list below (deny-licenses is deprecated).
 on:
   pull_request:
     branches: [master]
@@ -20,5 +20,5 @@ jobs:
       - uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
-          deny-licenses: GPL-3.0, AGPL-3.0
+          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, CC0-1.0, Unlicense, BlueOak-1.0.0, Python-2.0, CC-BY-4.0, MPL-2.0
           comment-summary-in-pr: on-failure
