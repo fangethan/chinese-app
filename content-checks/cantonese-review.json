@@ -1,0 +1,10590 @@
+{
+ "c0-u8-p1": {
+  "text": "食咗飯未",
+  "verdict": "ok"
+ },
+ "c1-s1-1": {
+  "text": "王明係美國人",
+  "verdict": "ok"
+ },
+ "c1-s1-2": {
+  "text": "佢住喺九龍",
+  "verdict": "ok"
+ },
+ "c1-s1-3": {
+  "text": "佢係學生",
+  "verdict": "ok"
+ },
+ "c1-s1-4": {
+  "text": "佢識講普通話",
+  "verdict": "ok"
+ },
+ "c1-s1-5": {
+  "text": "佢都識講少少廣東話",
+  "verdict": "ok"
+ },
+ "c1-s1-6": {
+  "text": "佢鍾意飲茶",
+  "verdict": "ok"
+ },
+ "c1-s1-7": {
+  "text": "佢唔鍾意咖啡",
+  "verdict": "ok"
+ },
+ "c1-s1-q1": {
+  "text": "王明係邊度人",
+  "verdict": "ok"
+ },
+ "c1-s1-q1-a1": {
+  "text": "佢係美國人",
+  "verdict": "ok"
+ },
+ "c1-s1-q1-a2": {
+  "text": "王明係美國人",
+  "verdict": "ok"
+ },
+ "c1-s1-q1-a3": {
+  "text": "係美國人",
+  "verdict": "ok"
+ },
+ "c1-s1-q1-a4": {
+  "text": "美國人",
+  "verdict": "ok"
+ },
+ "c1-s1-q1-a5": {
+  "text": "美國",
+  "verdict": "ok"
+ },
+ "c1-s1-q2": {
+  "text": "佢住喺邊度",
+  "verdict": "ok"
+ },
+ "c1-s1-q2-a1": {
+  "text": "佢住喺九龍",
+  "verdict": "ok"
+ },
+ "c1-s1-q2-a2": {
+  "text": "住喺九龍",
+  "verdict": "ok"
+ },
+ "c1-s1-q2-a3": {
+  "text": "喺九龍",
+  "verdict": "ok"
+ },
+ "c1-s1-q2-a4": {
+  "text": "九龍",
+  "verdict": "ok"
+ },
+ "c1-s1-q3": {
+  "text": "佢鍾意飲乜嘢",
+  "verdict": "ok"
+ },
+ "c1-s1-q3-a1": {
+  "text": "佢鍾意飲茶",
+  "verdict": "ok"
+ },
+ "c1-s1-q3-a2": {
+  "text": "鍾意飲茶",
+  "verdict": "ok"
+ },
+ "c1-s1-q3-a3": {
+  "text": "飲茶",
+  "verdict": "ok"
+ },
+ "c1-s1-q3-a4": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "c1-s1-q4": {
+  "text": "佢係唔係老師",
+  "verdict": "ok"
+ },
+ "c1-s1-q4-a1": {
+  "text": "唔係",
+  "verdict": "ok"
+ },
+ "c1-s1-q4-a2": {
+  "text": "佢唔係老師",
+  "verdict": "ok"
+ },
+ "c1-s1-q4-a3": {
+  "text": "佢係學生",
+  "verdict": "ok"
+ },
+ "c1-s1-q4-a4": {
+  "text": "唔係佢係學生",
+  "verdict": "ok"
+ },
+ "c1-s1-q4-a5": {
+  "text": "係學生",
+  "verdict": "ok"
+ },
+ "c1-s2-1": {
+  "text": "今日係星期六",
+  "verdict": "ok"
+ },
+ "c1-s2-2": {
+  "text": "王明同朋友喺茶餐廳",
+  "verdict": "ok"
+ },
+ "c1-s2-3": {
+  "text": "王明要一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-s2-4": {
+  "text": "佢朋友要一個叉燒包",
+  "verdict": "ok"
+ },
+ "c1-s2-5": {
+  "text": "一共三十蚊",
+  "verdict": "ok"
+ },
+ "c1-s2-6": {
+  "text": "唔貴",
+  "verdict": "ok"
+ },
+ "c1-s2-q1": {
+  "text": "今日星期幾",
+  "verdict": "ok"
+ },
+ "c1-s2-q1-a1": {
+  "text": "今日星期六",
+  "verdict": "ok"
+ },
+ "c1-s2-q1-a2": {
+  "text": "今日係星期六",
+  "verdict": "ok"
+ },
+ "c1-s2-q1-a3": {
+  "text": "星期六",
+  "verdict": "ok"
+ },
+ "c1-s2-q1-a4": {
+  "text": "係星期六",
+  "verdict": "ok"
+ },
+ "c1-s2-q2": {
+  "text": "王明要乜嘢",
+  "verdict": "ok"
+ },
+ "c1-s2-q2-a1": {
+  "text": "佢要一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-s2-q2-a2": {
+  "text": "要一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-s2-q2-a3": {
+  "text": "一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-s2-q2-a4": {
+  "text": "凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-s2-q3": {
+  "text": "一共幾多錢",
+  "verdict": "ok"
+ },
+ "c1-s2-q3-a1": {
+  "text": "一共三十蚊",
+  "verdict": "ok"
+ },
+ "c1-s2-q3-a2": {
+  "text": "三十蚊",
+  "verdict": "ok"
+ },
+ "c1-s2-q3-a3": {
+  "text": "三十",
+  "verdict": "ok"
+ },
+ "c1-s2-q4": {
+  "text": "貴唔貴",
+  "verdict": "ok"
+ },
+ "c1-s2-q4-a1": {
+  "text": "唔貴",
+  "verdict": "ok"
+ },
+ "c1-s2-q4-a2": {
+  "text": "唔係好貴",
+  "verdict": "ok"
+ },
+ "c1-s2-q4-a3": {
+  "text": "唔係幾貴",
+  "verdict": "ok"
+ },
+ "c1-u1-d1": {
+  "text": "早晨",
+  "verdict": "ok"
+ },
+ "c1-u1-d2": {
+  "text": "早晨",
+  "verdict": "ok"
+ },
+ "c1-u1-d3": {
+  "text": "你好嗎",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u1-d4": {
+  "text": "我好好多謝",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a1": {
+  "text": "我好好多謝",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a10": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a2": {
+  "text": "我好好",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a3": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a4": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a5": {
+  "text": "幾好多謝",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a6": {
+  "text": "我幾好",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a7": {
+  "text": "唔係幾好",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a8": {
+  "text": "好好多謝",
+  "verdict": "ok"
+ },
+ "c1-u1-d4-a9": {
+  "text": "幾好呀",
+  "verdict": "ok"
+ },
+ "c1-u1-p1": {
+  "text": "你好嗎",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u1-p2": {
+  "text": "我好好",
+  "verdict": "ok"
+ },
+ "c1-u10-d1": {
+  "text": "而家幾點",
+  "verdict": "ok"
+ },
+ "c1-u10-d2": {
+  "text": "三點半",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u10-d3": {
+  "text": "唔該",
+  "verdict": "ok"
+ },
+ "c1-u10-p1": {
+  "text": "而家幾點",
+  "verdict": "ok"
+ },
+ "c1-u10-p2": {
+  "text": "三點半",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u11-d1": {
+  "text": "今日星期幾",
+  "verdict": "ok"
+ },
+ "c1-u11-d2": {
+  "text": "今日星期五",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a1": {
+  "text": "今日星期一",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a10": {
+  "text": "今日係星期三",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a11": {
+  "text": "今日係星期四",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a12": {
+  "text": "今日係星期五",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a13": {
+  "text": "今日係星期六",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a14": {
+  "text": "今日係星期日",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a15": {
+  "text": "星期一",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a16": {
+  "text": "星期二",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a17": {
+  "text": "星期三",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a18": {
+  "text": "星期四",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a19": {
+  "text": "星期五",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a2": {
+  "text": "今日星期二",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a20": {
+  "text": "星期六",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a21": {
+  "text": "星期日",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a22": {
+  "text": "係星期一",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a23": {
+  "text": "係星期二",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a24": {
+  "text": "係星期三",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a25": {
+  "text": "係星期四",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a26": {
+  "text": "係星期五",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a27": {
+  "text": "係星期六",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a28": {
+  "text": "係星期日",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a3": {
+  "text": "今日星期三",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a4": {
+  "text": "今日星期四",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a5": {
+  "text": "今日星期五",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a6": {
+  "text": "今日星期六",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a7": {
+  "text": "今日星期日",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a8": {
+  "text": "今日係星期一",
+  "verdict": "ok"
+ },
+ "c1-u11-d2-a9": {
+  "text": "今日係星期二",
+  "verdict": "ok"
+ },
+ "c1-u11-d3": {
+  "text": "你幾時生日",
+  "verdict": "ok"
+ },
+ "c1-u11-d4": {
+  "text": "十月一號",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u11-p1": {
+  "text": "今日星期幾",
+  "verdict": "ok"
+ },
+ "c1-u11-p2": {
+  "text": "今日幾號",
+  "verdict": "ok"
+ },
+ "c1-u12-d1": {
+  "text": "請問地鐵站喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a1": {
+  "text": "請問洗手間喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a10": {
+  "text": "廁所喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a11": {
+  "text": "地鐵站喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a12": {
+  "text": "酒店喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a2": {
+  "text": "請問廁所喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a3": {
+  "text": "請問地鐵站喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a4": {
+  "text": "請問酒店喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a5": {
+  "text": "唔該洗手間喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a6": {
+  "text": "唔該廁所喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a7": {
+  "text": "唔該地鐵站喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a8": {
+  "text": "唔該酒店喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d1-a9": {
+  "text": "洗手間喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-d2": {
+  "text": "喺嗰度",
+  "verdict": "ok"
+ },
+ "c1-u12-d3": {
+  "text": "唔該",
+  "verdict": "ok"
+ },
+ "c1-u12-p1": {
+  "text": "洗手間喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u12-p2": {
+  "text": "就喺嗰度",
+  "verdict": "ok"
+ },
+ "c1-u13-d1": {
+  "text": "你鍾意乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u13-d2": {
+  "text": "我鍾意聽音樂",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a1": {
+  "text": "我鍾意睇書",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a10": {
+  "text": "聽音樂",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a11": {
+  "text": "睇戲",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a12": {
+  "text": "煮飯",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a13": {
+  "text": "飲茶",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a14": {
+  "text": "唱歌",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a15": {
+  "text": "跑步",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a16": {
+  "text": "游水",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a2": {
+  "text": "我鍾意聽音樂",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a3": {
+  "text": "我鍾意睇戲",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a4": {
+  "text": "我鍾意煮飯",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a5": {
+  "text": "我鍾意飲茶",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a6": {
+  "text": "我鍾意唱歌",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a7": {
+  "text": "我鍾意跑步",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a8": {
+  "text": "我鍾意游水",
+  "verdict": "ok"
+ },
+ "c1-u13-d2-a9": {
+  "text": "睇書",
+  "verdict": "ok"
+ },
+ "c1-u13-d3": {
+  "text": "你鍾唔鍾意睇戲",
+  "verdict": "ok"
+ },
+ "c1-u13-d4": {
+  "text": "好鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a1": {
+  "text": "好鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a2": {
+  "text": "鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a3": {
+  "text": "我好鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a4": {
+  "text": "我鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a5": {
+  "text": "唔鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a6": {
+  "text": "我唔鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-d4-a7": {
+  "text": "唔係好鍾意",
+  "verdict": "ok"
+ },
+ "c1-u13-p1": {
+  "text": "我鍾意睇書",
+  "verdict": "ok"
+ },
+ "c1-u13-p2": {
+  "text": "你鍾意乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u14-d1": {
+  "text": "你好你叫乜嘢名",
+  "verdict": "ok"
+ },
+ "c1-u14-d2": {
+  "text": "你好我叫王明",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u14-d3": {
+  "text": "你係邊度人",
+  "verdict": "ok"
+ },
+ "c1-u14-d4": {
+  "text": "我係美國人",
+  "verdict": "ok"
+ },
+ "c1-u14-d5": {
+  "text": "你住喺邊度",
+  "verdict": "ok"
+ },
+ "c1-u14-d6": {
+  "text": "我住喺九龍",
+  "verdict": "ok"
+ },
+ "c1-u14-d7": {
+  "text": "好高興認識你",
+  "verdict": "ok"
+ },
+ "c1-u14-d8": {
+  "text": "我都好高興認識你",
+  "verdict": "ok"
+ },
+ "c1-u14-p1": {
+  "text": "我都好高興",
+  "verdict": "ok"
+ },
+ "c1-u15-d1": {
+  "text": "唔該",
+  "verdict": "ok"
+ },
+ "c1-u15-d2": {
+  "text": "食乜嘢呀",
+  "verdict": "ok"
+ },
+ "c1-u15-d3": {
+  "text": "我要一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-u15-d4": {
+  "text": "仲要唔要其他嘢",
+  "verdict": "ok"
+ },
+ "c1-u15-d5": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c1-u15-d6": {
+  "text": "一共二十八蚊",
+  "verdict": "ok"
+ },
+ "c1-u15-d7": {
+  "text": "好呀埋單",
+  "verdict": "ok"
+ },
+ "c1-u15-p1": {
+  "text": "一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "c1-u15-p2": {
+  "text": "一共幾多錢",
+  "verdict": "ok"
+ },
+ "c1-u2-d1": {
+  "text": "你叫乜嘢名",
+  "verdict": "ok"
+ },
+ "c1-u2-d2": {
+  "text": "我叫王明",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u2-d3": {
+  "text": "你係唔係老師",
+  "verdict": "ok"
+ },
+ "c1-u2-d4": {
+  "text": "唔係我係學生",
+  "verdict": "ok"
+ },
+ "c1-u2-p1": {
+  "text": "我係學生",
+  "verdict": "ok"
+ },
+ "c1-u2-p2": {
+  "text": "你叫乜嘢名",
+  "verdict": "ok"
+ },
+ "c1-u3-d1": {
+  "text": "一二三四五",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u3-d2": {
+  "text": "六七八九",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u3-d3": {
+  "text": "十",
+  "verdict": "ok"
+ },
+ "c1-u3-p1": {
+  "text": "一二三四五",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u3-p2": {
+  "text": "六七八九",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u4-d1": {
+  "text": "幾多錢",
+  "verdict": "ok"
+ },
+ "c1-u4-d2": {
+  "text": "二十五蚊",
+  "verdict": "ok"
+ },
+ "c1-u4-d3": {
+  "text": "太貴喇",
+  "verdict": "ok"
+ },
+ "c1-u4-d4": {
+  "text": "二十蚊",
+  "verdict": "ok"
+ },
+ "c1-u4-d5": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c1-u4-p1": {
+  "text": "幾多錢",
+  "verdict": "ok"
+ },
+ "c1-u4-p2": {
+  "text": "太貴喇",
+  "verdict": "ok"
+ },
+ "c1-u5-d1": {
+  "text": "呢個係乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u5-d2": {
+  "text": "呢個係茶",
+  "verdict": "ok"
+ },
+ "c1-u5-d3": {
+  "text": "係咪呀",
+  "verdict": "ok"
+ },
+ "c1-u5-d4": {
+  "text": "係呀",
+  "verdict": "ok"
+ },
+ "c1-u5-p1": {
+  "text": "呢個係乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u5-p2": {
+  "text": "佢係邊個",
+  "verdict": "ok"
+ },
+ "c1-u6-d1": {
+  "text": "你有冇哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2": {
+  "text": "我有一個哥哥",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u6-d2-a1": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a10": {
+  "text": "我有",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a11": {
+  "text": "我冇",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a2": {
+  "text": "冇",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a3": {
+  "text": "冇呀",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a4": {
+  "text": "我有哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a5": {
+  "text": "我冇哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a6": {
+  "text": "我有一個哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a7": {
+  "text": "我有兩個哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a8": {
+  "text": "我有三個哥哥",
+  "verdict": "ok"
+ },
+ "c1-u6-d2-a9": {
+  "text": "有呀",
+  "verdict": "ok"
+ },
+ "c1-u6-d3": {
+  "text": "你有冇家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4": {
+  "text": "冇呀",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a1": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a10": {
+  "text": "我有",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a11": {
+  "text": "我冇",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a2": {
+  "text": "冇",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a3": {
+  "text": "冇呀",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a4": {
+  "text": "我有家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a5": {
+  "text": "我冇家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a6": {
+  "text": "我有一個家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a7": {
+  "text": "我有兩個家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a8": {
+  "text": "我有三個家姐",
+  "verdict": "ok"
+ },
+ "c1-u6-d4-a9": {
+  "text": "有呀",
+  "verdict": "ok"
+ },
+ "c1-u6-p1": {
+  "text": "我屋企有四個人",
+  "verdict": "ok"
+ },
+ "c1-u6-p2": {
+  "text": "呢個係我媽媽",
+  "verdict": "ok"
+ },
+ "c1-u7-d1": {
+  "text": "你係邊度人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2": {
+  "text": "我係美國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a1": {
+  "text": "我係美國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a10": {
+  "text": "我係新加坡人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a11": {
+  "text": "我係香港人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a12": {
+  "text": "美國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a13": {
+  "text": "英國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a14": {
+  "text": "中國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a15": {
+  "text": "加拿大人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a16": {
+  "text": "澳洲人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a17": {
+  "text": "日本人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a18": {
+  "text": "韓國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a19": {
+  "text": "法國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a2": {
+  "text": "我係英國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a20": {
+  "text": "德國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a21": {
+  "text": "新加坡人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a22": {
+  "text": "香港人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a3": {
+  "text": "我係中國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a4": {
+  "text": "我係加拿大人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a5": {
+  "text": "我係澳洲人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a6": {
+  "text": "我係日本人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a7": {
+  "text": "我係韓國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a8": {
+  "text": "我係法國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d2-a9": {
+  "text": "我係德國人",
+  "verdict": "ok"
+ },
+ "c1-u7-d3": {
+  "text": "你識唔識講廣東話",
+  "verdict": "ok"
+ },
+ "c1-u7-d4": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "c1-u7-p1": {
+  "text": "你係邊度人",
+  "verdict": "ok"
+ },
+ "c1-u7-p2": {
+  "text": "我識講少少廣東話",
+  "verdict": "ok"
+ },
+ "c1-u8-d1": {
+  "text": "你有冇水",
+  "verdict": "ok"
+ },
+ "c1-u8-d2": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "c1-u8-d3": {
+  "text": "我要兩個",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c1-u8-d4": {
+  "text": "好",
+  "verdict": "ok"
+ },
+ "c1-u8-p1": {
+  "text": "我要呢個",
+  "verdict": "ok"
+ },
+ "c1-u8-p2": {
+  "text": "你有冇水",
+  "verdict": "ok"
+ },
+ "c1-u9-d1": {
+  "text": "你想食乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u9-d2": {
+  "text": "我想食麵",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a1": {
+  "text": "我想食麵",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a10": {
+  "text": "我要點心",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a11": {
+  "text": "麵",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a12": {
+  "text": "飯",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a13": {
+  "text": "叉燒包",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a14": {
+  "text": "餃子",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a15": {
+  "text": "點心",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a2": {
+  "text": "我想食飯",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a3": {
+  "text": "我想食叉燒包",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a4": {
+  "text": "我想食餃子",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a5": {
+  "text": "我想食點心",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a6": {
+  "text": "我要麵",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a7": {
+  "text": "我要飯",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a8": {
+  "text": "我要叉燒包",
+  "verdict": "ok"
+ },
+ "c1-u9-d2-a9": {
+  "text": "我要餃子",
+  "verdict": "ok"
+ },
+ "c1-u9-d3": {
+  "text": "飲乜嘢",
+  "verdict": "ok"
+ },
+ "c1-u9-d4": {
+  "text": "我想飲茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a1": {
+  "text": "我想飲茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a10": {
+  "text": "我要奶茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a11": {
+  "text": "我要可樂",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a12": {
+  "text": "我要啤酒",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a13": {
+  "text": "飲茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a14": {
+  "text": "飲咖啡",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a15": {
+  "text": "飲水",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a16": {
+  "text": "飲奶茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a17": {
+  "text": "飲可樂",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a18": {
+  "text": "飲啤酒",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a19": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a2": {
+  "text": "我想飲咖啡",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a20": {
+  "text": "咖啡",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a21": {
+  "text": "水",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a22": {
+  "text": "奶茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a23": {
+  "text": "可樂",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a24": {
+  "text": "啤酒",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a3": {
+  "text": "我想飲水",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a4": {
+  "text": "我想飲奶茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a5": {
+  "text": "我想飲可樂",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a6": {
+  "text": "我想飲啤酒",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a7": {
+  "text": "我要茶",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a8": {
+  "text": "我要咖啡",
+  "verdict": "ok"
+ },
+ "c1-u9-d4-a9": {
+  "text": "我要水",
+  "verdict": "ok"
+ },
+ "c1-u9-p1": {
+  "text": "我想飲茶",
+  "verdict": "ok"
+ },
+ "c1-u9-p2": {
+  "text": "好好食",
+  "verdict": "ok"
+ },
+ "c2-s1-1": {
+  "text": "王明今日七點起身",
+  "verdict": "ok"
+ },
+ "c2-s1-2": {
+  "text": "佢食咗早餐",
+  "verdict": "ok"
+ },
+ "c2-s1-3": {
+  "text": "然後搭地鐵去公園",
+  "verdict": "ok"
+ },
+ "c2-s1-4": {
+  "text": "今日天氣好好",
+  "verdict": "ok"
+ },
+ "c2-s1-5": {
+  "text": "中午佢食咗炒飯",
+  "verdict": "ok"
+ },
+ "c2-s1-6": {
+  "text": "夜晚佢頭痛",
+  "verdict": "ok"
+ },
+ "c2-s1-7": {
+  "text": "佢十點瞓覺",
+  "verdict": "ok"
+ },
+ "c2-s1-q1": {
+  "text": "王明幾點起身",
+  "verdict": "ok"
+ },
+ "c2-s1-q1-a1": {
+  "text": "七點",
+  "verdict": "ok"
+ },
+ "c2-s1-q1-a2": {
+  "text": "七點起身",
+  "verdict": "ok"
+ },
+ "c2-s1-q1-a3": {
+  "text": "佢七點起身",
+  "verdict": "ok"
+ },
+ "c2-s1-q1-a4": {
+  "text": "佢今日七點起身",
+  "verdict": "ok"
+ },
+ "c2-s1-q2": {
+  "text": "佢點去公園",
+  "verdict": "ok"
+ },
+ "c2-s1-q2-a1": {
+  "text": "搭地鐵",
+  "verdict": "ok"
+ },
+ "c2-s1-q2-a2": {
+  "text": "搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-s1-q2-a3": {
+  "text": "佢搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-s1-q2-a4": {
+  "text": "地鐵",
+  "verdict": "ok"
+ },
+ "c2-s1-q2-a5": {
+  "text": "佢搭地鐵去公園",
+  "verdict": "ok"
+ },
+ "c2-s1-q3": {
+  "text": "佢中午食咗乜嘢",
+  "verdict": "ok"
+ },
+ "c2-s1-q3-a1": {
+  "text": "炒飯",
+  "verdict": "ok"
+ },
+ "c2-s1-q3-a2": {
+  "text": "食咗炒飯",
+  "verdict": "ok"
+ },
+ "c2-s1-q3-a3": {
+  "text": "佢食咗炒飯",
+  "verdict": "ok"
+ },
+ "c2-s1-q4": {
+  "text": "佢夜晚有咩事",
+  "verdict": "ok"
+ },
+ "c2-s1-q4-a1": {
+  "text": "頭痛",
+  "verdict": "ok"
+ },
+ "c2-s1-q4-a2": {
+  "text": "佢頭痛",
+  "verdict": "ok"
+ },
+ "c2-s1-q4-a3": {
+  "text": "佢夜晚頭痛",
+  "verdict": "ok"
+ },
+ "c2-s2-1": {
+  "text": "小美想買鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-2": {
+  "text": "佢鍾意白色嗰對",
+  "verdict": "ok"
+ },
+ "c2-s2-3": {
+  "text": "白色嗰對八十蚊",
+  "verdict": "ok"
+ },
+ "c2-s2-4": {
+  "text": "黑色嗰對五十蚊",
+  "verdict": "ok"
+ },
+ "c2-s2-5": {
+  "text": "黑色嗰對平啲",
+  "verdict": "ok"
+ },
+ "c2-s2-6": {
+  "text": "不過佢買咗白色嗰對",
+  "verdict": "ok"
+ },
+ "c2-s2-7": {
+  "text": "佢用八達通畀錢",
+  "verdict": "ok"
+ },
+ "c2-s2-q1": {
+  "text": "小美想買乜嘢",
+  "verdict": "ok"
+ },
+ "c2-s2-q1-a1": {
+  "text": "買鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-q1-a2": {
+  "text": "佢想買鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-q1-a3": {
+  "text": "一對鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-q1-a4": {
+  "text": "對鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-q1-a5": {
+  "text": "佢想買對鞋",
+  "verdict": "ok"
+ },
+ "c2-s2-q2": {
+  "text": "白色嗰對幾多錢",
+  "verdict": "ok"
+ },
+ "c2-s2-q2-a1": {
+  "text": "八十蚊",
+  "verdict": "ok"
+ },
+ "c2-s2-q2-a2": {
+  "text": "八十",
+  "verdict": "ok"
+ },
+ "c2-s2-q2-a3": {
+  "text": "白色嗰對八十蚊",
+  "verdict": "ok"
+ },
+ "c2-s2-q3": {
+  "text": "邊對平啲",
+  "verdict": "ok"
+ },
+ "c2-s2-q3-a1": {
+  "text": "黑色嗰對",
+  "verdict": "ok"
+ },
+ "c2-s2-q3-a2": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "c2-s2-q3-a3": {
+  "text": "黑色嘅",
+  "verdict": "ok"
+ },
+ "c2-s2-q3-a4": {
+  "text": "黑色嗰對平啲",
+  "verdict": "ok"
+ },
+ "c2-s2-q4": {
+  "text": "佢買咗邊對",
+  "verdict": "ok"
+ },
+ "c2-s2-q4-a1": {
+  "text": "白色嗰對",
+  "verdict": "ok"
+ },
+ "c2-s2-q4-a2": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "c2-s2-q4-a3": {
+  "text": "白色嘅",
+  "verdict": "ok"
+ },
+ "c2-s2-q4-a4": {
+  "text": "佢買咗白色嗰對",
+  "verdict": "ok"
+ },
+ "c2-u1-d1": {
+  "text": "你想買乜嘢",
+  "verdict": "ok"
+ },
+ "c2-u1-d2": {
+  "text": "我想買呢個",
+  "verdict": "ok"
+ },
+ "c2-u1-d3": {
+  "text": "三十蚊",
+  "verdict": "ok"
+ },
+ "c2-u1-d4": {
+  "text": "可唔可以碌卡",
+  "verdict": "ok"
+ },
+ "c2-u1-d5": {
+  "text": "得",
+  "verdict": "ok"
+ },
+ "c2-u1-p1": {
+  "text": "可唔可以碌卡",
+  "verdict": "ok"
+ },
+ "c2-u1-p2": {
+  "text": "平啲得唔得",
+  "verdict": "ok"
+ },
+ "c2-u10-d1": {
+  "text": "你電話號碼幾多號",
+  "verdict": "ok"
+ },
+ "c2-u10-d2": {
+  "text": "等等",
+  "verdict": "ok"
+ },
+ "c2-u10-d3": {
+  "text": "我打畀你",
+  "verdict": "ok"
+ },
+ "c2-u10-d4": {
+  "text": "好呀唔該",
+  "verdict": "ok"
+ },
+ "c2-u10-p1": {
+  "text": "你電話號碼幾多號",
+  "verdict": "ok"
+ },
+ "c2-u10-p2": {
+  "text": "我打畀你",
+  "verdict": "ok"
+ },
+ "c2-u11-d1": {
+  "text": "你好有冇訂房呀",
+  "verdict": "ok"
+ },
+ "c2-u11-d2": {
+  "text": "我訂咗房",
+  "verdict": "ok"
+ },
+ "c2-u11-d3": {
+  "text": "住幾晚呀",
+  "verdict": "ok"
+ },
+ "c2-u11-d4": {
+  "text": "兩晚",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c2-u11-d4-a1": {
+  "text": "一晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a10": {
+  "text": "住五晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a2": {
+  "text": "兩晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a3": {
+  "text": "三晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a4": {
+  "text": "四晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a5": {
+  "text": "五晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a6": {
+  "text": "住一晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a7": {
+  "text": "住兩晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a8": {
+  "text": "住三晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d4-a9": {
+  "text": "住四晚",
+  "verdict": "ok"
+ },
+ "c2-u11-d5": {
+  "text": "包早餐㗎",
+  "verdict": "ok"
+ },
+ "c2-u11-d6": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c2-u11-p1": {
+  "text": "我訂咗房",
+  "verdict": "ok"
+ },
+ "c2-u11-p2": {
+  "text": "包唔包早餐",
+  "verdict": "ok"
+ },
+ "c2-u11-p3": {
+  "text": "包早餐㗎",
+  "verdict": "ok"
+ },
+ "c2-u12-d1": {
+  "text": "你要幾多張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2": {
+  "text": "我要兩張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a1": {
+  "text": "我要一張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a10": {
+  "text": "五張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a11": {
+  "text": "一張",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a12": {
+  "text": "兩張",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a13": {
+  "text": "三張",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a14": {
+  "text": "四張",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a15": {
+  "text": "五張",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a2": {
+  "text": "我要兩張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a3": {
+  "text": "我要三張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a4": {
+  "text": "我要四張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a5": {
+  "text": "我要五張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a6": {
+  "text": "一張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a7": {
+  "text": "兩張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a8": {
+  "text": "三張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d2-a9": {
+  "text": "四張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-d3": {
+  "text": "要唔要枝水",
+  "verdict": "ok"
+ },
+ "c2-u12-d4": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a1": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a2": {
+  "text": "唔使",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a3": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a4": {
+  "text": "要一枝",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a5": {
+  "text": "好呀唔該",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a6": {
+  "text": "唔使唔該",
+  "verdict": "ok"
+ },
+ "c2-u12-d4-a7": {
+  "text": "要",
+  "verdict": "ok"
+ },
+ "c2-u12-p1": {
+  "text": "我要兩張飛",
+  "verdict": "ok"
+ },
+ "c2-u12-p2": {
+  "text": "你有幾多本書",
+  "verdict": "ok"
+ },
+ "c2-u13-d1": {
+  "text": "你最鍾意乜嘢顏色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2": {
+  "text": "我最鍾意紅色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a1": {
+  "text": "我最鍾意紅色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a10": {
+  "text": "我最鍾意橙色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a11": {
+  "text": "我最鍾意啡色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a12": {
+  "text": "紅色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a13": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a14": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a15": {
+  "text": "藍色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a16": {
+  "text": "綠色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a17": {
+  "text": "黃色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a18": {
+  "text": "粉紅色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a19": {
+  "text": "灰色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a2": {
+  "text": "我最鍾意白色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a20": {
+  "text": "紫色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a21": {
+  "text": "橙色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a22": {
+  "text": "啡色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a3": {
+  "text": "我最鍾意黑色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a4": {
+  "text": "我最鍾意藍色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a5": {
+  "text": "我最鍾意綠色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a6": {
+  "text": "我最鍾意黃色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a7": {
+  "text": "我最鍾意粉紅色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a8": {
+  "text": "我最鍾意灰色",
+  "verdict": "ok"
+ },
+ "c2-u13-d2-a9": {
+  "text": "我最鍾意紫色",
+  "verdict": "ok"
+ },
+ "c2-u13-d3": {
+  "text": "邊個好睇啲",
+  "verdict": "ok"
+ },
+ "c2-u13-d4": {
+  "text": "呢個好睇啲",
+  "verdict": "ok"
+ },
+ "c2-u13-d4-a1": {
+  "text": "呢個好睇啲",
+  "verdict": "ok"
+ },
+ "c2-u13-d4-a2": {
+  "text": "呢個好睇",
+  "verdict": "ok"
+ },
+ "c2-u13-d4-a3": {
+  "text": "嗰個好睇啲",
+  "verdict": "ok"
+ },
+ "c2-u13-d4-a4": {
+  "text": "嗰個好睇",
+  "verdict": "ok"
+ },
+ "c2-u13-d4-a5": {
+  "text": "一樣咁好睇",
+  "verdict": "ok"
+ },
+ "c2-u13-p1": {
+  "text": "呢個平過嗰個",
+  "verdict": "ok"
+ },
+ "c2-u13-p2": {
+  "text": "你最鍾意乜嘢",
+  "verdict": "ok"
+ },
+ "c2-u14-d1": {
+  "text": "你去過中國未",
+  "verdict": "ok"
+ },
+ "c2-u14-d2": {
+  "text": "我去過",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c2-u14-d2-a1": {
+  "text": "我去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a10": {
+  "text": "未呀",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a2": {
+  "text": "去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a3": {
+  "text": "未去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a4": {
+  "text": "我未去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a5": {
+  "text": "我去過中國",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a6": {
+  "text": "仲未去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a7": {
+  "text": "冇去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a8": {
+  "text": "我冇去過",
+  "verdict": "ok"
+ },
+ "c2-u14-d2-a9": {
+  "text": "未",
+  "verdict": "ok"
+ },
+ "c2-u14-d3": {
+  "text": "食咗飯未呀",
+  "verdict": "ok"
+ },
+ "c2-u14-d4": {
+  "text": "食咗",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a1": {
+  "text": "食咗",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a10": {
+  "text": "未",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a2": {
+  "text": "我食咗",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a3": {
+  "text": "食咗喇",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a4": {
+  "text": "仲未",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a5": {
+  "text": "未呀",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a6": {
+  "text": "我已經食咗",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a7": {
+  "text": "仲未食",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a8": {
+  "text": "未食",
+  "verdict": "ok"
+ },
+ "c2-u14-d4-a9": {
+  "text": "食咗飯喇",
+  "verdict": "ok"
+ },
+ "c2-u14-p1": {
+  "text": "我去過北京",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c2-u14-p2": {
+  "text": "我第一次嚟",
+  "verdict": "ok"
+ },
+ "c2-u15-d1": {
+  "text": "週末你得唔得閒",
+  "verdict": "ok"
+ },
+ "c2-u15-d2": {
+  "text": "得閒",
+  "verdict": "ok"
+ },
+ "c2-u15-d3": {
+  "text": "我哋一齊去公園啦",
+  "verdict": "ok"
+ },
+ "c2-u15-d4": {
+  "text": "好主意",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c2-u15-d5": {
+  "text": "幾點見面",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c2-u15-d6": {
+  "text": "十點喺門口見",
+  "verdict": "ok"
+ },
+ "c2-u15-d7": {
+  "text": "好呀唔見唔散",
+  "verdict": "ok"
+ },
+ "c2-u15-d8": {
+  "text": "唔見唔散",
+  "verdict": "ok"
+ },
+ "c2-u15-p1": {
+  "text": "週末你得唔得閒",
+  "verdict": "ok"
+ },
+ "c2-u2-d1": {
+  "text": "你鍾意乜嘢顏色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2": {
+  "text": "我鍾意紅色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a1": {
+  "text": "我鍾意紅色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a10": {
+  "text": "我鍾意橙色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a11": {
+  "text": "我鍾意啡色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a12": {
+  "text": "紅色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a13": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a14": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a15": {
+  "text": "藍色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a16": {
+  "text": "綠色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a17": {
+  "text": "黃色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a18": {
+  "text": "粉紅色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a19": {
+  "text": "灰色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a2": {
+  "text": "我鍾意白色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a20": {
+  "text": "紫色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a21": {
+  "text": "橙色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a22": {
+  "text": "啡色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a3": {
+  "text": "我鍾意黑色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a4": {
+  "text": "我鍾意藍色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a5": {
+  "text": "我鍾意綠色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a6": {
+  "text": "我鍾意黃色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a7": {
+  "text": "我鍾意粉紅色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a8": {
+  "text": "我鍾意灰色",
+  "verdict": "ok"
+ },
+ "c2-u2-d2-a9": {
+  "text": "我鍾意紫色",
+  "verdict": "ok"
+ },
+ "c2-u2-d3": {
+  "text": "呢件點呀",
+  "verdict": "ok"
+ },
+ "c2-u2-d4": {
+  "text": "有冇大碼",
+  "verdict": "ok"
+ },
+ "c2-u2-p1": {
+  "text": "有冇大碼",
+  "verdict": "ok"
+ },
+ "c2-u2-p2": {
+  "text": "我鍾意紅色",
+  "verdict": "ok"
+ },
+ "c2-u3-d1": {
+  "text": "幾位呀",
+  "verdict": "ok"
+ },
+ "c2-u3-d2": {
+  "text": "兩位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a1": {
+  "text": "一位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a10": {
+  "text": "五個人",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a11": {
+  "text": "一個",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a12": {
+  "text": "兩個",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a13": {
+  "text": "三個",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a14": {
+  "text": "四個",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a15": {
+  "text": "五個",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a2": {
+  "text": "兩位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a3": {
+  "text": "三位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a4": {
+  "text": "四位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a5": {
+  "text": "五位",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a6": {
+  "text": "一個人",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a7": {
+  "text": "兩個人",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a8": {
+  "text": "三個人",
+  "verdict": "ok"
+ },
+ "c2-u3-d2-a9": {
+  "text": "四個人",
+  "verdict": "ok"
+ },
+ "c2-u3-d3": {
+  "text": "要唔要辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d4": {
+  "text": "走辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d4-a1": {
+  "text": "走辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d4-a2": {
+  "text": "唔要辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d4-a3": {
+  "text": "要辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d4-a4": {
+  "text": "少少辣",
+  "verdict": "ok"
+ },
+ "c2-u3-d5": {
+  "text": "仲要唔要其他嘢",
+  "verdict": "ok"
+ },
+ "c2-u3-d6": {
+  "text": "拎走",
+  "verdict": "ok"
+ },
+ "c2-u3-p1": {
+  "text": "我哋想叫嘢食",
+  "verdict": "ok"
+ },
+ "c2-u3-p2": {
+  "text": "唔該畀個餐牌我",
+  "verdict": "ok"
+ },
+ "c2-u3-p3": {
+  "text": "去飲茶",
+  "verdict": "ok"
+ },
+ "c2-u4-d1": {
+  "text": "你食唔食牛肉",
+  "verdict": "ok"
+ },
+ "c2-u4-d2": {
+  "text": "我食牛肉",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a1": {
+  "text": "食",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a2": {
+  "text": "唔食",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a3": {
+  "text": "我食",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a4": {
+  "text": "我唔食",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a5": {
+  "text": "我食牛肉",
+  "verdict": "ok"
+ },
+ "c2-u4-d2-a6": {
+  "text": "我唔食牛肉",
+  "verdict": "ok"
+ },
+ "c2-u4-d3": {
+  "text": "你識唔識煮飯",
+  "verdict": "ok"
+ },
+ "c2-u4-d4": {
+  "text": "我識整炒飯",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a1": {
+  "text": "我識整炒飯",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a10": {
+  "text": "識",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a11": {
+  "text": "我識",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a12": {
+  "text": "我識煮飯",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a2": {
+  "text": "我識整炒麵",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a3": {
+  "text": "我識整餃子",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a4": {
+  "text": "我識整叉燒",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a5": {
+  "text": "我識整粥",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a6": {
+  "text": "我識整蝦餃",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a7": {
+  "text": "我識整燒賣",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a8": {
+  "text": "唔識",
+  "verdict": "ok"
+ },
+ "c2-u4-d4-a9": {
+  "text": "我唔識煮飯",
+  "verdict": "ok"
+ },
+ "c2-u4-p1": {
+  "text": "我識整炒飯",
+  "verdict": "ok"
+ },
+ "c2-u4-p2": {
+  "text": "你食唔食豬肉",
+  "verdict": "ok"
+ },
+ "c2-u5-d1": {
+  "text": "請問酒店喺邊度",
+  "verdict": "ok"
+ },
+ "c2-u5-d2": {
+  "text": "一直行然後轉右",
+  "verdict": "ok"
+ },
+ "c2-u5-d3": {
+  "text": "遠唔遠呀",
+  "verdict": "ok"
+ },
+ "c2-u5-d4": {
+  "text": "唔遠就喺附近",
+  "verdict": "ok"
+ },
+ "c2-u5-p1": {
+  "text": "一直行然後轉右",
+  "verdict": "ok"
+ },
+ "c2-u5-p2": {
+  "text": "就喺左邊",
+  "verdict": "ok"
+ },
+ "c2-u6-d1": {
+  "text": "你點去呀",
+  "verdict": "ok"
+ },
+ "c2-u6-d2": {
+  "text": "我搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a1": {
+  "text": "我搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a10": {
+  "text": "搭小巴",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a11": {
+  "text": "搭火車",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a12": {
+  "text": "搭飛機",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a13": {
+  "text": "搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a14": {
+  "text": "搭巴士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a15": {
+  "text": "搭的士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a16": {
+  "text": "搭小巴去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a17": {
+  "text": "搭火車去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a18": {
+  "text": "搭飛機去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a19": {
+  "text": "我行路去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a2": {
+  "text": "我搭巴士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a20": {
+  "text": "行路",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a21": {
+  "text": "坐地鐵",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a22": {
+  "text": "坐巴士",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a23": {
+  "text": "坐的士",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a24": {
+  "text": "坐小巴",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a25": {
+  "text": "坐火車",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a26": {
+  "text": "坐飛機",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a27": {
+  "text": "我坐地鐵去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a28": {
+  "text": "我坐巴士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a29": {
+  "text": "我坐的士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a3": {
+  "text": "我搭的士去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a30": {
+  "text": "我坐小巴去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a31": {
+  "text": "我坐火車去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a32": {
+  "text": "我坐飛機去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a4": {
+  "text": "我搭小巴去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a5": {
+  "text": "我搭火車去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a6": {
+  "text": "我搭飛機去",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a7": {
+  "text": "搭地鐵",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a8": {
+  "text": "搭巴士",
+  "verdict": "ok"
+ },
+ "c2-u6-d2-a9": {
+  "text": "搭的士",
+  "verdict": "ok"
+ },
+ "c2-u6-d3": {
+  "text": "去邊度呀",
+  "verdict": "ok"
+ },
+ "c2-u6-d4": {
+  "text": "去機場幾多錢",
+  "verdict": "ok"
+ },
+ "c2-u6-d5": {
+  "text": "八十蚊囉",
+  "verdict": "ok"
+ },
+ "c2-u6-d6": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c2-u6-p1": {
+  "text": "我搭地鐵去",
+  "verdict": "ok"
+ },
+ "c2-u6-p2": {
+  "text": "去機場幾多錢",
+  "verdict": "ok"
+ },
+ "c2-u6-p3": {
+  "text": "八十蚊囉",
+  "verdict": "ok"
+ },
+ "c2-u7-d1": {
+  "text": "今日天氣點呀",
+  "verdict": "ok"
+ },
+ "c2-u7-d2": {
+  "text": "今日好熱",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a1": {
+  "text": "今日好熱",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a10": {
+  "text": "唔熱",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a11": {
+  "text": "唔凍",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a12": {
+  "text": "落雨",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a13": {
+  "text": "好大風",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a14": {
+  "text": "打風",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a15": {
+  "text": "今日天晴",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a16": {
+  "text": "天晴",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a17": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a18": {
+  "text": "天氣好好",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a19": {
+  "text": "今日天氣好好",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a2": {
+  "text": "今日好凍",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a3": {
+  "text": "今日唔熱",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a4": {
+  "text": "今日唔凍",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a5": {
+  "text": "今日落雨",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a6": {
+  "text": "今日好大風",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a7": {
+  "text": "今日打風",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a8": {
+  "text": "好熱",
+  "verdict": "ok"
+ },
+ "c2-u7-d2-a9": {
+  "text": "好凍",
+  "verdict": "ok"
+ },
+ "c2-u7-d3": {
+  "text": "聽日會落雨喎",
+  "verdict": "ok"
+ },
+ "c2-u7-d4": {
+  "text": "唔該",
+  "verdict": "ok"
+ },
+ "c2-u7-p1": {
+  "text": "今日天氣點呀",
+  "verdict": "ok"
+ },
+ "c2-u7-p2": {
+  "text": "聽日會落雨",
+  "verdict": "ok"
+ },
+ "c2-u7-p3": {
+  "text": "聽日會落雨喎",
+  "verdict": "ok"
+ },
+ "c2-u8-d1": {
+  "text": "你邊度唔舒服呀",
+  "verdict": "ok"
+ },
+ "c2-u8-d2": {
+  "text": "我頭痛",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a1": {
+  "text": "我頭痛",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a10": {
+  "text": "唔舒服",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a2": {
+  "text": "我發燒",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a3": {
+  "text": "我感冒",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a4": {
+  "text": "我肚痛",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a5": {
+  "text": "我唔舒服",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a6": {
+  "text": "頭痛",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a7": {
+  "text": "發燒",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a8": {
+  "text": "感冒",
+  "verdict": "ok"
+ },
+ "c2-u8-d2-a9": {
+  "text": "肚痛",
+  "verdict": "ok"
+ },
+ "c2-u8-d3": {
+  "text": "要食藥啦",
+  "verdict": "ok"
+ },
+ "c2-u8-d4": {
+  "text": "多謝醫生",
+  "verdict": "ok"
+ },
+ "c2-u8-p1": {
+  "text": "我唔舒服",
+  "verdict": "ok"
+ },
+ "c2-u8-p2": {
+  "text": "我頭痛",
+  "verdict": "ok"
+ },
+ "c2-u8-p3": {
+  "text": "要食藥啦",
+  "verdict": "ok"
+ },
+ "c2-u9-d1": {
+  "text": "你幾點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2": {
+  "text": "七點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a1": {
+  "text": "五點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a10": {
+  "text": "六點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a11": {
+  "text": "七點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a12": {
+  "text": "八點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a13": {
+  "text": "九點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a14": {
+  "text": "十點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a15": {
+  "text": "十一點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a16": {
+  "text": "十二點",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a17": {
+  "text": "我五點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a18": {
+  "text": "我六點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a19": {
+  "text": "我七點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a2": {
+  "text": "六點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a20": {
+  "text": "我八點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a21": {
+  "text": "我九點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a22": {
+  "text": "我十點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a23": {
+  "text": "我十一點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a24": {
+  "text": "我十二點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a3": {
+  "text": "七點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a4": {
+  "text": "八點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a5": {
+  "text": "九點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a6": {
+  "text": "十點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a7": {
+  "text": "十一點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a8": {
+  "text": "十二點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-d2-a9": {
+  "text": "五點",
+  "verdict": "ok"
+ },
+ "c2-u9-d3": {
+  "text": "你使唔使每日返工",
+  "verdict": "ok"
+ },
+ "c2-u9-d4": {
+  "text": "我每日返工",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a1": {
+  "text": "我每日返工",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a2": {
+  "text": "返工",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a3": {
+  "text": "唔使",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a4": {
+  "text": "我唔使返工",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a5": {
+  "text": "我每日返學",
+  "verdict": "ok"
+ },
+ "c2-u9-d4-a6": {
+  "text": "我係學生",
+  "verdict": "ok"
+ },
+ "c2-u9-p1": {
+  "text": "我每日七點起身",
+  "verdict": "ok"
+ },
+ "c2-u9-p2": {
+  "text": "你幾點瞓覺",
+  "verdict": "ok"
+ },
+ "c3-s1-1": {
+  "text": "上個週末王明去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-2": {
+  "text": "佢搭船去嘅",
+  "verdict": "ok"
+ },
+ "c3-s1-3": {
+  "text": "佢嘅大學同學住喺澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-4": {
+  "text": "佢哋先去食葡撻",
+  "verdict": "ok"
+ },
+ "c3-s1-5": {
+  "text": "跟住去大三巴影相",
+  "verdict": "ok"
+ },
+ "c3-s1-6": {
+  "text": "雖然落雨但係好好玩",
+  "verdict": "ok"
+ },
+ "c3-s1-7": {
+  "text": "佢哋玩得好開心",
+  "verdict": "ok"
+ },
+ "c3-s1-q1": {
+  "text": "王明去咗邊度",
+  "verdict": "ok"
+ },
+ "c3-s1-q1-a1": {
+  "text": "澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q1-a2": {
+  "text": "去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q1-a3": {
+  "text": "佢去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q1-a4": {
+  "text": "王明去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q2": {
+  "text": "佢點去澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q2-a1": {
+  "text": "搭船",
+  "verdict": "ok"
+ },
+ "c3-s1-q2-a2": {
+  "text": "搭船去",
+  "verdict": "ok"
+ },
+ "c3-s1-q2-a3": {
+  "text": "佢搭船去",
+  "verdict": "ok"
+ },
+ "c3-s1-q2-a4": {
+  "text": "佢搭船去澳門",
+  "verdict": "ok"
+ },
+ "c3-s1-q3": {
+  "text": "佢哋先食咗乜嘢",
+  "verdict": "ok"
+ },
+ "c3-s1-q3-a1": {
+  "text": "葡撻",
+  "verdict": "ok"
+ },
+ "c3-s1-q3-a2": {
+  "text": "食葡撻",
+  "verdict": "ok"
+ },
+ "c3-s1-q3-a3": {
+  "text": "食咗葡撻",
+  "verdict": "ok"
+ },
+ "c3-s1-q3-a4": {
+  "text": "佢哋先食咗葡撻",
+  "verdict": "ok"
+ },
+ "c3-s1-q4": {
+  "text": "天氣點呀",
+  "verdict": "ok"
+ },
+ "c3-s1-q4-a1": {
+  "text": "落雨",
+  "verdict": "ok"
+ },
+ "c3-s1-q4-a2": {
+  "text": "落咗雨",
+  "verdict": "ok"
+ },
+ "c3-s1-q4-a3": {
+  "text": "天氣唔好",
+  "verdict": "ok"
+ },
+ "c3-s1-q4-a4": {
+  "text": "嗰日落雨",
+  "verdict": "ok"
+ },
+ "c3-s2-1": {
+  "text": "林娜最近搬咗屋",
+  "verdict": "ok"
+ },
+ "c3-s2-2": {
+  "text": "佢新屋有兩間房",
+  "verdict": "ok"
+ },
+ "c3-s2-3": {
+  "text": "間屋就喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-s2-4": {
+  "text": "附近又好靜",
+  "verdict": "ok"
+ },
+ "c3-s2-5": {
+  "text": "不過廚房有啲細",
+  "verdict": "ok"
+ },
+ "c3-s2-6": {
+  "text": "週末佢請朋友嚟食飯",
+  "verdict": "ok"
+ },
+ "c3-s2-7": {
+  "text": "大家都好鍾意佢嘅新屋",
+  "verdict": "ok"
+ },
+ "c3-s2-q1": {
+  "text": "佢新屋有幾多間房",
+  "verdict": "ok"
+ },
+ "c3-s2-q1-a1": {
+  "text": "兩間",
+  "verdict": "ok"
+ },
+ "c3-s2-q1-a2": {
+  "text": "兩間房",
+  "verdict": "ok"
+ },
+ "c3-s2-q1-a3": {
+  "text": "有兩間房",
+  "verdict": "ok"
+ },
+ "c3-s2-q1-a4": {
+  "text": "佢新屋有兩間房",
+  "verdict": "ok"
+ },
+ "c3-s2-q2": {
+  "text": "間屋離地鐵站遠唔遠",
+  "verdict": "ok"
+ },
+ "c3-s2-q2-a1": {
+  "text": "唔遠",
+  "verdict": "ok"
+ },
+ "c3-s2-q2-a2": {
+  "text": "就喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-s2-q2-a3": {
+  "text": "喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-s2-q2-a4": {
+  "text": "唔係好遠",
+  "verdict": "ok"
+ },
+ "c3-s2-q3": {
+  "text": "廚房點呀",
+  "verdict": "ok"
+ },
+ "c3-s2-q3-a1": {
+  "text": "有啲細",
+  "verdict": "ok"
+ },
+ "c3-s2-q3-a2": {
+  "text": "廚房有啲細",
+  "verdict": "ok"
+ },
+ "c3-s2-q3-a3": {
+  "text": "好細",
+  "verdict": "ok"
+ },
+ "c3-s2-q3-a4": {
+  "text": "唔係好大",
+  "verdict": "ok"
+ },
+ "c3-s2-q4": {
+  "text": "週末佢做咗乜嘢",
+  "verdict": "ok"
+ },
+ "c3-s2-q4-a1": {
+  "text": "請朋友嚟食飯",
+  "verdict": "ok"
+ },
+ "c3-s2-q4-a2": {
+  "text": "請朋友食飯",
+  "verdict": "ok"
+ },
+ "c3-s2-q4-a3": {
+  "text": "佢請朋友嚟食飯",
+  "verdict": "ok"
+ },
+ "c3-s2-q4-a4": {
+  "text": "請朋友嚟屋企食飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d1": {
+  "text": "你有咩興趣呀",
+  "verdict": "ok"
+ },
+ "c3-u1-d2": {
+  "text": "我鍾意聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a1": {
+  "text": "我鍾意睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a10": {
+  "text": "我鍾意行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a11": {
+  "text": "我鍾意打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a12": {
+  "text": "我鍾意做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a13": {
+  "text": "睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a14": {
+  "text": "聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a15": {
+  "text": "睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a16": {
+  "text": "打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a17": {
+  "text": "游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a18": {
+  "text": "跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a19": {
+  "text": "煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a2": {
+  "text": "我鍾意聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a20": {
+  "text": "唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a21": {
+  "text": "去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a22": {
+  "text": "行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a23": {
+  "text": "打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a24": {
+  "text": "做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a25": {
+  "text": "我平時鍾意睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a26": {
+  "text": "我平時鍾意聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a27": {
+  "text": "我平時鍾意睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a28": {
+  "text": "我平時鍾意打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a29": {
+  "text": "我平時鍾意游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a3": {
+  "text": "我鍾意睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a30": {
+  "text": "我平時鍾意跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a31": {
+  "text": "我平時鍾意煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a32": {
+  "text": "我平時鍾意唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a33": {
+  "text": "我平時鍾意去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a34": {
+  "text": "我平時鍾意行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a35": {
+  "text": "我平時鍾意打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a36": {
+  "text": "我平時鍾意做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a37": {
+  "text": "我好鍾意睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a38": {
+  "text": "我好鍾意聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a39": {
+  "text": "我好鍾意睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a4": {
+  "text": "我鍾意打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a40": {
+  "text": "我好鍾意打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a41": {
+  "text": "我好鍾意游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a42": {
+  "text": "我好鍾意跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a43": {
+  "text": "我好鍾意煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a44": {
+  "text": "我好鍾意唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a45": {
+  "text": "我好鍾意去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a46": {
+  "text": "我好鍾意行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a47": {
+  "text": "我好鍾意打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a48": {
+  "text": "我好鍾意做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a5": {
+  "text": "我鍾意游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a6": {
+  "text": "我鍾意跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a7": {
+  "text": "我鍾意煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a8": {
+  "text": "我鍾意唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d2-a9": {
+  "text": "我鍾意去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d3": {
+  "text": "你平時做唔做運動呀",
+  "verdict": "ok"
+ },
+ "c3-u1-d4": {
+  "text": "有時跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a1": {
+  "text": "有時睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a10": {
+  "text": "有時行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a11": {
+  "text": "有時打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a12": {
+  "text": "有時做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a13": {
+  "text": "我有時睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a14": {
+  "text": "我有時聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a15": {
+  "text": "我有時睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a16": {
+  "text": "我有時打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a17": {
+  "text": "我有時游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a18": {
+  "text": "我有時跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a19": {
+  "text": "我有時煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a2": {
+  "text": "有時聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a20": {
+  "text": "我有時唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a21": {
+  "text": "我有時去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a22": {
+  "text": "我有時行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a23": {
+  "text": "我有時打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a24": {
+  "text": "我有時做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a25": {
+  "text": "成日睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a26": {
+  "text": "成日聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a27": {
+  "text": "成日睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a28": {
+  "text": "成日打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a29": {
+  "text": "成日游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a3": {
+  "text": "有時睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a30": {
+  "text": "成日跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a31": {
+  "text": "成日煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a32": {
+  "text": "成日唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a33": {
+  "text": "成日去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a34": {
+  "text": "成日行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a35": {
+  "text": "成日打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a36": {
+  "text": "成日做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a37": {
+  "text": "我成日睇書",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a38": {
+  "text": "我成日聽歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a39": {
+  "text": "我成日睇戲",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a4": {
+  "text": "有時打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a40": {
+  "text": "我成日打籃球",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a41": {
+  "text": "我成日游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a42": {
+  "text": "我成日跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a43": {
+  "text": "我成日煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a44": {
+  "text": "我成日唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a45": {
+  "text": "我成日去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a46": {
+  "text": "我成日行山",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a47": {
+  "text": "我成日打機",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a48": {
+  "text": "我成日做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a49": {
+  "text": "有時",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a5": {
+  "text": "有時游水",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a50": {
+  "text": "好少",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a51": {
+  "text": "我好少做運動",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a52": {
+  "text": "唔做",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a6": {
+  "text": "有時跑步",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a7": {
+  "text": "有時煮飯",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a8": {
+  "text": "有時唱歌",
+  "verdict": "ok"
+ },
+ "c3-u1-d4-a9": {
+  "text": "有時去旅行",
+  "verdict": "ok"
+ },
+ "c3-u1-d5": {
+  "text": "週末一齊去游水啦",
+  "verdict": "ok"
+ },
+ "c3-u1-d6": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c3-u1-p1": {
+  "text": "你有咩興趣",
+  "verdict": "ok"
+ },
+ "c3-u1-p2": {
+  "text": "我鍾意跑步",
+  "verdict": "ok"
+ },
+ "c3-u10-d1": {
+  "text": "有咩問題呀",
+  "verdict": "ok"
+ },
+ "c3-u10-d2": {
+  "text": "唔好意思呢個壞咗",
+  "verdict": "ok"
+ },
+ "c3-u10-d3": {
+  "text": "你想換過個定係退錢",
+  "verdict": "ok"
+ },
+ "c3-u10-d4": {
+  "text": "換過個",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a1": {
+  "text": "換過個",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a2": {
+  "text": "我想換過個",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a3": {
+  "text": "換過個啦",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a4": {
+  "text": "退錢",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a5": {
+  "text": "我想退錢",
+  "verdict": "ok"
+ },
+ "c3-u10-d4-a6": {
+  "text": "可唔可以退錢",
+  "verdict": "ok"
+ },
+ "c3-u10-d5": {
+  "text": "好真係對唔住",
+  "verdict": "ok"
+ },
+ "c3-u10-d6": {
+  "text": "唔緊要唔該",
+  "verdict": "ok"
+ },
+ "c3-u10-p1": {
+  "text": "唔好意思呢個壞咗",
+  "verdict": "ok"
+ },
+ "c3-u10-p2": {
+  "text": "可唔可以換過個",
+  "verdict": "ok"
+ },
+ "c3-u11-d1": {
+  "text": "你聽日去唔去公園呀",
+  "verdict": "ok"
+ },
+ "c3-u11-d2": {
+  "text": "如果唔落雨就去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a1": {
+  "text": "如果唔落雨就去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a2": {
+  "text": "如果得閒就去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a3": {
+  "text": "去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a4": {
+  "text": "我去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a5": {
+  "text": "唔去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a6": {
+  "text": "我唔去",
+  "verdict": "ok"
+ },
+ "c3-u11-d2-a7": {
+  "text": "因為落雨所以唔去",
+  "verdict": "ok"
+ },
+ "c3-u11-d3": {
+  "text": "呢間餐廳點呀",
+  "verdict": "ok"
+ },
+ "c3-u11-d4": {
+  "text": "雖然好貴但係好好食",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a1": {
+  "text": "雖然好貴但係好好食",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a2": {
+  "text": "好好食",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a3": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a4": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a5": {
+  "text": "好貴",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a6": {
+  "text": "又平又好食",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a7": {
+  "text": "唔係好好食",
+  "verdict": "ok"
+ },
+ "c3-u11-d4-a8": {
+  "text": "好正",
+  "verdict": "ok"
+ },
+ "c3-u11-d5": {
+  "text": "你飲茶定係咖啡呀",
+  "verdict": "ok"
+ },
+ "c3-u11-d6": {
+  "text": "飲茶",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a1": {
+  "text": "飲茶",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a2": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a3": {
+  "text": "我飲茶",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a4": {
+  "text": "咖啡",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a5": {
+  "text": "飲咖啡",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a6": {
+  "text": "我飲咖啡",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a7": {
+  "text": "都得",
+  "verdict": "ok"
+ },
+ "c3-u11-d6-a8": {
+  "text": "茶或者咖啡都得",
+  "verdict": "ok"
+ },
+ "c3-u11-p1": {
+  "text": "因為落雨所以我唔去",
+  "verdict": "ok"
+ },
+ "c3-u11-p2": {
+  "text": "雖然好貴但係好正",
+  "verdict": "ok"
+ },
+ "c3-u12-d1": {
+  "text": "琴日發生咩事呀",
+  "verdict": "ok"
+ },
+ "c3-u12-d2": {
+  "text": "我部手機唔見咗",
+  "verdict": "ok"
+ },
+ "c3-u12-d3": {
+  "text": "跟住呢",
+  "verdict": "ok"
+ },
+ "c3-u12-d4": {
+  "text": "後來搵到",
+  "verdict": "ok"
+ },
+ "c3-u12-d5": {
+  "text": "喺邊度搵到㗎",
+  "verdict": "ok"
+ },
+ "c3-u12-d6": {
+  "text": "就喺間餐廳度",
+  "verdict": "ok"
+ },
+ "c3-u12-d7": {
+  "text": "好彩",
+  "verdict": "ok"
+ },
+ "c3-u12-d8": {
+  "text": "最後我請朋友食飯",
+  "verdict": "ok"
+ },
+ "c3-u12-p1": {
+  "text": "先食飯跟住睇戲",
+  "verdict": "ok"
+ },
+ "c3-u12-p2": {
+  "text": "發生咩事",
+  "verdict": "ok"
+ },
+ "c3-u12-p3": {
+  "text": "我部手機唔見咗",
+  "verdict": "ok"
+ },
+ "c3-u13-d1": {
+  "text": "有咩事呀",
+  "verdict": "ok"
+ },
+ "c3-u13-d2": {
+  "text": "唔該幫我影相",
+  "verdict": "ok"
+ },
+ "c3-u13-d3": {
+  "text": "冇問題",
+  "verdict": "ok"
+ },
+ "c3-u13-d4": {
+  "text": "多謝你幫手",
+  "verdict": "ok"
+ },
+ "c3-u13-d5": {
+  "text": "使唔使幫手呀",
+  "verdict": "ok"
+ },
+ "c3-u13-d6": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a1": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a2": {
+  "text": "唔使",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a3": {
+  "text": "唔使唔該",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a4": {
+  "text": "好呀唔該",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a5": {
+  "text": "麻煩你",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a6": {
+  "text": "麻煩晒",
+  "verdict": "ok"
+ },
+ "c3-u13-d6-a7": {
+  "text": "多謝你",
+  "verdict": "ok"
+ },
+ "c3-u13-p1": {
+  "text": "唔該幫我影相",
+  "verdict": "ok"
+ },
+ "c3-u13-p2": {
+  "text": "可唔可以講慢啲",
+  "verdict": "ok"
+ },
+ "c3-u14-d1": {
+  "text": "請問邊位呀",
+  "verdict": "ok"
+ },
+ "c3-u14-d2": {
+  "text": "我係王明",
+  "verdict": "ok"
+ },
+ "c3-u14-d3": {
+  "text": "收得唔好聽唔清楚",
+  "verdict": "ok"
+ },
+ "c3-u14-d4": {
+  "text": "我遲啲覆你電話",
+  "verdict": "ok"
+ },
+ "c3-u14-d5": {
+  "text": "你打錯咗喎",
+  "verdict": "ok"
+ },
+ "c3-u14-d6": {
+  "text": "對唔住",
+  "verdict": "ok"
+ },
+ "c3-u14-d6-a1": {
+  "text": "對唔住",
+  "verdict": "ok"
+ },
+ "c3-u14-d6-a2": {
+  "text": "唔好意思",
+  "verdict": "ok"
+ },
+ "c3-u14-d6-a3": {
+  "text": "對唔住打錯咗",
+  "verdict": "ok"
+ },
+ "c3-u14-d6-a4": {
+  "text": "唔好意思打錯咗",
+  "verdict": "ok"
+ },
+ "c3-u14-p1": {
+  "text": "請問邊位",
+  "verdict": "ok"
+ },
+ "c3-u14-p2": {
+  "text": "我遲啲覆你電話",
+  "verdict": "ok"
+ },
+ "c3-u15-d1": {
+  "text": "好耐冇見",
+  "verdict": "ok"
+ },
+ "c3-u15-d10": {
+  "text": "朝早八點喺地鐵站見",
+  "verdict": "ok"
+ },
+ "c3-u15-d11": {
+  "text": "好呀到時見",
+  "verdict": "ok"
+ },
+ "c3-u15-d2": {
+  "text": "好耐冇見最近點呀",
+  "verdict": "ok"
+ },
+ "c3-u15-d3": {
+  "text": "幾好呀你呢",
+  "verdict": "ok"
+ },
+ "c3-u15-d4": {
+  "text": "最近有啲忙",
+  "verdict": "ok"
+ },
+ "c3-u15-d5": {
+  "text": "週末有咩打算",
+  "verdict": "ok"
+ },
+ "c3-u15-d6": {
+  "text": "我打算去行山",
+  "verdict": "ok"
+ },
+ "c3-u15-d7": {
+  "text": "我都想去",
+  "verdict": "ok"
+ },
+ "c3-u15-d8": {
+  "text": "好呀我哋一齊去啦",
+  "verdict": "ok"
+ },
+ "c3-u15-d9": {
+  "text": "幾點見",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c3-u2-d1": {
+  "text": "你週末打算做咩呀",
+  "verdict": "ok"
+ },
+ "c3-u2-d2": {
+  "text": "我打算喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a1": {
+  "text": "我打算喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a10": {
+  "text": "打算去行山",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a11": {
+  "text": "打算去睇戲",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a12": {
+  "text": "打算去行街",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a13": {
+  "text": "打算見朋友",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a14": {
+  "text": "打算去旅行",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a15": {
+  "text": "打算去游水",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a16": {
+  "text": "打算加班",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a17": {
+  "text": "喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a18": {
+  "text": "去行山",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a19": {
+  "text": "去睇戲",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a2": {
+  "text": "我打算去行山",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a20": {
+  "text": "去行街",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a21": {
+  "text": "見朋友",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a22": {
+  "text": "去旅行",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a23": {
+  "text": "去游水",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a24": {
+  "text": "加班",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a25": {
+  "text": "我想喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a26": {
+  "text": "我想去行山",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a27": {
+  "text": "我想去睇戲",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a28": {
+  "text": "我想去行街",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a29": {
+  "text": "我想見朋友",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a3": {
+  "text": "我打算去睇戲",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a30": {
+  "text": "我想去旅行",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a31": {
+  "text": "我想去游水",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a32": {
+  "text": "我想加班",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a33": {
+  "text": "未諗好",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a34": {
+  "text": "冇乜打算",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a4": {
+  "text": "我打算去行街",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a5": {
+  "text": "我打算見朋友",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a6": {
+  "text": "我打算去旅行",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a7": {
+  "text": "我打算去游水",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a8": {
+  "text": "我打算加班",
+  "verdict": "ok"
+ },
+ "c3-u2-d2-a9": {
+  "text": "打算喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u2-d3": {
+  "text": "聽日有派對你嚟唔嚟",
+  "verdict": "ok"
+ },
+ "c3-u2-d4": {
+  "text": "一定嚟",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a1": {
+  "text": "一定嚟",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a2": {
+  "text": "我一定嚟",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a3": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a4": {
+  "text": "冇問題",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a5": {
+  "text": "唔得閒",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a6": {
+  "text": "下次啦",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a7": {
+  "text": "唔好意思我唔得閒",
+  "verdict": "ok"
+ },
+ "c3-u2-d4-a8": {
+  "text": "改日啦",
+  "verdict": "ok"
+ },
+ "c3-u2-d5": {
+  "text": "好呀聽日見",
+  "verdict": "ok"
+ },
+ "c3-u2-d6": {
+  "text": "聽日見",
+  "verdict": "ok"
+ },
+ "c3-u2-p1": {
+  "text": "你週末打算做咩",
+  "verdict": "ok"
+ },
+ "c3-u2-p2": {
+  "text": "唔好意思我唔得閒",
+  "verdict": "ok"
+ },
+ "c3-u3-d1": {
+  "text": "你去咗邊度旅行呀",
+  "verdict": "ok"
+ },
+ "c3-u3-d2": {
+  "text": "我去咗日本",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a1": {
+  "text": "我去咗日本",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a10": {
+  "text": "我去咗韓國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a11": {
+  "text": "去咗日本",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a12": {
+  "text": "去咗台灣",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a13": {
+  "text": "去咗北京",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a14": {
+  "text": "去咗上海",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a15": {
+  "text": "去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a16": {
+  "text": "去咗美國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a17": {
+  "text": "去咗英國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a18": {
+  "text": "去咗法國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a19": {
+  "text": "去咗泰國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a2": {
+  "text": "我去咗台灣",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a20": {
+  "text": "去咗韓國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a21": {
+  "text": "日本",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a22": {
+  "text": "台灣",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a23": {
+  "text": "北京",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a24": {
+  "text": "上海",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a25": {
+  "text": "澳門",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a26": {
+  "text": "美國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a27": {
+  "text": "英國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a28": {
+  "text": "法國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a29": {
+  "text": "泰國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a3": {
+  "text": "我去咗北京",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a30": {
+  "text": "韓國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a31": {
+  "text": "我去咗日本旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a32": {
+  "text": "我去咗台灣旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a33": {
+  "text": "我去咗北京旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a34": {
+  "text": "我去咗上海旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a35": {
+  "text": "我去咗澳門旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a36": {
+  "text": "我去咗美國旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a37": {
+  "text": "我去咗英國旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a38": {
+  "text": "我去咗法國旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a39": {
+  "text": "我去咗泰國旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a4": {
+  "text": "我去咗上海",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a40": {
+  "text": "我去咗韓國旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a41": {
+  "text": "去日本",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a42": {
+  "text": "去台灣",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a43": {
+  "text": "去北京",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a44": {
+  "text": "去上海",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a45": {
+  "text": "去澳門",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a46": {
+  "text": "去美國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a47": {
+  "text": "去英國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a48": {
+  "text": "去法國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a49": {
+  "text": "去泰國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a5": {
+  "text": "我去咗澳門",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a50": {
+  "text": "去韓國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a6": {
+  "text": "我去咗美國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a7": {
+  "text": "我去咗英國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a8": {
+  "text": "我去咗法國",
+  "verdict": "ok"
+ },
+ "c3-u3-d2-a9": {
+  "text": "我去咗泰國",
+  "verdict": "ok"
+ },
+ "c3-u3-d3": {
+  "text": "去咗幾耐呀",
+  "verdict": "ok"
+ },
+ "c3-u3-d4": {
+  "text": "一個星期",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c3-u3-d4-a1": {
+  "text": "一個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a10": {
+  "text": "去咗一個月",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a11": {
+  "text": "去咗三日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a12": {
+  "text": "去咗四日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a13": {
+  "text": "去咗五日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a14": {
+  "text": "去咗十日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a15": {
+  "text": "玩咗一個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a16": {
+  "text": "玩咗兩個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a17": {
+  "text": "玩咗一個月",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a18": {
+  "text": "玩咗三日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a19": {
+  "text": "玩咗四日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a2": {
+  "text": "兩個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a20": {
+  "text": "玩咗五日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a21": {
+  "text": "玩咗十日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a22": {
+  "text": "我去咗一個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a23": {
+  "text": "我去咗兩個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a24": {
+  "text": "我去咗一個月",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a25": {
+  "text": "我去咗三日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a26": {
+  "text": "我去咗四日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a27": {
+  "text": "我去咗五日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a28": {
+  "text": "我去咗十日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a3": {
+  "text": "一個月",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a4": {
+  "text": "三日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a5": {
+  "text": "四日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a6": {
+  "text": "五日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a7": {
+  "text": "十日",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a8": {
+  "text": "去咗一個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d4-a9": {
+  "text": "去咗兩個星期",
+  "verdict": "ok"
+ },
+ "c3-u3-d5": {
+  "text": "好唔好玩呀",
+  "verdict": "ok"
+ },
+ "c3-u3-d6": {
+  "text": "玩得好開心",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a1": {
+  "text": "玩得好開心",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a2": {
+  "text": "好好玩",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a3": {
+  "text": "好玩",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a4": {
+  "text": "幾好玩",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a5": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a6": {
+  "text": "啲風景好靚",
+  "verdict": "ok"
+ },
+ "c3-u3-d6-a7": {
+  "text": "唔係幾好玩",
+  "verdict": "ok"
+ },
+ "c3-u3-p1": {
+  "text": "你去咗邊度旅行",
+  "verdict": "ok"
+ },
+ "c3-u3-p2": {
+  "text": "我去咗日本旅行",
+  "verdict": "ok"
+ },
+ "c3-u4-d1": {
+  "text": "你做咩工作㗎",
+  "verdict": "ok"
+ },
+ "c3-u4-d2": {
+  "text": "我係工程師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a1": {
+  "text": "我係工程師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a10": {
+  "text": "老師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a11": {
+  "text": "學生",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a12": {
+  "text": "醫生",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a13": {
+  "text": "護士",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a14": {
+  "text": "司機",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a15": {
+  "text": "經理",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a16": {
+  "text": "廚師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a17": {
+  "text": "我喺公司返工",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a18": {
+  "text": "我讀緊大學",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a19": {
+  "text": "我仲讀緊書",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a2": {
+  "text": "我係老師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a20": {
+  "text": "我而家冇返工",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a3": {
+  "text": "我係學生",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a4": {
+  "text": "我係醫生",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a5": {
+  "text": "我係護士",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a6": {
+  "text": "我係司機",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a7": {
+  "text": "我係經理",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a8": {
+  "text": "我係廚師",
+  "verdict": "ok"
+ },
+ "c3-u4-d2-a9": {
+  "text": "工程師",
+  "verdict": "ok"
+ },
+ "c3-u4-d3": {
+  "text": "返工忙唔忙呀",
+  "verdict": "ok"
+ },
+ "c3-u4-d4": {
+  "text": "最近好忙成日加班",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a1": {
+  "text": "最近好忙成日加班",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a2": {
+  "text": "好忙",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a3": {
+  "text": "最近好忙",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a4": {
+  "text": "成日加班",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a5": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a6": {
+  "text": "唔係好忙",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a7": {
+  "text": "唔忙",
+  "verdict": "ok"
+ },
+ "c3-u4-d4-a8": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u4-d5": {
+  "text": "咁辛苦呀",
+  "verdict": "ok"
+ },
+ "c3-u4-d6": {
+  "text": "都幾好多謝",
+  "verdict": "ok"
+ },
+ "c3-u4-p1": {
+  "text": "你做咩工作㗎",
+  "verdict": "ok"
+ },
+ "c3-u4-p2": {
+  "text": "我喺公司返工",
+  "verdict": "ok"
+ },
+ "c3-u5-d1": {
+  "text": "你結咗婚未呀",
+  "verdict": "ok"
+ },
+ "c3-u5-d2": {
+  "text": "仲未結婚",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a1": {
+  "text": "仲未結婚",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a10": {
+  "text": "我有女朋友",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a11": {
+  "text": "我有男朋友",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a2": {
+  "text": "我仲未結婚",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a3": {
+  "text": "結咗婚",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a4": {
+  "text": "我結咗婚",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a5": {
+  "text": "未呀",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a6": {
+  "text": "未",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a7": {
+  "text": "我單身",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a8": {
+  "text": "我係單身",
+  "verdict": "ok"
+ },
+ "c3-u5-d2-a9": {
+  "text": "我拍緊拖",
+  "verdict": "ok"
+ },
+ "c3-u5-d3": {
+  "text": "你哋點識㗎",
+  "verdict": "ok"
+ },
+ "c3-u5-d4": {
+  "text": "我哋係大學同學",
+  "verdict": "ok"
+ },
+ "c3-u5-d5": {
+  "text": "好好呀",
+  "verdict": "ok"
+ },
+ "c3-u5-d6": {
+  "text": "多謝",
+  "verdict": "ok"
+ },
+ "c3-u5-p1": {
+  "text": "你哋點識㗎",
+  "verdict": "ok"
+ },
+ "c3-u5-p2": {
+  "text": "我哋係大學同學",
+  "verdict": "ok"
+ },
+ "c3-u6-d1": {
+  "text": "你今日點呀",
+  "verdict": "ok"
+ },
+ "c3-u6-d2": {
+  "text": "我好開心",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a1": {
+  "text": "我好開心",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a10": {
+  "text": "好開心",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a11": {
+  "text": "好攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a12": {
+  "text": "有啲攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a13": {
+  "text": "好忙",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a14": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a15": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a16": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a17": {
+  "text": "有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a18": {
+  "text": "好悶",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a19": {
+  "text": "今日好開心",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a2": {
+  "text": "我好攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a20": {
+  "text": "今日好攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a21": {
+  "text": "今日有啲攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a22": {
+  "text": "今日好忙",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a23": {
+  "text": "今日幾好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a24": {
+  "text": "今日好好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a25": {
+  "text": "今日麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a26": {
+  "text": "今日有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a27": {
+  "text": "今日好悶",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a28": {
+  "text": "我今日好開心",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a29": {
+  "text": "我今日好攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a3": {
+  "text": "我有啲攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a30": {
+  "text": "我今日有啲攰",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a31": {
+  "text": "我今日好忙",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a32": {
+  "text": "我今日幾好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a33": {
+  "text": "我今日好好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a34": {
+  "text": "我今日麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a35": {
+  "text": "我今日有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a36": {
+  "text": "我今日好悶",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a4": {
+  "text": "我好忙",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a5": {
+  "text": "我幾好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a6": {
+  "text": "我好好",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a7": {
+  "text": "我麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a8": {
+  "text": "我有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u6-d2-a9": {
+  "text": "我好悶",
+  "verdict": "ok"
+ },
+ "c3-u6-d3": {
+  "text": "你做咩事呀",
+  "verdict": "ok"
+ },
+ "c3-u6-d4": {
+  "text": "我有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u6-d5": {
+  "text": "唔使擔心",
+  "verdict": "ok"
+ },
+ "c3-u6-d6": {
+  "text": "多謝你",
+  "verdict": "ok"
+ },
+ "c3-u6-p1": {
+  "text": "你做咩事呀",
+  "verdict": "ok"
+ },
+ "c3-u6-p2": {
+  "text": "我有啲緊張",
+  "verdict": "ok"
+ },
+ "c3-u7-d1": {
+  "text": "你住喺邊度呀",
+  "verdict": "ok"
+ },
+ "c3-u7-d2": {
+  "text": "我住喺香港",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a1": {
+  "text": "我住喺香港",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a10": {
+  "text": "住喺旺角",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a11": {
+  "text": "住喺沙田",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a12": {
+  "text": "住喺銅鑼灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a13": {
+  "text": "住喺觀塘",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a14": {
+  "text": "住喺荃灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a15": {
+  "text": "住喺將軍澳",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a16": {
+  "text": "住喺屯門",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a17": {
+  "text": "香港",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a18": {
+  "text": "旺角",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a19": {
+  "text": "沙田",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a2": {
+  "text": "我住喺旺角",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a20": {
+  "text": "銅鑼灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a21": {
+  "text": "觀塘",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a22": {
+  "text": "荃灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a23": {
+  "text": "將軍澳",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a24": {
+  "text": "屯門",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a25": {
+  "text": "喺香港",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a26": {
+  "text": "喺旺角",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a27": {
+  "text": "喺沙田",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a28": {
+  "text": "喺銅鑼灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a29": {
+  "text": "喺觀塘",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a3": {
+  "text": "我住喺沙田",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a30": {
+  "text": "喺荃灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a31": {
+  "text": "喺將軍澳",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a32": {
+  "text": "喺屯門",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a4": {
+  "text": "我住喺銅鑼灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a5": {
+  "text": "我住喺觀塘",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a6": {
+  "text": "我住喺荃灣",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a7": {
+  "text": "我住喺將軍澳",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a8": {
+  "text": "我住喺屯門",
+  "verdict": "ok"
+ },
+ "c3-u7-d2-a9": {
+  "text": "住喺香港",
+  "verdict": "ok"
+ },
+ "c3-u7-d3": {
+  "text": "你屋企有幾多間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4": {
+  "text": "兩間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a1": {
+  "text": "一間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a10": {
+  "text": "有兩間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a11": {
+  "text": "有三間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a12": {
+  "text": "有四間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a13": {
+  "text": "有一間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a14": {
+  "text": "有兩間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a15": {
+  "text": "有三間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a16": {
+  "text": "有四間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a17": {
+  "text": "我屋企有一間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a18": {
+  "text": "我屋企有兩間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a19": {
+  "text": "我屋企有三間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a2": {
+  "text": "兩間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a20": {
+  "text": "我屋企有四間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a3": {
+  "text": "三間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a4": {
+  "text": "四間房",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a5": {
+  "text": "一間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a6": {
+  "text": "兩間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a7": {
+  "text": "三間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a8": {
+  "text": "四間",
+  "verdict": "ok"
+ },
+ "c3-u7-d4-a9": {
+  "text": "有一間",
+  "verdict": "ok"
+ },
+ "c3-u7-d5": {
+  "text": "離地鐵站遠唔遠呀",
+  "verdict": "ok"
+ },
+ "c3-u7-d6": {
+  "text": "唔遠就喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a1": {
+  "text": "唔遠就喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a2": {
+  "text": "唔遠",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a3": {
+  "text": "就喺地鐵站附近",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a4": {
+  "text": "好遠",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a5": {
+  "text": "有啲遠",
+  "verdict": "ok"
+ },
+ "c3-u7-d6-a6": {
+  "text": "唔係好遠",
+  "verdict": "ok"
+ },
+ "c3-u7-p1": {
+  "text": "租金一個月幾多錢",
+  "verdict": "ok"
+ },
+ "c3-u7-p2": {
+  "text": "有幾多間房",
+  "verdict": "ok"
+ },
+ "c3-u8-d1": {
+  "text": "恭喜發財",
+  "verdict": "ok"
+ },
+ "c3-u8-d2": {
+  "text": "恭喜發財利是逗來",
+  "verdict": "ok"
+ },
+ "c3-u8-d3": {
+  "text": "過年你做咩呀",
+  "verdict": "ok"
+ },
+ "c3-u8-d4": {
+  "text": "去拜年",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a1": {
+  "text": "去拜年",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a2": {
+  "text": "拜年",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a3": {
+  "text": "返屋企",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a4": {
+  "text": "去旅行",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a5": {
+  "text": "喺屋企休息",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a6": {
+  "text": "冇乜嘢做",
+  "verdict": "ok"
+ },
+ "c3-u8-d4-a7": {
+  "text": "同屋企人食飯",
+  "verdict": "ok"
+ },
+ "c3-u8-d5": {
+  "text": "你食過月餅未呀",
+  "verdict": "ok"
+ },
+ "c3-u8-d6": {
+  "text": "食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a1": {
+  "text": "食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a2": {
+  "text": "我食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a3": {
+  "text": "食過月餅",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a4": {
+  "text": "未食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a5": {
+  "text": "我未食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a6": {
+  "text": "仲未食過",
+  "verdict": "ok"
+ },
+ "c3-u8-d6-a7": {
+  "text": "冇食過",
+  "verdict": "ok"
+ },
+ "c3-u8-p1": {
+  "text": "恭喜發財利是逗來",
+  "verdict": "ok"
+ },
+ "c3-u8-p2": {
+  "text": "新年快樂",
+  "verdict": "ok"
+ },
+ "c3-u9-d1": {
+  "text": "呢個係招牌菜你試吓",
+  "verdict": "ok"
+ },
+ "c3-u9-d2": {
+  "text": "好香呀",
+  "verdict": "ok"
+ },
+ "c3-u9-d3": {
+  "text": "味道點呀",
+  "verdict": "ok"
+ },
+ "c3-u9-d4": {
+  "text": "有啲甜",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a1": {
+  "text": "好甜",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a10": {
+  "text": "味道好甜",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a11": {
+  "text": "味道有啲甜",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a12": {
+  "text": "味道好鹹",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a13": {
+  "text": "味道有啲鹹",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a14": {
+  "text": "味道有啲酸",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a15": {
+  "text": "味道有啲辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a16": {
+  "text": "味道好辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a17": {
+  "text": "味道好清淡",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a18": {
+  "text": "味道太油膩",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a19": {
+  "text": "好好食",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a2": {
+  "text": "有啲甜",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a20": {
+  "text": "好食",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a21": {
+  "text": "幾好食",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a22": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a23": {
+  "text": "味道好好",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a3": {
+  "text": "好鹹",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a4": {
+  "text": "有啲鹹",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a5": {
+  "text": "有啲酸",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a6": {
+  "text": "有啲辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a7": {
+  "text": "好辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a8": {
+  "text": "好清淡",
+  "verdict": "ok"
+ },
+ "c3-u9-d4-a9": {
+  "text": "太油膩",
+  "verdict": "ok"
+ },
+ "c3-u9-d5": {
+  "text": "你鍾唔鍾意食辣㗎",
+  "verdict": "ok"
+ },
+ "c3-u9-d6": {
+  "text": "我鍾意食辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a1": {
+  "text": "我鍾意食辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a2": {
+  "text": "鍾意",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a3": {
+  "text": "我鍾意",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a4": {
+  "text": "唔鍾意",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a5": {
+  "text": "唔係好鍾意",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a6": {
+  "text": "我唔食得辣",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a7": {
+  "text": "我鍾意清淡啲",
+  "verdict": "ok"
+ },
+ "c3-u9-d6-a8": {
+  "text": "少少辣",
+  "verdict": "ok"
+ },
+ "c3-u9-p1": {
+  "text": "呢個餸味道點呀",
+  "verdict": "ok"
+ },
+ "c3-u9-p2": {
+  "text": "你試吓",
+  "verdict": "ok"
+ },
+ "c4-s1-1": {
+  "text": "琴日李華搭地鐵返工",
+  "verdict": "ok"
+ },
+ "c4-s1-2": {
+  "text": "地鐵入面人山人海",
+  "verdict": "ok"
+ },
+ "c4-s1-3": {
+  "text": "落車嗰陣佢發現",
+  "verdict": "ok"
+ },
+ "c4-s1-4": {
+  "text": "佢個銀包畀人偷咗",
+  "verdict": "ok"
+ },
+ "c4-s1-5": {
+  "text": "佢即刻去報警",
+  "verdict": "ok"
+ },
+ "c4-s1-6": {
+  "text": "第二日警察打電話畀佢",
+  "verdict": "ok"
+ },
+ "c4-s1-7": {
+  "text": "警察搵到個銀包",
+  "verdict": "ok"
+ },
+ "c4-s1-q1": {
+  "text": "李華點樣返工",
+  "verdict": "ok"
+ },
+ "c4-s1-q1-a1": {
+  "text": "搭地鐵",
+  "verdict": "ok"
+ },
+ "c4-s1-q1-a2": {
+  "text": "搭地鐵返工",
+  "verdict": "ok"
+ },
+ "c4-s1-q1-a3": {
+  "text": "佢搭地鐵返工",
+  "verdict": "ok"
+ },
+ "c4-s1-q1-a4": {
+  "text": "地鐵",
+  "verdict": "ok"
+ },
+ "c4-s1-q2": {
+  "text": "佢乜嘢畀人偷咗",
+  "verdict": "ok"
+ },
+ "c4-s1-q2-a1": {
+  "text": "銀包",
+  "verdict": "ok"
+ },
+ "c4-s1-q2-a2": {
+  "text": "佢個銀包",
+  "verdict": "ok"
+ },
+ "c4-s1-q2-a3": {
+  "text": "個銀包",
+  "verdict": "ok"
+ },
+ "c4-s1-q2-a4": {
+  "text": "銀包畀人偷咗",
+  "verdict": "ok"
+ },
+ "c4-s1-q3": {
+  "text": "佢即刻做咗乜嘢",
+  "verdict": "ok"
+ },
+ "c4-s1-q3-a1": {
+  "text": "去報警",
+  "verdict": "ok"
+ },
+ "c4-s1-q3-a2": {
+  "text": "報警",
+  "verdict": "ok"
+ },
+ "c4-s1-q3-a3": {
+  "text": "佢即刻去報警",
+  "verdict": "ok"
+ },
+ "c4-s1-q3-a4": {
+  "text": "佢去咗報警",
+  "verdict": "ok"
+ },
+ "c4-s1-q4": {
+  "text": "銀包搵唔搵到",
+  "verdict": "ok"
+ },
+ "c4-s1-q4-a1": {
+  "text": "搵到",
+  "verdict": "ok"
+ },
+ "c4-s1-q4-a2": {
+  "text": "搵到喇",
+  "verdict": "ok"
+ },
+ "c4-s1-q4-a3": {
+  "text": "警察搵到",
+  "verdict": "ok"
+ },
+ "c4-s1-q4-a4": {
+  "text": "警察搵到個銀包",
+  "verdict": "ok"
+ },
+ "c4-s2-1": {
+  "text": "王明嘅嫲嫲今年七十歲",
+  "verdict": "ok"
+ },
+ "c4-s2-2": {
+  "text": "佢啱啱買咗部新手機",
+  "verdict": "ok"
+ },
+ "c4-s2-3": {
+  "text": "不過佢唔識用",
+  "verdict": "ok"
+ },
+ "c4-s2-4": {
+  "text": "王明教佢點樣上網",
+  "verdict": "ok"
+ },
+ "c4-s2-5": {
+  "text": "仲幫佢裝咗幾個軟件",
+  "verdict": "ok"
+ },
+ "c4-s2-6": {
+  "text": "而家嫲嫲日日視像",
+  "verdict": "ok"
+ },
+ "c4-s2-7": {
+  "text": "佢話熟能生巧",
+  "verdict": "ok"
+ },
+ "c4-s2-q1": {
+  "text": "嫲嫲今年幾多歲",
+  "verdict": "ok"
+ },
+ "c4-s2-q1-a1": {
+  "text": "七十歲",
+  "verdict": "ok"
+ },
+ "c4-s2-q1-a2": {
+  "text": "七十",
+  "verdict": "ok"
+ },
+ "c4-s2-q1-a3": {
+  "text": "今年七十歲",
+  "verdict": "ok"
+ },
+ "c4-s2-q1-a4": {
+  "text": "佢今年七十歲",
+  "verdict": "ok"
+ },
+ "c4-s2-q2": {
+  "text": "佢買咗乜嘢",
+  "verdict": "ok"
+ },
+ "c4-s2-q2-a1": {
+  "text": "新手機",
+  "verdict": "ok"
+ },
+ "c4-s2-q2-a2": {
+  "text": "手機",
+  "verdict": "ok"
+ },
+ "c4-s2-q2-a3": {
+  "text": "一部新手機",
+  "verdict": "ok"
+ },
+ "c4-s2-q2-a4": {
+  "text": "佢買咗部新手機",
+  "verdict": "ok"
+ },
+ "c4-s2-q3": {
+  "text": "邊個教佢上網",
+  "verdict": "ok"
+ },
+ "c4-s2-q3-a1": {
+  "text": "王明",
+  "verdict": "ok"
+ },
+ "c4-s2-q3-a2": {
+  "text": "王明教佢",
+  "verdict": "ok"
+ },
+ "c4-s2-q3-a3": {
+  "text": "係王明",
+  "verdict": "ok"
+ },
+ "c4-s2-q3-a4": {
+  "text": "佢孫仔",
+  "verdict": "ok"
+ },
+ "c4-s2-q4": {
+  "text": "嫲嫲而家日日做乜嘢",
+  "verdict": "ok"
+ },
+ "c4-s2-q4-a1": {
+  "text": "同朋友視像",
+  "verdict": "ok"
+ },
+ "c4-s2-q4-a2": {
+  "text": "視像",
+  "verdict": "ok"
+ },
+ "c4-s2-q4-a3": {
+  "text": "日日視像",
+  "verdict": "ok"
+ },
+ "c4-s2-q4-a4": {
+  "text": "佢日日視像",
+  "verdict": "ok"
+ },
+ "c4-u1-d1": {
+  "text": "你覺得呢套戲點呀",
+  "verdict": "ok"
+ },
+ "c4-u1-d2": {
+  "text": "我覺得好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a1": {
+  "text": "我覺得好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a10": {
+  "text": "唔錯",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a11": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a12": {
+  "text": "一般",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a13": {
+  "text": "唔係好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a14": {
+  "text": "好悶",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a15": {
+  "text": "超好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a16": {
+  "text": "有啲長",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a17": {
+  "text": "講真好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a18": {
+  "text": "講真唔錯",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a19": {
+  "text": "講真幾好",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a2": {
+  "text": "我覺得唔錯",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a20": {
+  "text": "講真一般",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a21": {
+  "text": "講真唔係好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a22": {
+  "text": "講真好悶",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a23": {
+  "text": "講真超好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a24": {
+  "text": "講真有啲長",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a3": {
+  "text": "我覺得幾好",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a4": {
+  "text": "我覺得一般",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a5": {
+  "text": "我覺得唔係好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a6": {
+  "text": "我覺得好悶",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a7": {
+  "text": "我覺得超好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a8": {
+  "text": "我覺得有啲長",
+  "verdict": "ok"
+ },
+ "c4-u1-d2-a9": {
+  "text": "好好睇",
+  "verdict": "ok"
+ },
+ "c4-u1-d3": {
+  "text": "好多人覺得太長喎",
+  "verdict": "ok"
+ },
+ "c4-u1-d4": {
+  "text": "我唔同意",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a1": {
+  "text": "我唔同意",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a2": {
+  "text": "唔同意",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a3": {
+  "text": "我同意",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a4": {
+  "text": "同意",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a5": {
+  "text": "有道理",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a6": {
+  "text": "我都覺得",
+  "verdict": "ok"
+ },
+ "c4-u1-d4-a7": {
+  "text": "講真有啲長",
+  "verdict": "ok"
+ },
+ "c4-u1-d5": {
+  "text": "點解呀",
+  "verdict": "ok"
+ },
+ "c4-u1-d6": {
+  "text": "因為個故仔好有趣",
+  "verdict": "ok"
+ },
+ "c4-u1-p1": {
+  "text": "你覺得點呀",
+  "verdict": "ok"
+ },
+ "c4-u1-p2": {
+  "text": "因為個故仔好有趣",
+  "verdict": "ok"
+ },
+ "c4-u10-d1": {
+  "text": "你廣東話講得好好喎",
+  "verdict": "ok"
+ },
+ "c4-u10-d2": {
+  "text": "麻麻哋啦",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a1": {
+  "text": "麻麻哋啦",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a2": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a3": {
+  "text": "我啲廣東話麻麻哋",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a4": {
+  "text": "一般般",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a5": {
+  "text": "過獎喇",
+  "verdict": "ok"
+ },
+ "c4-u10-d2-a6": {
+  "text": "多謝",
+  "verdict": "ok"
+ },
+ "c4-u10-d3": {
+  "text": "學廣東話難唔難呀",
+  "verdict": "ok"
+ },
+ "c4-u10-d4": {
+  "text": "有啲難但係熟能生巧",
+  "verdict": "ok"
+ },
+ "c4-u10-d5": {
+  "text": "我聽日去北京",
+  "verdict": "ok"
+ },
+ "c4-u10-d6": {
+  "text": "一路順風",
+  "verdict": "ok"
+ },
+ "c4-u10-p1": {
+  "text": "我啲廣東話麻麻哋",
+  "verdict": "ok"
+ },
+ "c4-u10-p2": {
+  "text": "唔好半途而廢",
+  "verdict": "ok"
+ },
+ "c4-u11-d1": {
+  "text": "你做咩事呀",
+  "verdict": "ok"
+ },
+ "c4-u11-d2": {
+  "text": "我個銀包畀人偷咗",
+  "verdict": "ok"
+ },
+ "c4-u11-d3": {
+  "text": "報咗警未呀",
+  "verdict": "ok"
+ },
+ "c4-u11-d4": {
+  "text": "仲未",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a1": {
+  "text": "仲未",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a2": {
+  "text": "未",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a3": {
+  "text": "未呀",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a4": {
+  "text": "報咗",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a5": {
+  "text": "報咗警",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a6": {
+  "text": "已經報咗警",
+  "verdict": "ok"
+ },
+ "c4-u11-d4-a7": {
+  "text": "我已經報咗警",
+  "verdict": "ok"
+ },
+ "c4-u11-d5": {
+  "text": "快啲去報警啦",
+  "verdict": "ok"
+ },
+ "c4-u11-d6": {
+  "text": "好我而家去",
+  "verdict": "ok"
+ },
+ "c4-u11-p1": {
+  "text": "我個銀包畀人偷咗",
+  "verdict": "ok"
+ },
+ "c4-u11-p2": {
+  "text": "個蛋糕畀細佬食晒",
+  "verdict": "ok"
+ },
+ "c4-u12-d1": {
+  "text": "你同唔同父母一齊住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2": {
+  "text": "我自己住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a1": {
+  "text": "我自己住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a2": {
+  "text": "自己住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a3": {
+  "text": "一齊住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a4": {
+  "text": "我同父母一齊住",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a5": {
+  "text": "係呀",
+  "verdict": "ok"
+ },
+ "c4-u12-d2-a6": {
+  "text": "唔係",
+  "verdict": "ok"
+ },
+ "c4-u12-d3": {
+  "text": "爺爺嫲嫲身體點呀",
+  "verdict": "ok"
+ },
+ "c4-u12-d4": {
+  "text": "佢哋身體好好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a1": {
+  "text": "佢哋身體好好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a2": {
+  "text": "身體好好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a3": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a4": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a5": {
+  "text": "都幾好",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a6": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "c4-u12-d4-a7": {
+  "text": "唔係好好",
+  "verdict": "ok"
+ },
+ "c4-u12-d5": {
+  "text": "佢哋退咗休未呀",
+  "verdict": "ok"
+ },
+ "c4-u12-d6": {
+  "text": "早就退咗休",
+  "verdict": "ok"
+ },
+ "c4-u12-p1": {
+  "text": "我同父母一齊住",
+  "verdict": "ok"
+ },
+ "c4-u12-p2": {
+  "text": "我哋有代溝",
+  "verdict": "ok"
+ },
+ "c4-u13-d1": {
+  "text": "你睇咗今日嘅新聞未",
+  "verdict": "ok"
+ },
+ "c4-u13-d2": {
+  "text": "睇咗",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a1": {
+  "text": "睇咗",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a2": {
+  "text": "我睇咗",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a3": {
+  "text": "睇咗少少",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a4": {
+  "text": "仲未睇",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a5": {
+  "text": "未睇",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a6": {
+  "text": "仲未",
+  "verdict": "ok"
+ },
+ "c4-u13-d2-a7": {
+  "text": "未",
+  "verdict": "ok"
+ },
+ "c4-u13-d3": {
+  "text": "有咩新消息",
+  "verdict": "ok"
+ },
+ "c4-u13-d4": {
+  "text": "聽講地鐵又加價",
+  "verdict": "ok"
+ },
+ "c4-u13-d5": {
+  "text": "真係咩",
+  "verdict": "ok"
+ },
+ "c4-u13-d6": {
+  "text": "真係新聞都有報",
+  "verdict": "ok"
+ },
+ "c4-u13-p1": {
+  "text": "你睇咗新聞未呀",
+  "verdict": "ok"
+ },
+ "c4-u13-p2": {
+  "text": "聽講又加價喎",
+  "verdict": "ok"
+ },
+ "c4-u14-d1": {
+  "text": "細路應唔應該用手機",
+  "verdict": "ok"
+ },
+ "c4-u14-d2": {
+  "text": "我反對",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c4-u14-d2-a1": {
+  "text": "我反對",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a2": {
+  "text": "反對",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a3": {
+  "text": "我支持",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a4": {
+  "text": "支持",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a5": {
+  "text": "唔應該",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a6": {
+  "text": "應該",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a7": {
+  "text": "我覺得唔應該",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a8": {
+  "text": "我覺得應該",
+  "verdict": "ok"
+ },
+ "c4-u14-d2-a9": {
+  "text": "睇情況",
+  "verdict": "ok"
+ },
+ "c4-u14-d3": {
+  "text": "點解呀",
+  "verdict": "ok"
+ },
+ "c4-u14-d4": {
+  "text": "因為壞處多過好處",
+  "verdict": "ok"
+ },
+ "c4-u14-d5": {
+  "text": "但係都有好處㗎",
+  "verdict": "ok"
+ },
+ "c4-u14-d6": {
+  "text": "總之我都係反對",
+  "verdict": "ok"
+ },
+ "c4-u14-p1": {
+  "text": "你支持定反對",
+  "verdict": "ok"
+ },
+ "c4-u14-p2": {
+  "text": "我覺得好處多過壞處",
+  "verdict": "ok"
+ },
+ "c4-u15-d1": {
+  "text": "幅圖入面有咩",
+  "verdict": "ok"
+ },
+ "c4-u15-d10": {
+  "text": "佢哋睇落好開心",
+  "verdict": "ok"
+ },
+ "c4-u15-d2": {
+  "text": "有一家人喺公園",
+  "verdict": "ok"
+ },
+ "c4-u15-d3": {
+  "text": "佢哋做緊咩",
+  "verdict": "ok"
+ },
+ "c4-u15-d4": {
+  "text": "爸爸媽媽喺中間",
+  "verdict": "ok"
+ },
+ "c4-u15-d5": {
+  "text": "啲細路呢",
+  "verdict": "ok"
+ },
+ "c4-u15-d6": {
+  "text": "細路喺隔籬玩緊",
+  "verdict": "ok"
+ },
+ "c4-u15-d7": {
+  "text": "天氣點呀",
+  "verdict": "ok"
+ },
+ "c4-u15-d8": {
+  "text": "睇落天氣好好",
+  "verdict": "ok"
+ },
+ "c4-u15-d9": {
+  "text": "佢哋睇落點呀",
+  "verdict": "ok"
+ },
+ "c4-u2-d1": {
+  "text": "我最近瞓得唔好點算",
+  "verdict": "ok"
+ },
+ "c4-u2-d2": {
+  "text": "你應該多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a1": {
+  "text": "你應該多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a10": {
+  "text": "應該早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a11": {
+  "text": "應該少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a12": {
+  "text": "應該少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a13": {
+  "text": "應該去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a14": {
+  "text": "應該唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a15": {
+  "text": "你最好多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a16": {
+  "text": "你最好多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a17": {
+  "text": "你最好早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a18": {
+  "text": "你最好少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a19": {
+  "text": "你最好少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a2": {
+  "text": "你應該多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a20": {
+  "text": "你最好去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a21": {
+  "text": "你最好唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a22": {
+  "text": "不如多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a23": {
+  "text": "不如多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a24": {
+  "text": "不如早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a25": {
+  "text": "不如少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a26": {
+  "text": "不如少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a27": {
+  "text": "不如去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a28": {
+  "text": "不如唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a29": {
+  "text": "你可以多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a3": {
+  "text": "你應該早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a30": {
+  "text": "你可以多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a31": {
+  "text": "你可以早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a32": {
+  "text": "你可以少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a33": {
+  "text": "你可以少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a34": {
+  "text": "你可以去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a35": {
+  "text": "你可以唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a36": {
+  "text": "多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a37": {
+  "text": "多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a38": {
+  "text": "早啲瞓",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a39": {
+  "text": "少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a4": {
+  "text": "你應該少啲飲咖啡",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a40": {
+  "text": "少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a41": {
+  "text": "去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a42": {
+  "text": "唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a5": {
+  "text": "你應該少啲玩手機",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a6": {
+  "text": "你應該去睇醫生",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a7": {
+  "text": "你應該唔好捱夜",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a8": {
+  "text": "應該多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u2-d2-a9": {
+  "text": "應該多啲做運動",
+  "verdict": "ok"
+ },
+ "c4-u2-d3": {
+  "text": "好我試吓",
+  "verdict": "ok"
+ },
+ "c4-u2-d4": {
+  "text": "唔使急慢慢嚟",
+  "verdict": "ok"
+ },
+ "c4-u2-p1": {
+  "text": "你有咩建議",
+  "verdict": "ok"
+ },
+ "c4-u2-p2": {
+  "text": "你應該多啲休息",
+  "verdict": "ok"
+ },
+ "c4-u3-d1": {
+  "text": "請你自我介紹一下",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c4-u3-d2": {
+  "text": "我叫王明係工程師",
+  "verdict": "ok"
+ },
+ "c4-u3-d3": {
+  "text": "你有冇工作經驗呀",
+  "verdict": "ok"
+ },
+ "c4-u3-d4": {
+  "text": "我有三年工作經驗",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c4-u3-d4-a1": {
+  "text": "我有一年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a10": {
+  "text": "我有十年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a11": {
+  "text": "有一年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a12": {
+  "text": "有兩年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a13": {
+  "text": "有三年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a14": {
+  "text": "有四年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a15": {
+  "text": "有五年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a16": {
+  "text": "有六年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a17": {
+  "text": "有七年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a18": {
+  "text": "有八年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a19": {
+  "text": "有九年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a2": {
+  "text": "我有兩年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a20": {
+  "text": "有十年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a21": {
+  "text": "一年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a22": {
+  "text": "兩年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a23": {
+  "text": "三年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a24": {
+  "text": "四年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a25": {
+  "text": "五年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a26": {
+  "text": "六年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a27": {
+  "text": "七年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a28": {
+  "text": "八年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a29": {
+  "text": "九年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a3": {
+  "text": "我有三年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a30": {
+  "text": "十年",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a31": {
+  "text": "我有一年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a32": {
+  "text": "我有兩年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a33": {
+  "text": "我有三年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a34": {
+  "text": "我有四年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a35": {
+  "text": "我有五年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a36": {
+  "text": "我有六年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a37": {
+  "text": "我有七年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a38": {
+  "text": "我有八年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a39": {
+  "text": "我有九年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a4": {
+  "text": "我有四年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a40": {
+  "text": "我有十年經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a41": {
+  "text": "我冇工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a42": {
+  "text": "冇",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a43": {
+  "text": "有少少",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a5": {
+  "text": "我有五年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a6": {
+  "text": "我有六年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a7": {
+  "text": "我有七年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a8": {
+  "text": "我有八年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d4-a9": {
+  "text": "我有九年工作經驗",
+  "verdict": "ok"
+ },
+ "c4-u3-d5": {
+  "text": "你有咩優點呀",
+  "verdict": "ok"
+ },
+ "c4-u3-d6": {
+  "text": "我好認真",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a1": {
+  "text": "我好認真",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a10": {
+  "text": "有耐性",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a11": {
+  "text": "負責任",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a12": {
+  "text": "熱情",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a13": {
+  "text": "我做嘢好認真",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a14": {
+  "text": "我做嘢好勤力",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a15": {
+  "text": "我做嘢好細心",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a16": {
+  "text": "我做嘢好有耐性",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a17": {
+  "text": "我做嘢好負責任",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a18": {
+  "text": "我做嘢好熱情",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a19": {
+  "text": "我比較認真",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a2": {
+  "text": "我好勤力",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a20": {
+  "text": "我比較勤力",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a21": {
+  "text": "我比較細心",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a22": {
+  "text": "我比較有耐性",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a23": {
+  "text": "我比較負責任",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a24": {
+  "text": "我比較熱情",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a3": {
+  "text": "我好細心",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a4": {
+  "text": "我好有耐性",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a5": {
+  "text": "我好負責任",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a6": {
+  "text": "我好熱情",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a7": {
+  "text": "認真",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a8": {
+  "text": "勤力",
+  "verdict": "ok"
+ },
+ "c4-u3-d6-a9": {
+  "text": "細心",
+  "verdict": "ok"
+ },
+ "c4-u3-p1": {
+  "text": "請你自我介紹一下",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c4-u3-p2": {
+  "text": "我有三年工作經驗",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c4-u4-d1": {
+  "text": "你好有咩可以幫你",
+  "verdict": "ok"
+ },
+ "c4-u4-d2": {
+  "text": "我想開個戶口",
+  "verdict": "ok"
+ },
+ "c4-u4-d3": {
+  "text": "請輸入密碼",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c4-u4-d4": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c4-u4-d5": {
+  "text": "仲有冇其他嘢呀",
+  "verdict": "ok"
+ },
+ "c4-u4-d6": {
+  "text": "我想換錢",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c4-u4-d6-a1": {
+  "text": "我想換錢",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a2": {
+  "text": "我想攞錢",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a3": {
+  "text": "我想存錢",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a4": {
+  "text": "我想轉數",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a5": {
+  "text": "冇喇唔該",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a6": {
+  "text": "冇喇",
+  "verdict": "ok"
+ },
+ "c4-u4-d6-a7": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c4-u4-p1": {
+  "text": "我想開個戶口",
+  "verdict": "ok"
+ },
+ "c4-u4-p2": {
+  "text": "今日匯率係幾多",
+  "verdict": "ok"
+ },
+ "c4-u5-d1": {
+  "text": "你平時用手機做咩",
+  "verdict": "ok"
+ },
+ "c4-u5-d2": {
+  "text": "我用手機影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a1": {
+  "text": "我用手機傾偈",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a10": {
+  "text": "用手機睇劇",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a11": {
+  "text": "用手機聽歌",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a12": {
+  "text": "用手機睇新聞",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a13": {
+  "text": "用手機打機",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a14": {
+  "text": "用手機影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a15": {
+  "text": "用手機買嘢",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a16": {
+  "text": "用手機上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a17": {
+  "text": "傾偈",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a18": {
+  "text": "睇劇",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a19": {
+  "text": "聽歌",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a2": {
+  "text": "我用手機睇劇",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a20": {
+  "text": "睇新聞",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a21": {
+  "text": "打機",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a22": {
+  "text": "影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a23": {
+  "text": "買嘢",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a24": {
+  "text": "上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a25": {
+  "text": "我成日用手機傾偈",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a26": {
+  "text": "我成日用手機睇劇",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a27": {
+  "text": "我成日用手機聽歌",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a28": {
+  "text": "我成日用手機睇新聞",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a29": {
+  "text": "我成日用手機打機",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a3": {
+  "text": "我用手機聽歌",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a30": {
+  "text": "我成日用手機影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a31": {
+  "text": "我成日用手機買嘢",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a32": {
+  "text": "我成日用手機上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a33": {
+  "text": "我平時用手機傾偈",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a34": {
+  "text": "我平時用手機睇劇",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a35": {
+  "text": "我平時用手機聽歌",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a36": {
+  "text": "我平時用手機睇新聞",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a37": {
+  "text": "我平時用手機打機",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a38": {
+  "text": "我平時用手機影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a39": {
+  "text": "我平時用手機買嘢",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a4": {
+  "text": "我用手機睇新聞",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a40": {
+  "text": "我平時用手機上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a5": {
+  "text": "我用手機打機",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a6": {
+  "text": "我用手機影相",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a7": {
+  "text": "我用手機買嘢",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a8": {
+  "text": "我用手機上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d2-a9": {
+  "text": "用手機傾偈",
+  "verdict": "ok"
+ },
+ "c4-u5-d3": {
+  "text": "仲有呢",
+  "verdict": "ok"
+ },
+ "c4-u5-d4": {
+  "text": "呢度可唔可以上網",
+  "verdict": "ok"
+ },
+ "c4-u5-d5": {
+  "text": "可以密碼喺度",
+  "verdict": "ok"
+ },
+ "c4-u5-d6": {
+  "text": "點解網速咁慢嘅",
+  "verdict": "ok"
+ },
+ "c4-u5-p1": {
+  "text": "呢度可唔可以上網",
+  "verdict": "ok"
+ },
+ "c4-u5-p2": {
+  "text": "上網密碼係乜嘢",
+  "verdict": "ok"
+ },
+ "c4-u6-d1": {
+  "text": "你幾耐做一次運動",
+  "verdict": "ok"
+ },
+ "c4-u6-d2": {
+  "text": "一個星期兩次",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c4-u6-d2-a1": {
+  "text": "一個星期一次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a10": {
+  "text": "一個月五次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a11": {
+  "text": "每日",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a12": {
+  "text": "每日都做",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a13": {
+  "text": "好少",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a14": {
+  "text": "我好少做運動",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a15": {
+  "text": "唔做",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a2": {
+  "text": "一個星期兩次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a3": {
+  "text": "一個星期三次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a4": {
+  "text": "一個星期四次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a5": {
+  "text": "一個星期五次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a6": {
+  "text": "一個月一次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a7": {
+  "text": "一個月兩次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a8": {
+  "text": "一個月三次",
+  "verdict": "ok"
+ },
+ "c4-u6-d2-a9": {
+  "text": "一個月四次",
+  "verdict": "ok"
+ },
+ "c4-u6-d3": {
+  "text": "你食唔食煙㗎",
+  "verdict": "ok"
+ },
+ "c4-u6-d4": {
+  "text": "我唔食煙",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a1": {
+  "text": "我唔食煙",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a2": {
+  "text": "唔食煙",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a3": {
+  "text": "唔食",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a4": {
+  "text": "食",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a5": {
+  "text": "我食煙",
+  "verdict": "ok"
+ },
+ "c4-u6-d4-a6": {
+  "text": "以前食而家唔食喇",
+  "verdict": "ok"
+ },
+ "c4-u6-d5": {
+  "text": "咁好健康喎",
+  "verdict": "ok"
+ },
+ "c4-u6-d6": {
+  "text": "不過我成日捱夜",
+  "verdict": "ok"
+ },
+ "c4-u6-p1": {
+  "text": "你幾耐做一次運動",
+  "verdict": "ok"
+ },
+ "c4-u6-p2": {
+  "text": "我壓力好大",
+  "verdict": "ok"
+ },
+ "c4-u7-d1": {
+  "text": "你住嗰度空氣點呀",
+  "verdict": "ok"
+ },
+ "c4-u7-d2": {
+  "text": "空氣都幾好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a1": {
+  "text": "空氣都幾好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a2": {
+  "text": "都幾好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a3": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a4": {
+  "text": "空氣好好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a5": {
+  "text": "唔係好好",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a6": {
+  "text": "有啲污染",
+  "verdict": "ok"
+ },
+ "c4-u7-d2-a7": {
+  "text": "污染好嚴重",
+  "verdict": "ok"
+ },
+ "c4-u7-d3": {
+  "text": "要唔要膠袋呀",
+  "verdict": "ok"
+ },
+ "c4-u7-d4": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a1": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a2": {
+  "text": "唔使",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a3": {
+  "text": "唔使唔該",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a4": {
+  "text": "要一個",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a5": {
+  "text": "要",
+  "verdict": "ok"
+ },
+ "c4-u7-d4-a6": {
+  "text": "好呀唔該",
+  "verdict": "ok"
+ },
+ "c4-u7-d5": {
+  "text": "你好環保喎",
+  "verdict": "ok"
+ },
+ "c4-u7-d6": {
+  "text": "我哋應該保護環境",
+  "verdict": "ok"
+ },
+ "c4-u7-p1": {
+  "text": "我哋應該保護環境",
+  "verdict": "ok"
+ },
+ "c4-u7-p2": {
+  "text": "垃圾要回收",
+  "verdict": "ok"
+ },
+ "c4-u8-d1": {
+  "text": "你朋友生得點㗎",
+  "verdict": "ok"
+ },
+ "c4-u8-d2": {
+  "text": "佢好高",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a1": {
+  "text": "佢好高",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a2": {
+  "text": "好高",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a3": {
+  "text": "佢唔高",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a4": {
+  "text": "佢戴眼鏡",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a5": {
+  "text": "佢係長頭髮",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a6": {
+  "text": "佢有啲肥",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a7": {
+  "text": "佢好瘦",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a8": {
+  "text": "佢好靚",
+  "verdict": "ok"
+ },
+ "c4-u8-d2-a9": {
+  "text": "佢好靚仔",
+  "verdict": "ok"
+ },
+ "c4-u8-d3": {
+  "text": "性格點呀",
+  "verdict": "ok"
+ },
+ "c4-u8-d4": {
+  "text": "佢性格好好",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a1": {
+  "text": "佢好好",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a10": {
+  "text": "好幽默",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a11": {
+  "text": "好靜",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a12": {
+  "text": "好認真",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a13": {
+  "text": "好有趣",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a14": {
+  "text": "好好玩",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a15": {
+  "text": "佢性格好好",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a16": {
+  "text": "佢性格好熱情",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a17": {
+  "text": "佢性格好幽默",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a18": {
+  "text": "佢性格好靜",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a19": {
+  "text": "佢性格好認真",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a2": {
+  "text": "佢好熱情",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a20": {
+  "text": "佢性格好有趣",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a21": {
+  "text": "佢性格好好玩",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a22": {
+  "text": "性格好好",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a23": {
+  "text": "性格好熱情",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a24": {
+  "text": "性格好幽默",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a25": {
+  "text": "性格好靜",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a26": {
+  "text": "性格好認真",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a27": {
+  "text": "性格好有趣",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a28": {
+  "text": "性格好好玩",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a3": {
+  "text": "佢好幽默",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a4": {
+  "text": "佢好靜",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a5": {
+  "text": "佢好認真",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a6": {
+  "text": "佢好有趣",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a7": {
+  "text": "佢好好玩",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a8": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "c4-u8-d4-a9": {
+  "text": "好熱情",
+  "verdict": "ok"
+ },
+ "c4-u8-p1": {
+  "text": "佢生得點㗎",
+  "verdict": "ok"
+ },
+ "c4-u8-p2": {
+  "text": "佢性格好好",
+  "verdict": "ok"
+ },
+ "c4-u9-d1": {
+  "text": "你最近睇咗咩戲呀",
+  "verdict": "ok"
+ },
+ "c4-u9-d2": {
+  "text": "我睇咗套愛情戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a1": {
+  "text": "我睇咗套愛情戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a10": {
+  "text": "動畫",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a11": {
+  "text": "一套愛情戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a12": {
+  "text": "一套動作戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a13": {
+  "text": "一套喜劇",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a14": {
+  "text": "一套恐怖戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a15": {
+  "text": "一套動畫",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a16": {
+  "text": "睇咗套愛情戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a17": {
+  "text": "睇咗套動作戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a18": {
+  "text": "睇咗套喜劇",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a19": {
+  "text": "睇咗套恐怖戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a2": {
+  "text": "我睇咗套動作戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a20": {
+  "text": "睇咗套動畫",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a21": {
+  "text": "我最近冇睇戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a3": {
+  "text": "我睇咗套喜劇",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a4": {
+  "text": "我睇咗套恐怖戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a5": {
+  "text": "我睇咗套動畫",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a6": {
+  "text": "愛情戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a7": {
+  "text": "動作戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a8": {
+  "text": "喜劇",
+  "verdict": "ok"
+ },
+ "c4-u9-d2-a9": {
+  "text": "恐怖戲",
+  "verdict": "ok"
+ },
+ "c4-u9-d3": {
+  "text": "講乜嘢㗎",
+  "verdict": "ok"
+ },
+ "c4-u9-d4": {
+  "text": "講一個愛情故仔",
+  "verdict": "ok"
+ },
+ "c4-u9-d5": {
+  "text": "結局點呀",
+  "verdict": "ok"
+ },
+ "c4-u9-d6": {
+  "text": "好感動我推介你睇",
+  "verdict": "ok"
+ },
+ "c4-u9-p1": {
+  "text": "呢套戲講乜嘢",
+  "verdict": "ok"
+ },
+ "c4-u9-p2": {
+  "text": "我推介你睇",
+  "verdict": "ok"
+ },
+ "c5-s1-1": {
+  "text": "張麗係一個打工仔",
+  "verdict": "ok"
+ },
+ "c5-s1-2": {
+  "text": "舊年佢開咗個頻道",
+  "verdict": "ok"
+ },
+ "c5-s1-3": {
+  "text": "佢每星期講一個熱話",
+  "verdict": "ok"
+ },
+ "c5-s1-4": {
+  "text": "一開始得幾個人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-5": {
+  "text": "後來佢個頻道爆紅",
+  "verdict": "ok"
+ },
+ "c5-s1-6": {
+  "text": "而家越嚟越多人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-7": {
+  "text": "佢話堅持就係勝利",
+  "verdict": "ok"
+ },
+ "c5-s1-q1": {
+  "text": "張麗舊年做咗咩",
+  "verdict": "ok"
+ },
+ "c5-s1-q1-a1": {
+  "text": "開頻道",
+  "verdict": "ok"
+ },
+ "c5-s1-q1-a2": {
+  "text": "開咗個頻道",
+  "verdict": "ok"
+ },
+ "c5-s1-q1-a3": {
+  "text": "佢開咗個頻道",
+  "verdict": "ok"
+ },
+ "c5-s1-q1-a4": {
+  "text": "佢舊年開咗個頻道",
+  "verdict": "ok"
+ },
+ "c5-s1-q2": {
+  "text": "佢每星期講咩",
+  "verdict": "ok"
+ },
+ "c5-s1-q2-a1": {
+  "text": "熱話",
+  "verdict": "ok"
+ },
+ "c5-s1-q2-a2": {
+  "text": "一個熱話",
+  "verdict": "ok"
+ },
+ "c5-s1-q2-a3": {
+  "text": "講熱話",
+  "verdict": "ok"
+ },
+ "c5-s1-q2-a4": {
+  "text": "佢每星期講一個熱話",
+  "verdict": "ok"
+ },
+ "c5-s1-q3": {
+  "text": "一開始有幾多人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-q3-a1": {
+  "text": "幾個",
+  "verdict": "ok"
+ },
+ "c5-s1-q3-a2": {
+  "text": "得幾個",
+  "verdict": "ok"
+ },
+ "c5-s1-q3-a3": {
+  "text": "得幾個人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-q3-a4": {
+  "text": "好少",
+  "verdict": "ok"
+ },
+ "c5-s1-q4": {
+  "text": "而家點呀",
+  "verdict": "ok"
+ },
+ "c5-s1-q4-a1": {
+  "text": "越嚟越多人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-q4-a2": {
+  "text": "好多人睇",
+  "verdict": "ok"
+ },
+ "c5-s1-q4-a3": {
+  "text": "爆紅咗",
+  "verdict": "ok"
+ },
+ "c5-s1-q4-a4": {
+  "text": "而家越嚟越多人睇",
+  "verdict": "ok"
+ },
+ "c5-s2-1": {
+  "text": "劉經理今日要見客",
+  "verdict": "ok"
+ },
+ "c5-s2-2": {
+  "text": "客戶覺得價錢太貴",
+  "verdict": "ok"
+ },
+ "c5-s2-3": {
+  "text": "佢哋傾咗兩個鐘",
+  "verdict": "ok"
+ },
+ "c5-s2-4": {
+  "text": "劉經理話最多九折",
+  "verdict": "ok"
+ },
+ "c5-s2-5": {
+  "text": "客戶仲想再考慮",
+  "verdict": "ok"
+ },
+ "c5-s2-6": {
+  "text": "最後八五折成交",
+  "verdict": "ok"
+ },
+ "c5-s2-7": {
+  "text": "大家都好滿意",
+  "verdict": "ok"
+ },
+ "c5-s2-q1": {
+  "text": "客戶覺得乜嘢太貴",
+  "verdict": "ok"
+ },
+ "c5-s2-q1-a1": {
+  "text": "價錢",
+  "verdict": "ok"
+ },
+ "c5-s2-q1-a2": {
+  "text": "價錢太貴",
+  "verdict": "ok"
+ },
+ "c5-s2-q1-a3": {
+  "text": "太貴",
+  "verdict": "ok"
+ },
+ "c5-s2-q1-a4": {
+  "text": "客戶覺得價錢太貴",
+  "verdict": "ok"
+ },
+ "c5-s2-q2": {
+  "text": "佢哋傾咗幾耐",
+  "verdict": "ok"
+ },
+ "c5-s2-q2-a1": {
+  "text": "兩個鐘",
+  "verdict": "ok"
+ },
+ "c5-s2-q2-a2": {
+  "text": "兩個鐘頭",
+  "verdict": "ok"
+ },
+ "c5-s2-q2-a3": {
+  "text": "傾咗兩個鐘",
+  "verdict": "ok"
+ },
+ "c5-s2-q2-a4": {
+  "text": "佢哋傾咗兩個鐘",
+  "verdict": "ok"
+ },
+ "c5-s2-q3": {
+  "text": "最後打幾多折",
+  "verdict": "ok"
+ },
+ "c5-s2-q3-a1": {
+  "text": "八五折",
+  "verdict": "ok"
+ },
+ "c5-s2-q3-a2": {
+  "text": "打八五折",
+  "verdict": "ok"
+ },
+ "c5-s2-q3-a3": {
+  "text": "八五折成交",
+  "verdict": "ok"
+ },
+ "c5-s2-q3-a4": {
+  "text": "最後八五折成交",
+  "verdict": "ok"
+ },
+ "c5-s2-q4": {
+  "text": "大家滿唔滿意",
+  "verdict": "ok"
+ },
+ "c5-s2-q4-a1": {
+  "text": "滿意",
+  "verdict": "ok"
+ },
+ "c5-s2-q4-a2": {
+  "text": "好滿意",
+  "verdict": "ok"
+ },
+ "c5-s2-q4-a3": {
+  "text": "都好滿意",
+  "verdict": "ok"
+ },
+ "c5-s2-q4-a4": {
+  "text": "大家都好滿意",
+  "verdict": "ok"
+ },
+ "c5-u1-d1": {
+  "text": "你睇咗今日嘅熱話未",
+  "verdict": "ok"
+ },
+ "c5-u1-d2": {
+  "text": "睇咗",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a1": {
+  "text": "睇咗",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a2": {
+  "text": "我睇咗",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a3": {
+  "text": "仲未睇",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a4": {
+  "text": "未睇",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a5": {
+  "text": "睇咗引起好多爭議",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a6": {
+  "text": "我唔係好關注",
+  "verdict": "ok"
+ },
+ "c5-u1-d2-a7": {
+  "text": "我好少睇",
+  "verdict": "ok"
+ },
+ "c5-u1-d3": {
+  "text": "啲網民點講呀",
+  "verdict": "ok"
+ },
+ "c5-u1-d4": {
+  "text": "網民嘅睇法唔同",
+  "verdict": "ok"
+ },
+ "c5-u1-d5": {
+  "text": "官方有冇回應呀",
+  "verdict": "ok"
+ },
+ "c5-u1-d6": {
+  "text": "據報導仲未有",
+  "verdict": "ok"
+ },
+ "c5-u1-p1": {
+  "text": "今日嘅頭條係咩",
+  "verdict": "ok"
+ },
+ "c5-u1-p2": {
+  "text": "呢件事引起好多關注",
+  "verdict": "ok"
+ },
+ "c5-u10-d1": {
+  "text": "點解後生仔壓力咁大",
+  "verdict": "ok"
+ },
+ "c5-u10-d2": {
+  "text": "因為樓價太貴",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a1": {
+  "text": "因為樓價太貴",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a2": {
+  "text": "樓價太貴",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a3": {
+  "text": "因為搵工好難",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a4": {
+  "text": "工作壓力大",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a5": {
+  "text": "工作太忙",
+  "verdict": "ok"
+ },
+ "c5-u10-d2-a6": {
+  "text": "買唔起樓",
+  "verdict": "ok"
+ },
+ "c5-u10-d3": {
+  "text": "你點睇加班",
+  "verdict": "ok"
+ },
+ "c5-u10-d4": {
+  "text": "我覺得要搵到平衡",
+  "verdict": "ok"
+ },
+ "c5-u10-p1": {
+  "text": "而家啲後生仔壓力好大",
+  "verdict": "ok"
+ },
+ "c5-u10-p2": {
+  "text": "工作同生活要平衡",
+  "verdict": "ok"
+ },
+ "c5-u11-d1": {
+  "text": "你班機取消咗",
+  "verdict": "ok"
+ },
+ "c5-u11-d2": {
+  "text": "可唔可以改機票",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a1": {
+  "text": "可唔可以改機票",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a2": {
+  "text": "改機票得唔得",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a3": {
+  "text": "有冇賠償",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a4": {
+  "text": "我想投訴",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a5": {
+  "text": "咁點算",
+  "verdict": "ok"
+ },
+ "c5-u11-d2-a6": {
+  "text": "點算",
+  "verdict": "ok"
+ },
+ "c5-u11-d3": {
+  "text": "可以改去聽日",
+  "verdict": "ok"
+ },
+ "c5-u11-d4": {
+  "text": "有冇賠償",
+  "verdict": "ok"
+ },
+ "c5-u11-d5": {
+  "text": "有請填呢張表",
+  "verdict": "ok"
+ },
+ "c5-u11-d6": {
+  "text": "好呀唔該",
+  "verdict": "ok"
+ },
+ "c5-u11-p1": {
+  "text": "我班機延誤咗",
+  "verdict": "ok"
+ },
+ "c5-u11-p2": {
+  "text": "我想投訴",
+  "verdict": "ok"
+ },
+ "c5-u12-d1": {
+  "text": "你對咩有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2": {
+  "text": "我對歷史好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a1": {
+  "text": "我對歷史好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a10": {
+  "text": "我對文化有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a11": {
+  "text": "我對傳統文化有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a12": {
+  "text": "我對音樂有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a13": {
+  "text": "我對藝術有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a14": {
+  "text": "我對美食有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a15": {
+  "text": "我對電影有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a16": {
+  "text": "我對科技有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a17": {
+  "text": "對歷史有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a18": {
+  "text": "對文化有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a19": {
+  "text": "對傳統文化有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a2": {
+  "text": "我對文化好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a20": {
+  "text": "對音樂有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a21": {
+  "text": "對藝術有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a22": {
+  "text": "對美食有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a23": {
+  "text": "對電影有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a24": {
+  "text": "對科技有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a25": {
+  "text": "歷史",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a26": {
+  "text": "文化",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a27": {
+  "text": "傳統文化",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a28": {
+  "text": "音樂",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a29": {
+  "text": "藝術",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a3": {
+  "text": "我對傳統文化好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a30": {
+  "text": "美食",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a31": {
+  "text": "電影",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a32": {
+  "text": "科技",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a4": {
+  "text": "我對音樂好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a5": {
+  "text": "我對藝術好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a6": {
+  "text": "我對美食好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a7": {
+  "text": "我對電影好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a8": {
+  "text": "我對科技好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d2-a9": {
+  "text": "我對歷史有興趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d3": {
+  "text": "你去過黃大仙未呀",
+  "verdict": "ok"
+ },
+ "c5-u12-d4": {
+  "text": "去過好有趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a1": {
+  "text": "去過好有趣",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a2": {
+  "text": "去過",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a3": {
+  "text": "我去過",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a4": {
+  "text": "未去過",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a5": {
+  "text": "仲未去過",
+  "verdict": "ok"
+ },
+ "c5-u12-d4-a6": {
+  "text": "我想去",
+  "verdict": "ok"
+ },
+ "c5-u12-d5": {
+  "text": "下次一齊去廟街啦",
+  "verdict": "ok"
+ },
+ "c5-u12-d6": {
+  "text": "好主意",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c5-u12-p1": {
+  "text": "香港有好多傳統文化",
+  "verdict": "ok"
+ },
+ "c5-u12-p2": {
+  "text": "我對傳統文化好有興趣",
+  "verdict": "ok"
+ },
+ "c5-u13-d1": {
+  "text": "如果聽日落雨點算",
+  "verdict": "ok"
+ },
+ "c5-u13-d2": {
+  "text": "就算落雨都要去",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a1": {
+  "text": "就算落雨都要去",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a2": {
+  "text": "唔理落唔落雨都去",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a3": {
+  "text": "咁就唔去喇",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a4": {
+  "text": "落雨就唔去",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a5": {
+  "text": "改日再去",
+  "verdict": "ok"
+ },
+ "c5-u13-d2-a6": {
+  "text": "一係留喺屋企",
+  "verdict": "ok"
+ },
+ "c5-u13-d3": {
+  "text": "佢琴日加班加到好夜",
+  "verdict": "ok"
+ },
+ "c5-u13-d4": {
+  "text": "怪唔得佢今日咁攰",
+  "verdict": "ok"
+ },
+ "c5-u13-p1": {
+  "text": "只要努力就會成功",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c5-u13-p2": {
+  "text": "唔理幾忙都要食飯",
+  "verdict": "ok"
+ },
+ "c5-u14-d1": {
+  "text": "人工智能會唔會取代人",
+  "verdict": "ok"
+ },
+ "c5-u14-d2": {
+  "text": "我覺得唔會",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a1": {
+  "text": "我覺得唔會",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a2": {
+  "text": "唔會",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a3": {
+  "text": "會",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a4": {
+  "text": "我覺得會",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a5": {
+  "text": "有可能",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a6": {
+  "text": "好難講",
+  "verdict": "ok"
+ },
+ "c5-u14-d2-a7": {
+  "text": "一部分會",
+  "verdict": "ok"
+ },
+ "c5-u14-d3": {
+  "text": "咁有咩影響",
+  "verdict": "ok"
+ },
+ "c5-u14-d4": {
+  "text": "生活會越嚟越方便",
+  "verdict": "ok"
+ },
+ "c5-u14-d5": {
+  "text": "有道理",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c5-u14-d6": {
+  "text": "不過都要小心",
+  "verdict": "ok"
+ },
+ "c5-u14-p1": {
+  "text": "科技發展得好快",
+  "verdict": "ok"
+ },
+ "c5-u14-p2": {
+  "text": "人工智能會唔會取代人",
+  "verdict": "ok"
+ },
+ "c5-u15-d1": {
+  "text": "你支唔支持喺屋企返工",
+  "verdict": "ok"
+ },
+ "c5-u15-d10": {
+  "text": "總之喺屋企返工靈活啲",
+  "verdict": "ok"
+ },
+ "c5-u15-d2": {
+  "text": "我支持喺屋企返工",
+  "verdict": "ok"
+ },
+ "c5-u15-d3": {
+  "text": "你有咩理由",
+  "verdict": "ok"
+ },
+ "c5-u15-d4": {
+  "text": "首先可以慳交通時間",
+  "verdict": "ok"
+ },
+ "c5-u15-d5": {
+  "text": "但係溝通唔方便喎",
+  "verdict": "ok"
+ },
+ "c5-u15-d6": {
+  "text": "不可否認但係效率高啲",
+  "verdict": "ok"
+ },
+ "c5-u15-d7": {
+  "text": "咁團隊合作呢",
+  "verdict": "ok"
+ },
+ "c5-u15-d8": {
+  "text": "可以每個星期開會",
+  "verdict": "ok"
+ },
+ "c5-u15-d9": {
+  "text": "你講得有道理",
+  "verdict": "ok"
+ },
+ "c5-u2-d1": {
+  "text": "你平時睇咩節目",
+  "verdict": "ok"
+ },
+ "c5-u2-d2": {
+  "text": "我鍾意睇紀錄片",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a1": {
+  "text": "我鍾意睇新聞",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a10": {
+  "text": "綜藝節目",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a11": {
+  "text": "劇集",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a12": {
+  "text": "棟篤笑",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a13": {
+  "text": "波",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a14": {
+  "text": "卡通",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a15": {
+  "text": "睇新聞",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a16": {
+  "text": "睇紀錄片",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a17": {
+  "text": "睇綜藝節目",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a18": {
+  "text": "睇劇集",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a19": {
+  "text": "睇棟篤笑",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a2": {
+  "text": "我鍾意睇紀錄片",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a20": {
+  "text": "睇波",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a21": {
+  "text": "睇卡通",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a22": {
+  "text": "我平時睇新聞",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a23": {
+  "text": "我平時睇紀錄片",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a24": {
+  "text": "我平時睇綜藝節目",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a25": {
+  "text": "我平時睇劇集",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a26": {
+  "text": "我平時睇棟篤笑",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a27": {
+  "text": "我平時睇波",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a28": {
+  "text": "我平時睇卡通",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a29": {
+  "text": "我最近追緊劇",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a3": {
+  "text": "我鍾意睇綜藝節目",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a30": {
+  "text": "我好少睇電視",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a4": {
+  "text": "我鍾意睇劇集",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a5": {
+  "text": "我鍾意睇棟篤笑",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a6": {
+  "text": "我鍾意睇波",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a7": {
+  "text": "我鍾意睇卡通",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a8": {
+  "text": "新聞",
+  "verdict": "ok"
+ },
+ "c5-u2-d2-a9": {
+  "text": "紀錄片",
+  "verdict": "ok"
+ },
+ "c5-u2-d3": {
+  "text": "你聽唔聽得明呀",
+  "verdict": "ok"
+ },
+ "c5-u2-d4": {
+  "text": "有字幕就聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a1": {
+  "text": "有字幕就聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a2": {
+  "text": "聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a3": {
+  "text": "大部分聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a4": {
+  "text": "差唔多聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a5": {
+  "text": "唔係好聽得明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a6": {
+  "text": "有時聽唔明",
+  "verdict": "ok"
+ },
+ "c5-u2-d4-a7": {
+  "text": "講嘢太快",
+  "verdict": "ok"
+ },
+ "c5-u2-d5": {
+  "text": "多啲聽就慣㗎喇",
+  "verdict": "ok"
+ },
+ "c5-u2-d6": {
+  "text": "你講得啱",
+  "verdict": "ok"
+ },
+ "c5-u2-p1": {
+  "text": "你最近追緊咩劇",
+  "verdict": "ok"
+ },
+ "c5-u2-p2": {
+  "text": "冇字幕我聽唔明",
+  "verdict": "ok"
+ },
+ "c5-u3-d1": {
+  "text": "大家對個方案有咩睇法",
+  "verdict": "ok"
+ },
+ "c5-u3-d2": {
+  "text": "我有幾點意見",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c5-u3-d3": {
+  "text": "請講",
+  "verdict": "ok"
+ },
+ "c5-u3-d4": {
+  "text": "客戶唔一定同意",
+  "verdict": "ok"
+ },
+ "c5-u3-d5": {
+  "text": "咁我哋下次再決定",
+  "verdict": "ok"
+ },
+ "c5-u3-d6": {
+  "text": "死線係幾時",
+  "verdict": "ok"
+ },
+ "c5-u3-p1": {
+  "text": "我哋開始開會啦",
+  "verdict": "ok"
+ },
+ "c5-u3-p2": {
+  "text": "呢個方案我有幾點意見",
+  "verdict": "ok"
+ },
+ "c5-u4-d1": {
+  "text": "你好請問點稱呼",
+  "verdict": "ok"
+ },
+ "c5-u4-d2": {
+  "text": "我姓王",
+  "verdict": "ok"
+ },
+ "c5-u4-d3": {
+  "text": "打擾晒唔該晒",
+  "verdict": "ok"
+ },
+ "c5-u4-d4": {
+  "text": "唔使客氣",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a1": {
+  "text": "唔使客氣",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a2": {
+  "text": "冇嘢",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a3": {
+  "text": "唔緊要",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a4": {
+  "text": "小意思",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a5": {
+  "text": "應該嘅",
+  "verdict": "ok"
+ },
+ "c5-u4-d4-a6": {
+  "text": "唔使唔該",
+  "verdict": "ok"
+ },
+ "c5-u4-d5": {
+  "text": "老友件事搞掂未呀",
+  "verdict": "ok"
+ },
+ "c5-u4-d6": {
+  "text": "放心搞掂咗",
+  "verdict": "ok"
+ },
+ "c5-u4-p1": {
+  "text": "請問先生貴姓",
+  "verdict": "ok"
+ },
+ "c5-u4-p2": {
+  "text": "放心搞掂咗",
+  "verdict": "ok"
+ },
+ "c5-u5-d1": {
+  "text": "聽日面試準備好未呀",
+  "verdict": "ok"
+ },
+ "c5-u5-d2": {
+  "text": "胸有成竹",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c5-u5-d2-a1": {
+  "text": "胸有成竹",
+  "verdict": "ok"
+ },
+ "c5-u5-d2-a2": {
+  "text": "我胸有成竹",
+  "verdict": "ok"
+ },
+ "c5-u5-d2-a3": {
+  "text": "準備好喇",
+  "verdict": "ok"
+ },
+ "c5-u5-d2-a4": {
+  "text": "差唔多",
+  "verdict": "ok"
+ },
+ "c5-u5-d2-a5": {
+  "text": "仲未",
+  "verdict": "ok"
+ },
+ "c5-u5-d2-a6": {
+  "text": "有啲緊張",
+  "verdict": "ok"
+ },
+ "c5-u5-d3": {
+  "text": "呢兩個睇落一模一樣",
+  "verdict": "ok"
+ },
+ "c5-u5-d4": {
+  "text": "真係一模一樣",
+  "verdict": "ok"
+ },
+ "c5-u5-d5": {
+  "text": "佢突然間嬲咗",
+  "verdict": "ok"
+ },
+ "c5-u5-d6": {
+  "text": "真係莫名其妙",
+  "verdict": "ok"
+ },
+ "c5-u5-p1": {
+  "text": "呢間舖頭名不虛傳",
+  "verdict": "ok"
+ },
+ "c5-u5-p2": {
+  "text": "我間房亂七八糟",
+  "verdict": "ok"
+ },
+ "c5-u6-d1": {
+  "text": "週末做咗啲咩呀",
+  "verdict": "ok"
+ },
+ "c5-u6-d2": {
+  "text": "宅喺屋企",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a1": {
+  "text": "宅喺屋企",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a2": {
+  "text": "喺屋企休息",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a3": {
+  "text": "躺平",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a4": {
+  "text": "喺屋企躺平",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a5": {
+  "text": "乜都冇做",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a6": {
+  "text": "出去玩",
+  "verdict": "ok"
+ },
+ "c5-u6-d2-a7": {
+  "text": "加班",
+  "verdict": "ok"
+ },
+ "c5-u6-d3": {
+  "text": "哈哈你好幽默",
+  "verdict": "ok"
+ },
+ "c5-u6-d4": {
+  "text": "我講笑咋",
+  "verdict": "ok"
+ },
+ "c5-u6-d5": {
+  "text": "你點解唔去派對",
+  "verdict": "ok"
+ },
+ "c5-u6-d6": {
+  "text": "我怕醜",
+  "verdict": "ok"
+ },
+ "c5-u6-p1": {
+  "text": "你咪講笑啦",
+  "verdict": "ok"
+ },
+ "c5-u6-p2": {
+  "text": "你好勁呀",
+  "verdict": "ok"
+ },
+ "c5-u6-p3": {
+  "text": "我講笑咋",
+  "verdict": "ok"
+ },
+ "c5-u7-d1": {
+  "text": "聽你口音你係邊度人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2": {
+  "text": "我係英國人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a1": {
+  "text": "我係香港人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a10": {
+  "text": "香港人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a11": {
+  "text": "澳門人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a12": {
+  "text": "廣州人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a13": {
+  "text": "台灣人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a14": {
+  "text": "英國人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a15": {
+  "text": "美國人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a16": {
+  "text": "加拿大人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a17": {
+  "text": "澳洲人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a18": {
+  "text": "馬來西亞人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a19": {
+  "text": "我喺香港嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a2": {
+  "text": "我係澳門人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a20": {
+  "text": "我喺澳門嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a21": {
+  "text": "我喺廣州嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a22": {
+  "text": "我喺台灣嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a23": {
+  "text": "我喺英國嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a24": {
+  "text": "我喺美國嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a25": {
+  "text": "我喺加拿大嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a26": {
+  "text": "我喺澳洲嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a27": {
+  "text": "我喺馬來西亞嚟",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a28": {
+  "text": "香港",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a29": {
+  "text": "澳門",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a3": {
+  "text": "我係廣州人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a30": {
+  "text": "廣州",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a31": {
+  "text": "台灣",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a32": {
+  "text": "英國",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a33": {
+  "text": "美國",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a34": {
+  "text": "加拿大",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a35": {
+  "text": "澳洲",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a36": {
+  "text": "馬來西亞",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a4": {
+  "text": "我係台灣人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a5": {
+  "text": "我係英國人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a6": {
+  "text": "我係美國人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a7": {
+  "text": "我係加拿大人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a8": {
+  "text": "我係澳洲人",
+  "verdict": "ok"
+ },
+ "c5-u7-d2-a9": {
+  "text": "我係馬來西亞人",
+  "verdict": "ok"
+ },
+ "c5-u7-d3": {
+  "text": "你識唔識講普通話",
+  "verdict": "ok"
+ },
+ "c5-u7-d4": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a1": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a2": {
+  "text": "識",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a3": {
+  "text": "唔識",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a4": {
+  "text": "識一啲",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a5": {
+  "text": "我識講普通話",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a6": {
+  "text": "我淨係識廣東話",
+  "verdict": "ok"
+ },
+ "c5-u7-d4-a7": {
+  "text": "講得唔好",
+  "verdict": "ok"
+ },
+ "c5-u7-d5": {
+  "text": "你啲廣東話好標準喎",
+  "verdict": "ok"
+ },
+ "c5-u7-d6": {
+  "text": "冇呀仲有懶音",
+  "verdict": "ok"
+ },
+ "c5-u7-p1": {
+  "text": "你有冇口音",
+  "verdict": "ok"
+ },
+ "c5-u7-p2": {
+  "text": "你啲廣東話好標準",
+  "verdict": "ok"
+ },
+ "c5-u8-d1": {
+  "text": "呢個價錢已經好平",
+  "verdict": "ok"
+ },
+ "c5-u8-d2": {
+  "text": "可唔可以再平啲",
+  "verdict": "ok"
+ },
+ "c5-u8-d3": {
+  "text": "最多九折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4": {
+  "text": "八折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a1": {
+  "text": "九折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a10": {
+  "text": "打七折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a11": {
+  "text": "九折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a12": {
+  "text": "八五折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a13": {
+  "text": "八折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a14": {
+  "text": "七五折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a15": {
+  "text": "七折",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a16": {
+  "text": "九折得唔得",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a17": {
+  "text": "八五折得唔得",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a18": {
+  "text": "八折得唔得",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a19": {
+  "text": "七五折得唔得",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a2": {
+  "text": "八五折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a20": {
+  "text": "七折得唔得",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a21": {
+  "text": "好成交",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a22": {
+  "text": "成交",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a23": {
+  "text": "我哋要再考慮",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a3": {
+  "text": "八折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a4": {
+  "text": "七五折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a5": {
+  "text": "七折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a6": {
+  "text": "打九折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a7": {
+  "text": "打八五折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a8": {
+  "text": "打八折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d4-a9": {
+  "text": "打七五折啦",
+  "verdict": "ok"
+ },
+ "c5-u8-d5": {
+  "text": "好啦成交",
+  "verdict": "ok"
+ },
+ "c5-u8-d6": {
+  "text": "好呀成交",
+  "verdict": "ok"
+ },
+ "c5-u8-p1": {
+  "text": "可唔可以再平啲",
+  "verdict": "ok"
+ },
+ "c5-u8-p2": {
+  "text": "我哋要再考慮",
+  "verdict": "ok"
+ },
+ "c5-u9-d1": {
+  "text": "你可以開始喇",
+  "verdict": "ok"
+ },
+ "c5-u9-d2": {
+  "text": "首先我介紹一下背景",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c5-u9-d3": {
+  "text": "數據顯示咩",
+  "verdict": "ok"
+ },
+ "c5-u9-d4": {
+  "text": "數據顯示客戶越嚟越多",
+  "verdict": "ok"
+ },
+ "c5-u9-d5": {
+  "text": "最後呢",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c5-u9-d6": {
+  "text": "大家有冇問題",
+  "verdict": "ok"
+ },
+ "c5-u9-p1": {
+  "text": "首先我介紹一下背景",
+  "verdict": "ruling: formal setting (interview, meeting, bank screen) where Cantonese uses these same words"
+ },
+ "c5-u9-p2": {
+  "text": "大家有冇問題",
+  "verdict": "ok"
+ },
+ "c6-s1-1": {
+  "text": "陳靜咳咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-s1-2": {
+  "text": "佢去診所睇醫生",
+  "verdict": "ok"
+ },
+ "c6-s1-3": {
+  "text": "醫生叫佢先驗血",
+  "verdict": "ok"
+ },
+ "c6-s1-4": {
+  "text": "檢查結果冇乜問題",
+  "verdict": "ok"
+ },
+ "c6-s1-5": {
+  "text": "醫生話係敏感",
+  "verdict": "ok"
+ },
+ "c6-s1-6": {
+  "text": "開咗啲藥畀佢",
+  "verdict": "ok"
+ },
+ "c6-s1-7": {
+  "text": "一個星期之後佢好返",
+  "verdict": "ok"
+ },
+ "c6-s1-q1": {
+  "text": "陳靜咳咗幾耐",
+  "verdict": "ok"
+ },
+ "c6-s1-q1-a1": {
+  "text": "兩個星期",
+  "verdict": "ok"
+ },
+ "c6-s1-q1-a2": {
+  "text": "咳咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-s1-q1-a3": {
+  "text": "佢咳咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-s1-q1-a4": {
+  "text": "兩個禮拜",
+  "verdict": "ok"
+ },
+ "c6-s1-q2": {
+  "text": "醫生叫佢先做乜嘢",
+  "verdict": "ok"
+ },
+ "c6-s1-q2-a1": {
+  "text": "驗血",
+  "verdict": "ok"
+ },
+ "c6-s1-q2-a2": {
+  "text": "先驗血",
+  "verdict": "ok"
+ },
+ "c6-s1-q2-a3": {
+  "text": "去驗血",
+  "verdict": "ok"
+ },
+ "c6-s1-q2-a4": {
+  "text": "醫生叫佢先驗血",
+  "verdict": "ok"
+ },
+ "c6-s1-q3": {
+  "text": "醫生話係咩問題",
+  "verdict": "ok"
+ },
+ "c6-s1-q3-a1": {
+  "text": "敏感",
+  "verdict": "ok"
+ },
+ "c6-s1-q3-a2": {
+  "text": "係敏感",
+  "verdict": "ok"
+ },
+ "c6-s1-q3-a3": {
+  "text": "佢敏感",
+  "verdict": "ok"
+ },
+ "c6-s1-q3-a4": {
+  "text": "醫生話係敏感",
+  "verdict": "ok"
+ },
+ "c6-s1-q4": {
+  "text": "佢幾時好返",
+  "verdict": "ok"
+ },
+ "c6-s1-q4-a1": {
+  "text": "一個星期之後",
+  "verdict": "ok"
+ },
+ "c6-s1-q4-a2": {
+  "text": "一個星期後",
+  "verdict": "ok"
+ },
+ "c6-s1-q4-a3": {
+  "text": "一個禮拜之後",
+  "verdict": "ok"
+ },
+ "c6-s1-q4-a4": {
+  "text": "一個星期之後佢好返",
+  "verdict": "ok"
+ },
+ "c6-s2-1": {
+  "text": "中秋節夜晚個月好圓",
+  "verdict": "ok"
+ },
+ "c6-s2-2": {
+  "text": "爺爺帶小明去賞月",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c6-s2-3": {
+  "text": "爺爺教佢背靜夜思",
+  "verdict": "ok"
+ },
+ "c6-s2-4": {
+  "text": "小明好快就識背",
+  "verdict": "ok"
+ },
+ "c6-s2-5": {
+  "text": "佢問爺爺故鄉喺邊度",
+  "verdict": "ok"
+ },
+ "c6-s2-6": {
+  "text": "爺爺話喺好遠嘅鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-7": {
+  "text": "小明話以後陪爺爺返去",
+  "verdict": "ok"
+ },
+ "c6-s2-q1": {
+  "text": "嗰日係咩節",
+  "verdict": "ok"
+ },
+ "c6-s2-q1-a1": {
+  "text": "中秋節",
+  "verdict": "ok"
+ },
+ "c6-s2-q1-a2": {
+  "text": "係中秋節",
+  "verdict": "ok"
+ },
+ "c6-s2-q1-a3": {
+  "text": "嗰日係中秋節",
+  "verdict": "ok"
+ },
+ "c6-s2-q1-a4": {
+  "text": "中秋",
+  "verdict": "ok"
+ },
+ "c6-s2-q2": {
+  "text": "爺爺教佢背咩",
+  "verdict": "ok"
+ },
+ "c6-s2-q2-a1": {
+  "text": "靜夜思",
+  "verdict": "ok"
+ },
+ "c6-s2-q2-a2": {
+  "text": "背靜夜思",
+  "verdict": "ok"
+ },
+ "c6-s2-q2-a3": {
+  "text": "一首詩",
+  "verdict": "ok"
+ },
+ "c6-s2-q2-a4": {
+  "text": "爺爺教佢背靜夜思",
+  "verdict": "ok"
+ },
+ "c6-s2-q3": {
+  "text": "爺爺嘅故鄉喺邊度",
+  "verdict": "ok"
+ },
+ "c6-s2-q3-a1": {
+  "text": "鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-q3-a2": {
+  "text": "好遠",
+  "verdict": "ok"
+ },
+ "c6-s2-q3-a3": {
+  "text": "好遠嘅鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-q3-a4": {
+  "text": "喺好遠嘅鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-q4": {
+  "text": "小明以後想做咩",
+  "verdict": "ok"
+ },
+ "c6-s2-q4-a1": {
+  "text": "陪爺爺返去",
+  "verdict": "ok"
+ },
+ "c6-s2-q4-a2": {
+  "text": "陪爺爺去鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-q4-a3": {
+  "text": "去鄉下",
+  "verdict": "ok"
+ },
+ "c6-s2-q4-a4": {
+  "text": "佢想陪爺爺返去",
+  "verdict": "ok"
+ },
+ "c6-u1-d1": {
+  "text": "你有咩症狀",
+  "verdict": "ok"
+ },
+ "c6-u1-d2": {
+  "text": "我咳咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a1": {
+  "text": "我咳咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a10": {
+  "text": "我頭痛咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a11": {
+  "text": "我頭痛咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a12": {
+  "text": "我頭痛咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a13": {
+  "text": "我發燒咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a14": {
+  "text": "我發燒咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a15": {
+  "text": "我發燒咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a16": {
+  "text": "我發燒咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a17": {
+  "text": "我發燒咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a18": {
+  "text": "我發燒咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a19": {
+  "text": "我肚屙咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a2": {
+  "text": "我咳咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a20": {
+  "text": "我肚屙咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a21": {
+  "text": "我肚屙咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a22": {
+  "text": "我肚屙咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a23": {
+  "text": "我肚屙咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a24": {
+  "text": "我肚屙咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a25": {
+  "text": "我鼻塞咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a26": {
+  "text": "我鼻塞咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a27": {
+  "text": "我鼻塞咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a28": {
+  "text": "我鼻塞咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a29": {
+  "text": "我鼻塞咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a3": {
+  "text": "我咳咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a30": {
+  "text": "我鼻塞咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a31": {
+  "text": "我喉嚨痛咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a32": {
+  "text": "我喉嚨痛咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a33": {
+  "text": "我喉嚨痛咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a34": {
+  "text": "我喉嚨痛咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a35": {
+  "text": "我喉嚨痛咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a36": {
+  "text": "我喉嚨痛咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a37": {
+  "text": "咳咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a38": {
+  "text": "咳咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a39": {
+  "text": "咳咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a4": {
+  "text": "我咳咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a40": {
+  "text": "咳咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a41": {
+  "text": "咳咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a42": {
+  "text": "咳咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a43": {
+  "text": "頭痛咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a44": {
+  "text": "頭痛咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a45": {
+  "text": "頭痛咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a46": {
+  "text": "頭痛咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a47": {
+  "text": "頭痛咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a48": {
+  "text": "頭痛咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a49": {
+  "text": "發燒咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a5": {
+  "text": "我咳咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a50": {
+  "text": "發燒咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a51": {
+  "text": "發燒咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a52": {
+  "text": "發燒咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a53": {
+  "text": "發燒咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a54": {
+  "text": "發燒咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a55": {
+  "text": "肚屙咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a56": {
+  "text": "肚屙咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a57": {
+  "text": "肚屙咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a58": {
+  "text": "肚屙咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a59": {
+  "text": "肚屙咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a6": {
+  "text": "我咳咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a60": {
+  "text": "肚屙咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a61": {
+  "text": "鼻塞咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a62": {
+  "text": "鼻塞咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a63": {
+  "text": "鼻塞咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a64": {
+  "text": "鼻塞咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a65": {
+  "text": "鼻塞咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a66": {
+  "text": "鼻塞咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a67": {
+  "text": "喉嚨痛咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a68": {
+  "text": "喉嚨痛咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a69": {
+  "text": "喉嚨痛咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a7": {
+  "text": "我頭痛咗一個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a70": {
+  "text": "喉嚨痛咗三日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a71": {
+  "text": "喉嚨痛咗一個月",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a72": {
+  "text": "喉嚨痛咗好幾日",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a73": {
+  "text": "我一直咳",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a74": {
+  "text": "我一直頭痛",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a75": {
+  "text": "我一直發燒",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a76": {
+  "text": "我一直肚屙",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a77": {
+  "text": "我一直鼻塞",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a78": {
+  "text": "我一直喉嚨痛",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a79": {
+  "text": "一個星期喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a8": {
+  "text": "我頭痛咗兩個星期",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a80": {
+  "text": "兩個星期喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a81": {
+  "text": "兩日喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a82": {
+  "text": "三日喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a83": {
+  "text": "一個月喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a84": {
+  "text": "好幾日喇",
+  "verdict": "ok"
+ },
+ "c6-u1-d2-a9": {
+  "text": "我頭痛咗兩日",
+  "verdict": "ok"
+ },
+ "c6-u1-d3": {
+  "text": "你對咩藥敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d4": {
+  "text": "我對盤尼西林敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d4-a1": {
+  "text": "我對盤尼西林敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d4-a2": {
+  "text": "對盤尼西林敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d4-a3": {
+  "text": "冇",
+  "verdict": "ok"
+ },
+ "c6-u1-d4-a4": {
+  "text": "我冇敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d4-a5": {
+  "text": "唔敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-d5": {
+  "text": "你先去驗血啦",
+  "verdict": "ok"
+ },
+ "c6-u1-d6": {
+  "text": "要等幾耐",
+  "verdict": "ok"
+ },
+ "c6-u1-p1": {
+  "text": "我對盤尼西林敏感",
+  "verdict": "ok"
+ },
+ "c6-u1-p2": {
+  "text": "呢隻藥有冇副作用",
+  "verdict": "ok"
+ },
+ "c6-u10-d1": {
+  "text": "你哋嗰度交通點呀",
+  "verdict": "ok"
+ },
+ "c6-u10-d2": {
+  "text": "繁忙時間塞車好嚴重",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a1": {
+  "text": "繁忙時間塞車好嚴重",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a2": {
+  "text": "成日塞車",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a3": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a4": {
+  "text": "好方便",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a5": {
+  "text": "公共交通好方便",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a6": {
+  "text": "地鐵好方便",
+  "verdict": "ok"
+ },
+ "c6-u10-d2-a7": {
+  "text": "唔係幾好",
+  "verdict": "ok"
+ },
+ "c6-u10-d3": {
+  "text": "政府應該點樣改善",
+  "verdict": "ok"
+ },
+ "c6-u10-d4": {
+  "text": "多啲發展公共交通",
+  "verdict": "ok"
+ },
+ "c6-u10-p1": {
+  "text": "繁忙時間塞車好嚴重",
+  "verdict": "ok"
+ },
+ "c6-u10-p2": {
+  "text": "公共交通越嚟越方便",
+  "verdict": "ok"
+ },
+ "c6-u11-d1": {
+  "text": "呢本小說嘅主題係乜嘢",
+  "verdict": "ok"
+ },
+ "c6-u11-d2": {
+  "text": "主題係愛情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a1": {
+  "text": "主題係愛情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a10": {
+  "text": "家庭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a11": {
+  "text": "成長",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a12": {
+  "text": "自由",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a13": {
+  "text": "戰爭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a14": {
+  "text": "孤獨",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a15": {
+  "text": "講愛情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a16": {
+  "text": "講友情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a17": {
+  "text": "講家庭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a18": {
+  "text": "講成長",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a19": {
+  "text": "講自由",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a2": {
+  "text": "主題係友情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a20": {
+  "text": "講戰爭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a21": {
+  "text": "講孤獨",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a22": {
+  "text": "係愛情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a23": {
+  "text": "係友情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a24": {
+  "text": "係家庭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a25": {
+  "text": "係成長",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a26": {
+  "text": "係自由",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a27": {
+  "text": "係戰爭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a28": {
+  "text": "係孤獨",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a3": {
+  "text": "主題係家庭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a4": {
+  "text": "主題係成長",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a5": {
+  "text": "主題係自由",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a6": {
+  "text": "主題係戰爭",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a7": {
+  "text": "主題係孤獨",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a8": {
+  "text": "愛情",
+  "verdict": "ok"
+ },
+ "c6-u11-d2-a9": {
+  "text": "友情",
+  "verdict": "ok"
+ },
+ "c6-u11-d3": {
+  "text": "你鍾意邊個人物",
+  "verdict": "ok"
+ },
+ "c6-u11-d4": {
+  "text": "我鍾意主角",
+  "verdict": "ok"
+ },
+ "c6-u11-d4-a1": {
+  "text": "我鍾意主角",
+  "verdict": "ok"
+ },
+ "c6-u11-d4-a2": {
+  "text": "主角",
+  "verdict": "ok"
+ },
+ "c6-u11-d4-a3": {
+  "text": "我最鍾意主角",
+  "verdict": "ok"
+ },
+ "c6-u11-d4-a4": {
+  "text": "都唔係好鍾意",
+  "verdict": "ok"
+ },
+ "c6-u11-d4-a5": {
+  "text": "個個都寫得好好",
+  "verdict": "ok"
+ },
+ "c6-u11-d5": {
+  "text": "個結局象徵乜嘢",
+  "verdict": "ok"
+ },
+ "c6-u11-d6": {
+  "text": "象徵新嘅開始",
+  "verdict": "ok"
+ },
+ "c6-u11-p1": {
+  "text": "呢本書反映咗社會問題",
+  "verdict": "ok"
+ },
+ "c6-u11-p2": {
+  "text": "呢個人物寫得好深刻",
+  "verdict": "ok"
+ },
+ "c6-u12-d1": {
+  "text": "你覺得補習社有冇用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2": {
+  "text": "我覺得冇乜用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a1": {
+  "text": "我覺得冇乜用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a2": {
+  "text": "冇乜用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a3": {
+  "text": "我覺得有用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a4": {
+  "text": "有用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a5": {
+  "text": "有少少用",
+  "verdict": "ok"
+ },
+ "c6-u12-d2-a6": {
+  "text": "睇情況",
+  "verdict": "ok"
+ },
+ "c6-u12-d3": {
+  "text": "咁乜嘢最重要",
+  "verdict": "ok"
+ },
+ "c6-u12-d4": {
+  "text": "興趣同能力最重要",
+  "verdict": "ok"
+ },
+ "c6-u12-p1": {
+  "text": "啲細路嘅功課太多",
+  "verdict": "ok"
+ },
+ "c6-u12-p2": {
+  "text": "成績唔係最重要",
+  "verdict": "ok"
+ },
+ "c6-u13-d1": {
+  "text": "聽講你辭咗職",
+  "verdict": "ok"
+ },
+ "c6-u13-d2": {
+  "text": "係呀我打算創業",
+  "verdict": "ok"
+ },
+ "c6-u13-d3": {
+  "text": "你唔怕冒險咩",
+  "verdict": "ok"
+ },
+ "c6-u13-d4": {
+  "text": "唔怕呢個係我嘅夢想",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a1": {
+  "text": "唔怕呢個係我嘅夢想",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a2": {
+  "text": "唔怕",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a3": {
+  "text": "唔係好怕",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a4": {
+  "text": "有啲怕",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a5": {
+  "text": "梗係怕啦",
+  "verdict": "ok"
+ },
+ "c6-u13-d4-a6": {
+  "text": "怕但係都想試",
+  "verdict": "ok"
+ },
+ "c6-u13-d5": {
+  "text": "祝你成功",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c6-u13-d6": {
+  "text": "多謝你嘅支持",
+  "verdict": "ok"
+ },
+ "c6-u13-p1": {
+  "text": "我打算辭職創業",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c6-u13-p2": {
+  "text": "呢個係一個好機會",
+  "verdict": "ok"
+ },
+ "c6-u14-d1": {
+  "text": "週末嚟我屋企食飯啦",
+  "verdict": "ok"
+ },
+ "c6-u14-d2": {
+  "text": "你嘅好意我心領",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a1": {
+  "text": "你嘅好意我心領",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a2": {
+  "text": "真係唔好意思",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a3": {
+  "text": "我再諗諗",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a4": {
+  "text": "有機會先",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a5": {
+  "text": "唔係幾方便",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a6": {
+  "text": "好呀多謝",
+  "verdict": "ok"
+ },
+ "c6-u14-d2-a7": {
+  "text": "好呀",
+  "verdict": "ok"
+ },
+ "c6-u14-d3": {
+  "text": "咁下次啦",
+  "verdict": "ok"
+ },
+ "c6-u14-d4": {
+  "text": "好呀有機會先",
+  "verdict": "ok"
+ },
+ "c6-u14-p1": {
+  "text": "你嘅好意我心領",
+  "verdict": "ok"
+ },
+ "c6-u14-p2": {
+  "text": "真係唔好意思",
+  "verdict": "ok"
+ },
+ "c6-u15-d1": {
+  "text": "你學廣東話幾耐喇",
+  "verdict": "ok"
+ },
+ "c6-u15-d10": {
+  "text": "回頭睇都係好經歷",
+  "verdict": "ok"
+ },
+ "c6-u15-d2": {
+  "text": "就快兩年喇",
+  "verdict": "ok"
+ },
+ "c6-u15-d3": {
+  "text": "學廣東話改變咗你乜嘢",
+  "verdict": "ok"
+ },
+ "c6-u15-d4": {
+  "text": "我識咗好多朋友",
+  "verdict": "ok"
+ },
+ "c6-u15-d5": {
+  "text": "你將來有咩目標",
+  "verdict": "ok"
+ },
+ "c6-u15-d6": {
+  "text": "我想喺香港搵工",
+  "verdict": "ok"
+ },
+ "c6-u15-d7": {
+  "text": "如果唔成功呢",
+  "verdict": "ok"
+ },
+ "c6-u15-d8": {
+  "text": "咁就順其自然啦",
+  "verdict": "ok"
+ },
+ "c6-u15-d9": {
+  "text": "你講得真好",
+  "verdict": "ok"
+ },
+ "c6-u2-d1": {
+  "text": "你遇到咩問題",
+  "verdict": "ok"
+ },
+ "c6-u2-d2": {
+  "text": "業主唔退按金",
+  "verdict": "ok"
+ },
+ "c6-u2-d3": {
+  "text": "你有冇簽合約",
+  "verdict": "ok"
+ },
+ "c6-u2-d4": {
+  "text": "簽咗",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a1": {
+  "text": "簽咗",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a2": {
+  "text": "我簽咗",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a3": {
+  "text": "簽咗名",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a4": {
+  "text": "仲未簽",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a5": {
+  "text": "未簽",
+  "verdict": "ok"
+ },
+ "c6-u2-d4-a6": {
+  "text": "冇簽",
+  "verdict": "ok"
+ },
+ "c6-u2-d5": {
+  "text": "咁你可以搵律師",
+  "verdict": "ok"
+ },
+ "c6-u2-d6": {
+  "text": "合約寫得好清楚",
+  "verdict": "ok"
+ },
+ "c6-u2-p1": {
+  "text": "業主唔退按金",
+  "verdict": "ok"
+ },
+ "c6-u2-p2": {
+  "text": "合約寫得好清楚",
+  "verdict": "ok"
+ },
+ "c6-u3-d1": {
+  "text": "新版本幾時上線",
+  "verdict": "ok"
+ },
+ "c6-u3-d2": {
+  "text": "測試好就上線",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a1": {
+  "text": "測試好就上線",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a2": {
+  "text": "今晚",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a3": {
+  "text": "聽日",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a4": {
+  "text": "下個星期",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a5": {
+  "text": "仲未確定",
+  "verdict": "ok"
+ },
+ "c6-u3-d2-a6": {
+  "text": "仲要測試",
+  "verdict": "ok"
+ },
+ "c6-u3-d3": {
+  "text": "伺服器又出咗問題",
+  "verdict": "ok"
+ },
+ "c6-u3-d4": {
+  "text": "可能有漏洞",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c6-u3-d5": {
+  "text": "咁快啲更新啦",
+  "verdict": "ok"
+ },
+ "c6-u3-d6": {
+  "text": "好我而家處理",
+  "verdict": "ok"
+ },
+ "c6-u3-p1": {
+  "text": "系統出咗問題",
+  "verdict": "ok"
+ },
+ "c6-u3-p2": {
+  "text": "今晚可唔可以上線",
+  "verdict": "ok"
+ },
+ "c6-u4-d1": {
+  "text": "最近物價點呀",
+  "verdict": "ok"
+ },
+ "c6-u4-d2": {
+  "text": "啲嘢越嚟越貴",
+  "verdict": "ok"
+ },
+ "c6-u4-d3": {
+  "text": "你平時點樣理財",
+  "verdict": "ok"
+ },
+ "c6-u4-d4": {
+  "text": "我淨係儲錢",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a1": {
+  "text": "我淨係儲錢",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a2": {
+  "text": "儲錢",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a3": {
+  "text": "存銀行",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a4": {
+  "text": "買啲股票",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a5": {
+  "text": "我唔識理財",
+  "verdict": "ok"
+ },
+ "c6-u4-d4-a6": {
+  "text": "我唔係好識理財",
+  "verdict": "ok"
+ },
+ "c6-u4-d5": {
+  "text": "股票風險太大喇",
+  "verdict": "ok"
+ },
+ "c6-u4-d6": {
+  "text": "係呀投資有風險",
+  "verdict": "ok"
+ },
+ "c6-u4-p1": {
+  "text": "啲嘢越嚟越貴",
+  "verdict": "ok"
+ },
+ "c6-u4-p2": {
+  "text": "投資有風險",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "c6-u5-d1": {
+  "text": "會議即將開始口語點講",
+  "verdict": "ok"
+ },
+ "c6-u5-d2": {
+  "text": "會議就快開始",
+  "verdict": "ok"
+ },
+ "c6-u5-d3": {
+  "text": "尚未呢",
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
+ },
+ "c6-u5-d4": {
+  "text": "即係仲未",
+  "verdict": "ok"
+ },
+ "c6-u5-d5": {
+  "text": "是否呢",
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
+ },
+ "c6-u5-d6": {
+  "text": "即係係唔係",
+  "verdict": "ok"
+ },
+ "c6-u5-p1": {
+  "text": "會議即將開始",
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
+ },
+ "c6-u5-p2": {
+  "text": "目前尚未確定",
+  "verdict": "ruling: written style taught on purpose (Stage 6 \"Written and spoken style\" contrasts it with speech)"
+ },
+ "c6-u6-d1": {
+  "text": "我冇咗份工好唔開心",
+  "verdict": "ok"
+ },
+ "c6-u6-d2": {
+  "text": "塞翁失馬",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u6-d2-a1": {
+  "text": "塞翁失馬",
+  "verdict": "ok"
+ },
+ "c6-u6-d2-a2": {
+  "text": "船到橋頭自然直",
+  "verdict": "ok"
+ },
+ "c6-u6-d2-a3": {
+  "text": "塞翁失馬焉知非福",
+  "verdict": "ok"
+ },
+ "c6-u6-d2-a4": {
+  "text": "唔好唔開心",
+  "verdict": "ok"
+ },
+ "c6-u6-d2-a5": {
+  "text": "唔使擔心",
+  "verdict": "ok"
+ },
+ "c6-u6-d2-a6": {
+  "text": "會好嘅",
+  "verdict": "ok"
+ },
+ "c6-u6-d3": {
+  "text": "我想快啲學好廣東話",
+  "verdict": "ok"
+ },
+ "c6-u6-d4": {
+  "text": "唔好急欲速則不達",
+  "verdict": "ok"
+ },
+ "c6-u6-d5": {
+  "text": "你點解仲讀緊書",
+  "verdict": "ok"
+ },
+ "c6-u6-d6": {
+  "text": "活到老學到老",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u6-p1": {
+  "text": "我成日話活到老學到老",
+  "verdict": "ok"
+ },
+ "c6-u6-p2": {
+  "text": "唔好急欲速則不達",
+  "verdict": "ok"
+ },
+ "c6-u7-d1": {
+  "text": "你識唔識背唐詩",
+  "verdict": "ok"
+ },
+ "c6-u7-d2": {
+  "text": "識背幾首",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a1": {
+  "text": "識背幾首",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a2": {
+  "text": "我識背幾首",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a3": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a4": {
+  "text": "識",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a5": {
+  "text": "唔識",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a6": {
+  "text": "識背靜夜思",
+  "verdict": "ok"
+ },
+ "c6-u7-d2-a7": {
+  "text": "淨係識一首",
+  "verdict": "ok"
+ },
+ "c6-u7-d3": {
+  "text": "床前明月光",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u7-d4": {
+  "text": "疑是地上霜",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u7-d5": {
+  "text": "舉頭望明月",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u7-d6": {
+  "text": "低頭思故鄉",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u7-p1": {
+  "text": "呢首詩係李白寫嘅",
+  "verdict": "ok"
+ },
+ "c6-u7-p2": {
+  "text": "我識背呢首詩",
+  "verdict": "ok"
+ },
+ "c6-u8-d1": {
+  "text": "點解新年要食髮菜",
+  "verdict": "ok"
+ },
+ "c6-u8-d2": {
+  "text": "因為髮菜同發財係諧音",
+  "verdict": "ok"
+ },
+ "c6-u8-d3": {
+  "text": "新年點解食魚",
+  "verdict": "ok"
+ },
+ "c6-u8-d4": {
+  "text": "年年有餘",
+  "verdict": "ruling: set phrase, idiom or Tang poem, said the same in Cantonese"
+ },
+ "c6-u8-d4-a1": {
+  "text": "年年有餘",
+  "verdict": "ok"
+ },
+ "c6-u8-d4-a2": {
+  "text": "因為年年有餘",
+  "verdict": "ok"
+ },
+ "c6-u8-d4-a3": {
+  "text": "好意頭",
+  "verdict": "ok"
+ },
+ "c6-u8-d4-a4": {
+  "text": "因為好意頭",
+  "verdict": "ok"
+ },
+ "c6-u8-d4-a5": {
+  "text": "因為魚同餘係諧音",
+  "verdict": "ok"
+ },
+ "c6-u8-d5": {
+  "text": "可唔可以送鐘畀朋友",
+  "verdict": "ok"
+ },
+ "c6-u8-d6": {
+  "text": "唔得唔好意頭",
+  "verdict": "ok"
+ },
+ "c6-u8-d6-a1": {
+  "text": "唔得唔好意頭",
+  "verdict": "ok"
+ },
+ "c6-u8-d6-a2": {
+  "text": "唔得",
+  "verdict": "ok"
+ },
+ "c6-u8-d6-a3": {
+  "text": "唔可以",
+  "verdict": "ok"
+ },
+ "c6-u8-d6-a4": {
+  "text": "唔好意頭",
+  "verdict": "ok"
+ },
+ "c6-u8-d6-a5": {
+  "text": "送鐘聽落似送終",
+  "verdict": "ok"
+ },
+ "c6-u8-p1": {
+  "text": "點解新年要食髮菜",
+  "verdict": "ok"
+ },
+ "c6-u8-p2": {
+  "text": "年年有餘",
+  "verdict": "ok"
+ },
+ "c6-u8-p3": {
+  "text": "因為髮菜同發財係諧音",
+  "verdict": "ok"
+ },
+ "c6-u9-d1": {
+  "text": "你要離開香港喇",
+  "verdict": "ok"
+ },
+ "c6-u9-d2": {
+  "text": "係呀真係捨唔得",
+  "verdict": "ok"
+ },
+ "c6-u9-d3": {
+  "text": "你掙扎緊乜嘢",
+  "verdict": "ok"
+ },
+ "c6-u9-d4": {
+  "text": "唔知應唔應該轉工",
+  "verdict": "ok"
+ },
+ "c6-u9-d5": {
+  "text": "你後唔後悔嚟香港",
+  "verdict": "ok"
+ },
+ "c6-u9-d6": {
+  "text": "唔後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a1": {
+  "text": "唔後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a2": {
+  "text": "我唔後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a3": {
+  "text": "一啲都唔後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a4": {
+  "text": "有啲後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a5": {
+  "text": "後悔",
+  "verdict": "ok"
+ },
+ "c6-u9-d6-a6": {
+  "text": "講唔清",
+  "verdict": "ok"
+ },
+ "c6-u9-p1": {
+  "text": "我真係捨唔得走",
+  "verdict": "ok"
+ },
+ "c6-u9-p2": {
+  "text": "我有啲掙扎",
+  "verdict": "ok"
+ },
+ "cs-u1-d1": {
+  "text": "幾位呀",
+  "verdict": "ok"
+ },
+ "cs-u1-d10": {
+  "text": "一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a1": {
+  "text": "一杯凍檸茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a2": {
+  "text": "一杯熱奶茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a3": {
+  "text": "一杯可樂",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a4": {
+  "text": "我要凍檸茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a5": {
+  "text": "我要熱奶茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a6": {
+  "text": "我要可樂",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a7": {
+  "text": "凍檸茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a8": {
+  "text": "熱奶茶",
+  "verdict": "ok"
+ },
+ "cs-u1-d10-a9": {
+  "text": "可樂",
+  "verdict": "ok"
+ },
+ "cs-u1-d11": {
+  "text": "仲要唔要其他嘢",
+  "verdict": "ok"
+ },
+ "cs-u1-d12": {
+  "text": "唔使喇唔該",
+  "verdict": "ok"
+ },
+ "cs-u1-d13": {
+  "text": "唔該埋單",
+  "verdict": "ok"
+ },
+ "cs-u1-d14": {
+  "text": "一共八十五蚊",
+  "verdict": "ok"
+ },
+ "cs-u1-d15": {
+  "text": "可唔可以碌卡",
+  "verdict": "ok"
+ },
+ "cs-u1-d16": {
+  "text": "得",
+  "verdict": "ok"
+ },
+ "cs-u1-d17": {
+  "text": "唔該晒好好食",
+  "verdict": "ok"
+ },
+ "cs-u1-d2": {
+  "text": "兩位",
+  "verdict": "ruling: same words in everyday spoken Cantonese"
+ },
+ "cs-u1-d2-a1": {
+  "text": "兩位",
+  "verdict": "ok"
+ },
+ "cs-u1-d2-a2": {
+  "text": "三位",
+  "verdict": "ok"
+ },
+ "cs-u1-d2-a3": {
+  "text": "四位",
+  "verdict": "ok"
+ },
+ "cs-u1-d2-a4": {
+  "text": "兩個人",
+  "verdict": "ok"
+ },
+ "cs-u1-d2-a5": {
+  "text": "三個人",
+  "verdict": "ok"
+ },
+ "cs-u1-d2-a6": {
+  "text": "四個人",
+  "verdict": "ok"
+ },
+ "cs-u1-d3": {
+  "text": "呢邊坐呢個係餐牌",
+  "verdict": "ok"
+ },
+ "cs-u1-d4": {
+  "text": "唔該",
+  "verdict": "ok"
+ },
+ "cs-u1-d5": {
+  "text": "食乜嘢呀",
+  "verdict": "ok"
+ },
+ "cs-u1-d6": {
+  "text": "我要一碗牛腩麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a1": {
+  "text": "我要牛腩麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a2": {
+  "text": "我要雲吞麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a3": {
+  "text": "我要炒飯",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a4": {
+  "text": "牛腩麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a5": {
+  "text": "雲吞麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a6": {
+  "text": "炒飯",
+  "verdict": "ok"
+ },
+ "cs-u1-d6-a7": {
+  "text": "我要一碗牛腩麵",
+  "verdict": "ok"
+ },
+ "cs-u1-d7": {
+  "text": "要唔要辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d8": {
+  "text": "走辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d8-a1": {
+  "text": "走辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d8-a2": {
+  "text": "唔要辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d8-a3": {
+  "text": "要辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d8-a4": {
+  "text": "少少辣",
+  "verdict": "ok"
+ },
+ "cs-u1-d9": {
+  "text": "飲乜嘢呀",
+  "verdict": "ok"
+ },
+ "cs-u2-d1": {
+  "text": "去邊度呀",
+  "verdict": "ok"
+ },
+ "cs-u2-d10": {
+  "text": "你識講廣東話喎",
+  "verdict": "ok"
+ },
+ "cs-u2-d11": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "cs-u2-d11-a1": {
+  "text": "識少少",
+  "verdict": "ok"
+ },
+ "cs-u2-d11-a2": {
+  "text": "少少",
+  "verdict": "ok"
+ },
+ "cs-u2-d11-a3": {
+  "text": "我識講少少",
+  "verdict": "ok"
+ },
+ "cs-u2-d12": {
+  "text": "到喇",
+  "verdict": "ok"
+ },
+ "cs-u2-d13": {
+  "text": "幾多錢",
+  "verdict": "ok"
+ },
+ "cs-u2-d14": {
+  "text": "三百二十蚊",
+  "verdict": "ok"
+ },
+ "cs-u2-d15": {
+  "text": "可唔可以用八達通",
+  "verdict": "ok"
+ },
+ "cs-u2-d16": {
+  "text": "可以",
+  "verdict": "ok"
+ },
+ "cs-u2-d17": {
+  "text": "唔該晒拜拜",
+  "verdict": "ok"
+ },
+ "cs-u2-d2": {
+  "text": "唔該去機場",
+  "verdict": "ok"
+ },
+ "cs-u2-d3": {
+  "text": "好",
+  "verdict": "ok"
+ },
+ "cs-u2-d4": {
+  "text": "大概幾多錢",
+  "verdict": "ok"
+ },
+ "cs-u2-d5": {
+  "text": "三百蚊左右",
+  "verdict": "ok"
+ },
+ "cs-u2-d6": {
+  "text": "要幾耐",
+  "verdict": "ok"
+ },
+ "cs-u2-d7": {
+  "text": "半個鐘左右",
+  "verdict": "ok"
+ },
+ "cs-u2-d8": {
+  "text": "你嚟旅行呀",
+  "verdict": "ok"
+ },
+ "cs-u2-d9": {
+  "text": "係呀嚟旅行",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a1": {
+  "text": "係呀",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a2": {
+  "text": "嚟旅行",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a3": {
+  "text": "我嚟旅行",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a4": {
+  "text": "唔係我嚟返工",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a5": {
+  "text": "嚟返工",
+  "verdict": "ok"
+ },
+ "cs-u2-d9-a6": {
+  "text": "嚟公幹",
+  "verdict": "ok"
+ },
+ "cs-u3-d1": {
+  "text": "歡迎歡迎快啲入嚟",
+  "verdict": "ok"
+ },
+ "cs-u3-d10": {
+  "text": "你屋企有幾多個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11": {
+  "text": "我屋企有四個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a1": {
+  "text": "我屋企有三個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a2": {
+  "text": "我屋企有四個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a3": {
+  "text": "我屋企有五個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a4": {
+  "text": "三個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a5": {
+  "text": "四個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a6": {
+  "text": "五個人",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a7": {
+  "text": "三個",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a8": {
+  "text": "四個",
+  "verdict": "ok"
+ },
+ "cs-u3-d11-a9": {
+  "text": "五個",
+  "verdict": "ok"
+ },
+ "cs-u3-d12": {
+  "text": "你爸爸媽媽身體好唔好呀",
+  "verdict": "ok"
+ },
+ "cs-u3-d13": {
+  "text": "佢哋身體好好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a1": {
+  "text": "佢哋身體好好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a2": {
+  "text": "身體好好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a3": {
+  "text": "好好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a4": {
+  "text": "幾好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a5": {
+  "text": "都幾好",
+  "verdict": "ok"
+ },
+ "cs-u3-d13-a6": {
+  "text": "麻麻哋",
+  "verdict": "ok"
+ },
+ "cs-u3-d14": {
+  "text": "飲多碗湯啦",
+  "verdict": "ok"
+ },
+ "cs-u3-d15": {
+  "text": "我好飽喇唔該",
+  "verdict": "ok"
+ },
+ "cs-u3-d16": {
+  "text": "多謝你哋請我食飯",
+  "verdict": "ok"
+ },
+ "cs-u3-d17": {
+  "text": "得閒多啲嚟玩",
+  "verdict": "ok"
+ },
+ "cs-u3-d2": {
+  "text": "叔叔姨姨好",
+  "verdict": "ok"
+ },
+ "cs-u3-d3": {
+  "text": "呢份係畀你哋嘅",
+  "verdict": "ok"
+ },
+ "cs-u3-d4": {
+  "text": "你太客氣喇",
+  "verdict": "ok"
+ },
+ "cs-u3-d5": {
+  "text": "坐啦食得飯喇",
+  "verdict": "ok"
+ },
+ "cs-u3-d6": {
+  "text": "你食唔食得辣",
+  "verdict": "ok"
+ },
+ "cs-u3-d7": {
+  "text": "食少少",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a1": {
+  "text": "食少少",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a2": {
+  "text": "食得",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a3": {
+  "text": "我食得辣",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a4": {
+  "text": "唔食得",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a5": {
+  "text": "我唔食得辣",
+  "verdict": "ok"
+ },
+ "cs-u3-d7-a6": {
+  "text": "少少",
+  "verdict": "ok"
+ },
+ "cs-u3-d8": {
+  "text": "唔好客氣多啲食",
+  "verdict": "ok"
+ },
+ "cs-u3-d9": {
+  "text": "唔該好好食",
+  "verdict": "ok"
+ }
+}

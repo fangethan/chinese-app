@@ -1,0 +1,10586 @@
+{
+ "m0-u10-p1": {
+  "text": "你好吗",
+  "verdict": "ok"
+ },
+ "m0-u4-p1": {
+  "text": "谢谢妈妈",
+  "verdict": "ok"
+ },
+ "m1-s1-1": {
+  "text": "王明是美国人",
+  "verdict": "ok"
+ },
+ "m1-s1-2": {
+  "text": "他住在北京",
+  "verdict": "ok"
+ },
+ "m1-s1-3": {
+  "text": "他是学生",
+  "verdict": "ok"
+ },
+ "m1-s1-4": {
+  "text": "他会说中文",
+  "verdict": "ok"
+ },
+ "m1-s1-5": {
+  "text": "他也会说一点广东话",
+  "verdict": "ok"
+ },
+ "m1-s1-6": {
+  "text": "他喜欢喝茶",
+  "verdict": "ok"
+ },
+ "m1-s1-7": {
+  "text": "他不喜欢咖啡",
+  "verdict": "ok"
+ },
+ "m1-s1-q1": {
+  "text": "王明是哪国人",
+  "verdict": "ok"
+ },
+ "m1-s1-q1-a1": {
+  "text": "他是美国人",
+  "verdict": "ok"
+ },
+ "m1-s1-q1-a2": {
+  "text": "王明是美国人",
+  "verdict": "ok"
+ },
+ "m1-s1-q1-a3": {
+  "text": "是美国人",
+  "verdict": "ok"
+ },
+ "m1-s1-q1-a4": {
+  "text": "美国人",
+  "verdict": "ok"
+ },
+ "m1-s1-q1-a5": {
+  "text": "美国",
+  "verdict": "ok"
+ },
+ "m1-s1-q2": {
+  "text": "他住在哪里",
+  "verdict": "ok"
+ },
+ "m1-s1-q2-a1": {
+  "text": "他住在北京",
+  "verdict": "ok"
+ },
+ "m1-s1-q2-a2": {
+  "text": "住在北京",
+  "verdict": "ok"
+ },
+ "m1-s1-q2-a3": {
+  "text": "在北京",
+  "verdict": "ok"
+ },
+ "m1-s1-q2-a4": {
+  "text": "北京",
+  "verdict": "ok"
+ },
+ "m1-s1-q3": {
+  "text": "他喜欢喝什么",
+  "verdict": "ok"
+ },
+ "m1-s1-q3-a1": {
+  "text": "他喜欢喝茶",
+  "verdict": "ok"
+ },
+ "m1-s1-q3-a2": {
+  "text": "喜欢喝茶",
+  "verdict": "ok"
+ },
+ "m1-s1-q3-a3": {
+  "text": "喝茶",
+  "verdict": "ok"
+ },
+ "m1-s1-q3-a4": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "m1-s1-q4": {
+  "text": "他是老师吗",
+  "verdict": "ok"
+ },
+ "m1-s1-q4-a1": {
+  "text": "不是",
+  "verdict": "ok"
+ },
+ "m1-s1-q4-a2": {
+  "text": "他不是老师",
+  "verdict": "ok"
+ },
+ "m1-s1-q4-a3": {
+  "text": "他是学生",
+  "verdict": "ok"
+ },
+ "m1-s1-q4-a4": {
+  "text": "不是他是学生",
+  "verdict": "ok"
+ },
+ "m1-s1-q4-a5": {
+  "text": "是学生",
+  "verdict": "ok"
+ },
+ "m1-s2-1": {
+  "text": "今天是星期六",
+  "verdict": "ok"
+ },
+ "m1-s2-2": {
+  "text": "王明和朋友在咖啡店",
+  "verdict": "ok"
+ },
+ "m1-s2-3": {
+  "text": "王明要一杯茶",
+  "verdict": "ok"
+ },
+ "m1-s2-4": {
+  "text": "他的朋友要一杯咖啡",
+  "verdict": "ok"
+ },
+ "m1-s2-5": {
+  "text": "一共三十块",
+  "verdict": "ok"
+ },
+ "m1-s2-6": {
+  "text": "太贵了",
+  "verdict": "ok"
+ },
+ "m1-s2-q1": {
+  "text": "今天星期几",
+  "verdict": "ok"
+ },
+ "m1-s2-q1-a1": {
+  "text": "今天星期六",
+  "verdict": "ok"
+ },
+ "m1-s2-q1-a2": {
+  "text": "今天是星期六",
+  "verdict": "ok"
+ },
+ "m1-s2-q1-a3": {
+  "text": "星期六",
+  "verdict": "ok"
+ },
+ "m1-s2-q1-a4": {
+  "text": "是星期六",
+  "verdict": "ok"
+ },
+ "m1-s2-q2": {
+  "text": "王明要什么",
+  "verdict": "ok"
+ },
+ "m1-s2-q2-a1": {
+  "text": "他要一杯茶",
+  "verdict": "ok"
+ },
+ "m1-s2-q2-a2": {
+  "text": "要一杯茶",
+  "verdict": "ok"
+ },
+ "m1-s2-q2-a3": {
+  "text": "一杯茶",
+  "verdict": "ok"
+ },
+ "m1-s2-q2-a4": {
+  "text": "他要茶",
+  "verdict": "ok"
+ },
+ "m1-s2-q2-a5": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "m1-s2-q3": {
+  "text": "一共多少钱",
+  "verdict": "ok"
+ },
+ "m1-s2-q3-a1": {
+  "text": "一共三十块",
+  "verdict": "ok"
+ },
+ "m1-s2-q3-a2": {
+  "text": "三十块",
+  "verdict": "ok"
+ },
+ "m1-s2-q3-a3": {
+  "text": "三十",
+  "verdict": "ok"
+ },
+ "m1-s2-q4": {
+  "text": "贵不贵",
+  "verdict": "ok"
+ },
+ "m1-s2-q4-a1": {
+  "text": "太贵了",
+  "verdict": "ok"
+ },
+ "m1-s2-q4-a2": {
+  "text": "太贵",
+  "verdict": "ok"
+ },
+ "m1-s2-q4-a3": {
+  "text": "很贵",
+  "verdict": "ok"
+ },
+ "m1-s2-q4-a4": {
+  "text": "贵",
+  "verdict": "ok"
+ },
+ "m1-u1-d1": {
+  "text": "早上好",
+  "verdict": "ok"
+ },
+ "m1-u1-d2": {
+  "text": "早上好",
+  "verdict": "ok"
+ },
+ "m1-u1-d3": {
+  "text": "你好吗",
+  "verdict": "ok"
+ },
+ "m1-u1-d4": {
+  "text": "我很好谢谢",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a1": {
+  "text": "我很好谢谢",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a10": {
+  "text": "不错",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a11": {
+  "text": "还不错",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a12": {
+  "text": "我很好你呢",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a2": {
+  "text": "我很好",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a3": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a4": {
+  "text": "很好谢谢",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a5": {
+  "text": "还好",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a6": {
+  "text": "还好谢谢",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a7": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a8": {
+  "text": "我不太好",
+  "verdict": "ok"
+ },
+ "m1-u1-d4-a9": {
+  "text": "我还好",
+  "verdict": "ok"
+ },
+ "m1-u1-p1": {
+  "text": "你好吗",
+  "verdict": "ok"
+ },
+ "m1-u1-p2": {
+  "text": "我很好",
+  "verdict": "ok"
+ },
+ "m1-u10-d1": {
+  "text": "现在几点",
+  "verdict": "ok"
+ },
+ "m1-u10-d2": {
+  "text": "三点半",
+  "verdict": "ok"
+ },
+ "m1-u10-d3": {
+  "text": "谢谢",
+  "verdict": "ok"
+ },
+ "m1-u10-p1": {
+  "text": "现在几点",
+  "verdict": "ok"
+ },
+ "m1-u10-p2": {
+  "text": "三点半",
+  "verdict": "ok"
+ },
+ "m1-u11-d1": {
+  "text": "今天星期几",
+  "verdict": "ok"
+ },
+ "m1-u11-d2": {
+  "text": "今天星期五",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a1": {
+  "text": "今天星期一",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a10": {
+  "text": "今天是星期二",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a11": {
+  "text": "今天是星期三",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a12": {
+  "text": "今天是星期四",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a13": {
+  "text": "今天是星期五",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a14": {
+  "text": "今天是星期六",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a15": {
+  "text": "今天是星期天",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a16": {
+  "text": "今天是星期日",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a17": {
+  "text": "星期一",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a18": {
+  "text": "星期二",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a19": {
+  "text": "星期三",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a2": {
+  "text": "今天星期二",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a20": {
+  "text": "星期四",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a21": {
+  "text": "星期五",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a22": {
+  "text": "星期六",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a23": {
+  "text": "星期天",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a24": {
+  "text": "星期日",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a25": {
+  "text": "是星期一",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a26": {
+  "text": "是星期二",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a27": {
+  "text": "是星期三",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a28": {
+  "text": "是星期四",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a29": {
+  "text": "是星期五",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a3": {
+  "text": "今天星期三",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a30": {
+  "text": "是星期六",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a31": {
+  "text": "是星期天",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a32": {
+  "text": "是星期日",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a4": {
+  "text": "今天星期四",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a5": {
+  "text": "今天星期五",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a6": {
+  "text": "今天星期六",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a7": {
+  "text": "今天星期天",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a8": {
+  "text": "今天星期日",
+  "verdict": "ok"
+ },
+ "m1-u11-d2-a9": {
+  "text": "今天是星期一",
+  "verdict": "ok"
+ },
+ "m1-u11-d3": {
+  "text": "你的生日是几月几号",
+  "verdict": "ok"
+ },
+ "m1-u11-d4": {
+  "text": "十月一号",
+  "verdict": "ok"
+ },
+ "m1-u11-p1": {
+  "text": "今天星期几",
+  "verdict": "ok"
+ },
+ "m1-u11-p2": {
+  "text": "今天几号",
+  "verdict": "ok"
+ },
+ "m1-u12-d1": {
+  "text": "请问地铁站在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a1": {
+  "text": "请问洗手间在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a2": {
+  "text": "请问厕所在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a3": {
+  "text": "请问地铁站在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a4": {
+  "text": "请问酒店在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a5": {
+  "text": "洗手间在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a6": {
+  "text": "厕所在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a7": {
+  "text": "地铁站在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d1-a8": {
+  "text": "酒店在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-d2": {
+  "text": "在那里",
+  "verdict": "ok"
+ },
+ "m1-u12-d3": {
+  "text": "谢谢",
+  "verdict": "ok"
+ },
+ "m1-u12-p1": {
+  "text": "洗手间在哪里",
+  "verdict": "ok"
+ },
+ "m1-u12-p2": {
+  "text": "就在那里",
+  "verdict": "ok"
+ },
+ "m1-u13-d1": {
+  "text": "你喜欢什么",
+  "verdict": "ok"
+ },
+ "m1-u13-d2": {
+  "text": "我喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a1": {
+  "text": "我喜欢看书",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a10": {
+  "text": "看书",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a11": {
+  "text": "听音乐",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a12": {
+  "text": "看电影",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a13": {
+  "text": "做饭",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a14": {
+  "text": "喝茶",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a15": {
+  "text": "喝咖啡",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a16": {
+  "text": "唱歌",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a17": {
+  "text": "跑步",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a18": {
+  "text": "游泳",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a2": {
+  "text": "我喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a3": {
+  "text": "我喜欢看电影",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a4": {
+  "text": "我喜欢做饭",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a5": {
+  "text": "我喜欢喝茶",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a6": {
+  "text": "我喜欢喝咖啡",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a7": {
+  "text": "我喜欢唱歌",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a8": {
+  "text": "我喜欢跑步",
+  "verdict": "ok"
+ },
+ "m1-u13-d2-a9": {
+  "text": "我喜欢游泳",
+  "verdict": "ok"
+ },
+ "m1-u13-d3": {
+  "text": "你喜欢看电影吗",
+  "verdict": "ok"
+ },
+ "m1-u13-d4": {
+  "text": "很喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a1": {
+  "text": "很喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a2": {
+  "text": "喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a3": {
+  "text": "我很喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a4": {
+  "text": "我喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a5": {
+  "text": "不喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a6": {
+  "text": "我不喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a7": {
+  "text": "还好",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a8": {
+  "text": "不太喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-d4-a9": {
+  "text": "我不太喜欢",
+  "verdict": "ok"
+ },
+ "m1-u13-p1": {
+  "text": "我喜欢看书",
+  "verdict": "ok"
+ },
+ "m1-u13-p2": {
+  "text": "你喜欢什么",
+  "verdict": "ok"
+ },
+ "m1-u14-d1": {
+  "text": "你好你叫什么名字",
+  "verdict": "ok"
+ },
+ "m1-u14-d2": {
+  "text": "你好我叫王明",
+  "verdict": "ok"
+ },
+ "m1-u14-d3": {
+  "text": "你是哪国人",
+  "verdict": "ok"
+ },
+ "m1-u14-d4": {
+  "text": "我是美国人",
+  "verdict": "ok"
+ },
+ "m1-u14-d5": {
+  "text": "你住在哪里",
+  "verdict": "ok"
+ },
+ "m1-u14-d6": {
+  "text": "我住在北京",
+  "verdict": "ok"
+ },
+ "m1-u14-d7": {
+  "text": "很高兴认识你",
+  "verdict": "ok"
+ },
+ "m1-u14-d8": {
+  "text": "我也很高兴认识你",
+  "verdict": "ok"
+ },
+ "m1-u14-p1": {
+  "text": "我也很高兴",
+  "verdict": "ok"
+ },
+ "m1-u15-d1": {
+  "text": "服务员",
+  "verdict": "ok"
+ },
+ "m1-u15-d2": {
+  "text": "你好你要什么",
+  "verdict": "ok"
+ },
+ "m1-u15-d3": {
+  "text": "我要一杯咖啡",
+  "verdict": "ok"
+ },
+ "m1-u15-d4": {
+  "text": "还要别的吗",
+  "verdict": "ok"
+ },
+ "m1-u15-d5": {
+  "text": "不要了谢谢",
+  "verdict": "ok"
+ },
+ "m1-u15-d6": {
+  "text": "一共二十八块",
+  "verdict": "ok"
+ },
+ "m1-u15-d7": {
+  "text": "好的给你",
+  "verdict": "ok"
+ },
+ "m1-u15-p1": {
+  "text": "一杯咖啡",
+  "verdict": "ok"
+ },
+ "m1-u15-p2": {
+  "text": "一共多少钱",
+  "verdict": "ok"
+ },
+ "m1-u2-d1": {
+  "text": "你叫什么名字",
+  "verdict": "ok"
+ },
+ "m1-u2-d2": {
+  "text": "我叫王明",
+  "verdict": "ok"
+ },
+ "m1-u2-d3": {
+  "text": "你是老师吗",
+  "verdict": "ok"
+ },
+ "m1-u2-d4": {
+  "text": "不是我是学生",
+  "verdict": "ok"
+ },
+ "m1-u2-p1": {
+  "text": "我是学生",
+  "verdict": "ok"
+ },
+ "m1-u2-p2": {
+  "text": "你叫什么名字",
+  "verdict": "ok"
+ },
+ "m1-u3-d1": {
+  "text": "一二三四五",
+  "verdict": "ok"
+ },
+ "m1-u3-d2": {
+  "text": "六七八九",
+  "verdict": "ok"
+ },
+ "m1-u3-d3": {
+  "text": "十",
+  "verdict": "ok"
+ },
+ "m1-u3-p1": {
+  "text": "一二三四五",
+  "verdict": "ok"
+ },
+ "m1-u3-p2": {
+  "text": "六七八九",
+  "verdict": "ok"
+ },
+ "m1-u4-d1": {
+  "text": "多少钱",
+  "verdict": "ok"
+ },
+ "m1-u4-d2": {
+  "text": "二十五块",
+  "verdict": "ok"
+ },
+ "m1-u4-d3": {
+  "text": "太贵了",
+  "verdict": "ok"
+ },
+ "m1-u4-d4": {
+  "text": "二十块",
+  "verdict": "ok"
+ },
+ "m1-u4-d5": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "m1-u4-p1": {
+  "text": "多少钱",
+  "verdict": "ok"
+ },
+ "m1-u4-p2": {
+  "text": "太贵了",
+  "verdict": "ok"
+ },
+ "m1-u5-d1": {
+  "text": "这是什么",
+  "verdict": "ok"
+ },
+ "m1-u5-d2": {
+  "text": "这是茶",
+  "verdict": "ok"
+ },
+ "m1-u5-d3": {
+  "text": "是吗",
+  "verdict": "ok"
+ },
+ "m1-u5-d4": {
+  "text": "对",
+  "verdict": "ok"
+ },
+ "m1-u5-p1": {
+  "text": "这是什么",
+  "verdict": "ok"
+ },
+ "m1-u5-p2": {
+  "text": "他是谁",
+  "verdict": "ok"
+ },
+ "m1-u6-d1": {
+  "text": "你有哥哥吗",
+  "verdict": "ok"
+ },
+ "m1-u6-d2": {
+  "text": "我有一个哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a1": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a2": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a3": {
+  "text": "我有哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a4": {
+  "text": "我没有哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a5": {
+  "text": "我有一个哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a6": {
+  "text": "我有两个哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a7": {
+  "text": "我有三个哥哥",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a8": {
+  "text": "我有",
+  "verdict": "ok"
+ },
+ "m1-u6-d2-a9": {
+  "text": "我没有",
+  "verdict": "ok"
+ },
+ "m1-u6-d3": {
+  "text": "你有姐姐吗",
+  "verdict": "ok"
+ },
+ "m1-u6-d4": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a1": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a2": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a3": {
+  "text": "我有姐姐",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a4": {
+  "text": "我没有姐姐",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a5": {
+  "text": "我有一个姐姐",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a6": {
+  "text": "我有两个姐姐",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a7": {
+  "text": "我有三个姐姐",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a8": {
+  "text": "我有",
+  "verdict": "ok"
+ },
+ "m1-u6-d4-a9": {
+  "text": "我没有",
+  "verdict": "ok"
+ },
+ "m1-u6-p1": {
+  "text": "我家有四口人",
+  "verdict": "ok"
+ },
+ "m1-u6-p2": {
+  "text": "这是我妈妈",
+  "verdict": "ok"
+ },
+ "m1-u7-d1": {
+  "text": "你是哪国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2": {
+  "text": "我是美国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a1": {
+  "text": "我是美国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a10": {
+  "text": "我是新加坡人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a11": {
+  "text": "我是新西兰人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a12": {
+  "text": "美国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a13": {
+  "text": "英国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a14": {
+  "text": "中国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a15": {
+  "text": "加拿大人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a16": {
+  "text": "澳大利亚人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a17": {
+  "text": "日本人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a18": {
+  "text": "韩国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a19": {
+  "text": "法国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a2": {
+  "text": "我是英国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a20": {
+  "text": "德国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a21": {
+  "text": "新加坡人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a22": {
+  "text": "新西兰人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a3": {
+  "text": "我是中国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a4": {
+  "text": "我是加拿大人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a5": {
+  "text": "我是澳大利亚人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a6": {
+  "text": "我是日本人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a7": {
+  "text": "我是韩国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a8": {
+  "text": "我是法国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d2-a9": {
+  "text": "我是德国人",
+  "verdict": "ok"
+ },
+ "m1-u7-d3": {
+  "text": "你会说中文吗",
+  "verdict": "ok"
+ },
+ "m1-u7-d4": {
+  "text": "我会说一点",
+  "verdict": "ok"
+ },
+ "m1-u7-p1": {
+  "text": "你是哪国人",
+  "verdict": "ok"
+ },
+ "m1-u7-p2": {
+  "text": "我会说广东话",
+  "verdict": "ok"
+ },
+ "m1-u7-p3": {
+  "text": "一点",
+  "verdict": "ok"
+ },
+ "m1-u8-d1": {
+  "text": "你有水吗",
+  "verdict": "ok"
+ },
+ "m1-u8-d2": {
+  "text": "有",
+  "verdict": "ok"
+ },
+ "m1-u8-d3": {
+  "text": "我要两个",
+  "verdict": "ok"
+ },
+ "m1-u8-d4": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "m1-u8-p1": {
+  "text": "我要这个",
+  "verdict": "ok"
+ },
+ "m1-u8-p2": {
+  "text": "你有没有水",
+  "verdict": "ok"
+ },
+ "m1-u9-d1": {
+  "text": "你想吃什么",
+  "verdict": "ok"
+ },
+ "m1-u9-d2": {
+  "text": "我想吃面条",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a1": {
+  "text": "我想吃面条",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a10": {
+  "text": "米饭",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a11": {
+  "text": "包子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a12": {
+  "text": "饺子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a2": {
+  "text": "我想吃米饭",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a3": {
+  "text": "我想吃包子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a4": {
+  "text": "我想吃饺子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a5": {
+  "text": "我要面条",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a6": {
+  "text": "我要米饭",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a7": {
+  "text": "我要包子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a8": {
+  "text": "我要饺子",
+  "verdict": "ok"
+ },
+ "m1-u9-d2-a9": {
+  "text": "面条",
+  "verdict": "ok"
+ },
+ "m1-u9-d3": {
+  "text": "喝什么",
+  "verdict": "ok"
+ },
+ "m1-u9-d4": {
+  "text": "我想喝茶",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a1": {
+  "text": "我想喝茶",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a10": {
+  "text": "我要啤酒",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a11": {
+  "text": "喝茶",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a12": {
+  "text": "喝咖啡",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a13": {
+  "text": "喝水",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a14": {
+  "text": "喝可乐",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a15": {
+  "text": "喝啤酒",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a16": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a17": {
+  "text": "咖啡",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a18": {
+  "text": "水",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a19": {
+  "text": "可乐",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a2": {
+  "text": "我想喝咖啡",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a20": {
+  "text": "啤酒",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a3": {
+  "text": "我想喝水",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a4": {
+  "text": "我想喝可乐",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a5": {
+  "text": "我想喝啤酒",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a6": {
+  "text": "我要茶",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a7": {
+  "text": "我要咖啡",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a8": {
+  "text": "我要水",
+  "verdict": "ok"
+ },
+ "m1-u9-d4-a9": {
+  "text": "我要可乐",
+  "verdict": "ok"
+ },
+ "m1-u9-p1": {
+  "text": "我想喝茶",
+  "verdict": "ok"
+ },
+ "m1-u9-p2": {
+  "text": "很好吃",
+  "verdict": "ok"
+ },
+ "m2-s1-1": {
+  "text": "王明今天七点起床",
+  "verdict": "ok"
+ },
+ "m2-s1-2": {
+  "text": "他吃了早饭",
+  "verdict": "ok"
+ },
+ "m2-s1-3": {
+  "text": "然后坐地铁去公园",
+  "verdict": "ok"
+ },
+ "m2-s1-4": {
+  "text": "今天天气很好",
+  "verdict": "ok"
+ },
+ "m2-s1-5": {
+  "text": "中午他吃了炒饭",
+  "verdict": "ok"
+ },
+ "m2-s1-6": {
+  "text": "晚上他头疼",
+  "verdict": "ok"
+ },
+ "m2-s1-7": {
+  "text": "他十点睡觉了",
+  "verdict": "ok"
+ },
+ "m2-s1-q1": {
+  "text": "王明几点起床",
+  "verdict": "ok"
+ },
+ "m2-s1-q1-a1": {
+  "text": "七点",
+  "verdict": "ok"
+ },
+ "m2-s1-q1-a2": {
+  "text": "七点起床",
+  "verdict": "ok"
+ },
+ "m2-s1-q1-a3": {
+  "text": "他七点起床",
+  "verdict": "ok"
+ },
+ "m2-s1-q1-a4": {
+  "text": "他今天七点起床",
+  "verdict": "ok"
+ },
+ "m2-s1-q2": {
+  "text": "他怎么去公园",
+  "verdict": "ok"
+ },
+ "m2-s1-q2-a1": {
+  "text": "坐地铁",
+  "verdict": "ok"
+ },
+ "m2-s1-q2-a2": {
+  "text": "坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-s1-q2-a3": {
+  "text": "他坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-s1-q2-a4": {
+  "text": "地铁",
+  "verdict": "ok"
+ },
+ "m2-s1-q2-a5": {
+  "text": "他坐地铁去公园",
+  "verdict": "ok"
+ },
+ "m2-s1-q3": {
+  "text": "他中午吃了什么",
+  "verdict": "ok"
+ },
+ "m2-s1-q3-a1": {
+  "text": "炒饭",
+  "verdict": "ok"
+ },
+ "m2-s1-q3-a2": {
+  "text": "吃了炒饭",
+  "verdict": "ok"
+ },
+ "m2-s1-q3-a3": {
+  "text": "他吃了炒饭",
+  "verdict": "ok"
+ },
+ "m2-s1-q4": {
+  "text": "他晚上怎么了",
+  "verdict": "ok"
+ },
+ "m2-s1-q4-a1": {
+  "text": "头疼",
+  "verdict": "ok"
+ },
+ "m2-s1-q4-a2": {
+  "text": "他头疼",
+  "verdict": "ok"
+ },
+ "m2-s1-q4-a3": {
+  "text": "他晚上头疼",
+  "verdict": "ok"
+ },
+ "m2-s2-1": {
+  "text": "小美想买鞋子",
+  "verdict": "ok"
+ },
+ "m2-s2-2": {
+  "text": "她喜欢白色的",
+  "verdict": "ok"
+ },
+ "m2-s2-3": {
+  "text": "白色的八十块",
+  "verdict": "ok"
+ },
+ "m2-s2-4": {
+  "text": "黑色的五十块",
+  "verdict": "ok"
+ },
+ "m2-s2-5": {
+  "text": "黑色的比较便宜",
+  "verdict": "ok"
+ },
+ "m2-s2-6": {
+  "text": "可是她买了白色的",
+  "verdict": "ok"
+ },
+ "m2-s2-7": {
+  "text": "她用手机付钱",
+  "verdict": "ok"
+ },
+ "m2-s2-q1": {
+  "text": "小美想买什么",
+  "verdict": "ok"
+ },
+ "m2-s2-q1-a1": {
+  "text": "鞋子",
+  "verdict": "ok"
+ },
+ "m2-s2-q1-a2": {
+  "text": "买鞋子",
+  "verdict": "ok"
+ },
+ "m2-s2-q1-a3": {
+  "text": "她想买鞋子",
+  "verdict": "ok"
+ },
+ "m2-s2-q2": {
+  "text": "白色的多少钱",
+  "verdict": "ok"
+ },
+ "m2-s2-q2-a1": {
+  "text": "八十块",
+  "verdict": "ok"
+ },
+ "m2-s2-q2-a2": {
+  "text": "八十",
+  "verdict": "ok"
+ },
+ "m2-s2-q2-a3": {
+  "text": "八十块钱",
+  "verdict": "ok"
+ },
+ "m2-s2-q2-a4": {
+  "text": "白色的八十块",
+  "verdict": "ok"
+ },
+ "m2-s2-q3": {
+  "text": "哪个比较便宜",
+  "verdict": "ok"
+ },
+ "m2-s2-q3-a1": {
+  "text": "黑色的",
+  "verdict": "ok"
+ },
+ "m2-s2-q3-a2": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "m2-s2-q3-a3": {
+  "text": "黑色的比较便宜",
+  "verdict": "ok"
+ },
+ "m2-s2-q4": {
+  "text": "她买了哪个",
+  "verdict": "ok"
+ },
+ "m2-s2-q4-a1": {
+  "text": "白色的",
+  "verdict": "ok"
+ },
+ "m2-s2-q4-a2": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "m2-s2-q4-a3": {
+  "text": "她买了白色的",
+  "verdict": "ok"
+ },
+ "m2-u1-d1": {
+  "text": "你要买什么",
+  "verdict": "ok"
+ },
+ "m2-u1-d2": {
+  "text": "我想买这个",
+  "verdict": "ok"
+ },
+ "m2-u1-d3": {
+  "text": "三十块",
+  "verdict": "ok"
+ },
+ "m2-u1-d4": {
+  "text": "可以刷卡吗",
+  "verdict": "ok"
+ },
+ "m2-u1-d5": {
+  "text": "可以",
+  "verdict": "ok"
+ },
+ "m2-u1-p1": {
+  "text": "可以刷卡吗",
+  "verdict": "ok"
+ },
+ "m2-u1-p2": {
+  "text": "能便宜一点吗",
+  "verdict": "ok"
+ },
+ "m2-u10-d1": {
+  "text": "你的电话号码是多少",
+  "verdict": "ok"
+ },
+ "m2-u10-d2": {
+  "text": "等一下",
+  "verdict": "ok"
+ },
+ "m2-u10-d3": {
+  "text": "我给你发信息",
+  "verdict": "ok"
+ },
+ "m2-u10-d4": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m2-u10-p1": {
+  "text": "你的电话号码是多少",
+  "verdict": "ok"
+ },
+ "m2-u10-p2": {
+  "text": "我给你发信息",
+  "verdict": "ok"
+ },
+ "m2-u11-d1": {
+  "text": "你好有预订吗",
+  "verdict": "ok"
+ },
+ "m2-u11-d2": {
+  "text": "我预订了房间",
+  "verdict": "ok"
+ },
+ "m2-u11-d3": {
+  "text": "住几晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4": {
+  "text": "两晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a1": {
+  "text": "一晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a10": {
+  "text": "住五晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a2": {
+  "text": "两晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a3": {
+  "text": "三晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a4": {
+  "text": "四晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a5": {
+  "text": "五晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a6": {
+  "text": "住一晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a7": {
+  "text": "住两晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a8": {
+  "text": "住三晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d4-a9": {
+  "text": "住四晚",
+  "verdict": "ok"
+ },
+ "m2-u11-d5": {
+  "text": "早餐免费",
+  "verdict": "ok"
+ },
+ "m2-u11-d6": {
+  "text": "太好了",
+  "verdict": "ok"
+ },
+ "m2-u11-p1": {
+  "text": "我预订了房间",
+  "verdict": "ok"
+ },
+ "m2-u11-p2": {
+  "text": "早餐免费吗",
+  "verdict": "ok"
+ },
+ "m2-u12-d1": {
+  "text": "你要几张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2": {
+  "text": "我要两张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a1": {
+  "text": "我要一张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a10": {
+  "text": "五张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a11": {
+  "text": "一张",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a12": {
+  "text": "两张",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a13": {
+  "text": "三张",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a14": {
+  "text": "四张",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a15": {
+  "text": "五张",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a2": {
+  "text": "我要两张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a3": {
+  "text": "我要三张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a4": {
+  "text": "我要四张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a5": {
+  "text": "我要五张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a6": {
+  "text": "一张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a7": {
+  "text": "两张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a8": {
+  "text": "三张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d2-a9": {
+  "text": "四张票",
+  "verdict": "ok"
+ },
+ "m2-u12-d3": {
+  "text": "要一瓶水吗",
+  "verdict": "ok"
+ },
+ "m2-u12-d4": {
+  "text": "不要谢谢",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a1": {
+  "text": "不要谢谢",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a2": {
+  "text": "不要",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a3": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a4": {
+  "text": "要一瓶",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a5": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a6": {
+  "text": "要",
+  "verdict": "ok"
+ },
+ "m2-u12-d4-a7": {
+  "text": "要谢谢",
+  "verdict": "ok"
+ },
+ "m2-u12-p1": {
+  "text": "我要两张票",
+  "verdict": "ok"
+ },
+ "m2-u12-p2": {
+  "text": "你有几本书",
+  "verdict": "ok"
+ },
+ "m2-u13-d1": {
+  "text": "你最喜欢什么颜色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2": {
+  "text": "我最喜欢红色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a1": {
+  "text": "我最喜欢红色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a10": {
+  "text": "我最喜欢橙色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a11": {
+  "text": "我最喜欢咖啡色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a12": {
+  "text": "我最喜欢粉红色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a13": {
+  "text": "红色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a14": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a15": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a16": {
+  "text": "蓝色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a17": {
+  "text": "绿色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a18": {
+  "text": "黄色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a19": {
+  "text": "粉色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a2": {
+  "text": "我最喜欢白色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a20": {
+  "text": "灰色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a21": {
+  "text": "紫色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a22": {
+  "text": "橙色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a23": {
+  "text": "咖啡色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a24": {
+  "text": "粉红色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a3": {
+  "text": "我最喜欢黑色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a4": {
+  "text": "我最喜欢蓝色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a5": {
+  "text": "我最喜欢绿色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a6": {
+  "text": "我最喜欢黄色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a7": {
+  "text": "我最喜欢粉色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a8": {
+  "text": "我最喜欢灰色",
+  "verdict": "ok"
+ },
+ "m2-u13-d2-a9": {
+  "text": "我最喜欢紫色",
+  "verdict": "ok"
+ },
+ "m2-u13-d3": {
+  "text": "哪个好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4": {
+  "text": "这个比较好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4-a1": {
+  "text": "这个好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4-a2": {
+  "text": "这个比较好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4-a3": {
+  "text": "那个好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4-a4": {
+  "text": "那个比较好看",
+  "verdict": "ok"
+ },
+ "m2-u13-d4-a5": {
+  "text": "一样好看",
+  "verdict": "ok"
+ },
+ "m2-u13-p1": {
+  "text": "这个比那个便宜",
+  "verdict": "ok"
+ },
+ "m2-u13-p2": {
+  "text": "你最喜欢什么",
+  "verdict": "ok"
+ },
+ "m2-u14-d1": {
+  "text": "你去过中国吗",
+  "verdict": "ok"
+ },
+ "m2-u14-d2": {
+  "text": "我去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a1": {
+  "text": "我去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a2": {
+  "text": "去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a3": {
+  "text": "没去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a4": {
+  "text": "我没去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a5": {
+  "text": "我去过中国",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a6": {
+  "text": "还没去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a7": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m2-u14-d2-a8": {
+  "text": "没有去过",
+  "verdict": "ok"
+ },
+ "m2-u14-d3": {
+  "text": "你吃了吗",
+  "verdict": "ok"
+ },
+ "m2-u14-d4": {
+  "text": "吃了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a1": {
+  "text": "吃了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a2": {
+  "text": "我吃了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a3": {
+  "text": "还没",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a4": {
+  "text": "还没吃",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a5": {
+  "text": "我已经吃了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a6": {
+  "text": "吃过了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a7": {
+  "text": "我吃过了",
+  "verdict": "ok"
+ },
+ "m2-u14-d4-a8": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m2-u14-p1": {
+  "text": "我去过北京",
+  "verdict": "ok"
+ },
+ "m2-u14-p2": {
+  "text": "这是我第一次来",
+  "verdict": "ok"
+ },
+ "m2-u15-d1": {
+  "text": "周末你有空吗",
+  "verdict": "ok"
+ },
+ "m2-u15-d2": {
+  "text": "有空",
+  "verdict": "ok"
+ },
+ "m2-u15-d3": {
+  "text": "我们一起去公园吧",
+  "verdict": "ok"
+ },
+ "m2-u15-d4": {
+  "text": "好主意",
+  "verdict": "ok"
+ },
+ "m2-u15-d5": {
+  "text": "几点见面",
+  "verdict": "ok"
+ },
+ "m2-u15-d6": {
+  "text": "十点在门口见面",
+  "verdict": "ok"
+ },
+ "m2-u15-d7": {
+  "text": "好的不见不散",
+  "verdict": "ok"
+ },
+ "m2-u15-d8": {
+  "text": "不见不散",
+  "verdict": "ok"
+ },
+ "m2-u15-p1": {
+  "text": "周末你有空吗",
+  "verdict": "ok"
+ },
+ "m2-u2-d1": {
+  "text": "你喜欢什么颜色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2": {
+  "text": "我喜欢红色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a1": {
+  "text": "我喜欢红色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a10": {
+  "text": "我喜欢橙色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a11": {
+  "text": "我喜欢咖啡色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a12": {
+  "text": "我喜欢粉红色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a13": {
+  "text": "红色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a14": {
+  "text": "白色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a15": {
+  "text": "黑色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a16": {
+  "text": "蓝色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a17": {
+  "text": "绿色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a18": {
+  "text": "黄色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a19": {
+  "text": "粉色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a2": {
+  "text": "我喜欢白色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a20": {
+  "text": "灰色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a21": {
+  "text": "紫色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a22": {
+  "text": "橙色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a23": {
+  "text": "咖啡色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a24": {
+  "text": "粉红色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a3": {
+  "text": "我喜欢黑色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a4": {
+  "text": "我喜欢蓝色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a5": {
+  "text": "我喜欢绿色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a6": {
+  "text": "我喜欢黄色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a7": {
+  "text": "我喜欢粉色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a8": {
+  "text": "我喜欢灰色",
+  "verdict": "ok"
+ },
+ "m2-u2-d2-a9": {
+  "text": "我喜欢紫色",
+  "verdict": "ok"
+ },
+ "m2-u2-d3": {
+  "text": "这件怎么样",
+  "verdict": "ok"
+ },
+ "m2-u2-d4": {
+  "text": "有没有大号",
+  "verdict": "ok"
+ },
+ "m2-u2-p1": {
+  "text": "有没有大号",
+  "verdict": "ok"
+ },
+ "m2-u2-p2": {
+  "text": "我喜欢红色",
+  "verdict": "ok"
+ },
+ "m2-u3-d1": {
+  "text": "你们几位",
+  "verdict": "ok"
+ },
+ "m2-u3-d2": {
+  "text": "两个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a1": {
+  "text": "一个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a10": {
+  "text": "五位",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a11": {
+  "text": "一个",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a12": {
+  "text": "两个",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a13": {
+  "text": "三个",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a14": {
+  "text": "四个",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a15": {
+  "text": "五个",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a2": {
+  "text": "两个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a3": {
+  "text": "三个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a4": {
+  "text": "四个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a5": {
+  "text": "五个人",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a6": {
+  "text": "一位",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a7": {
+  "text": "两位",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a8": {
+  "text": "三位",
+  "verdict": "ok"
+ },
+ "m2-u3-d2-a9": {
+  "text": "四位",
+  "verdict": "ok"
+ },
+ "m2-u3-d3": {
+  "text": "要辣的吗",
+  "verdict": "ok"
+ },
+ "m2-u3-d4": {
+  "text": "不要辣",
+  "verdict": "ok"
+ },
+ "m2-u3-d4-a1": {
+  "text": "不要辣",
+  "verdict": "ok"
+ },
+ "m2-u3-d4-a2": {
+  "text": "要辣的",
+  "verdict": "ok"
+ },
+ "m2-u3-d4-a3": {
+  "text": "一点点",
+  "verdict": "ok"
+ },
+ "m2-u3-d4-a4": {
+  "text": "不要",
+  "verdict": "ok"
+ },
+ "m2-u3-d5": {
+  "text": "还要别的吗",
+  "verdict": "ok"
+ },
+ "m2-u3-d6": {
+  "text": "打包",
+  "verdict": "ok"
+ },
+ "m2-u3-p1": {
+  "text": "我们要点菜",
+  "verdict": "ok"
+ },
+ "m2-u3-p2": {
+  "text": "请给我菜单",
+  "verdict": "ok"
+ },
+ "m2-u4-d1": {
+  "text": "你吃牛肉吗",
+  "verdict": "ok"
+ },
+ "m2-u4-d2": {
+  "text": "我吃牛肉",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a1": {
+  "text": "吃",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a2": {
+  "text": "不吃",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a3": {
+  "text": "我吃",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a4": {
+  "text": "我不吃",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a5": {
+  "text": "我吃牛肉",
+  "verdict": "ok"
+ },
+ "m2-u4-d2-a6": {
+  "text": "我不吃牛肉",
+  "verdict": "ok"
+ },
+ "m2-u4-d3": {
+  "text": "你会做饭吗",
+  "verdict": "ok"
+ },
+ "m2-u4-d4": {
+  "text": "我会做炒饭",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a1": {
+  "text": "我会做炒饭",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a10": {
+  "text": "我会",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a11": {
+  "text": "我会做饭",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a2": {
+  "text": "我会做面条",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a3": {
+  "text": "我会做饺子",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a4": {
+  "text": "我会做鸡蛋汤",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a5": {
+  "text": "我会做包子",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a6": {
+  "text": "会做",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a7": {
+  "text": "不会",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a8": {
+  "text": "我不会做饭",
+  "verdict": "ok"
+ },
+ "m2-u4-d4-a9": {
+  "text": "会",
+  "verdict": "ok"
+ },
+ "m2-u4-p1": {
+  "text": "我会做炒饭",
+  "verdict": "ok"
+ },
+ "m2-u4-p2": {
+  "text": "你吃猪肉吗",
+  "verdict": "ok"
+ },
+ "m2-u5-d1": {
+  "text": "请问酒店在哪里",
+  "verdict": "ok"
+ },
+ "m2-u5-d2": {
+  "text": "一直走然后往右拐",
+  "verdict": "ok"
+ },
+ "m2-u5-d3": {
+  "text": "远吗",
+  "verdict": "ok"
+ },
+ "m2-u5-d4": {
+  "text": "不远就在附近",
+  "verdict": "ok"
+ },
+ "m2-u5-p1": {
+  "text": "一直走然后往右拐",
+  "verdict": "ok"
+ },
+ "m2-u5-p2": {
+  "text": "就在左边",
+  "verdict": "ok"
+ },
+ "m2-u6-d1": {
+  "text": "你怎么去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2": {
+  "text": "我坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a1": {
+  "text": "我坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a10": {
+  "text": "坐飞机",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a11": {
+  "text": "坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a12": {
+  "text": "坐公交车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a13": {
+  "text": "坐出租车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a14": {
+  "text": "坐火车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a15": {
+  "text": "坐飞机去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a16": {
+  "text": "我走路去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a17": {
+  "text": "走路",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a18": {
+  "text": "打车",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a19": {
+  "text": "我打车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a2": {
+  "text": "我坐公交车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a3": {
+  "text": "我坐出租车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a4": {
+  "text": "我坐火车去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a5": {
+  "text": "我坐飞机去",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a6": {
+  "text": "坐地铁",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a7": {
+  "text": "坐公交车",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a8": {
+  "text": "坐出租车",
+  "verdict": "ok"
+ },
+ "m2-u6-d2-a9": {
+  "text": "坐火车",
+  "verdict": "ok"
+ },
+ "m2-u6-d3": {
+  "text": "去哪里",
+  "verdict": "ok"
+ },
+ "m2-u6-d4": {
+  "text": "去机场多少钱",
+  "verdict": "ok"
+ },
+ "m2-u6-d5": {
+  "text": "八十块",
+  "verdict": "ok"
+ },
+ "m2-u6-d6": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "m2-u6-p1": {
+  "text": "我坐地铁去",
+  "verdict": "ok"
+ },
+ "m2-u6-p2": {
+  "text": "去机场多少钱",
+  "verdict": "ok"
+ },
+ "m2-u7-d1": {
+  "text": "今天天气怎么样",
+  "verdict": "ok"
+ },
+ "m2-u7-d2": {
+  "text": "今天很热",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a1": {
+  "text": "今天很热",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a10": {
+  "text": "不热",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a11": {
+  "text": "不冷",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a12": {
+  "text": "下雨",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a13": {
+  "text": "下雪",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a14": {
+  "text": "刮风",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a15": {
+  "text": "今天是晴天",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a16": {
+  "text": "晴天",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a17": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a18": {
+  "text": "天气很好",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a19": {
+  "text": "今天天气很好",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a2": {
+  "text": "今天很冷",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a3": {
+  "text": "今天不热",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a4": {
+  "text": "今天不冷",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a5": {
+  "text": "今天下雨",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a6": {
+  "text": "今天下雪",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a7": {
+  "text": "今天刮风",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a8": {
+  "text": "很热",
+  "verdict": "ok"
+ },
+ "m2-u7-d2-a9": {
+  "text": "很冷",
+  "verdict": "ok"
+ },
+ "m2-u7-d3": {
+  "text": "明天会下雨",
+  "verdict": "ok"
+ },
+ "m2-u7-d4": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m2-u7-p1": {
+  "text": "今天天气怎么样",
+  "verdict": "ok"
+ },
+ "m2-u7-p2": {
+  "text": "明天会下雨",
+  "verdict": "ok"
+ },
+ "m2-u8-d1": {
+  "text": "你哪里不舒服",
+  "verdict": "ok"
+ },
+ "m2-u8-d2": {
+  "text": "我头疼",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a1": {
+  "text": "我头疼",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a10": {
+  "text": "肚子疼",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a11": {
+  "text": "不舒服",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a12": {
+  "text": "咳嗽",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a2": {
+  "text": "我发烧",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a3": {
+  "text": "我感冒了",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a4": {
+  "text": "我肚子疼",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a5": {
+  "text": "我不舒服",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a6": {
+  "text": "我咳嗽",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a7": {
+  "text": "头疼",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a8": {
+  "text": "发烧",
+  "verdict": "ok"
+ },
+ "m2-u8-d2-a9": {
+  "text": "感冒了",
+  "verdict": "ok"
+ },
+ "m2-u8-d3": {
+  "text": "要吃药",
+  "verdict": "ok"
+ },
+ "m2-u8-d4": {
+  "text": "谢谢医生",
+  "verdict": "ok"
+ },
+ "m2-u8-p1": {
+  "text": "我不舒服",
+  "verdict": "ok"
+ },
+ "m2-u8-p2": {
+  "text": "我头疼",
+  "verdict": "ok"
+ },
+ "m2-u9-d1": {
+  "text": "你几点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2": {
+  "text": "七点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a1": {
+  "text": "五点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a10": {
+  "text": "六点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a11": {
+  "text": "七点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a12": {
+  "text": "八点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a13": {
+  "text": "九点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a14": {
+  "text": "十点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a15": {
+  "text": "十一点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a16": {
+  "text": "十二点",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a17": {
+  "text": "我五点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a18": {
+  "text": "我六点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a19": {
+  "text": "我七点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a2": {
+  "text": "六点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a20": {
+  "text": "我八点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a21": {
+  "text": "我九点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a22": {
+  "text": "我十点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a23": {
+  "text": "我十一点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a24": {
+  "text": "我十二点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a3": {
+  "text": "七点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a4": {
+  "text": "八点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a5": {
+  "text": "九点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a6": {
+  "text": "十点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a7": {
+  "text": "十一点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a8": {
+  "text": "十二点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-d2-a9": {
+  "text": "五点",
+  "verdict": "ok"
+ },
+ "m2-u9-d3": {
+  "text": "你每天上班吗",
+  "verdict": "ok"
+ },
+ "m2-u9-d4": {
+  "text": "我每天上班",
+  "verdict": "ok"
+ },
+ "m2-u9-d4-a1": {
+  "text": "我每天上班",
+  "verdict": "ok"
+ },
+ "m2-u9-d4-a2": {
+  "text": "上班",
+  "verdict": "ok"
+ },
+ "m2-u9-d4-a3": {
+  "text": "不上班",
+  "verdict": "ok"
+ },
+ "m2-u9-d4-a4": {
+  "text": "我每天上课",
+  "verdict": "ok"
+ },
+ "m2-u9-d4-a5": {
+  "text": "我是学生",
+  "verdict": "ok"
+ },
+ "m2-u9-p1": {
+  "text": "我每天七点起床",
+  "verdict": "ok"
+ },
+ "m2-u9-p2": {
+  "text": "你几点睡觉",
+  "verdict": "ok"
+ },
+ "m3-s1-1": {
+  "text": "上个周末王明去了上海",
+  "verdict": "ok"
+ },
+ "m3-s1-2": {
+  "text": "他坐火车去的",
+  "verdict": "ok"
+ },
+ "m3-s1-3": {
+  "text": "他的大学同学住在上海",
+  "verdict": "ok"
+ },
+ "m3-s1-4": {
+  "text": "他们先去吃了小笼包",
+  "verdict": "ok"
+ },
+ "m3-s1-5": {
+  "text": "然后在外滩拍照",
+  "verdict": "ok"
+ },
+ "m3-s1-6": {
+  "text": "虽然下雨了但是很好玩",
+  "verdict": "ok"
+ },
+ "m3-s1-7": {
+  "text": "他们玩得很开心",
+  "verdict": "ok"
+ },
+ "m3-s1-q1": {
+  "text": "王明去了哪里",
+  "verdict": "ok"
+ },
+ "m3-s1-q1-a1": {
+  "text": "上海",
+  "verdict": "ok"
+ },
+ "m3-s1-q1-a2": {
+  "text": "去了上海",
+  "verdict": "ok"
+ },
+ "m3-s1-q1-a3": {
+  "text": "他去了上海",
+  "verdict": "ok"
+ },
+ "m3-s1-q1-a4": {
+  "text": "王明去了上海",
+  "verdict": "ok"
+ },
+ "m3-s1-q2": {
+  "text": "他怎么去的",
+  "verdict": "ok"
+ },
+ "m3-s1-q2-a1": {
+  "text": "坐火车",
+  "verdict": "ok"
+ },
+ "m3-s1-q2-a2": {
+  "text": "坐火车去的",
+  "verdict": "ok"
+ },
+ "m3-s1-q2-a3": {
+  "text": "他坐火车去的",
+  "verdict": "ok"
+ },
+ "m3-s1-q2-a4": {
+  "text": "火车",
+  "verdict": "ok"
+ },
+ "m3-s1-q3": {
+  "text": "他们先吃了什么",
+  "verdict": "ok"
+ },
+ "m3-s1-q3-a1": {
+  "text": "小笼包",
+  "verdict": "ok"
+ },
+ "m3-s1-q3-a2": {
+  "text": "吃了小笼包",
+  "verdict": "ok"
+ },
+ "m3-s1-q3-a3": {
+  "text": "先吃了小笼包",
+  "verdict": "ok"
+ },
+ "m3-s1-q3-a4": {
+  "text": "他们先吃了小笼包",
+  "verdict": "ok"
+ },
+ "m3-s1-q4": {
+  "text": "天气怎么样",
+  "verdict": "ok"
+ },
+ "m3-s1-q4-a1": {
+  "text": "下雨了",
+  "verdict": "ok"
+ },
+ "m3-s1-q4-a2": {
+  "text": "下雨",
+  "verdict": "ok"
+ },
+ "m3-s1-q4-a3": {
+  "text": "天气不好",
+  "verdict": "ok"
+ },
+ "m3-s1-q4-a4": {
+  "text": "那天下雨了",
+  "verdict": "ok"
+ },
+ "m3-s2-1": {
+  "text": "林娜最近搬家了",
+  "verdict": "ok"
+ },
+ "m3-s2-2": {
+  "text": "她的新房子有两个卧室",
+  "verdict": "ok"
+ },
+ "m3-s2-3": {
+  "text": "房子离地铁很近",
+  "verdict": "ok"
+ },
+ "m3-s2-4": {
+  "text": "附近也很安静",
+  "verdict": "ok"
+ },
+ "m3-s2-5": {
+  "text": "可是厨房有点小",
+  "verdict": "ok"
+ },
+ "m3-s2-6": {
+  "text": "周末她请朋友来吃饭",
+  "verdict": "ok"
+ },
+ "m3-s2-7": {
+  "text": "大家都很喜欢她的新家",
+  "verdict": "ok"
+ },
+ "m3-s2-q1": {
+  "text": "她的房子有几个卧室",
+  "verdict": "ok"
+ },
+ "m3-s2-q1-a1": {
+  "text": "两个",
+  "verdict": "ok"
+ },
+ "m3-s2-q1-a2": {
+  "text": "两个卧室",
+  "verdict": "ok"
+ },
+ "m3-s2-q1-a3": {
+  "text": "有两个卧室",
+  "verdict": "ok"
+ },
+ "m3-s2-q1-a4": {
+  "text": "她的房子有两个卧室",
+  "verdict": "ok"
+ },
+ "m3-s2-q2": {
+  "text": "房子离地铁远吗",
+  "verdict": "ok"
+ },
+ "m3-s2-q2-a1": {
+  "text": "不远",
+  "verdict": "ok"
+ },
+ "m3-s2-q2-a2": {
+  "text": "很近",
+  "verdict": "ok"
+ },
+ "m3-s2-q2-a3": {
+  "text": "离地铁很近",
+  "verdict": "ok"
+ },
+ "m3-s2-q2-a4": {
+  "text": "不远很近",
+  "verdict": "ok"
+ },
+ "m3-s2-q3": {
+  "text": "厨房怎么样",
+  "verdict": "ok"
+ },
+ "m3-s2-q3-a1": {
+  "text": "有点小",
+  "verdict": "ok"
+ },
+ "m3-s2-q3-a2": {
+  "text": "厨房有点小",
+  "verdict": "ok"
+ },
+ "m3-s2-q3-a3": {
+  "text": "很小",
+  "verdict": "ok"
+ },
+ "m3-s2-q3-a4": {
+  "text": "不太大",
+  "verdict": "ok"
+ },
+ "m3-s2-q4": {
+  "text": "周末她做了什么",
+  "verdict": "ok"
+ },
+ "m3-s2-q4-a1": {
+  "text": "请朋友来吃饭",
+  "verdict": "ok"
+ },
+ "m3-s2-q4-a2": {
+  "text": "请朋友吃饭",
+  "verdict": "ok"
+ },
+ "m3-s2-q4-a3": {
+  "text": "她请朋友来吃饭",
+  "verdict": "ok"
+ },
+ "m3-s2-q4-a4": {
+  "text": "请朋友来家里吃饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d1": {
+  "text": "你有什么爱好",
+  "verdict": "ok"
+ },
+ "m3-u1-d2": {
+  "text": "我喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a1": {
+  "text": "我喜欢看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a10": {
+  "text": "我喜欢爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a11": {
+  "text": "我喜欢打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a12": {
+  "text": "我喜欢运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a13": {
+  "text": "看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a14": {
+  "text": "听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a15": {
+  "text": "看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a16": {
+  "text": "打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a17": {
+  "text": "游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a18": {
+  "text": "跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a19": {
+  "text": "做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a2": {
+  "text": "我喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a20": {
+  "text": "唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a21": {
+  "text": "旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a22": {
+  "text": "爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a23": {
+  "text": "打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a24": {
+  "text": "运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a25": {
+  "text": "我平时喜欢看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a26": {
+  "text": "我平时喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a27": {
+  "text": "我平时喜欢看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a28": {
+  "text": "我平时喜欢打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a29": {
+  "text": "我平时喜欢游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a3": {
+  "text": "我喜欢看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a30": {
+  "text": "我平时喜欢跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a31": {
+  "text": "我平时喜欢做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a32": {
+  "text": "我平时喜欢唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a33": {
+  "text": "我平时喜欢旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a34": {
+  "text": "我平时喜欢爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a35": {
+  "text": "我平时喜欢打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a36": {
+  "text": "我平时喜欢运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a37": {
+  "text": "我很喜欢看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a38": {
+  "text": "我很喜欢听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a39": {
+  "text": "我很喜欢看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a4": {
+  "text": "我喜欢打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a40": {
+  "text": "我很喜欢打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a41": {
+  "text": "我很喜欢游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a42": {
+  "text": "我很喜欢跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a43": {
+  "text": "我很喜欢做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a44": {
+  "text": "我很喜欢唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a45": {
+  "text": "我很喜欢旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a46": {
+  "text": "我很喜欢爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a47": {
+  "text": "我很喜欢打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a48": {
+  "text": "我很喜欢运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a5": {
+  "text": "我喜欢游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a6": {
+  "text": "我喜欢跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a7": {
+  "text": "我喜欢做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a8": {
+  "text": "我喜欢唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d2-a9": {
+  "text": "我喜欢旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d3": {
+  "text": "你常常运动吗",
+  "verdict": "ok"
+ },
+ "m3-u1-d4": {
+  "text": "有时候跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a1": {
+  "text": "有时候看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a10": {
+  "text": "有时候爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a11": {
+  "text": "有时候打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a12": {
+  "text": "有时候运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a13": {
+  "text": "我有时候看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a14": {
+  "text": "我有时候听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a15": {
+  "text": "我有时候看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a16": {
+  "text": "我有时候打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a17": {
+  "text": "我有时候游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a18": {
+  "text": "我有时候跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a19": {
+  "text": "我有时候做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a2": {
+  "text": "有时候听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a20": {
+  "text": "我有时候唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a21": {
+  "text": "我有时候旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a22": {
+  "text": "我有时候爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a23": {
+  "text": "我有时候打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a24": {
+  "text": "我有时候运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a25": {
+  "text": "常常看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a26": {
+  "text": "常常听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a27": {
+  "text": "常常看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a28": {
+  "text": "常常打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a29": {
+  "text": "常常游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a3": {
+  "text": "有时候看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a30": {
+  "text": "常常跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a31": {
+  "text": "常常做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a32": {
+  "text": "常常唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a33": {
+  "text": "常常旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a34": {
+  "text": "常常爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a35": {
+  "text": "常常打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a36": {
+  "text": "常常运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a37": {
+  "text": "我常常看书",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a38": {
+  "text": "我常常听音乐",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a39": {
+  "text": "我常常看电影",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a4": {
+  "text": "有时候打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a40": {
+  "text": "我常常打篮球",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a41": {
+  "text": "我常常游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a42": {
+  "text": "我常常跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a43": {
+  "text": "我常常做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a44": {
+  "text": "我常常唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a45": {
+  "text": "我常常旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a46": {
+  "text": "我常常爬山",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a47": {
+  "text": "我常常打游戏",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a48": {
+  "text": "我常常运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a49": {
+  "text": "有时候",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a5": {
+  "text": "有时候游泳",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a50": {
+  "text": "不常",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a51": {
+  "text": "我不常运动",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a52": {
+  "text": "很少",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a6": {
+  "text": "有时候跑步",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a7": {
+  "text": "有时候做饭",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a8": {
+  "text": "有时候唱歌",
+  "verdict": "ok"
+ },
+ "m3-u1-d4-a9": {
+  "text": "有时候旅游",
+  "verdict": "ok"
+ },
+ "m3-u1-d5": {
+  "text": "周末一起去游泳吧",
+  "verdict": "ok"
+ },
+ "m3-u1-d6": {
+  "text": "好啊",
+  "verdict": "ok"
+ },
+ "m3-u1-p1": {
+  "text": "你有什么爱好",
+  "verdict": "ok"
+ },
+ "m3-u1-p2": {
+  "text": "我喜欢跑步",
+  "verdict": "ok"
+ },
+ "m3-u10-d1": {
+  "text": "有什么问题吗",
+  "verdict": "ok"
+ },
+ "m3-u10-d2": {
+  "text": "不好意思这个坏了",
+  "verdict": "ok"
+ },
+ "m3-u10-d3": {
+  "text": "你要换一个还是退款",
+  "verdict": "ok"
+ },
+ "m3-u10-d4": {
+  "text": "换一个",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a1": {
+  "text": "换一个",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a2": {
+  "text": "我要换一个",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a3": {
+  "text": "换一个吧",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a4": {
+  "text": "退款",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a5": {
+  "text": "我要退款",
+  "verdict": "ok"
+ },
+ "m3-u10-d4-a6": {
+  "text": "可以退款吗",
+  "verdict": "ok"
+ },
+ "m3-u10-d5": {
+  "text": "好的真对不起",
+  "verdict": "ok"
+ },
+ "m3-u10-d6": {
+  "text": "没关系谢谢",
+  "verdict": "ok"
+ },
+ "m3-u10-p1": {
+  "text": "不好意思这个坏了",
+  "verdict": "ok"
+ },
+ "m3-u10-p2": {
+  "text": "可以换一个吗",
+  "verdict": "ok"
+ },
+ "m3-u11-d1": {
+  "text": "你明天去公园吗",
+  "verdict": "ok"
+ },
+ "m3-u11-d2": {
+  "text": "如果不下雨就去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a1": {
+  "text": "如果不下雨就去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a2": {
+  "text": "如果有空就去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a3": {
+  "text": "去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a4": {
+  "text": "我去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a5": {
+  "text": "不去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a6": {
+  "text": "我不去",
+  "verdict": "ok"
+ },
+ "m3-u11-d2-a7": {
+  "text": "因为下雨所以不去",
+  "verdict": "ok"
+ },
+ "m3-u11-d3": {
+  "text": "这家饭馆怎么样",
+  "verdict": "ok"
+ },
+ "m3-u11-d4": {
+  "text": "虽然很贵但是很好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a1": {
+  "text": "虽然很贵但是很好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a2": {
+  "text": "很好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a3": {
+  "text": "不错",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a4": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a5": {
+  "text": "很贵",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a6": {
+  "text": "便宜而且好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a7": {
+  "text": "又便宜又好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d4-a8": {
+  "text": "不太好吃",
+  "verdict": "ok"
+ },
+ "m3-u11-d5": {
+  "text": "你喝茶还是咖啡",
+  "verdict": "ok"
+ },
+ "m3-u11-d6": {
+  "text": "喝茶",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a1": {
+  "text": "喝茶",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a2": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a3": {
+  "text": "我喝茶",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a4": {
+  "text": "喝咖啡",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a5": {
+  "text": "咖啡",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a6": {
+  "text": "我喝咖啡",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a7": {
+  "text": "都可以",
+  "verdict": "ok"
+ },
+ "m3-u11-d6-a8": {
+  "text": "茶或者咖啡都可以",
+  "verdict": "ok"
+ },
+ "m3-u11-p1": {
+  "text": "因为下雨所以我不去",
+  "verdict": "ok"
+ },
+ "m3-u11-p2": {
+  "text": "虽然很贵但是很好",
+  "verdict": "ok"
+ },
+ "m3-u12-d1": {
+  "text": "昨天发生了什么事",
+  "verdict": "ok"
+ },
+ "m3-u12-d2": {
+  "text": "我的手机丢了",
+  "verdict": "ok"
+ },
+ "m3-u12-d3": {
+  "text": "然后呢",
+  "verdict": "ok"
+ },
+ "m3-u12-d4": {
+  "text": "后来找到了",
+  "verdict": "ok"
+ },
+ "m3-u12-d5": {
+  "text": "在哪里找到的",
+  "verdict": "ok"
+ },
+ "m3-u12-d6": {
+  "text": "就在饭馆里",
+  "verdict": "ok"
+ },
+ "m3-u12-d7": {
+  "text": "太好了",
+  "verdict": "ok"
+ },
+ "m3-u12-d8": {
+  "text": "最后我请朋友吃饭",
+  "verdict": "ok"
+ },
+ "m3-u12-p1": {
+  "text": "先吃饭然后看电影",
+  "verdict": "ok"
+ },
+ "m3-u12-p2": {
+  "text": "发生了什么事",
+  "verdict": "ok"
+ },
+ "m3-u13-d1": {
+  "text": "你好有什么事吗",
+  "verdict": "ok"
+ },
+ "m3-u13-d2": {
+  "text": "麻烦你帮我拍张照",
+  "verdict": "ok"
+ },
+ "m3-u13-d3": {
+  "text": "没问题",
+  "verdict": "ok"
+ },
+ "m3-u13-d4": {
+  "text": "谢谢你的帮忙",
+  "verdict": "ok"
+ },
+ "m3-u13-d5": {
+  "text": "要我帮忙吗",
+  "verdict": "ok"
+ },
+ "m3-u13-d6": {
+  "text": "不用谢谢",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a1": {
+  "text": "不用谢谢",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a2": {
+  "text": "不用",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a3": {
+  "text": "不用了谢谢",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a4": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a5": {
+  "text": "麻烦你了",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a6": {
+  "text": "要",
+  "verdict": "ok"
+ },
+ "m3-u13-d6-a7": {
+  "text": "谢谢你",
+  "verdict": "ok"
+ },
+ "m3-u13-p1": {
+  "text": "麻烦你帮我拍张照",
+  "verdict": "ok"
+ },
+ "m3-u13-p2": {
+  "text": "能不能说慢一点",
+  "verdict": "ok"
+ },
+ "m3-u14-d1": {
+  "text": "喂请问是哪位",
+  "verdict": "ok"
+ },
+ "m3-u14-d2": {
+  "text": "我是王明",
+  "verdict": "ok"
+ },
+ "m3-u14-d3": {
+  "text": "信号不好听不清楚",
+  "verdict": "ok"
+ },
+ "m3-u14-d4": {
+  "text": "我晚点给你回电话",
+  "verdict": "ok"
+ },
+ "m3-u14-d5": {
+  "text": "你打错了",
+  "verdict": "ok"
+ },
+ "m3-u14-d6": {
+  "text": "对不起",
+  "verdict": "ok"
+ },
+ "m3-u14-d6-a1": {
+  "text": "对不起",
+  "verdict": "ok"
+ },
+ "m3-u14-d6-a2": {
+  "text": "不好意思",
+  "verdict": "ok"
+ },
+ "m3-u14-d6-a3": {
+  "text": "对不起打错了",
+  "verdict": "ok"
+ },
+ "m3-u14-d6-a4": {
+  "text": "不好意思打错了",
+  "verdict": "ok"
+ },
+ "m3-u14-p1": {
+  "text": "请问是哪位",
+  "verdict": "ok"
+ },
+ "m3-u14-p2": {
+  "text": "我晚点给你回电话",
+  "verdict": "ok"
+ },
+ "m3-u15-d1": {
+  "text": "好久不见",
+  "verdict": "ok"
+ },
+ "m3-u15-d10": {
+  "text": "早上八点在地铁站见",
+  "verdict": "ok"
+ },
+ "m3-u15-d11": {
+  "text": "好的到时候见",
+  "verdict": "ok"
+ },
+ "m3-u15-d2": {
+  "text": "好久不见最近怎么样",
+  "verdict": "ok"
+ },
+ "m3-u15-d3": {
+  "text": "还不错你呢",
+  "verdict": "ok"
+ },
+ "m3-u15-d4": {
+  "text": "最近有点忙",
+  "verdict": "ok"
+ },
+ "m3-u15-d5": {
+  "text": "周末有什么打算",
+  "verdict": "ok"
+ },
+ "m3-u15-d6": {
+  "text": "我打算去爬山",
+  "verdict": "ok"
+ },
+ "m3-u15-d7": {
+  "text": "我也想去",
+  "verdict": "ok"
+ },
+ "m3-u15-d8": {
+  "text": "好啊我们一起去吧",
+  "verdict": "ok"
+ },
+ "m3-u15-d9": {
+  "text": "几点见",
+  "verdict": "ok"
+ },
+ "m3-u2-d1": {
+  "text": "你周末打算做什么",
+  "verdict": "ok"
+ },
+ "m3-u2-d2": {
+  "text": "我打算在家休息",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a1": {
+  "text": "我打算在家休息",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a10": {
+  "text": "打算去爬山",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a11": {
+  "text": "打算去看电影",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a12": {
+  "text": "打算去买东西",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a13": {
+  "text": "打算见朋友",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a14": {
+  "text": "打算去旅游",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a15": {
+  "text": "打算去游泳",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a16": {
+  "text": "打算加班",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a17": {
+  "text": "在家休息",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a18": {
+  "text": "去爬山",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a19": {
+  "text": "去看电影",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a2": {
+  "text": "我打算去爬山",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a20": {
+  "text": "去买东西",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a21": {
+  "text": "见朋友",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a22": {
+  "text": "去旅游",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a23": {
+  "text": "去游泳",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a24": {
+  "text": "加班",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a25": {
+  "text": "我想在家休息",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a26": {
+  "text": "我想去爬山",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a27": {
+  "text": "我想去看电影",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a28": {
+  "text": "我想去买东西",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a29": {
+  "text": "我想见朋友",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a3": {
+  "text": "我打算去看电影",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a30": {
+  "text": "我想去旅游",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a31": {
+  "text": "我想去游泳",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a32": {
+  "text": "我想加班",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a33": {
+  "text": "还没想好",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a34": {
+  "text": "没什么打算",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a4": {
+  "text": "我打算去买东西",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a5": {
+  "text": "我打算见朋友",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a6": {
+  "text": "我打算去旅游",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a7": {
+  "text": "我打算去游泳",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a8": {
+  "text": "我打算加班",
+  "verdict": "ok"
+ },
+ "m3-u2-d2-a9": {
+  "text": "打算在家休息",
+  "verdict": "ok"
+ },
+ "m3-u2-d3": {
+  "text": "明天有个聚会你来吗",
+  "verdict": "ok"
+ },
+ "m3-u2-d4": {
+  "text": "一定来",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a1": {
+  "text": "一定来",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a2": {
+  "text": "我一定来",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a3": {
+  "text": "好啊",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a4": {
+  "text": "没问题",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a5": {
+  "text": "恐怕不行",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a6": {
+  "text": "下次吧",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a7": {
+  "text": "恐怕不行下次吧",
+  "verdict": "ok"
+ },
+ "m3-u2-d4-a8": {
+  "text": "改天吧",
+  "verdict": "ok"
+ },
+ "m3-u2-d5": {
+  "text": "太好了明天见",
+  "verdict": "ok"
+ },
+ "m3-u2-d6": {
+  "text": "明天见",
+  "verdict": "ok"
+ },
+ "m3-u2-p1": {
+  "text": "你周末打算做什么",
+  "verdict": "ok"
+ },
+ "m3-u2-p2": {
+  "text": "恐怕不行下次吧",
+  "verdict": "ok"
+ },
+ "m3-u3-d1": {
+  "text": "你去哪里旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2": {
+  "text": "我去了日本",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a1": {
+  "text": "我去了日本",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a10": {
+  "text": "我去了泰国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a11": {
+  "text": "我去了韩国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a12": {
+  "text": "去了日本",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a13": {
+  "text": "去了中国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a14": {
+  "text": "去了北京",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a15": {
+  "text": "去了上海",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a16": {
+  "text": "去了香港",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a17": {
+  "text": "去了台湾",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a18": {
+  "text": "去了美国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a19": {
+  "text": "去了英国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a2": {
+  "text": "我去了中国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a20": {
+  "text": "去了法国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a21": {
+  "text": "去了泰国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a22": {
+  "text": "去了韩国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a23": {
+  "text": "日本",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a24": {
+  "text": "中国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a25": {
+  "text": "北京",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a26": {
+  "text": "上海",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a27": {
+  "text": "香港",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a28": {
+  "text": "台湾",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a29": {
+  "text": "美国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a3": {
+  "text": "我去了北京",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a30": {
+  "text": "英国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a31": {
+  "text": "法国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a32": {
+  "text": "泰国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a33": {
+  "text": "韩国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a34": {
+  "text": "我去日本了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a35": {
+  "text": "我去中国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a36": {
+  "text": "我去北京了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a37": {
+  "text": "我去上海了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a38": {
+  "text": "我去香港了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a39": {
+  "text": "我去台湾了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a4": {
+  "text": "我去了上海",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a40": {
+  "text": "我去美国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a41": {
+  "text": "我去英国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a42": {
+  "text": "我去法国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a43": {
+  "text": "我去泰国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a44": {
+  "text": "我去韩国了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a45": {
+  "text": "我去日本旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a46": {
+  "text": "我去中国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a47": {
+  "text": "我去北京旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a48": {
+  "text": "我去上海旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a49": {
+  "text": "我去香港旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a5": {
+  "text": "我去了香港",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a50": {
+  "text": "我去台湾旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a51": {
+  "text": "我去美国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a52": {
+  "text": "我去英国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a53": {
+  "text": "我去法国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a54": {
+  "text": "我去泰国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a55": {
+  "text": "我去韩国旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a6": {
+  "text": "我去了台湾",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a7": {
+  "text": "我去了美国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a8": {
+  "text": "我去了英国",
+  "verdict": "ok"
+ },
+ "m3-u3-d2-a9": {
+  "text": "我去了法国",
+  "verdict": "ok"
+ },
+ "m3-u3-d3": {
+  "text": "去了多久",
+  "verdict": "ok"
+ },
+ "m3-u3-d4": {
+  "text": "一个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a1": {
+  "text": "一个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a10": {
+  "text": "去了一个月",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a11": {
+  "text": "去了三天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a12": {
+  "text": "去了四天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a13": {
+  "text": "去了五天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a14": {
+  "text": "去了十天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a15": {
+  "text": "玩了一个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a16": {
+  "text": "玩了两个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a17": {
+  "text": "玩了一个月",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a18": {
+  "text": "玩了三天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a19": {
+  "text": "玩了四天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a2": {
+  "text": "两个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a20": {
+  "text": "玩了五天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a21": {
+  "text": "玩了十天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a22": {
+  "text": "我去了一个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a23": {
+  "text": "我去了两个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a24": {
+  "text": "我去了一个月",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a25": {
+  "text": "我去了三天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a26": {
+  "text": "我去了四天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a27": {
+  "text": "我去了五天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a28": {
+  "text": "我去了十天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a3": {
+  "text": "一个月",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a4": {
+  "text": "三天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a5": {
+  "text": "四天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a6": {
+  "text": "五天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a7": {
+  "text": "十天",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a8": {
+  "text": "去了一个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d4-a9": {
+  "text": "去了两个星期",
+  "verdict": "ok"
+ },
+ "m3-u3-d5": {
+  "text": "好玩吗",
+  "verdict": "ok"
+ },
+ "m3-u3-d6": {
+  "text": "玩得很开心",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a1": {
+  "text": "玩得很开心",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a2": {
+  "text": "很好玩",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a3": {
+  "text": "好玩",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a4": {
+  "text": "特别好玩",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a5": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a6": {
+  "text": "风景特别漂亮",
+  "verdict": "ok"
+ },
+ "m3-u3-d6-a7": {
+  "text": "不太好玩",
+  "verdict": "ok"
+ },
+ "m3-u3-p1": {
+  "text": "你去哪里旅游了",
+  "verdict": "ok"
+ },
+ "m3-u3-p2": {
+  "text": "风景特别漂亮",
+  "verdict": "ok"
+ },
+ "m3-u4-d1": {
+  "text": "你做什么工作",
+  "verdict": "ok"
+ },
+ "m3-u4-d2": {
+  "text": "我是工程师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a1": {
+  "text": "我是工程师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a10": {
+  "text": "老师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a11": {
+  "text": "学生",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a12": {
+  "text": "医生",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a13": {
+  "text": "护士",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a14": {
+  "text": "司机",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a15": {
+  "text": "经理",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a16": {
+  "text": "厨师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a17": {
+  "text": "我在公司上班",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a18": {
+  "text": "我在上大学",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a19": {
+  "text": "我还在上学",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a2": {
+  "text": "我是老师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a20": {
+  "text": "我现在没有工作",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a3": {
+  "text": "我是学生",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a4": {
+  "text": "我是医生",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a5": {
+  "text": "我是护士",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a6": {
+  "text": "我是司机",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a7": {
+  "text": "我是经理",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a8": {
+  "text": "我是厨师",
+  "verdict": "ok"
+ },
+ "m3-u4-d2-a9": {
+  "text": "工程师",
+  "verdict": "ok"
+ },
+ "m3-u4-d3": {
+  "text": "工作忙吗",
+  "verdict": "ok"
+ },
+ "m3-u4-d4": {
+  "text": "最近很忙常常加班",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a1": {
+  "text": "最近很忙常常加班",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a2": {
+  "text": "很忙",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a3": {
+  "text": "最近很忙",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a4": {
+  "text": "常常加班",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a5": {
+  "text": "还好",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a6": {
+  "text": "不太忙",
+  "verdict": "ok"
+ },
+ "m3-u4-d4-a7": {
+  "text": "不忙",
+  "verdict": "ok"
+ },
+ "m3-u4-d5": {
+  "text": "辛苦了",
+  "verdict": "ok"
+ },
+ "m3-u4-d6": {
+  "text": "还好谢谢",
+  "verdict": "ok"
+ },
+ "m3-u4-p1": {
+  "text": "你做什么工作",
+  "verdict": "ok"
+ },
+ "m3-u4-p2": {
+  "text": "我在公司上班",
+  "verdict": "ok"
+ },
+ "m3-u5-d1": {
+  "text": "你结婚了吗",
+  "verdict": "ok"
+ },
+ "m3-u5-d2": {
+  "text": "还没结婚",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a1": {
+  "text": "还没结婚",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a10": {
+  "text": "我有男朋友",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a2": {
+  "text": "我还没结婚",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a3": {
+  "text": "结婚了",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a4": {
+  "text": "我结婚了",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a5": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a6": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a7": {
+  "text": "我单身",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a8": {
+  "text": "我是单身",
+  "verdict": "ok"
+ },
+ "m3-u5-d2-a9": {
+  "text": "我有女朋友",
+  "verdict": "ok"
+ },
+ "m3-u5-d3": {
+  "text": "你们怎么认识的",
+  "verdict": "ok"
+ },
+ "m3-u5-d4": {
+  "text": "我们是大学同学",
+  "verdict": "ok"
+ },
+ "m3-u5-d5": {
+  "text": "真好",
+  "verdict": "ok"
+ },
+ "m3-u5-d6": {
+  "text": "谢谢",
+  "verdict": "ok"
+ },
+ "m3-u5-p1": {
+  "text": "你们怎么认识的",
+  "verdict": "ok"
+ },
+ "m3-u5-p2": {
+  "text": "我们是大学同学",
+  "verdict": "ok"
+ },
+ "m3-u6-d1": {
+  "text": "你今天怎么样",
+  "verdict": "ok"
+ },
+ "m3-u6-d2": {
+  "text": "我很开心",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a1": {
+  "text": "我很开心",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a10": {
+  "text": "很开心",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a11": {
+  "text": "很累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a12": {
+  "text": "有点累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a13": {
+  "text": "很忙",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a14": {
+  "text": "还好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a15": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a16": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a17": {
+  "text": "有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a18": {
+  "text": "很无聊",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a19": {
+  "text": "今天很开心",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a2": {
+  "text": "我很累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a20": {
+  "text": "今天很累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a21": {
+  "text": "今天有点累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a22": {
+  "text": "今天很忙",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a23": {
+  "text": "今天还好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a24": {
+  "text": "今天很好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a25": {
+  "text": "今天不太好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a26": {
+  "text": "今天有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a27": {
+  "text": "今天很无聊",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a28": {
+  "text": "我今天很开心",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a29": {
+  "text": "我今天很累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a3": {
+  "text": "我有点累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a30": {
+  "text": "我今天有点累",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a31": {
+  "text": "我今天很忙",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a32": {
+  "text": "我今天还好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a33": {
+  "text": "我今天很好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a34": {
+  "text": "我今天不太好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a35": {
+  "text": "我今天有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a36": {
+  "text": "我今天很无聊",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a4": {
+  "text": "我很忙",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a5": {
+  "text": "我还好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a6": {
+  "text": "我很好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a7": {
+  "text": "我不太好",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a8": {
+  "text": "我有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u6-d2-a9": {
+  "text": "我很无聊",
+  "verdict": "ok"
+ },
+ "m3-u6-d3": {
+  "text": "你怎么了",
+  "verdict": "ok"
+ },
+ "m3-u6-d4": {
+  "text": "我有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u6-d5": {
+  "text": "别担心",
+  "verdict": "ok"
+ },
+ "m3-u6-d6": {
+  "text": "谢谢你",
+  "verdict": "ok"
+ },
+ "m3-u6-p1": {
+  "text": "你怎么了",
+  "verdict": "ok"
+ },
+ "m3-u6-p2": {
+  "text": "我有点紧张",
+  "verdict": "ok"
+ },
+ "m3-u7-d1": {
+  "text": "你住在哪里",
+  "verdict": "ok"
+ },
+ "m3-u7-d2": {
+  "text": "我住在北京",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a1": {
+  "text": "我住在北京",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a10": {
+  "text": "住在深圳",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a11": {
+  "text": "住在香港",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a12": {
+  "text": "住在伦敦",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a13": {
+  "text": "北京",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a14": {
+  "text": "上海",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a15": {
+  "text": "广州",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a16": {
+  "text": "深圳",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a17": {
+  "text": "香港",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a18": {
+  "text": "伦敦",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a19": {
+  "text": "在北京",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a2": {
+  "text": "我住在上海",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a20": {
+  "text": "在上海",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a21": {
+  "text": "在广州",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a22": {
+  "text": "在深圳",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a23": {
+  "text": "在香港",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a24": {
+  "text": "在伦敦",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a3": {
+  "text": "我住在广州",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a4": {
+  "text": "我住在深圳",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a5": {
+  "text": "我住在香港",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a6": {
+  "text": "我住在伦敦",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a7": {
+  "text": "住在北京",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a8": {
+  "text": "住在上海",
+  "verdict": "ok"
+ },
+ "m3-u7-d2-a9": {
+  "text": "住在广州",
+  "verdict": "ok"
+ },
+ "m3-u7-d3": {
+  "text": "你家有几个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4": {
+  "text": "两个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a1": {
+  "text": "一个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a10": {
+  "text": "有两个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a11": {
+  "text": "有三个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a12": {
+  "text": "有四个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a13": {
+  "text": "有一个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a14": {
+  "text": "有两个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a15": {
+  "text": "有三个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a16": {
+  "text": "有四个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a17": {
+  "text": "我家有一个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a18": {
+  "text": "我家有两个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a19": {
+  "text": "我家有三个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a2": {
+  "text": "两个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a20": {
+  "text": "我家有四个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a3": {
+  "text": "三个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a4": {
+  "text": "四个卧室",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a5": {
+  "text": "一个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a6": {
+  "text": "两个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a7": {
+  "text": "三个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a8": {
+  "text": "四个",
+  "verdict": "ok"
+ },
+ "m3-u7-d4-a9": {
+  "text": "有一个",
+  "verdict": "ok"
+ },
+ "m3-u7-d5": {
+  "text": "离地铁近吗",
+  "verdict": "ok"
+ },
+ "m3-u7-d6": {
+  "text": "离地铁很近",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a1": {
+  "text": "离地铁很近",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a2": {
+  "text": "很近",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a3": {
+  "text": "不远",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a4": {
+  "text": "有点远",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a5": {
+  "text": "很远",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a6": {
+  "text": "不太近",
+  "verdict": "ok"
+ },
+ "m3-u7-d6-a7": {
+  "text": "离地铁有点远",
+  "verdict": "ok"
+ },
+ "m3-u7-p1": {
+  "text": "房租一个月多少钱",
+  "verdict": "ok"
+ },
+ "m3-u7-p2": {
+  "text": "有几个卧室",
+  "verdict": "ok"
+ },
+ "m3-u8-d1": {
+  "text": "新年快乐",
+  "verdict": "ok"
+ },
+ "m3-u8-d2": {
+  "text": "新年快乐",
+  "verdict": "ok"
+ },
+ "m3-u8-d3": {
+  "text": "春节你回家吗",
+  "verdict": "ok"
+ },
+ "m3-u8-d4": {
+  "text": "我回家过年",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a1": {
+  "text": "我回家过年",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a2": {
+  "text": "回家",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a3": {
+  "text": "我回家",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a4": {
+  "text": "回",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a5": {
+  "text": "不回",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a6": {
+  "text": "不回家",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a7": {
+  "text": "我不回家",
+  "verdict": "ok"
+ },
+ "m3-u8-d4-a8": {
+  "text": "今年不回家",
+  "verdict": "ok"
+ },
+ "m3-u8-d5": {
+  "text": "你吃过月饼吗",
+  "verdict": "ok"
+ },
+ "m3-u8-d6": {
+  "text": "吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a1": {
+  "text": "吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a2": {
+  "text": "我吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a3": {
+  "text": "吃过月饼",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a4": {
+  "text": "我吃过月饼",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a5": {
+  "text": "没吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a6": {
+  "text": "我没吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-d6-a7": {
+  "text": "还没吃过",
+  "verdict": "ok"
+ },
+ "m3-u8-p1": {
+  "text": "春节你回家吗",
+  "verdict": "ok"
+ },
+ "m3-u8-p2": {
+  "text": "祝你新年快乐",
+  "verdict": "ok"
+ },
+ "m3-u9-d1": {
+  "text": "这是特色菜你尝尝",
+  "verdict": "ok"
+ },
+ "m3-u9-d2": {
+  "text": "好香啊",
+  "verdict": "ok"
+ },
+ "m3-u9-d3": {
+  "text": "味道怎么样",
+  "verdict": "ok"
+ },
+ "m3-u9-d4": {
+  "text": "有点甜",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a1": {
+  "text": "很甜",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a10": {
+  "text": "味道很甜",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a11": {
+  "text": "味道有点甜",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a12": {
+  "text": "味道很咸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a13": {
+  "text": "味道有点咸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a14": {
+  "text": "味道有点酸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a15": {
+  "text": "味道有点辣",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a16": {
+  "text": "味道很辣",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a17": {
+  "text": "味道很清淡",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a18": {
+  "text": "味道太油腻了",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a19": {
+  "text": "很好吃",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a2": {
+  "text": "有点甜",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a20": {
+  "text": "好吃",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a21": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a22": {
+  "text": "味道很好",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a3": {
+  "text": "很咸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a4": {
+  "text": "有点咸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a5": {
+  "text": "有点酸",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a6": {
+  "text": "有点辣",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a7": {
+  "text": "很辣",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a8": {
+  "text": "很清淡",
+  "verdict": "ok"
+ },
+ "m3-u9-d4-a9": {
+  "text": "太油腻了",
+  "verdict": "ok"
+ },
+ "m3-u9-d5": {
+  "text": "你喜欢吃辣的吗",
+  "verdict": "ok"
+ },
+ "m3-u9-d6": {
+  "text": "我喜欢吃辣的",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a1": {
+  "text": "我喜欢吃辣的",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a2": {
+  "text": "喜欢",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a3": {
+  "text": "我喜欢",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a4": {
+  "text": "不喜欢",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a5": {
+  "text": "不太喜欢",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a6": {
+  "text": "我不喜欢吃辣的",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a7": {
+  "text": "我喜欢清淡的",
+  "verdict": "ok"
+ },
+ "m3-u9-d6-a8": {
+  "text": "一点点",
+  "verdict": "ok"
+ },
+ "m3-u9-p1": {
+  "text": "这个菜味道怎么样",
+  "verdict": "ok"
+ },
+ "m3-u9-p2": {
+  "text": "你尝尝",
+  "verdict": "ok"
+ },
+ "m4-s1-1": {
+  "text": "昨天李华坐地铁上班",
+  "verdict": "ok"
+ },
+ "m4-s1-2": {
+  "text": "地铁上人山人海",
+  "verdict": "ok"
+ },
+ "m4-s1-3": {
+  "text": "下车的时候他发现",
+  "verdict": "ok"
+ },
+ "m4-s1-4": {
+  "text": "他的钱包被偷了",
+  "verdict": "ok"
+ },
+ "m4-s1-5": {
+  "text": "他马上去报警",
+  "verdict": "ok"
+ },
+ "m4-s1-6": {
+  "text": "第二天警察给他打电话",
+  "verdict": "ok"
+ },
+ "m4-s1-7": {
+  "text": "钱包找到了",
+  "verdict": "ok"
+ },
+ "m4-s1-q1": {
+  "text": "李华怎么去上班",
+  "verdict": "ok"
+ },
+ "m4-s1-q1-a1": {
+  "text": "坐地铁",
+  "verdict": "ok"
+ },
+ "m4-s1-q1-a2": {
+  "text": "坐地铁去",
+  "verdict": "ok"
+ },
+ "m4-s1-q1-a3": {
+  "text": "他坐地铁上班",
+  "verdict": "ok"
+ },
+ "m4-s1-q1-a4": {
+  "text": "地铁",
+  "verdict": "ok"
+ },
+ "m4-s1-q2": {
+  "text": "他的什么被偷了",
+  "verdict": "ok"
+ },
+ "m4-s1-q2-a1": {
+  "text": "钱包",
+  "verdict": "ok"
+ },
+ "m4-s1-q2-a2": {
+  "text": "他的钱包",
+  "verdict": "ok"
+ },
+ "m4-s1-q2-a3": {
+  "text": "钱包被偷了",
+  "verdict": "ok"
+ },
+ "m4-s1-q2-a4": {
+  "text": "他的钱包被偷了",
+  "verdict": "ok"
+ },
+ "m4-s1-q3": {
+  "text": "他马上做了什么",
+  "verdict": "ok"
+ },
+ "m4-s1-q3-a1": {
+  "text": "去报警",
+  "verdict": "ok"
+ },
+ "m4-s1-q3-a2": {
+  "text": "报警",
+  "verdict": "ok"
+ },
+ "m4-s1-q3-a3": {
+  "text": "他马上去报警",
+  "verdict": "ok"
+ },
+ "m4-s1-q3-a4": {
+  "text": "他去报警了",
+  "verdict": "ok"
+ },
+ "m4-s1-q4": {
+  "text": "钱包找到了吗",
+  "verdict": "ok"
+ },
+ "m4-s1-q4-a1": {
+  "text": "找到了",
+  "verdict": "ok"
+ },
+ "m4-s1-q4-a2": {
+  "text": "钱包找到了",
+  "verdict": "ok"
+ },
+ "m4-s1-q4-a3": {
+  "text": "已经找到了",
+  "verdict": "ok"
+ },
+ "m4-s1-q4-a4": {
+  "text": "警察找到了",
+  "verdict": "ok"
+ },
+ "m4-s2-1": {
+  "text": "王明的奶奶今年七十岁",
+  "verdict": "ok"
+ },
+ "m4-s2-2": {
+  "text": "她刚买了一个新手机",
+  "verdict": "ok"
+ },
+ "m4-s2-3": {
+  "text": "可是她不会用",
+  "verdict": "ok"
+ },
+ "m4-s2-4": {
+  "text": "王明教她怎么上网",
+  "verdict": "ok"
+ },
+ "m4-s2-5": {
+  "text": "还帮她下载了几个软件",
+  "verdict": "ok"
+ },
+ "m4-s2-6": {
+  "text": "现在奶奶天天视频聊天",
+  "verdict": "ok"
+ },
+ "m4-s2-7": {
+  "text": "她说熟能生巧",
+  "verdict": "ok"
+ },
+ "m4-s2-q1": {
+  "text": "奶奶今年多大",
+  "verdict": "ok"
+ },
+ "m4-s2-q1-a1": {
+  "text": "七十岁",
+  "verdict": "ok"
+ },
+ "m4-s2-q1-a2": {
+  "text": "七十",
+  "verdict": "ok"
+ },
+ "m4-s2-q1-a3": {
+  "text": "今年七十岁",
+  "verdict": "ok"
+ },
+ "m4-s2-q1-a4": {
+  "text": "她今年七十岁",
+  "verdict": "ok"
+ },
+ "m4-s2-q2": {
+  "text": "她买了什么",
+  "verdict": "ok"
+ },
+ "m4-s2-q2-a1": {
+  "text": "新手机",
+  "verdict": "ok"
+ },
+ "m4-s2-q2-a2": {
+  "text": "手机",
+  "verdict": "ok"
+ },
+ "m4-s2-q2-a3": {
+  "text": "一个新手机",
+  "verdict": "ok"
+ },
+ "m4-s2-q2-a4": {
+  "text": "她买了一个新手机",
+  "verdict": "ok"
+ },
+ "m4-s2-q3": {
+  "text": "谁教她上网",
+  "verdict": "ok"
+ },
+ "m4-s2-q3-a1": {
+  "text": "王明",
+  "verdict": "ok"
+ },
+ "m4-s2-q3-a2": {
+  "text": "王明教她",
+  "verdict": "ok"
+ },
+ "m4-s2-q3-a3": {
+  "text": "是王明",
+  "verdict": "ok"
+ },
+ "m4-s2-q3-a4": {
+  "text": "她孙子",
+  "verdict": "ok"
+ },
+ "m4-s2-q4": {
+  "text": "奶奶现在天天做什么",
+  "verdict": "ok"
+ },
+ "m4-s2-q4-a1": {
+  "text": "视频聊天",
+  "verdict": "ok"
+ },
+ "m4-s2-q4-a2": {
+  "text": "天天视频聊天",
+  "verdict": "ok"
+ },
+ "m4-s2-q4-a3": {
+  "text": "她天天视频聊天",
+  "verdict": "ok"
+ },
+ "m4-s2-q4-a4": {
+  "text": "和朋友视频聊天",
+  "verdict": "ok"
+ },
+ "m4-u1-d1": {
+  "text": "你觉得这个电影怎么样",
+  "verdict": "ok"
+ },
+ "m4-u1-d2": {
+  "text": "我觉得很好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a1": {
+  "text": "我觉得很好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a10": {
+  "text": "不错",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a11": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a12": {
+  "text": "一般",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a13": {
+  "text": "不太好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a14": {
+  "text": "很无聊",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a15": {
+  "text": "特别好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a16": {
+  "text": "有点长",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a17": {
+  "text": "说实话很好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a18": {
+  "text": "说实话不错",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a19": {
+  "text": "说实话还可以",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a2": {
+  "text": "我觉得不错",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a20": {
+  "text": "说实话一般",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a21": {
+  "text": "说实话不太好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a22": {
+  "text": "说实话很无聊",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a23": {
+  "text": "说实话特别好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a24": {
+  "text": "说实话有点长",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a25": {
+  "text": "我觉得还不错",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a3": {
+  "text": "我觉得还可以",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a4": {
+  "text": "我觉得一般",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a5": {
+  "text": "我觉得不太好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a6": {
+  "text": "我觉得很无聊",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a7": {
+  "text": "我觉得特别好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a8": {
+  "text": "我觉得有点长",
+  "verdict": "ok"
+ },
+ "m4-u1-d2-a9": {
+  "text": "很好看",
+  "verdict": "ok"
+ },
+ "m4-u1-d3": {
+  "text": "很多人说太长了",
+  "verdict": "ok"
+ },
+ "m4-u1-d4": {
+  "text": "我不同意",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a1": {
+  "text": "我不同意",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a2": {
+  "text": "不同意",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a3": {
+  "text": "我同意",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a4": {
+  "text": "同意",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a5": {
+  "text": "有道理",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a6": {
+  "text": "我也觉得",
+  "verdict": "ok"
+ },
+ "m4-u1-d4-a7": {
+  "text": "说实话有点长",
+  "verdict": "ok"
+ },
+ "m4-u1-d5": {
+  "text": "为什么",
+  "verdict": "ok"
+ },
+ "m4-u1-d6": {
+  "text": "因为故事很有意思",
+  "verdict": "ok"
+ },
+ "m4-u1-p1": {
+  "text": "你觉得怎么样",
+  "verdict": "ok"
+ },
+ "m4-u1-p2": {
+  "text": "因为故事很有意思",
+  "verdict": "ok"
+ },
+ "m4-u10-d1": {
+  "text": "你的中文说得真好",
+  "verdict": "ok"
+ },
+ "m4-u10-d2": {
+  "text": "马马虎虎",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a1": {
+  "text": "马马虎虎",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a2": {
+  "text": "我的中文马马虎虎",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a3": {
+  "text": "哪里哪里",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a4": {
+  "text": "还差得远呢",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a5": {
+  "text": "过奖了",
+  "verdict": "ok"
+ },
+ "m4-u10-d2-a6": {
+  "text": "谢谢",
+  "verdict": "ok"
+ },
+ "m4-u10-d3": {
+  "text": "学中文难不难",
+  "verdict": "ok"
+ },
+ "m4-u10-d4": {
+  "text": "有点难但是熟能生巧",
+  "verdict": "ok"
+ },
+ "m4-u10-d5": {
+  "text": "明天我去北京",
+  "verdict": "ok"
+ },
+ "m4-u10-d6": {
+  "text": "一路平安",
+  "verdict": "ok"
+ },
+ "m4-u10-p1": {
+  "text": "我的中文马马虎虎",
+  "verdict": "ok"
+ },
+ "m4-u10-p2": {
+  "text": "别半途而废",
+  "verdict": "ok"
+ },
+ "m4-u11-d1": {
+  "text": "你怎么了",
+  "verdict": "ok"
+ },
+ "m4-u11-d2": {
+  "text": "我的钱包被偷了",
+  "verdict": "ok"
+ },
+ "m4-u11-d3": {
+  "text": "报警了吗",
+  "verdict": "ok"
+ },
+ "m4-u11-d4": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a1": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a2": {
+  "text": "还没",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a3": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a4": {
+  "text": "报警了",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a5": {
+  "text": "已经报警了",
+  "verdict": "ok"
+ },
+ "m4-u11-d4-a6": {
+  "text": "我已经报警了",
+  "verdict": "ok"
+ },
+ "m4-u11-d5": {
+  "text": "快去报警吧",
+  "verdict": "ok"
+ },
+ "m4-u11-d6": {
+  "text": "好的我现在就去",
+  "verdict": "ok"
+ },
+ "m4-u11-p1": {
+  "text": "我的钱包被偷了",
+  "verdict": "ok"
+ },
+ "m4-u11-p2": {
+  "text": "蛋糕被弟弟吃光了",
+  "verdict": "ok"
+ },
+ "m4-u12-d1": {
+  "text": "你和父母住在一起吗",
+  "verdict": "ok"
+ },
+ "m4-u12-d2": {
+  "text": "不住在一起",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a1": {
+  "text": "不住在一起",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a2": {
+  "text": "住在一起",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a3": {
+  "text": "我和父母住在一起",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a4": {
+  "text": "是的",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a5": {
+  "text": "不是",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a6": {
+  "text": "我一个人住",
+  "verdict": "ok"
+ },
+ "m4-u12-d2-a7": {
+  "text": "我自己住",
+  "verdict": "ok"
+ },
+ "m4-u12-d3": {
+  "text": "你爷爷奶奶身体好吗",
+  "verdict": "ok"
+ },
+ "m4-u12-d4": {
+  "text": "他们身体很好",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a1": {
+  "text": "他们身体很好",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a2": {
+  "text": "身体很好",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a3": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a4": {
+  "text": "还不错",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a5": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "m4-u12-d4-a6": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "m4-u12-d5": {
+  "text": "他们退休了吗",
+  "verdict": "ok"
+ },
+ "m4-u12-d6": {
+  "text": "早就退休了",
+  "verdict": "ok"
+ },
+ "m4-u12-p1": {
+  "text": "我和父母住在一起",
+  "verdict": "ok"
+ },
+ "m4-u12-p2": {
+  "text": "我们有代沟",
+  "verdict": "ok"
+ },
+ "m4-u13-d1": {
+  "text": "你看今天的新闻了吗",
+  "verdict": "ok"
+ },
+ "m4-u13-d2": {
+  "text": "看了",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a1": {
+  "text": "看了",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a2": {
+  "text": "我看了",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a3": {
+  "text": "看了一点",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a4": {
+  "text": "还没看",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a5": {
+  "text": "没看",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a6": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m4-u13-d2-a7": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m4-u13-d3": {
+  "text": "有什么新消息",
+  "verdict": "ok"
+ },
+ "m4-u13-d4": {
+  "text": "听说地铁又涨价了",
+  "verdict": "ok"
+ },
+ "m4-u13-d5": {
+  "text": "真的吗",
+  "verdict": "ok"
+ },
+ "m4-u13-d6": {
+  "text": "真的新闻报道了",
+  "verdict": "ok"
+ },
+ "m4-u13-p1": {
+  "text": "你看新闻了吗",
+  "verdict": "ok"
+ },
+ "m4-u13-p2": {
+  "text": "听说又涨价了",
+  "verdict": "ok"
+ },
+ "m4-u14-d1": {
+  "text": "小孩子应该用手机吗",
+  "verdict": "ok"
+ },
+ "m4-u14-d2": {
+  "text": "我反对",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a1": {
+  "text": "我反对",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a2": {
+  "text": "反对",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a3": {
+  "text": "我支持",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a4": {
+  "text": "支持",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a5": {
+  "text": "不应该",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a6": {
+  "text": "应该",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a7": {
+  "text": "我觉得不应该",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a8": {
+  "text": "我觉得应该",
+  "verdict": "ok"
+ },
+ "m4-u14-d2-a9": {
+  "text": "看情况",
+  "verdict": "ok"
+ },
+ "m4-u14-d3": {
+  "text": "为什么",
+  "verdict": "ok"
+ },
+ "m4-u14-d4": {
+  "text": "因为坏处比好处多",
+  "verdict": "ok"
+ },
+ "m4-u14-d5": {
+  "text": "可是也有好处",
+  "verdict": "ok"
+ },
+ "m4-u14-d6": {
+  "text": "总之我还是反对",
+  "verdict": "ok"
+ },
+ "m4-u14-p1": {
+  "text": "你支持还是反对",
+  "verdict": "ok"
+ },
+ "m4-u14-p2": {
+  "text": "我觉得好处比坏处多",
+  "verdict": "ok"
+ },
+ "m4-u15-d1": {
+  "text": "这张图片上有什么",
+  "verdict": "ok"
+ },
+ "m4-u15-d10": {
+  "text": "他们看起来很开心",
+  "verdict": "ok"
+ },
+ "m4-u15-d2": {
+  "text": "有一家人在公园里",
+  "verdict": "ok"
+ },
+ "m4-u15-d3": {
+  "text": "他们在做什么",
+  "verdict": "ok"
+ },
+ "m4-u15-d4": {
+  "text": "爸爸妈妈坐在中间",
+  "verdict": "ok"
+ },
+ "m4-u15-d5": {
+  "text": "孩子呢",
+  "verdict": "ok"
+ },
+ "m4-u15-d6": {
+  "text": "孩子正在旁边玩",
+  "verdict": "ok"
+ },
+ "m4-u15-d7": {
+  "text": "天气怎么样",
+  "verdict": "ok"
+ },
+ "m4-u15-d8": {
+  "text": "看起来天气很好",
+  "verdict": "ok"
+ },
+ "m4-u15-d9": {
+  "text": "他们看起来怎么样",
+  "verdict": "ok"
+ },
+ "m4-u2-d1": {
+  "text": "我最近睡不好怎么办",
+  "verdict": "ok"
+ },
+ "m4-u2-d2": {
+  "text": "你应该多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a1": {
+  "text": "你应该多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a10": {
+  "text": "应该早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a11": {
+  "text": "应该少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a12": {
+  "text": "应该少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a13": {
+  "text": "应该去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a14": {
+  "text": "应该别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a15": {
+  "text": "你最好多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a16": {
+  "text": "你最好多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a17": {
+  "text": "你最好早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a18": {
+  "text": "你最好少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a19": {
+  "text": "你最好少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a2": {
+  "text": "你应该多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a20": {
+  "text": "你最好去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a21": {
+  "text": "你最好别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a22": {
+  "text": "不如多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a23": {
+  "text": "不如多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a24": {
+  "text": "不如早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a25": {
+  "text": "不如少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a26": {
+  "text": "不如少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a27": {
+  "text": "不如去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a28": {
+  "text": "不如别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a29": {
+  "text": "你可以多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a3": {
+  "text": "你应该早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a30": {
+  "text": "你可以多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a31": {
+  "text": "你可以早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a32": {
+  "text": "你可以少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a33": {
+  "text": "你可以少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a34": {
+  "text": "你可以去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a35": {
+  "text": "你可以别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a36": {
+  "text": "多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a37": {
+  "text": "多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a38": {
+  "text": "早点睡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a39": {
+  "text": "少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a4": {
+  "text": "你应该少喝咖啡",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a40": {
+  "text": "少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a41": {
+  "text": "去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a42": {
+  "text": "别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a5": {
+  "text": "你应该少玩手机",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a6": {
+  "text": "你应该去看医生",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a7": {
+  "text": "你应该别熬夜",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a8": {
+  "text": "应该多休息",
+  "verdict": "ok"
+ },
+ "m4-u2-d2-a9": {
+  "text": "应该多运动",
+  "verdict": "ok"
+ },
+ "m4-u2-d3": {
+  "text": "好我试试",
+  "verdict": "ok"
+ },
+ "m4-u2-d4": {
+  "text": "别着急慢慢来",
+  "verdict": "ok"
+ },
+ "m4-u2-p1": {
+  "text": "你有什么建议",
+  "verdict": "ok"
+ },
+ "m4-u2-p2": {
+  "text": "你应该多休息",
+  "verdict": "ok"
+ },
+ "m4-u3-d1": {
+  "text": "请你自我介绍一下",
+  "verdict": "ok"
+ },
+ "m4-u3-d2": {
+  "text": "我叫王明是工程师",
+  "verdict": "ok"
+ },
+ "m4-u3-d3": {
+  "text": "你有工作经验吗",
+  "verdict": "ok"
+ },
+ "m4-u3-d4": {
+  "text": "我有三年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a1": {
+  "text": "我有一年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a10": {
+  "text": "我有十年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a11": {
+  "text": "有一年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a12": {
+  "text": "有两年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a13": {
+  "text": "有三年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a14": {
+  "text": "有四年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a15": {
+  "text": "有五年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a16": {
+  "text": "有六年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a17": {
+  "text": "有七年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a18": {
+  "text": "有八年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a19": {
+  "text": "有九年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a2": {
+  "text": "我有两年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a20": {
+  "text": "有十年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a21": {
+  "text": "一年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a22": {
+  "text": "两年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a23": {
+  "text": "三年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a24": {
+  "text": "四年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a25": {
+  "text": "五年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a26": {
+  "text": "六年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a27": {
+  "text": "七年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a28": {
+  "text": "八年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a29": {
+  "text": "九年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a3": {
+  "text": "我有三年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a30": {
+  "text": "十年",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a31": {
+  "text": "我有一年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a32": {
+  "text": "我有两年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a33": {
+  "text": "我有三年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a34": {
+  "text": "我有四年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a35": {
+  "text": "我有五年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a36": {
+  "text": "我有六年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a37": {
+  "text": "我有七年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a38": {
+  "text": "我有八年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a39": {
+  "text": "我有九年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a4": {
+  "text": "我有四年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a40": {
+  "text": "我有十年经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a41": {
+  "text": "我没有工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a42": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a43": {
+  "text": "有一点",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a5": {
+  "text": "我有五年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a6": {
+  "text": "我有六年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a7": {
+  "text": "我有七年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a8": {
+  "text": "我有八年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d4-a9": {
+  "text": "我有九年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u3-d5": {
+  "text": "你的优点是什么",
+  "verdict": "ok"
+ },
+ "m4-u3-d6": {
+  "text": "我很认真",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a1": {
+  "text": "我很认真",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a10": {
+  "text": "有耐心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a11": {
+  "text": "负责",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a12": {
+  "text": "热情",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a13": {
+  "text": "我做事很认真",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a14": {
+  "text": "我做事很努力",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a15": {
+  "text": "我做事很细心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a16": {
+  "text": "我做事很有耐心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a17": {
+  "text": "我做事很负责",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a18": {
+  "text": "我做事很热情",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a19": {
+  "text": "我比较认真",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a2": {
+  "text": "我很努力",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a20": {
+  "text": "我比较努力",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a21": {
+  "text": "我比较细心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a22": {
+  "text": "我比较有耐心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a23": {
+  "text": "我比较负责",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a24": {
+  "text": "我比较热情",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a3": {
+  "text": "我很细心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a4": {
+  "text": "我很有耐心",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a5": {
+  "text": "我很负责",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a6": {
+  "text": "我很热情",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a7": {
+  "text": "认真",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a8": {
+  "text": "努力",
+  "verdict": "ok"
+ },
+ "m4-u3-d6-a9": {
+  "text": "细心",
+  "verdict": "ok"
+ },
+ "m4-u3-p1": {
+  "text": "请你自我介绍一下",
+  "verdict": "ok"
+ },
+ "m4-u3-p2": {
+  "text": "我有三年工作经验",
+  "verdict": "ok"
+ },
+ "m4-u4-d1": {
+  "text": "你好你要办什么业务",
+  "verdict": "ok"
+ },
+ "m4-u4-d2": {
+  "text": "我想开一个账户",
+  "verdict": "ok"
+ },
+ "m4-u4-d3": {
+  "text": "请输入密码",
+  "verdict": "ok"
+ },
+ "m4-u4-d4": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "m4-u4-d5": {
+  "text": "还需要别的吗",
+  "verdict": "ok"
+ },
+ "m4-u4-d6": {
+  "text": "我想换钱",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a1": {
+  "text": "我想换钱",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a2": {
+  "text": "我想取钱",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a3": {
+  "text": "我想存钱",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a4": {
+  "text": "我想转账",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a5": {
+  "text": "没有了谢谢",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a6": {
+  "text": "没有了",
+  "verdict": "ok"
+ },
+ "m4-u4-d6-a7": {
+  "text": "不用了谢谢",
+  "verdict": "ok"
+ },
+ "m4-u4-p1": {
+  "text": "我想开一个账户",
+  "verdict": "ok"
+ },
+ "m4-u4-p2": {
+  "text": "今天的汇率是多少",
+  "verdict": "ok"
+ },
+ "m4-u5-d1": {
+  "text": "你平时用手机做什么",
+  "verdict": "ok"
+ },
+ "m4-u5-d2": {
+  "text": "我用手机拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a1": {
+  "text": "我用手机聊天",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a10": {
+  "text": "用手机看视频",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a11": {
+  "text": "用手机听音乐",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a12": {
+  "text": "用手机看新闻",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a13": {
+  "text": "用手机打游戏",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a14": {
+  "text": "用手机拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a15": {
+  "text": "用手机买东西",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a16": {
+  "text": "用手机上网",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a17": {
+  "text": "聊天",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a18": {
+  "text": "看视频",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a19": {
+  "text": "听音乐",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a2": {
+  "text": "我用手机看视频",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a20": {
+  "text": "看新闻",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a21": {
+  "text": "打游戏",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a22": {
+  "text": "拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a23": {
+  "text": "买东西",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a24": {
+  "text": "上网",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a25": {
+  "text": "我常常用手机聊天",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a26": {
+  "text": "我常常用手机看视频",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a27": {
+  "text": "我常常用手机听音乐",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a28": {
+  "text": "我常常用手机看新闻",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a29": {
+  "text": "我常常用手机打游戏",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a3": {
+  "text": "我用手机听音乐",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a30": {
+  "text": "我常常用手机拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a31": {
+  "text": "我常常用手机买东西",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a32": {
+  "text": "我常常用手机上网",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a33": {
+  "text": "我平时用手机聊天",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a34": {
+  "text": "我平时用手机看视频",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a35": {
+  "text": "我平时用手机听音乐",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a36": {
+  "text": "我平时用手机看新闻",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a37": {
+  "text": "我平时用手机打游戏",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a38": {
+  "text": "我平时用手机拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a39": {
+  "text": "我平时用手机买东西",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a4": {
+  "text": "我用手机看新闻",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a40": {
+  "text": "我平时用手机上网",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a5": {
+  "text": "我用手机打游戏",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a6": {
+  "text": "我用手机拍照",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a7": {
+  "text": "我用手机买东西",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a8": {
+  "text": "我用手机上网",
+  "verdict": "ok"
+ },
+ "m4-u5-d2-a9": {
+  "text": "用手机聊天",
+  "verdict": "ok"
+ },
+ "m4-u5-d3": {
+  "text": "还有别的吗",
+  "verdict": "ok"
+ },
+ "m4-u5-d4": {
+  "text": "这里有无线网吗",
+  "verdict": "ok"
+ },
+ "m4-u5-d5": {
+  "text": "有密码在这里",
+  "verdict": "ok"
+ },
+ "m4-u5-d6": {
+  "text": "网速怎么这么慢",
+  "verdict": "ok"
+ },
+ "m4-u5-p1": {
+  "text": "这里有无线网吗",
+  "verdict": "ok"
+ },
+ "m4-u5-p2": {
+  "text": "无线网密码是多少",
+  "verdict": "ok"
+ },
+ "m4-u6-d1": {
+  "text": "你多久锻炼一次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2": {
+  "text": "一个星期两次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a1": {
+  "text": "一个星期一次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a10": {
+  "text": "一个月五次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a11": {
+  "text": "每天",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a12": {
+  "text": "每天锻炼",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a13": {
+  "text": "很少",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a14": {
+  "text": "我很少锻炼",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a15": {
+  "text": "不锻炼",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a16": {
+  "text": "我不锻炼",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a2": {
+  "text": "一个星期两次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a3": {
+  "text": "一个星期三次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a4": {
+  "text": "一个星期四次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a5": {
+  "text": "一个星期五次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a6": {
+  "text": "一个月一次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a7": {
+  "text": "一个月两次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a8": {
+  "text": "一个月三次",
+  "verdict": "ok"
+ },
+ "m4-u6-d2-a9": {
+  "text": "一个月四次",
+  "verdict": "ok"
+ },
+ "m4-u6-d3": {
+  "text": "你抽烟吗",
+  "verdict": "ok"
+ },
+ "m4-u6-d4": {
+  "text": "我不抽烟",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a1": {
+  "text": "我不抽烟",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a2": {
+  "text": "不抽烟",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a3": {
+  "text": "不抽",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a4": {
+  "text": "抽",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a5": {
+  "text": "我抽烟",
+  "verdict": "ok"
+ },
+ "m4-u6-d4-a6": {
+  "text": "以前抽现在不抽了",
+  "verdict": "ok"
+ },
+ "m4-u6-d5": {
+  "text": "那很健康",
+  "verdict": "ok"
+ },
+ "m4-u6-d6": {
+  "text": "但是我常常熬夜",
+  "verdict": "ok"
+ },
+ "m4-u6-p1": {
+  "text": "你多久锻炼一次",
+  "verdict": "ok"
+ },
+ "m4-u6-p2": {
+  "text": "我压力很大",
+  "verdict": "ok"
+ },
+ "m4-u7-d1": {
+  "text": "你们那里空气怎么样",
+  "verdict": "ok"
+ },
+ "m4-u7-d2": {
+  "text": "空气还不错",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a1": {
+  "text": "空气还不错",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a2": {
+  "text": "还不错",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a3": {
+  "text": "空气很好",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a4": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a5": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a6": {
+  "text": "空气不太好",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a7": {
+  "text": "有点污染",
+  "verdict": "ok"
+ },
+ "m4-u7-d2-a8": {
+  "text": "污染很严重",
+  "verdict": "ok"
+ },
+ "m4-u7-d3": {
+  "text": "你要塑料袋吗",
+  "verdict": "ok"
+ },
+ "m4-u7-d4": {
+  "text": "不用谢谢",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a1": {
+  "text": "不用谢谢",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a2": {
+  "text": "不用",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a3": {
+  "text": "不要了谢谢",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a4": {
+  "text": "要一个",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a5": {
+  "text": "要",
+  "verdict": "ok"
+ },
+ "m4-u7-d4-a6": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m4-u7-d5": {
+  "text": "你真环保",
+  "verdict": "ok"
+ },
+ "m4-u7-d6": {
+  "text": "我们应该保护环境",
+  "verdict": "ok"
+ },
+ "m4-u7-p1": {
+  "text": "我们应该保护环境",
+  "verdict": "ok"
+ },
+ "m4-u7-p2": {
+  "text": "垃圾要分类",
+  "verdict": "ok"
+ },
+ "m4-u8-d1": {
+  "text": "你朋友看起来怎么样",
+  "verdict": "ok"
+ },
+ "m4-u8-d2": {
+  "text": "他个子很高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a1": {
+  "text": "他个子很高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a2": {
+  "text": "她个子很高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a3": {
+  "text": "个子很高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a4": {
+  "text": "他很高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a5": {
+  "text": "他不高",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a6": {
+  "text": "他戴眼镜",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a7": {
+  "text": "她是长头发",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a8": {
+  "text": "他有点胖",
+  "verdict": "ok"
+ },
+ "m4-u8-d2-a9": {
+  "text": "他很瘦",
+  "verdict": "ok"
+ },
+ "m4-u8-d3": {
+  "text": "性格怎么样",
+  "verdict": "ok"
+ },
+ "m4-u8-d4": {
+  "text": "他性格很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a1": {
+  "text": "他很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a10": {
+  "text": "她很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a11": {
+  "text": "她很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a12": {
+  "text": "她很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a13": {
+  "text": "她很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a14": {
+  "text": "她很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a15": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a16": {
+  "text": "很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a17": {
+  "text": "很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a18": {
+  "text": "很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a19": {
+  "text": "很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a2": {
+  "text": "他很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a20": {
+  "text": "很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a21": {
+  "text": "很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a22": {
+  "text": "他性格很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a23": {
+  "text": "他性格很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a24": {
+  "text": "他性格很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a25": {
+  "text": "他性格很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a26": {
+  "text": "他性格很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a27": {
+  "text": "他性格很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a28": {
+  "text": "他性格很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a29": {
+  "text": "她性格很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a3": {
+  "text": "他很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a30": {
+  "text": "她性格很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a31": {
+  "text": "她性格很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a32": {
+  "text": "她性格很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a33": {
+  "text": "她性格很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a34": {
+  "text": "她性格很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a35": {
+  "text": "她性格很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a36": {
+  "text": "性格很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a37": {
+  "text": "性格很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a38": {
+  "text": "性格很幽默",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a39": {
+  "text": "性格很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a4": {
+  "text": "他很安静",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a40": {
+  "text": "性格很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a41": {
+  "text": "性格很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a42": {
+  "text": "性格很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a5": {
+  "text": "他很认真",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a6": {
+  "text": "他很有意思",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a7": {
+  "text": "他很好玩",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a8": {
+  "text": "她很好",
+  "verdict": "ok"
+ },
+ "m4-u8-d4-a9": {
+  "text": "她很热情",
+  "verdict": "ok"
+ },
+ "m4-u8-p1": {
+  "text": "他看起来怎么样",
+  "verdict": "ok"
+ },
+ "m4-u8-p2": {
+  "text": "她性格很好",
+  "verdict": "ok"
+ },
+ "m4-u9-d1": {
+  "text": "你最近看了什么电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2": {
+  "text": "我看了一个爱情电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a1": {
+  "text": "我看了一个爱情电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a10": {
+  "text": "动画电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a11": {
+  "text": "一个爱情电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a12": {
+  "text": "一个动作电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a13": {
+  "text": "一个喜剧电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a14": {
+  "text": "一个恐怖电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a15": {
+  "text": "一个动画电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a16": {
+  "text": "我看了爱情电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a17": {
+  "text": "我看了动作电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a18": {
+  "text": "我看了喜剧电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a19": {
+  "text": "我看了恐怖电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a2": {
+  "text": "我看了一个动作电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a20": {
+  "text": "我看了动画电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a21": {
+  "text": "我最近没看电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a3": {
+  "text": "我看了一个喜剧电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a4": {
+  "text": "我看了一个恐怖电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a5": {
+  "text": "我看了一个动画电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a6": {
+  "text": "爱情电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a7": {
+  "text": "动作电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a8": {
+  "text": "喜剧电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d2-a9": {
+  "text": "恐怖电影",
+  "verdict": "ok"
+ },
+ "m4-u9-d3": {
+  "text": "讲的是什么",
+  "verdict": "ok"
+ },
+ "m4-u9-d4": {
+  "text": "讲的是一个爱情故事",
+  "verdict": "ok"
+ },
+ "m4-u9-d5": {
+  "text": "结局怎么样",
+  "verdict": "ok"
+ },
+ "m4-u9-d6": {
+  "text": "很感动我推荐你看",
+  "verdict": "ok"
+ },
+ "m4-u9-p1": {
+  "text": "这个电影讲的是什么",
+  "verdict": "ok"
+ },
+ "m4-u9-p2": {
+  "text": "我推荐你看",
+  "verdict": "ok"
+ },
+ "m5-s1-1": {
+  "text": "张丽是一个上班族",
+  "verdict": "ok"
+ },
+ "m5-s1-2": {
+  "text": "去年她开始做播客",
+  "verdict": "ok"
+ },
+ "m5-s1-3": {
+  "text": "她每周聊一个热门话题",
+  "verdict": "ok"
+ },
+ "m5-s1-4": {
+  "text": "一开始只有几个听众",
+  "verdict": "ok"
+ },
+ "m5-s1-5": {
+  "text": "后来她的节目上了热搜",
+  "verdict": "ok"
+ },
+ "m5-s1-6": {
+  "text": "现在听众越来越多",
+  "verdict": "ok"
+ },
+ "m5-s1-7": {
+  "text": "她说坚持就是胜利",
+  "verdict": "ok"
+ },
+ "m5-s1-q1": {
+  "text": "张丽去年开始做什么",
+  "verdict": "ok"
+ },
+ "m5-s1-q1-a1": {
+  "text": "做播客",
+  "verdict": "ok"
+ },
+ "m5-s1-q1-a2": {
+  "text": "播客",
+  "verdict": "ok"
+ },
+ "m5-s1-q1-a3": {
+  "text": "开始做播客",
+  "verdict": "ok"
+ },
+ "m5-s1-q1-a4": {
+  "text": "她开始做播客",
+  "verdict": "ok"
+ },
+ "m5-s1-q2": {
+  "text": "她每周聊什么",
+  "verdict": "ok"
+ },
+ "m5-s1-q2-a1": {
+  "text": "热门话题",
+  "verdict": "ok"
+ },
+ "m5-s1-q2-a2": {
+  "text": "一个热门话题",
+  "verdict": "ok"
+ },
+ "m5-s1-q2-a3": {
+  "text": "聊热门话题",
+  "verdict": "ok"
+ },
+ "m5-s1-q2-a4": {
+  "text": "她每周聊一个热门话题",
+  "verdict": "ok"
+ },
+ "m5-s1-q3": {
+  "text": "一开始有几个听众",
+  "verdict": "ok"
+ },
+ "m5-s1-q3-a1": {
+  "text": "几个",
+  "verdict": "ok"
+ },
+ "m5-s1-q3-a2": {
+  "text": "只有几个",
+  "verdict": "ok"
+ },
+ "m5-s1-q3-a3": {
+  "text": "只有几个听众",
+  "verdict": "ok"
+ },
+ "m5-s1-q3-a4": {
+  "text": "很少",
+  "verdict": "ok"
+ },
+ "m5-s1-q4": {
+  "text": "现在怎么样",
+  "verdict": "ok"
+ },
+ "m5-s1-q4-a1": {
+  "text": "听众越来越多",
+  "verdict": "ok"
+ },
+ "m5-s1-q4-a2": {
+  "text": "越来越多",
+  "verdict": "ok"
+ },
+ "m5-s1-q4-a3": {
+  "text": "现在听众越来越多",
+  "verdict": "ok"
+ },
+ "m5-s1-q4-a4": {
+  "text": "很受欢迎",
+  "verdict": "ok"
+ },
+ "m5-s2-1": {
+  "text": "刘经理今天要见客户",
+  "verdict": "ok"
+ },
+ "m5-s2-2": {
+  "text": "客户觉得价格太高",
+  "verdict": "ok"
+ },
+ "m5-s2-3": {
+  "text": "他们讨论了两个小时",
+  "verdict": "ok"
+ },
+ "m5-s2-4": {
+  "text": "刘经理说最多打九折",
+  "verdict": "ok"
+ },
+ "m5-s2-5": {
+  "text": "客户还是想再考虑一下",
+  "verdict": "ok"
+ },
+ "m5-s2-6": {
+  "text": "最后八五折成交了",
+  "verdict": "ok"
+ },
+ "m5-s2-7": {
+  "text": "大家都很满意",
+  "verdict": "ok"
+ },
+ "m5-s2-q1": {
+  "text": "客户觉得什么太高",
+  "verdict": "ok"
+ },
+ "m5-s2-q1-a1": {
+  "text": "价格",
+  "verdict": "ok"
+ },
+ "m5-s2-q1-a2": {
+  "text": "价格太高",
+  "verdict": "ok"
+ },
+ "m5-s2-q1-a3": {
+  "text": "价格太高了",
+  "verdict": "ok"
+ },
+ "m5-s2-q1-a4": {
+  "text": "客户觉得价格太高",
+  "verdict": "ok"
+ },
+ "m5-s2-q2": {
+  "text": "他们讨论了多久",
+  "verdict": "ok"
+ },
+ "m5-s2-q2-a1": {
+  "text": "两个小时",
+  "verdict": "ok"
+ },
+ "m5-s2-q2-a2": {
+  "text": "两个钟头",
+  "verdict": "ok"
+ },
+ "m5-s2-q2-a3": {
+  "text": "讨论了两个小时",
+  "verdict": "ok"
+ },
+ "m5-s2-q2-a4": {
+  "text": "他们讨论了两个小时",
+  "verdict": "ok"
+ },
+ "m5-s2-q3": {
+  "text": "最后打几折",
+  "verdict": "ok"
+ },
+ "m5-s2-q3-a1": {
+  "text": "八五折",
+  "verdict": "ok"
+ },
+ "m5-s2-q3-a2": {
+  "text": "打八五折",
+  "verdict": "ok"
+ },
+ "m5-s2-q3-a3": {
+  "text": "八五折成交",
+  "verdict": "ok"
+ },
+ "m5-s2-q3-a4": {
+  "text": "最后八五折成交了",
+  "verdict": "ok"
+ },
+ "m5-s2-q4": {
+  "text": "大家满意吗",
+  "verdict": "ok"
+ },
+ "m5-s2-q4-a1": {
+  "text": "满意",
+  "verdict": "ok"
+ },
+ "m5-s2-q4-a2": {
+  "text": "很满意",
+  "verdict": "ok"
+ },
+ "m5-s2-q4-a3": {
+  "text": "都很满意",
+  "verdict": "ok"
+ },
+ "m5-s2-q4-a4": {
+  "text": "大家都很满意",
+  "verdict": "ok"
+ },
+ "m5-u1-d1": {
+  "text": "你看到今天的热搜了吗",
+  "verdict": "ok"
+ },
+ "m5-u1-d2": {
+  "text": "看到了",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a1": {
+  "text": "看到了",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a2": {
+  "text": "我看到了",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a3": {
+  "text": "还没看",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a4": {
+  "text": "没看到",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a5": {
+  "text": "看到了引起了很多争议",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a6": {
+  "text": "我不太关注热搜",
+  "verdict": "ok"
+ },
+ "m5-u1-d2-a7": {
+  "text": "我很少看热搜",
+  "verdict": "ok"
+ },
+ "m5-u1-d3": {
+  "text": "网友怎么说",
+  "verdict": "ok"
+ },
+ "m5-u1-d4": {
+  "text": "网友的看法不一样",
+  "verdict": "ok"
+ },
+ "m5-u1-d5": {
+  "text": "官方回应了吗",
+  "verdict": "ok"
+ },
+ "m5-u1-d6": {
+  "text": "据报道还没有",
+  "verdict": "ok"
+ },
+ "m5-u1-p1": {
+  "text": "今天的头条是什么",
+  "verdict": "ok"
+ },
+ "m5-u1-p2": {
+  "text": "这件事引起了很多关注",
+  "verdict": "ok"
+ },
+ "m5-u10-d1": {
+  "text": "年轻人为什么压力大",
+  "verdict": "ok"
+ },
+ "m5-u10-d2": {
+  "text": "因为房价太高了",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a1": {
+  "text": "因为房价太高了",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a2": {
+  "text": "房价太高",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a3": {
+  "text": "因为竞争太大",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a4": {
+  "text": "竞争太激烈",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a5": {
+  "text": "工作太忙",
+  "verdict": "ok"
+ },
+ "m5-u10-d2-a6": {
+  "text": "买不起房",
+  "verdict": "ok"
+ },
+ "m5-u10-d3": {
+  "text": "你怎么看加班",
+  "verdict": "ok"
+ },
+ "m5-u10-d4": {
+  "text": "我觉得要找到平衡",
+  "verdict": "ok"
+ },
+ "m5-u10-p1": {
+  "text": "现在的年轻人压力很大",
+  "verdict": "ok"
+ },
+ "m5-u10-p2": {
+  "text": "工作和生活要平衡",
+  "verdict": "ok"
+ },
+ "m5-u11-d1": {
+  "text": "您的航班取消了",
+  "verdict": "ok"
+ },
+ "m5-u11-d2": {
+  "text": "能改签吗",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a1": {
+  "text": "能改签吗",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a2": {
+  "text": "可以改签吗",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a3": {
+  "text": "有赔偿吗",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a4": {
+  "text": "我要投诉",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a5": {
+  "text": "那怎么办",
+  "verdict": "ok"
+ },
+ "m5-u11-d2-a6": {
+  "text": "怎么办",
+  "verdict": "ok"
+ },
+ "m5-u11-d3": {
+  "text": "可以改签到明天",
+  "verdict": "ok"
+ },
+ "m5-u11-d4": {
+  "text": "有赔偿吗",
+  "verdict": "ok"
+ },
+ "m5-u11-d5": {
+  "text": "有请填这张表",
+  "verdict": "ok"
+ },
+ "m5-u11-d6": {
+  "text": "好的谢谢",
+  "verdict": "ok"
+ },
+ "m5-u11-p1": {
+  "text": "我的航班延误了",
+  "verdict": "ok"
+ },
+ "m5-u11-p2": {
+  "text": "我要投诉",
+  "verdict": "ok"
+ },
+ "m5-u12-d1": {
+  "text": "你对什么感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2": {
+  "text": "我对历史很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a1": {
+  "text": "我对历史很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a10": {
+  "text": "我对文化感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a11": {
+  "text": "我对传统文化感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a12": {
+  "text": "我对音乐感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a13": {
+  "text": "我对艺术感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a14": {
+  "text": "我对美食感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a15": {
+  "text": "我对电影感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a16": {
+  "text": "我对科技感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a17": {
+  "text": "对历史感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a18": {
+  "text": "对文化感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a19": {
+  "text": "对传统文化感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a2": {
+  "text": "我对文化很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a20": {
+  "text": "对音乐感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a21": {
+  "text": "对艺术感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a22": {
+  "text": "对美食感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a23": {
+  "text": "对电影感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a24": {
+  "text": "对科技感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a25": {
+  "text": "历史",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a26": {
+  "text": "文化",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a27": {
+  "text": "传统文化",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a28": {
+  "text": "音乐",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a29": {
+  "text": "艺术",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a3": {
+  "text": "我对传统文化很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a30": {
+  "text": "美食",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a31": {
+  "text": "电影",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a32": {
+  "text": "科技",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a4": {
+  "text": "我对音乐很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a5": {
+  "text": "我对艺术很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a6": {
+  "text": "我对美食很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a7": {
+  "text": "我对电影很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a8": {
+  "text": "我对科技很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d2-a9": {
+  "text": "我对历史感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u12-d3": {
+  "text": "你去过故宫吗",
+  "verdict": "ok"
+ },
+ "m5-u12-d4": {
+  "text": "去过很有意思",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a1": {
+  "text": "去过很有意思",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a2": {
+  "text": "去过",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a3": {
+  "text": "我去过",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a4": {
+  "text": "没去过",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a5": {
+  "text": "还没去过",
+  "verdict": "ok"
+ },
+ "m5-u12-d4-a6": {
+  "text": "我想去",
+  "verdict": "ok"
+ },
+ "m5-u12-d5": {
+  "text": "下次去长城吧",
+  "verdict": "ok"
+ },
+ "m5-u12-d6": {
+  "text": "好主意",
+  "verdict": "ok"
+ },
+ "m5-u12-p1": {
+  "text": "中国有很长的历史",
+  "verdict": "ok"
+ },
+ "m5-u12-p2": {
+  "text": "我对传统文化很感兴趣",
+  "verdict": "ok"
+ },
+ "m5-u13-d1": {
+  "text": "要是明天下雨怎么办",
+  "verdict": "ok"
+ },
+ "m5-u13-d2": {
+  "text": "即使下雨也要去",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a1": {
+  "text": "即使下雨也要去",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a2": {
+  "text": "不管下不下雨都去",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a3": {
+  "text": "那就不去了",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a4": {
+  "text": "下雨就不去",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a5": {
+  "text": "改天再去",
+  "verdict": "ok"
+ },
+ "m5-u13-d2-a6": {
+  "text": "那就在家",
+  "verdict": "ok"
+ },
+ "m5-u13-d3": {
+  "text": "他昨天加班到很晚",
+  "verdict": "ok"
+ },
+ "m5-u13-d4": {
+  "text": "难怪他今天这么累",
+  "verdict": "ok"
+ },
+ "m5-u13-p1": {
+  "text": "只要努力就会成功",
+  "verdict": "ok"
+ },
+ "m5-u13-p2": {
+  "text": "不管多忙都要吃饭",
+  "verdict": "ok"
+ },
+ "m5-u14-d1": {
+  "text": "人工智能会取代人吗",
+  "verdict": "ok"
+ },
+ "m5-u14-d2": {
+  "text": "我觉得不会",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a1": {
+  "text": "我觉得不会",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a2": {
+  "text": "不会",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a3": {
+  "text": "会",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a4": {
+  "text": "我觉得会",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a5": {
+  "text": "有可能",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a6": {
+  "text": "很难说",
+  "verdict": "ok"
+ },
+ "m5-u14-d2-a7": {
+  "text": "一部分会",
+  "verdict": "ok"
+ },
+ "m5-u14-d3": {
+  "text": "那它有什么影响",
+  "verdict": "ok"
+ },
+ "m5-u14-d4": {
+  "text": "生活会越来越方便",
+  "verdict": "ok"
+ },
+ "m5-u14-d5": {
+  "text": "有道理",
+  "verdict": "ok"
+ },
+ "m5-u14-d6": {
+  "text": "但是也要小心",
+  "verdict": "ok"
+ },
+ "m5-u14-p1": {
+  "text": "科技发展得很快",
+  "verdict": "ok"
+ },
+ "m5-u14-p2": {
+  "text": "人工智能会取代人吗",
+  "verdict": "ok"
+ },
+ "m5-u15-d1": {
+  "text": "你支持在家办公吗",
+  "verdict": "ok"
+ },
+ "m5-u15-d10": {
+  "text": "总之在家办公更灵活",
+  "verdict": "ok"
+ },
+ "m5-u15-d2": {
+  "text": "我支持在家办公",
+  "verdict": "ok"
+ },
+ "m5-u15-d3": {
+  "text": "你的理由是什么",
+  "verdict": "ok"
+ },
+ "m5-u15-d4": {
+  "text": "首先可以节约通勤时间",
+  "verdict": "ok"
+ },
+ "m5-u15-d5": {
+  "text": "可是沟通不方便",
+  "verdict": "ok"
+ },
+ "m5-u15-d6": {
+  "text": "不可否认但是效率更高",
+  "verdict": "ok"
+ },
+ "m5-u15-d7": {
+  "text": "那团队合作呢",
+  "verdict": "ok"
+ },
+ "m5-u15-d8": {
+  "text": "可以每周开一次会",
+  "verdict": "ok"
+ },
+ "m5-u15-d9": {
+  "text": "你说得有道理",
+  "verdict": "ok"
+ },
+ "m5-u2-d1": {
+  "text": "你平时看什么节目",
+  "verdict": "ok"
+ },
+ "m5-u2-d2": {
+  "text": "我喜欢看纪录片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a1": {
+  "text": "我喜欢看新闻",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a10": {
+  "text": "综艺节目",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a11": {
+  "text": "电视剧",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a12": {
+  "text": "脱口秀",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a13": {
+  "text": "体育比赛",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a14": {
+  "text": "动画片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a15": {
+  "text": "我常看新闻",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a16": {
+  "text": "我常看纪录片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a17": {
+  "text": "我常看综艺节目",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a18": {
+  "text": "我常看电视剧",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a19": {
+  "text": "我常看脱口秀",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a2": {
+  "text": "我喜欢看纪录片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a20": {
+  "text": "我常看体育比赛",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a21": {
+  "text": "我常看动画片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a22": {
+  "text": "我平时看新闻",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a23": {
+  "text": "我平时看纪录片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a24": {
+  "text": "我平时看综艺节目",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a25": {
+  "text": "我平时看电视剧",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a26": {
+  "text": "我平时看脱口秀",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a27": {
+  "text": "我平时看体育比赛",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a28": {
+  "text": "我平时看动画片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a29": {
+  "text": "我最近在追剧",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a3": {
+  "text": "我喜欢看综艺节目",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a30": {
+  "text": "我不怎么看电视",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a4": {
+  "text": "我喜欢看电视剧",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a5": {
+  "text": "我喜欢看脱口秀",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a6": {
+  "text": "我喜欢看体育比赛",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a7": {
+  "text": "我喜欢看动画片",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a8": {
+  "text": "新闻",
+  "verdict": "ok"
+ },
+ "m5-u2-d2-a9": {
+  "text": "纪录片",
+  "verdict": "ok"
+ },
+ "m5-u2-d3": {
+  "text": "你能听懂吗",
+  "verdict": "ok"
+ },
+ "m5-u2-d4": {
+  "text": "有字幕就能听懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a1": {
+  "text": "有字幕就能听懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a2": {
+  "text": "能听懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a3": {
+  "text": "大部分能听懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a4": {
+  "text": "差不多能听懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a5": {
+  "text": "听不太懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a6": {
+  "text": "有时候听不懂",
+  "verdict": "ok"
+ },
+ "m5-u2-d4-a7": {
+  "text": "语速太快了",
+  "verdict": "ok"
+ },
+ "m5-u2-d5": {
+  "text": "多听听就习惯了",
+  "verdict": "ok"
+ },
+ "m5-u2-d6": {
+  "text": "你说得对",
+  "verdict": "ok"
+ },
+ "m5-u2-p1": {
+  "text": "你最近在追什么剧",
+  "verdict": "ok"
+ },
+ "m5-u2-p2": {
+  "text": "没有字幕我听不懂",
+  "verdict": "ok"
+ },
+ "m5-u3-d1": {
+  "text": "大家对方案有什么看法",
+  "verdict": "ok"
+ },
+ "m5-u3-d2": {
+  "text": "我有几点意见",
+  "verdict": "ok"
+ },
+ "m5-u3-d3": {
+  "text": "请说",
+  "verdict": "ok"
+ },
+ "m5-u3-d4": {
+  "text": "客户不一定同意",
+  "verdict": "ok"
+ },
+ "m5-u3-d5": {
+  "text": "那我们下次再决定",
+  "verdict": "ok"
+ },
+ "m5-u3-d6": {
+  "text": "截止日期是什么时候",
+  "verdict": "ok"
+ },
+ "m5-u3-p1": {
+  "text": "我们开始开会吧",
+  "verdict": "ok"
+ },
+ "m5-u3-p2": {
+  "text": "这个方案我有几点意见",
+  "verdict": "ok"
+ },
+ "m5-u4-d1": {
+  "text": "您好请问您贵姓",
+  "verdict": "ok"
+ },
+ "m5-u4-d2": {
+  "text": "免贵姓王",
+  "verdict": "ok"
+ },
+ "m5-u4-d3": {
+  "text": "打扰了谢谢您",
+  "verdict": "ok"
+ },
+ "m5-u4-d4": {
+  "text": "不客气",
+  "verdict": "ok"
+ },
+ "m5-u4-d4-a1": {
+  "text": "不客气",
+  "verdict": "ok"
+ },
+ "m5-u4-d4-a2": {
+  "text": "没事",
+  "verdict": "ok"
+ },
+ "m5-u4-d4-a3": {
+  "text": "不用谢",
+  "verdict": "ok"
+ },
+ "m5-u4-d4-a4": {
+  "text": "没关系",
+  "verdict": "ok"
+ },
+ "m5-u4-d4-a5": {
+  "text": "应该的",
+  "verdict": "ok"
+ },
+ "m5-u4-d5": {
+  "text": "哥们那事搞定了吗",
+  "verdict": "ok"
+ },
+ "m5-u4-d6": {
+  "text": "放心吧搞定了",
+  "verdict": "ok"
+ },
+ "m5-u4-p1": {
+  "text": "您好请问您贵姓",
+  "verdict": "ok"
+ },
+ "m5-u4-p2": {
+  "text": "放心吧搞定了",
+  "verdict": "ok"
+ },
+ "m5-u5-d1": {
+  "text": "明天的面试准备好了吗",
+  "verdict": "ok"
+ },
+ "m5-u5-d2": {
+  "text": "胸有成竹",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a1": {
+  "text": "胸有成竹",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a2": {
+  "text": "我胸有成竹",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a3": {
+  "text": "准备好了",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a4": {
+  "text": "差不多了",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a5": {
+  "text": "还没有",
+  "verdict": "ok"
+ },
+ "m5-u5-d2-a6": {
+  "text": "有点紧张",
+  "verdict": "ok"
+ },
+ "m5-u5-d3": {
+  "text": "这两个看起来一模一样",
+  "verdict": "ok"
+ },
+ "m5-u5-d4": {
+  "text": "真的一模一样",
+  "verdict": "ok"
+ },
+ "m5-u5-d5": {
+  "text": "他突然生气了",
+  "verdict": "ok"
+ },
+ "m5-u5-d6": {
+  "text": "真是莫名其妙",
+  "verdict": "ok"
+ },
+ "m5-u5-p1": {
+  "text": "这家店名不虚传",
+  "verdict": "ok"
+ },
+ "m5-u5-p2": {
+  "text": "我的房间乱七八糟",
+  "verdict": "ok"
+ },
+ "m5-u6-d1": {
+  "text": "你周末干什么了",
+  "verdict": "ok"
+ },
+ "m5-u6-d2": {
+  "text": "在家躺平",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a1": {
+  "text": "在家躺平",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a2": {
+  "text": "躺平",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a3": {
+  "text": "我在家躺平",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a4": {
+  "text": "在家休息",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a5": {
+  "text": "什么都没做",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a6": {
+  "text": "出去玩了",
+  "verdict": "ok"
+ },
+ "m5-u6-d2-a7": {
+  "text": "加班了",
+  "verdict": "ok"
+ },
+ "m5-u6-d3": {
+  "text": "哈哈你真幽默",
+  "verdict": "ok"
+ },
+ "m5-u6-d4": {
+  "text": "我是开玩笑的",
+  "verdict": "ok"
+ },
+ "m5-u6-d5": {
+  "text": "你怎么不去聚会",
+  "verdict": "ok"
+ },
+ "m5-u6-d6": {
+  "text": "我是社恐",
+  "verdict": "ok"
+ },
+ "m5-u6-p1": {
+  "text": "你别开玩笑了",
+  "verdict": "ok"
+ },
+ "m5-u6-p2": {
+  "text": "我是社恐",
+  "verdict": "ok"
+ },
+ "m5-u7-d1": {
+  "text": "听你的口音你是哪里人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2": {
+  "text": "我是北方人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a1": {
+  "text": "我是北方人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a10": {
+  "text": "我是美国人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a11": {
+  "text": "北方人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a12": {
+  "text": "南方人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a13": {
+  "text": "东北人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a14": {
+  "text": "四川人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a15": {
+  "text": "上海人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a16": {
+  "text": "广东人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a17": {
+  "text": "北京人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a18": {
+  "text": "台湾人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a19": {
+  "text": "英国人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a2": {
+  "text": "我是南方人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a20": {
+  "text": "美国人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a21": {
+  "text": "我是北方的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a22": {
+  "text": "我是南方的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a23": {
+  "text": "我是东北的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a24": {
+  "text": "我是四川的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a25": {
+  "text": "我是上海的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a26": {
+  "text": "我是广东的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a27": {
+  "text": "我是北京的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a28": {
+  "text": "我是台湾的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a29": {
+  "text": "我是英国的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a3": {
+  "text": "我是东北人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a30": {
+  "text": "我是美国的",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a31": {
+  "text": "北方",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a32": {
+  "text": "南方",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a33": {
+  "text": "东北",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a34": {
+  "text": "四川",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a35": {
+  "text": "上海",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a36": {
+  "text": "广东",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a37": {
+  "text": "北京",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a38": {
+  "text": "台湾",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a39": {
+  "text": "英国",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a4": {
+  "text": "我是四川人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a40": {
+  "text": "美国",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a5": {
+  "text": "我是上海人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a6": {
+  "text": "我是广东人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a7": {
+  "text": "我是北京人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a8": {
+  "text": "我是台湾人",
+  "verdict": "ok"
+ },
+ "m5-u7-d2-a9": {
+  "text": "我是英国人",
+  "verdict": "ok"
+ },
+ "m5-u7-d3": {
+  "text": "你会说方言吗",
+  "verdict": "ok"
+ },
+ "m5-u7-d4": {
+  "text": "我只能说普通话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a1": {
+  "text": "我只能说普通话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a10": {
+  "text": "会说客家话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a11": {
+  "text": "我会说广东话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a12": {
+  "text": "我会说四川话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a13": {
+  "text": "我会说上海话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a14": {
+  "text": "我会说东北话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a15": {
+  "text": "我会说闽南话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a16": {
+  "text": "我会说客家话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a2": {
+  "text": "只能说普通话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a3": {
+  "text": "不会",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a4": {
+  "text": "会一点",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a5": {
+  "text": "会说广东话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a6": {
+  "text": "会说四川话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a7": {
+  "text": "会说上海话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a8": {
+  "text": "会说东北话",
+  "verdict": "ok"
+ },
+ "m5-u7-d4-a9": {
+  "text": "会说闽南话",
+  "verdict": "ok"
+ },
+ "m5-u7-d5": {
+  "text": "你的普通话很标准",
+  "verdict": "ok"
+ },
+ "m5-u7-d6": {
+  "text": "哪里哪里",
+  "verdict": "ok"
+ },
+ "m5-u7-p1": {
+  "text": "你有口音吗",
+  "verdict": "ok"
+ },
+ "m5-u7-p2": {
+  "text": "你的普通话很标准",
+  "verdict": "ok"
+ },
+ "m5-u8-d1": {
+  "text": "这个价格已经很低了",
+  "verdict": "ok"
+ },
+ "m5-u8-d2": {
+  "text": "能不能再优惠一点",
+  "verdict": "ok"
+ },
+ "m5-u8-d3": {
+  "text": "最多打九折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4": {
+  "text": "八折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a1": {
+  "text": "九折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a10": {
+  "text": "打七折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a11": {
+  "text": "九折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a12": {
+  "text": "八五折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a13": {
+  "text": "八折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a14": {
+  "text": "七五折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a15": {
+  "text": "七折",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a16": {
+  "text": "九折可以吗",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a17": {
+  "text": "八五折可以吗",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a18": {
+  "text": "八折可以吗",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a19": {
+  "text": "七五折可以吗",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a2": {
+  "text": "八五折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a20": {
+  "text": "七折可以吗",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a21": {
+  "text": "好成交",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a22": {
+  "text": "成交",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a23": {
+  "text": "我们考虑一下",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a3": {
+  "text": "八折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a4": {
+  "text": "七五折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a5": {
+  "text": "七折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a6": {
+  "text": "打九折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a7": {
+  "text": "打八五折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a8": {
+  "text": "打八折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d4-a9": {
+  "text": "打七五折吧",
+  "verdict": "ok"
+ },
+ "m5-u8-d5": {
+  "text": "好吧成交",
+  "verdict": "ok"
+ },
+ "m5-u8-d6": {
+  "text": "太好了成交",
+  "verdict": "ok"
+ },
+ "m5-u8-p1": {
+  "text": "能不能再优惠一点",
+  "verdict": "ok"
+ },
+ "m5-u8-p2": {
+  "text": "我们考虑一下",
+  "verdict": "ok"
+ },
+ "m5-u9-d1": {
+  "text": "你可以开始了",
+  "verdict": "ok"
+ },
+ "m5-u9-d2": {
+  "text": "首先我介绍一下背景",
+  "verdict": "ok"
+ },
+ "m5-u9-d3": {
+  "text": "数据显示什么",
+  "verdict": "ok"
+ },
+ "m5-u9-d4": {
+  "text": "数据显示客户越来越多",
+  "verdict": "ok"
+ },
+ "m5-u9-d5": {
+  "text": "最后呢",
+  "verdict": "ok"
+ },
+ "m5-u9-d6": {
+  "text": "大家有什么问题吗",
+  "verdict": "ok"
+ },
+ "m5-u9-p1": {
+  "text": "首先我介绍一下背景",
+  "verdict": "ok"
+ },
+ "m5-u9-p2": {
+  "text": "大家有什么问题吗",
+  "verdict": "ok"
+ },
+ "m6-s1-1": {
+  "text": "陈静咳嗽了两个星期",
+  "verdict": "ok"
+ },
+ "m6-s1-2": {
+  "text": "她去医院挂号看病",
+  "verdict": "ok"
+ },
+ "m6-s1-3": {
+  "text": "医生让她先验血",
+  "verdict": "ok"
+ },
+ "m6-s1-4": {
+  "text": "检查结果没什么问题",
+  "verdict": "ok"
+ },
+ "m6-s1-5": {
+  "text": "医生说是过敏",
+  "verdict": "ok"
+ },
+ "m6-s1-6": {
+  "text": "给她开了一些药",
+  "verdict": "ok"
+ },
+ "m6-s1-7": {
+  "text": "一个星期以后她好了",
+  "verdict": "ok"
+ },
+ "m6-s1-q1": {
+  "text": "陈静咳嗽了多久",
+  "verdict": "ok"
+ },
+ "m6-s1-q1-a1": {
+  "text": "两个星期",
+  "verdict": "ok"
+ },
+ "m6-s1-q1-a2": {
+  "text": "咳嗽了两个星期",
+  "verdict": "ok"
+ },
+ "m6-s1-q1-a3": {
+  "text": "她咳嗽了两个星期",
+  "verdict": "ok"
+ },
+ "m6-s1-q1-a4": {
+  "text": "两周",
+  "verdict": "ok"
+ },
+ "m6-s1-q2": {
+  "text": "医生让她先做什么",
+  "verdict": "ok"
+ },
+ "m6-s1-q2-a1": {
+  "text": "验血",
+  "verdict": "ok"
+ },
+ "m6-s1-q2-a2": {
+  "text": "先验血",
+  "verdict": "ok"
+ },
+ "m6-s1-q2-a3": {
+  "text": "去验血",
+  "verdict": "ok"
+ },
+ "m6-s1-q2-a4": {
+  "text": "医生让她先验血",
+  "verdict": "ok"
+ },
+ "m6-s1-q3": {
+  "text": "医生说是什么问题",
+  "verdict": "ok"
+ },
+ "m6-s1-q3-a1": {
+  "text": "过敏",
+  "verdict": "ok"
+ },
+ "m6-s1-q3-a2": {
+  "text": "是过敏",
+  "verdict": "ok"
+ },
+ "m6-s1-q3-a3": {
+  "text": "医生说是过敏",
+  "verdict": "ok"
+ },
+ "m6-s1-q3-a4": {
+  "text": "她过敏了",
+  "verdict": "ok"
+ },
+ "m6-s1-q4": {
+  "text": "她什么时候好了",
+  "verdict": "ok"
+ },
+ "m6-s1-q4-a1": {
+  "text": "一个星期以后",
+  "verdict": "ok"
+ },
+ "m6-s1-q4-a2": {
+  "text": "一个星期后",
+  "verdict": "ok"
+ },
+ "m6-s1-q4-a3": {
+  "text": "一周以后",
+  "verdict": "ok"
+ },
+ "m6-s1-q4-a4": {
+  "text": "一个星期以后她好了",
+  "verdict": "ok"
+ },
+ "m6-s2-1": {
+  "text": "中秋节晚上月亮很圆",
+  "verdict": "ok"
+ },
+ "m6-s2-2": {
+  "text": "爷爷带小明去赏月",
+  "verdict": "ok"
+ },
+ "m6-s2-3": {
+  "text": "爷爷教他背静夜思",
+  "verdict": "ok"
+ },
+ "m6-s2-4": {
+  "text": "小明很快就会背了",
+  "verdict": "ok"
+ },
+ "m6-s2-5": {
+  "text": "他问爷爷故乡在哪里",
+  "verdict": "ok"
+ },
+ "m6-s2-6": {
+  "text": "爷爷说在很远的南方",
+  "verdict": "ok"
+ },
+ "m6-s2-7": {
+  "text": "小明说以后陪爷爷回去",
+  "verdict": "ok"
+ },
+ "m6-s2-q1": {
+  "text": "那天是什么节",
+  "verdict": "ok"
+ },
+ "m6-s2-q1-a1": {
+  "text": "中秋节",
+  "verdict": "ok"
+ },
+ "m6-s2-q1-a2": {
+  "text": "是中秋节",
+  "verdict": "ok"
+ },
+ "m6-s2-q1-a3": {
+  "text": "那天是中秋节",
+  "verdict": "ok"
+ },
+ "m6-s2-q1-a4": {
+  "text": "中秋",
+  "verdict": "ok"
+ },
+ "m6-s2-q2": {
+  "text": "爷爷教他背什么",
+  "verdict": "ok"
+ },
+ "m6-s2-q2-a1": {
+  "text": "静夜思",
+  "verdict": "ok"
+ },
+ "m6-s2-q2-a2": {
+  "text": "背静夜思",
+  "verdict": "ok"
+ },
+ "m6-s2-q2-a3": {
+  "text": "一首诗",
+  "verdict": "ok"
+ },
+ "m6-s2-q2-a4": {
+  "text": "爷爷教他背静夜思",
+  "verdict": "ok"
+ },
+ "m6-s2-q3": {
+  "text": "爷爷的故乡在哪里",
+  "verdict": "ok"
+ },
+ "m6-s2-q3-a1": {
+  "text": "南方",
+  "verdict": "ok"
+ },
+ "m6-s2-q3-a2": {
+  "text": "在南方",
+  "verdict": "ok"
+ },
+ "m6-s2-q3-a3": {
+  "text": "很远的南方",
+  "verdict": "ok"
+ },
+ "m6-s2-q3-a4": {
+  "text": "在很远的南方",
+  "verdict": "ok"
+ },
+ "m6-s2-q4": {
+  "text": "小明以后想做什么",
+  "verdict": "ok"
+ },
+ "m6-s2-q4-a1": {
+  "text": "陪爷爷回去",
+  "verdict": "ok"
+ },
+ "m6-s2-q4-a2": {
+  "text": "陪爷爷回故乡",
+  "verdict": "ok"
+ },
+ "m6-s2-q4-a3": {
+  "text": "回故乡",
+  "verdict": "ok"
+ },
+ "m6-s2-q4-a4": {
+  "text": "他想陪爷爷回去",
+  "verdict": "ok"
+ },
+ "m6-u1-d1": {
+  "text": "你有什么症状",
+  "verdict": "ok"
+ },
+ "m6-u1-d2": {
+  "text": "我咳嗽了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a1": {
+  "text": "我咳嗽了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a10": {
+  "text": "我头疼了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a11": {
+  "text": "我头疼了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a12": {
+  "text": "我头疼了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a13": {
+  "text": "我发烧了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a14": {
+  "text": "我发烧了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a15": {
+  "text": "我发烧了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a16": {
+  "text": "我发烧了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a17": {
+  "text": "我发烧了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a18": {
+  "text": "我发烧了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a19": {
+  "text": "我拉肚子了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a2": {
+  "text": "我咳嗽了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a20": {
+  "text": "我拉肚子了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a21": {
+  "text": "我拉肚子了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a22": {
+  "text": "我拉肚子了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a23": {
+  "text": "我拉肚子了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a24": {
+  "text": "我拉肚子了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a25": {
+  "text": "我失眠了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a26": {
+  "text": "我失眠了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a27": {
+  "text": "我失眠了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a28": {
+  "text": "我失眠了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a29": {
+  "text": "我失眠了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a3": {
+  "text": "我咳嗽了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a30": {
+  "text": "我失眠了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a31": {
+  "text": "我喉咙疼了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a32": {
+  "text": "我喉咙疼了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a33": {
+  "text": "我喉咙疼了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a34": {
+  "text": "我喉咙疼了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a35": {
+  "text": "我喉咙疼了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a36": {
+  "text": "我喉咙疼了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a37": {
+  "text": "咳嗽了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a38": {
+  "text": "咳嗽了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a39": {
+  "text": "咳嗽了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a4": {
+  "text": "我咳嗽了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a40": {
+  "text": "咳嗽了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a41": {
+  "text": "咳嗽了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a42": {
+  "text": "咳嗽了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a43": {
+  "text": "头疼了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a44": {
+  "text": "头疼了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a45": {
+  "text": "头疼了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a46": {
+  "text": "头疼了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a47": {
+  "text": "头疼了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a48": {
+  "text": "头疼了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a49": {
+  "text": "发烧了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a5": {
+  "text": "我咳嗽了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a50": {
+  "text": "发烧了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a51": {
+  "text": "发烧了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a52": {
+  "text": "发烧了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a53": {
+  "text": "发烧了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a54": {
+  "text": "发烧了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a55": {
+  "text": "拉肚子了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a56": {
+  "text": "拉肚子了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a57": {
+  "text": "拉肚子了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a58": {
+  "text": "拉肚子了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a59": {
+  "text": "拉肚子了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a6": {
+  "text": "我咳嗽了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a60": {
+  "text": "拉肚子了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a61": {
+  "text": "失眠了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a62": {
+  "text": "失眠了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a63": {
+  "text": "失眠了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a64": {
+  "text": "失眠了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a65": {
+  "text": "失眠了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a66": {
+  "text": "失眠了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a67": {
+  "text": "喉咙疼了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a68": {
+  "text": "喉咙疼了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a69": {
+  "text": "喉咙疼了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a7": {
+  "text": "我头疼了一个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a70": {
+  "text": "喉咙疼了三天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a71": {
+  "text": "喉咙疼了一个月",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a72": {
+  "text": "喉咙疼了好几天",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a73": {
+  "text": "我一直咳嗽",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a74": {
+  "text": "我一直头疼",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a75": {
+  "text": "我一直发烧",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a76": {
+  "text": "我一直拉肚子",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a77": {
+  "text": "我一直失眠",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a78": {
+  "text": "我一直喉咙疼",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a79": {
+  "text": "一个星期了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a8": {
+  "text": "我头疼了两个星期",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a80": {
+  "text": "两个星期了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a81": {
+  "text": "两天了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a82": {
+  "text": "三天了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a83": {
+  "text": "一个月了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a84": {
+  "text": "好几天了",
+  "verdict": "ok"
+ },
+ "m6-u1-d2-a9": {
+  "text": "我头疼了两天",
+  "verdict": "ok"
+ },
+ "m6-u1-d3": {
+  "text": "你对什么药过敏吗",
+  "verdict": "ok"
+ },
+ "m6-u1-d4": {
+  "text": "我对青霉素过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a1": {
+  "text": "我对青霉素过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a2": {
+  "text": "对青霉素过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a3": {
+  "text": "没有",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a4": {
+  "text": "我没有过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a5": {
+  "text": "不过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d4-a6": {
+  "text": "我对阿司匹林过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-d5": {
+  "text": "先去验血吧",
+  "verdict": "ok"
+ },
+ "m6-u1-d6": {
+  "text": "要等多久",
+  "verdict": "ok"
+ },
+ "m6-u1-p1": {
+  "text": "我对青霉素过敏",
+  "verdict": "ok"
+ },
+ "m6-u1-p2": {
+  "text": "这个药有副作用吗",
+  "verdict": "ok"
+ },
+ "m6-u10-d1": {
+  "text": "你们城市交通怎么样",
+  "verdict": "ok"
+ },
+ "m6-u10-d2": {
+  "text": "高峰期堵车很严重",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a1": {
+  "text": "高峰期堵车很严重",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a2": {
+  "text": "经常堵车",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a3": {
+  "text": "还不错",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a4": {
+  "text": "很方便",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a5": {
+  "text": "公共交通很方便",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a6": {
+  "text": "地铁很方便",
+  "verdict": "ok"
+ },
+ "m6-u10-d2-a7": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "m6-u10-d3": {
+  "text": "政府应该怎么改善",
+  "verdict": "ok"
+ },
+ "m6-u10-d4": {
+  "text": "多发展公共交通",
+  "verdict": "ok"
+ },
+ "m6-u10-p1": {
+  "text": "高峰期堵车很严重",
+  "verdict": "ok"
+ },
+ "m6-u10-p2": {
+  "text": "公共交通越来越方便",
+  "verdict": "ok"
+ },
+ "m6-u11-d1": {
+  "text": "这本小说的主题是什么",
+  "verdict": "ok"
+ },
+ "m6-u11-d2": {
+  "text": "主题是爱情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a1": {
+  "text": "主题是爱情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a10": {
+  "text": "家庭",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a11": {
+  "text": "成长",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a12": {
+  "text": "自由",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a13": {
+  "text": "战争",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a14": {
+  "text": "孤独",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a15": {
+  "text": "讲的是爱情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a16": {
+  "text": "讲的是友情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a17": {
+  "text": "讲的是家庭",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a18": {
+  "text": "讲的是成长",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a19": {
+  "text": "讲的是自由",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a2": {
+  "text": "主题是友情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a20": {
+  "text": "讲的是战争",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a21": {
+  "text": "讲的是孤独",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a22": {
+  "text": "是爱情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a23": {
+  "text": "是友情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a24": {
+  "text": "是家庭",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a25": {
+  "text": "是成长",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a26": {
+  "text": "是自由",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a27": {
+  "text": "是战争",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a28": {
+  "text": "是孤独",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a3": {
+  "text": "主题是家庭",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a4": {
+  "text": "主题是成长",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a5": {
+  "text": "主题是自由",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a6": {
+  "text": "主题是战争",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a7": {
+  "text": "主题是孤独",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a8": {
+  "text": "爱情",
+  "verdict": "ok"
+ },
+ "m6-u11-d2-a9": {
+  "text": "友情",
+  "verdict": "ok"
+ },
+ "m6-u11-d3": {
+  "text": "你喜欢哪个人物",
+  "verdict": "ok"
+ },
+ "m6-u11-d4": {
+  "text": "我喜欢主角",
+  "verdict": "ok"
+ },
+ "m6-u11-d4-a1": {
+  "text": "我喜欢主角",
+  "verdict": "ok"
+ },
+ "m6-u11-d4-a2": {
+  "text": "主角",
+  "verdict": "ok"
+ },
+ "m6-u11-d4-a3": {
+  "text": "我最喜欢主角",
+  "verdict": "ok"
+ },
+ "m6-u11-d4-a4": {
+  "text": "都不太喜欢",
+  "verdict": "ok"
+ },
+ "m6-u11-d4-a5": {
+  "text": "每个都写得很好",
+  "verdict": "ok"
+ },
+ "m6-u11-d5": {
+  "text": "结局象征什么",
+  "verdict": "ok"
+ },
+ "m6-u11-d6": {
+  "text": "象征新的开始",
+  "verdict": "ok"
+ },
+ "m6-u11-p1": {
+  "text": "这本书反映了社会问题",
+  "verdict": "ok"
+ },
+ "m6-u11-p2": {
+  "text": "这个人物写得很深刻",
+  "verdict": "ok"
+ },
+ "m6-u12-d1": {
+  "text": "你觉得补习班有用吗",
+  "verdict": "ok"
+ },
+ "m6-u12-d2": {
+  "text": "我觉得没什么用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a1": {
+  "text": "我觉得没什么用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a2": {
+  "text": "没什么用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a3": {
+  "text": "我觉得有用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a4": {
+  "text": "有用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a5": {
+  "text": "有一点用",
+  "verdict": "ok"
+ },
+ "m6-u12-d2-a6": {
+  "text": "看情况",
+  "verdict": "ok"
+ },
+ "m6-u12-d3": {
+  "text": "那什么最重要",
+  "verdict": "ok"
+ },
+ "m6-u12-d4": {
+  "text": "兴趣和能力最重要",
+  "verdict": "ok"
+ },
+ "m6-u12-p1": {
+  "text": "孩子的学习负担太重",
+  "verdict": "ok"
+ },
+ "m6-u12-p2": {
+  "text": "成绩不是最重要的",
+  "verdict": "ok"
+ },
+ "m6-u13-d1": {
+  "text": "听说你辞职了",
+  "verdict": "ok"
+ },
+ "m6-u13-d2": {
+  "text": "对我打算创业",
+  "verdict": "ok"
+ },
+ "m6-u13-d3": {
+  "text": "你不怕冒险吗",
+  "verdict": "ok"
+ },
+ "m6-u13-d4": {
+  "text": "不怕这是我的梦想",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a1": {
+  "text": "不怕这是我的梦想",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a2": {
+  "text": "不怕",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a3": {
+  "text": "不太怕",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a4": {
+  "text": "有点怕",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a5": {
+  "text": "当然怕",
+  "verdict": "ok"
+ },
+ "m6-u13-d4-a6": {
+  "text": "怕但是想试试",
+  "verdict": "ok"
+ },
+ "m6-u13-d5": {
+  "text": "祝你成功",
+  "verdict": "ok"
+ },
+ "m6-u13-d6": {
+  "text": "谢谢你的支持",
+  "verdict": "ok"
+ },
+ "m6-u13-p1": {
+  "text": "我打算辞职创业",
+  "verdict": "ok"
+ },
+ "m6-u13-p2": {
+  "text": "这是一个好机会",
+  "verdict": "ok"
+ },
+ "m6-u14-d1": {
+  "text": "周末来我家吃饭吧",
+  "verdict": "ok"
+ },
+ "m6-u14-d2": {
+  "text": "你的好意我心领了",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a1": {
+  "text": "你的好意我心领了",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a2": {
+  "text": "实在不好意思",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a3": {
+  "text": "我考虑考虑",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a4": {
+  "text": "有机会再说",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a5": {
+  "text": "不太方便",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a6": {
+  "text": "好啊谢谢",
+  "verdict": "ok"
+ },
+ "m6-u14-d2-a7": {
+  "text": "好啊",
+  "verdict": "ok"
+ },
+ "m6-u14-d3": {
+  "text": "那下次吧",
+  "verdict": "ok"
+ },
+ "m6-u14-d4": {
+  "text": "好有机会再说",
+  "verdict": "ok"
+ },
+ "m6-u14-p1": {
+  "text": "你的好意我心领了",
+  "verdict": "ok"
+ },
+ "m6-u14-p2": {
+  "text": "实在不好意思",
+  "verdict": "ok"
+ },
+ "m6-u15-d1": {
+  "text": "你学中文多久了",
+  "verdict": "ok"
+ },
+ "m6-u15-d10": {
+  "text": "回头看都是好的经历",
+  "verdict": "ok"
+ },
+ "m6-u15-d2": {
+  "text": "快两年了",
+  "verdict": "ok"
+ },
+ "m6-u15-d3": {
+  "text": "学中文改变了你什么",
+  "verdict": "ok"
+ },
+ "m6-u15-d4": {
+  "text": "让我认识了很多朋友",
+  "verdict": "ok"
+ },
+ "m6-u15-d5": {
+  "text": "你以后有什么目标",
+  "verdict": "ok"
+ },
+ "m6-u15-d6": {
+  "text": "我想去中国工作",
+  "verdict": "ok"
+ },
+ "m6-u15-d7": {
+  "text": "如果不成功呢",
+  "verdict": "ok"
+ },
+ "m6-u15-d8": {
+  "text": "那就顺其自然吧",
+  "verdict": "ok"
+ },
+ "m6-u15-d9": {
+  "text": "你说得真好",
+  "verdict": "ok"
+ },
+ "m6-u2-d1": {
+  "text": "你遇到什么问题了",
+  "verdict": "ok"
+ },
+ "m6-u2-d2": {
+  "text": "房东不退押金",
+  "verdict": "ok"
+ },
+ "m6-u2-d3": {
+  "text": "你签合同了吗",
+  "verdict": "ok"
+ },
+ "m6-u2-d4": {
+  "text": "签了",
+  "verdict": "ok"
+ },
+ "m6-u2-d4-a1": {
+  "text": "签了",
+  "verdict": "ok"
+ },
+ "m6-u2-d4-a2": {
+  "text": "我签了",
+  "verdict": "ok"
+ },
+ "m6-u2-d4-a3": {
+  "text": "签字了",
+  "verdict": "ok"
+ },
+ "m6-u2-d4-a4": {
+  "text": "还没签",
+  "verdict": "ok"
+ },
+ "m6-u2-d4-a5": {
+  "text": "没签",
+  "verdict": "ok"
+ },
+ "m6-u2-d5": {
+  "text": "那你可以找律师",
+  "verdict": "ok"
+ },
+ "m6-u2-d6": {
+  "text": "合同上写得很清楚",
+  "verdict": "ok"
+ },
+ "m6-u2-p1": {
+  "text": "房东不退押金",
+  "verdict": "ok"
+ },
+ "m6-u2-p2": {
+  "text": "合同上写得很清楚",
+  "verdict": "ok"
+ },
+ "m6-u3-d1": {
+  "text": "新版本什么时候上线",
+  "verdict": "ok"
+ },
+ "m6-u3-d2": {
+  "text": "测试以后就上线",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a1": {
+  "text": "测试以后就上线",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a2": {
+  "text": "今晚",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a3": {
+  "text": "明天",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a4": {
+  "text": "下个星期",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a5": {
+  "text": "还不确定",
+  "verdict": "ok"
+ },
+ "m6-u3-d2-a6": {
+  "text": "还要测试",
+  "verdict": "ok"
+ },
+ "m6-u3-d3": {
+  "text": "服务器又出问题了",
+  "verdict": "ok"
+ },
+ "m6-u3-d4": {
+  "text": "可能有漏洞",
+  "verdict": "ok"
+ },
+ "m6-u3-d5": {
+  "text": "那赶快更新吧",
+  "verdict": "ok"
+ },
+ "m6-u3-d6": {
+  "text": "好我马上处理",
+  "verdict": "ok"
+ },
+ "m6-u3-p1": {
+  "text": "系统出问题了",
+  "verdict": "ok"
+ },
+ "m6-u3-p2": {
+  "text": "今晚能上线吗",
+  "verdict": "ok"
+ },
+ "m6-u4-d1": {
+  "text": "最近物价怎么样",
+  "verdict": "ok"
+ },
+ "m6-u4-d2": {
+  "text": "物价越来越贵",
+  "verdict": "ok"
+ },
+ "m6-u4-d3": {
+  "text": "你平时怎么理财",
+  "verdict": "ok"
+ },
+ "m6-u4-d4": {
+  "text": "我就存钱",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a1": {
+  "text": "我就存钱",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a2": {
+  "text": "存钱",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a3": {
+  "text": "存银行",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a4": {
+  "text": "买点股票",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a5": {
+  "text": "我不太会理财",
+  "verdict": "ok"
+ },
+ "m6-u4-d4-a6": {
+  "text": "我不懂理财",
+  "verdict": "ok"
+ },
+ "m6-u4-d5": {
+  "text": "股票风险太大了",
+  "verdict": "ok"
+ },
+ "m6-u4-d6": {
+  "text": "是啊投资有风险",
+  "verdict": "ok"
+ },
+ "m6-u4-p1": {
+  "text": "物价越来越贵",
+  "verdict": "ok"
+ },
+ "m6-u4-p2": {
+  "text": "投资有风险",
+  "verdict": "ok"
+ },
+ "m6-u5-d1": {
+  "text": "即将开始口语怎么说",
+  "verdict": "ok"
+ },
+ "m6-u5-d2": {
+  "text": "会议马上开始",
+  "verdict": "ok"
+ },
+ "m6-u5-d3": {
+  "text": "尚未呢",
+  "verdict": "ok"
+ },
+ "m6-u5-d4": {
+  "text": "就是还没",
+  "verdict": "ok"
+ },
+ "m6-u5-d5": {
+  "text": "是否呢",
+  "verdict": "ok"
+ },
+ "m6-u5-d6": {
+  "text": "就是是不是",
+  "verdict": "ok"
+ },
+ "m6-u5-p1": {
+  "text": "会议即将开始",
+  "verdict": "ok"
+ },
+ "m6-u5-p2": {
+  "text": "目前尚未确定",
+  "verdict": "ok"
+ },
+ "m6-u6-d1": {
+  "text": "我丢了工作很难过",
+  "verdict": "ok"
+ },
+ "m6-u6-d2": {
+  "text": "塞翁失马",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a1": {
+  "text": "塞翁失马",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a2": {
+  "text": "别难过塞翁失马",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a3": {
+  "text": "塞翁失马焉知非福",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a4": {
+  "text": "别难过",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a5": {
+  "text": "会好的",
+  "verdict": "ok"
+ },
+ "m6-u6-d2-a6": {
+  "text": "会有更好的",
+  "verdict": "ok"
+ },
+ "m6-u6-d3": {
+  "text": "我想快点学好中文",
+  "verdict": "ok"
+ },
+ "m6-u6-d4": {
+  "text": "别急欲速则不达",
+  "verdict": "ok"
+ },
+ "m6-u6-d5": {
+  "text": "你怎么还在学习",
+  "verdict": "ok"
+ },
+ "m6-u6-d6": {
+  "text": "活到老学到老",
+  "verdict": "ok"
+ },
+ "m6-u6-p1": {
+  "text": "我常说活到老学到老",
+  "verdict": "ok"
+ },
+ "m6-u6-p2": {
+  "text": "别急欲速则不达",
+  "verdict": "ok"
+ },
+ "m6-u7-d1": {
+  "text": "你会背唐诗吗",
+  "verdict": "ok"
+ },
+ "m6-u7-d2": {
+  "text": "会背几首",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a1": {
+  "text": "会背几首",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a2": {
+  "text": "我会背几首",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a3": {
+  "text": "会一点",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a4": {
+  "text": "会",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a5": {
+  "text": "不会",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a6": {
+  "text": "会背静夜思",
+  "verdict": "ok"
+ },
+ "m6-u7-d2-a7": {
+  "text": "就会一首",
+  "verdict": "ok"
+ },
+ "m6-u7-d3": {
+  "text": "床前明月光",
+  "verdict": "ok"
+ },
+ "m6-u7-d4": {
+  "text": "疑是地上霜",
+  "verdict": "ok"
+ },
+ "m6-u7-d5": {
+  "text": "举头望明月",
+  "verdict": "ok"
+ },
+ "m6-u7-d6": {
+  "text": "低头思故乡",
+  "verdict": "ok"
+ },
+ "m6-u7-p1": {
+  "text": "这首诗是李白写的",
+  "verdict": "ok"
+ },
+ "m6-u7-p2": {
+  "text": "我会背这首诗",
+  "verdict": "ok"
+ },
+ "m6-u8-d1": {
+  "text": "为什么不能分梨吃",
+  "verdict": "ok"
+ },
+ "m6-u8-d2": {
+  "text": "因为分梨和分离是谐音",
+  "verdict": "ok"
+ },
+ "m6-u8-d3": {
+  "text": "过年为什么吃鱼",
+  "verdict": "ok"
+ },
+ "m6-u8-d4": {
+  "text": "年年有余",
+  "verdict": "ok"
+ },
+ "m6-u8-d4-a1": {
+  "text": "年年有余",
+  "verdict": "ok"
+ },
+ "m6-u8-d4-a2": {
+  "text": "因为年年有余",
+  "verdict": "ok"
+ },
+ "m6-u8-d4-a3": {
+  "text": "因为鱼和余是谐音",
+  "verdict": "ok"
+ },
+ "m6-u8-d4-a4": {
+  "text": "吉利",
+  "verdict": "ok"
+ },
+ "m6-u8-d4-a5": {
+  "text": "因为吉利",
+  "verdict": "ok"
+ },
+ "m6-u8-d5": {
+  "text": "可以送朋友钟吗",
+  "verdict": "ok"
+ },
+ "m6-u8-d6": {
+  "text": "不行不吉利",
+  "verdict": "ok"
+ },
+ "m6-u8-d6-a1": {
+  "text": "不行不吉利",
+  "verdict": "ok"
+ },
+ "m6-u8-d6-a2": {
+  "text": "不行",
+  "verdict": "ok"
+ },
+ "m6-u8-d6-a3": {
+  "text": "不可以",
+  "verdict": "ok"
+ },
+ "m6-u8-d6-a4": {
+  "text": "不吉利",
+  "verdict": "ok"
+ },
+ "m6-u8-d6-a5": {
+  "text": "送钟听起来像送终",
+  "verdict": "ok"
+ },
+ "m6-u8-p1": {
+  "text": "为什么不能分梨吃",
+  "verdict": "ok"
+ },
+ "m6-u8-p2": {
+  "text": "因为分梨和分离是谐音",
+  "verdict": "ok"
+ },
+ "m6-u9-d1": {
+  "text": "你要离开北京了吗",
+  "verdict": "ok"
+ },
+ "m6-u9-d2": {
+  "text": "是啊真不想离开",
+  "verdict": "ok"
+ },
+ "m6-u9-d3": {
+  "text": "你在纠结什么",
+  "verdict": "ok"
+ },
+ "m6-u9-d4": {
+  "text": "不知道该不该换工作",
+  "verdict": "ok"
+ },
+ "m6-u9-d5": {
+  "text": "你后悔来北京吗",
+  "verdict": "ok"
+ },
+ "m6-u9-d6": {
+  "text": "不后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a1": {
+  "text": "不后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a2": {
+  "text": "我不后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a3": {
+  "text": "一点也不后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a4": {
+  "text": "有点后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a5": {
+  "text": "后悔",
+  "verdict": "ok"
+ },
+ "m6-u9-d6-a6": {
+  "text": "说不清楚",
+  "verdict": "ok"
+ },
+ "m6-u9-p1": {
+  "text": "我真不想离开",
+  "verdict": "ok"
+ },
+ "m6-u9-p2": {
+  "text": "我有点纠结",
+  "verdict": "ok"
+ },
+ "ms-u1-d1": {
+  "text": "欢迎光临几位",
+  "verdict": "ok"
+ },
+ "ms-u1-d10": {
+  "text": "一杯茶",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a1": {
+  "text": "一杯茶",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a2": {
+  "text": "一杯可乐",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a3": {
+  "text": "一杯啤酒",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a4": {
+  "text": "我要一杯茶",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a5": {
+  "text": "我要一杯可乐",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a6": {
+  "text": "我要一杯啤酒",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a7": {
+  "text": "茶",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a8": {
+  "text": "可乐",
+  "verdict": "ok"
+ },
+ "ms-u1-d10-a9": {
+  "text": "啤酒",
+  "verdict": "ok"
+ },
+ "ms-u1-d11": {
+  "text": "还要别的吗",
+  "verdict": "ok"
+ },
+ "ms-u1-d12": {
+  "text": "不要了谢谢",
+  "verdict": "ok"
+ },
+ "ms-u1-d13": {
+  "text": "服务员买单",
+  "verdict": "ok"
+ },
+ "ms-u1-d14": {
+  "text": "一共八十五块",
+  "verdict": "ok"
+ },
+ "ms-u1-d15": {
+  "text": "可以刷卡吗",
+  "verdict": "ok"
+ },
+ "ms-u1-d16": {
+  "text": "可以",
+  "verdict": "ok"
+ },
+ "ms-u1-d17": {
+  "text": "谢谢很好吃",
+  "verdict": "ok"
+ },
+ "ms-u1-d2": {
+  "text": "两位",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a1": {
+  "text": "两位",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a2": {
+  "text": "三位",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a3": {
+  "text": "四位",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a4": {
+  "text": "两个人",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a5": {
+  "text": "三个人",
+  "verdict": "ok"
+ },
+ "ms-u1-d2-a6": {
+  "text": "四个人",
+  "verdict": "ok"
+ },
+ "ms-u1-d3": {
+  "text": "这边请这是菜单",
+  "verdict": "ok"
+ },
+ "ms-u1-d4": {
+  "text": "谢谢",
+  "verdict": "ok"
+ },
+ "ms-u1-d5": {
+  "text": "你们想吃什么",
+  "verdict": "ok"
+ },
+ "ms-u1-d6": {
+  "text": "我要一碗牛肉面",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a1": {
+  "text": "我要牛肉面",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a2": {
+  "text": "我要炒饭",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a3": {
+  "text": "我要饺子",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a4": {
+  "text": "牛肉面",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a5": {
+  "text": "炒饭",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a6": {
+  "text": "饺子",
+  "verdict": "ok"
+ },
+ "ms-u1-d6-a7": {
+  "text": "我要一碗牛肉面",
+  "verdict": "ok"
+ },
+ "ms-u1-d7": {
+  "text": "要辣的吗",
+  "verdict": "ok"
+ },
+ "ms-u1-d8": {
+  "text": "不要辣",
+  "verdict": "ok"
+ },
+ "ms-u1-d8-a1": {
+  "text": "不要辣",
+  "verdict": "ok"
+ },
+ "ms-u1-d8-a2": {
+  "text": "要辣的",
+  "verdict": "ok"
+ },
+ "ms-u1-d8-a3": {
+  "text": "一点点",
+  "verdict": "ok"
+ },
+ "ms-u1-d8-a4": {
+  "text": "不要",
+  "verdict": "ok"
+ },
+ "ms-u1-d9": {
+  "text": "喝什么",
+  "verdict": "ok"
+ },
+ "ms-u2-d1": {
+  "text": "你好去哪里",
+  "verdict": "ok"
+ },
+ "ms-u2-d10": {
+  "text": "你会说中文啊",
+  "verdict": "ok"
+ },
+ "ms-u2-d11": {
+  "text": "会说一点",
+  "verdict": "ok"
+ },
+ "ms-u2-d11-a1": {
+  "text": "会说一点",
+  "verdict": "ok"
+ },
+ "ms-u2-d11-a2": {
+  "text": "一点点",
+  "verdict": "ok"
+ },
+ "ms-u2-d11-a3": {
+  "text": "我会说一点",
+  "verdict": "ok"
+ },
+ "ms-u2-d12": {
+  "text": "到了",
+  "verdict": "ok"
+ },
+ "ms-u2-d13": {
+  "text": "多少钱",
+  "verdict": "ok"
+ },
+ "ms-u2-d14": {
+  "text": "一百零五块",
+  "verdict": "ok"
+ },
+ "ms-u2-d15": {
+  "text": "可以用手机付吗",
+  "verdict": "ok"
+ },
+ "ms-u2-d16": {
+  "text": "可以扫这里",
+  "verdict": "ok"
+ },
+ "ms-u2-d17": {
+  "text": "谢谢再见",
+  "verdict": "ok"
+ },
+ "ms-u2-d2": {
+  "text": "请去机场",
+  "verdict": "ok"
+ },
+ "ms-u2-d3": {
+  "text": "好的",
+  "verdict": "ok"
+ },
+ "ms-u2-d4": {
+  "text": "大概多少钱",
+  "verdict": "ok"
+ },
+ "ms-u2-d5": {
+  "text": "一百块左右",
+  "verdict": "ok"
+ },
+ "ms-u2-d6": {
+  "text": "要多长时间",
+  "verdict": "ok"
+ },
+ "ms-u2-d7": {
+  "text": "四十分钟",
+  "verdict": "ok"
+ },
+ "ms-u2-d8": {
+  "text": "你是来旅游的吗",
+  "verdict": "ok"
+ },
+ "ms-u2-d9": {
+  "text": "是的我来旅游",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a1": {
+  "text": "是的",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a2": {
+  "text": "我来旅游",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a3": {
+  "text": "来旅游的",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a4": {
+  "text": "不是我来工作",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a5": {
+  "text": "我来工作",
+  "verdict": "ok"
+ },
+ "ms-u2-d9-a6": {
+  "text": "来工作的",
+  "verdict": "ok"
+ },
+ "ms-u3-d1": {
+  "text": "欢迎欢迎快请进",
+  "verdict": "ok"
+ },
+ "ms-u3-d10": {
+  "text": "你家有几口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11": {
+  "text": "我家有四口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a1": {
+  "text": "我家有三口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a2": {
+  "text": "我家有四口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a3": {
+  "text": "我家有五口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a4": {
+  "text": "三口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a5": {
+  "text": "四口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a6": {
+  "text": "五口人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a7": {
+  "text": "三个人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a8": {
+  "text": "四个人",
+  "verdict": "ok"
+ },
+ "ms-u3-d11-a9": {
+  "text": "五个人",
+  "verdict": "ok"
+ },
+ "ms-u3-d12": {
+  "text": "你父母身体好吗",
+  "verdict": "ok"
+ },
+ "ms-u3-d13": {
+  "text": "他们身体很好",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a1": {
+  "text": "他们身体很好",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a2": {
+  "text": "身体很好",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a3": {
+  "text": "很好",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a4": {
+  "text": "还不错",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a5": {
+  "text": "还可以",
+  "verdict": "ok"
+ },
+ "ms-u3-d13-a6": {
+  "text": "不太好",
+  "verdict": "ok"
+ },
+ "ms-u3-d14": {
+  "text": "再喝点汤吧",
+  "verdict": "ok"
+ },
+ "ms-u3-d15": {
+  "text": "我吃饱了谢谢",
+  "verdict": "ok"
+ },
+ "ms-u3-d16": {
+  "text": "谢谢你们的招待",
+  "verdict": "ok"
+ },
+ "ms-u3-d17": {
+  "text": "以后常来玩",
+  "verdict": "ok"
+ },
+ "ms-u3-d2": {
+  "text": "叔叔阿姨好",
+  "verdict": "ok"
+ },
+ "ms-u3-d3": {
+  "text": "这是给你们的",
+  "verdict": "ok"
+ },
+ "ms-u3-d4": {
+  "text": "你太客气了",
+  "verdict": "ok"
+ },
+ "ms-u3-d5": {
+  "text": "坐吧饭好了",
+  "verdict": "ok"
+ },
+ "ms-u3-d6": {
+  "text": "你吃辣吗",
+  "verdict": "ok"
+ },
+ "ms-u3-d7": {
+  "text": "我吃一点",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a1": {
+  "text": "我吃一点",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a2": {
+  "text": "吃",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a3": {
+  "text": "我吃",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a4": {
+  "text": "不吃",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a5": {
+  "text": "我不吃辣",
+  "verdict": "ok"
+ },
+ "ms-u3-d7-a6": {
+  "text": "一点点",
+  "verdict": "ok"
+ },
+ "ms-u3-d8": {
+  "text": "多吃点别客气",
+  "verdict": "ok"
+ },
+ "ms-u3-d9": {
+  "text": "谢谢很好吃",
+  "verdict": "ok"
+ }
+}
