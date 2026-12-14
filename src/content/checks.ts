@@ -41,7 +41,7 @@ const STOP = new Set(('a an the i me my you your he him his she her it its we us
   "what who where when why how can could would will shall should may might must d ll m re s ve t").split(' '));
 
 // Short words keep their ending, so different words never match once trimmed ("news" isn't "new", "bus" isn't "bu").
-const stem = (w: string) => (w.length > 4 ? w.replace(/(ing|ed|es|s)$/, '') : w);
+const stem = (w: string) => (w.length > 4 ? w.replace(/(ing|ed|s)$/, '') : w);
 
 const contentWords = (english: string) => new Set(english.toLowerCase().replace(/n[’']t\b/g, ' not').replace(/[’']/g, ' ').replace(/[^a-z0-9 ]+/g, ' ')
   .split(/\s+/).filter((w) => w && !STOP.has(w)).map(stem));
