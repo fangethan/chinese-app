@@ -40,8 +40,9 @@ const STOP = new Set(('a an the i me my you your he him his she her it its we us
   'is am are was were be been do does did to of in on at for with and or but so not no yes very too please ' +
   "what who where when why how can could would will shall should may might must d ll m re s ve t").split(' '));
 
-// Short words keep their ending, so different words never match once trimmed ("news" isn't "new", "bus" isn't "bu").
-const stem = (w: string) => (w.length > 4 ? w.replace(/(ing|ed|s)$/, '') : w);
+// Only a plural s is trimmed, and only from longer words ("things" is "thing"; "news" isn't "new"). Trimming more
+// (ing, ed) made different words match ("evening" and "even"); a missed match only costs a ruling.
+const stem = (w: string) => (w.length > 4 ? w.replace(/s$/, '') : w);
 
 const contentWords = (english: string) => new Set(english.toLowerCase().replace(/n[’']t\b/g, ' not').replace(/[’']/g, ' ').replace(/[^a-z0-9 ]+/g, ' ')
   .split(/\s+/).filter((w) => w && !STOP.has(w)).map(stem));

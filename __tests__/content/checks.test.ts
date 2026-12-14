@@ -27,7 +27,8 @@ test('meaning disagrees when they share none (known-bad lines are flagged)', () 
 test('trimming word endings never makes two different short words match', () => {
   expect(meaningAgrees('It is new', 'the news')).toBe(false);
   expect(meaningAgrees('Take the bus', 'bu')).toBe(false);
-  expect(meaningAgrees('She is cooking dinner', 'cook dinner')).toBe(true);
+  expect(meaningAgrees('A few things', 'thing')).toBe(true);
+  expect(meaningAgrees('Good evening', 'even')).toBe(false);
   expect(meaningAgrees('She makes tea', 'make tea')).toBe(true);
   expect(meaningAgrees('I like movies', 'movie')).toBe(true);
 });
