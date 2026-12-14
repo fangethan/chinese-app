@@ -22,6 +22,12 @@ test('meaning disagrees when they share none (known-bad lines are flagged)', () 
   expect(meaningAgrees('It is very cold', 'hot')).toBe(false);
 });
 
+test('trimming word endings never makes two different short words match', () => {
+  expect(meaningAgrees('It is new', 'the news')).toBe(false);
+  expect(meaningAgrees('Take the bus', 'bu')).toBe(false);
+  expect(meaningAgrees('She is cooking dinner', 'cook dinner')).toBe(true);
+});
+
 test('a dropped or added "not" always disagrees', () => {
   expect(meaningAgrees('I want to pay you', "I don't want to pay you")).toBe(false);
   expect(meaningAgrees("I don't want to pay you", 'I do not want to pay you.')).toBe(true);
