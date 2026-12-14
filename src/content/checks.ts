@@ -70,7 +70,7 @@ type Results<T> = Record<string, { text: string } & T>;
  */
 export function sentenceCheckFailures(
   lines: CheckLine[], apple: Results<{ apple: string }>, human: Results<{ tatoeba: number; english?: string[] }>, review: Results<{ verdict: string }>,
-  confirms: (l: CheckLine) => boolean = () => false,
+  confirms: (l: CheckLine) => boolean,
 ): string[] {
   const out: string[] = [];
   for (const l of lines) {
