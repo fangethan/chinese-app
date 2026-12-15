@@ -255,6 +255,14 @@ const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|abbr|pho
  * null when every sense is slang, an exclamation or a sound, so a card shows no meaning rather than a wrong one.
  */
 export function cardMeaning(e: DictEntry): string | null {
+  if (!meanings.has(e)) meanings.set(e, plainMeaning(e));
+  return meanings.get(e)!;
+}
+
+/** Worked out once per entry: cards are redrawn often. */
+const meanings = new WeakMap<DictEntry, string | null>();
+
+function plainMeaning(e: DictEntry): string | null {
   // A label covers its whole meaning: "(slang) to be infatuated with; to adore" is slang throughout.
   for (const sense of e.english.filter((g) => !NOT_FOR_CARDS.test(g)).flatMap((g) => g.split(/;\s*/))) {
     if (/^\(?classifier\b/i.test(sense)) return 'measure word';
