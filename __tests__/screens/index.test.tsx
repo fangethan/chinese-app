@@ -158,7 +158,7 @@ test('first open: the free sentence translator is offered until it is downloaded
   expect(view.queryByText('Translate whole sentences')).toBeNull();
 });
 
-test.each([[true, 'downloaded'], [null, 'an iPhone that cannot translate']])('no translator offer when %s (%s)', async (installed) => {
+test.each<[boolean | null, string]>([[true, 'downloaded'], [null, 'an iPhone that cannot translate']])('no translator offer when %s (%s)', async (installed) => {
   mockInstalled = installed;
   const view = await renderRouter(routes, { initialUrl: '/' });
   await view.findAllByText(/Stage 0/);
