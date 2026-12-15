@@ -1,7 +1,7 @@
 // Loads the 10 MB dictionary.
 jest.setTimeout(30000);
 import { loadDictionary } from '../../src/lookup/dictionary';
-import { breakDownEnglish, didYouMean, properCase, suggestSpelling } from '../../src/lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, meaningWords, properCase, suggestSpelling } from '../../src/lookup/englishBreakdown';
 
 beforeAll(async () => { await loadDictionary(); });
 
@@ -68,4 +68,9 @@ test('names the dictionary always capitalises are capitalised for the translator
 
 test('"Did you mean" suggests a name with its capital, even when typed in lowercase', () => {
   expect(didYouMean('1 hanaineese chicken rice')).toBe('1 Hainanese chicken rice');
+});
+
+test('the words a card may match are the meaningful ones typed: no filler like "the", "with", "please"', () => {
+  expect(meaningWords('1 chicken with the rice please')).toEqual(['chicken', 'rice']);
+  expect(meaningWords('1 Peach Oolong Milk Tea')).toEqual(['peach', 'oolong', 'milk', 'tea']);
 });

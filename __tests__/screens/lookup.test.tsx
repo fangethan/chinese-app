@@ -301,3 +301,16 @@ test('a name typed in lowercase goes to the translator capitalised, and the sear
   expect(seen).toEqual(['1 Hainanese chicken rice', '1 Hainanese chicken rice']);
   expect(view.getByLabelText('Search').props.value).toBe('1 hainanese chicken rice');
 });
+
+test('word cards read the way the order was typed: 乌龙 "oolong", never "crow" + "dragon" or "black dragon"', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '1个桃子烏龙奶茶' : '1個桃子烏龍奶茶' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '1 Peach Oolong Milk Tea');
+  const mandarin = within(await view.findByLabelText('Mandarin sentence'));
+  const cantonese = within(view.getByLabelText('Cantonese sentence'));
+  expect(mandarin.getByText('1个桃子乌龙奶茶')).toBeTruthy(); // one character style in the Mandarin box
+  expect(mandarin.getByText('乌龙')).toBeTruthy();
+  expect(mandarin.getByText('oolong')).toBeTruthy();
+  expect(cantonese.getByText('oolong')).toBeTruthy();
+  expect(view.queryByText(/crow|dragon/)).toBeNull();
+});

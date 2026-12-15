@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
+import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
-import { breakDownEnglish, didYouMean, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
 import { AudioButton } from '../../ui/AudioButton';
@@ -24,7 +24,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null }
+  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -129,7 +129,9 @@ export default function Lookup() {
         return;
       }
       const asked = properCase(text); // names capitalised, or the translator spells them out by sound
-      const mandarin = await translate(asked, 'en', 'zh-Hans');
+      const raw = await translate(asked, 'en', 'zh-Hans');
+      // Apple sometimes mixes character styles (烏龙): the Mandarin box is all simplified, so its words are found.
+      const mandarin = raw.ok ? { ...raw, text: toSimplified(raw.text) } : raw;
       const yue = await cantoneseCode();
       const cantoTo = yue ?? 'zh-Hant';
       const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
@@ -140,7 +142,7 @@ export default function Lookup() {
       const pieces = breakDownEnglish(text);
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
       const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix });
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix, typed: meaningWords(text) });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -236,11 +238,11 @@ export default function Lookup() {
   );
 
   /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
-  const breakdown = (text: string, lang?: Language) => (
+  const breakdown = (text: string, lang?: Language, typed: string[] = []) => (
     <View style={styles.breakdown}>
       {segment(text).map((s, i) => {
         const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
-        const meaning = s.entry && !s.number ? cardMeaning(s.entry) : null;
+        const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed) : null;
         return (
           <Tap
             key={`${s.word}-${i}`}
@@ -311,12 +313,12 @@ export default function Lookup() {
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
             {translation(view.mandarin)}
-            {breakdown(view.mandarin.text, 'mandarin')}
+            {breakdown(view.mandarin.text, 'mandarin', view.typed)}
             {sayRow(view.mandarin.text, 'mandarin')}
           </>)}
           {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', <>
             {translation(view.cantonese)}
-            {breakdown(view.cantonese.text, 'cantonese')}
+            {breakdown(view.cantonese.text, 'cantonese', view.typed)}
             {sayRow(view.cantonese.text, 'cantonese')}
           </>)}
           {/* Once, below both languages: the message names the language whose voice is missing. */}
