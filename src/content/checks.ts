@@ -1,6 +1,6 @@
 import type { Language } from '../types';
 import { getScenarios, getStages, type CourseUnit } from './course';
-import { lookupChinese, segment } from '../lookup/dictionary';
+import { lookupChinese, segment, toSimplified as simplified } from '../lookup/dictionary';
 
 /**
  * One course line as the sentence checks see it (design 2026-12-14). Accepted answers have no English;
@@ -107,8 +107,6 @@ export function dictionaryAgrees(l: CheckLine): boolean {
   return !!l.english && lookupChinese(l.text).some((e) => e.english.some((g) => meaningAgrees(g, l.english!)));
 }
 
-/** Simplified form, character by character, so 三十塊 and 三十块 compare equal. */
-const simplified = (text: string) => [...text].map((c) => lookupChinese(c).find((e) => e.traditional === c)?.simplified ?? c).join('');
 
 /**
  * Register check: Cantonese sentence lines written exactly like their Mandarin counterpart (same unit, same

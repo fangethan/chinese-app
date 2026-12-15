@@ -2,7 +2,7 @@
 jest.setTimeout(30000);
 import * as fs from 'fs';
 import * as path from 'path';
-import { cardMeaning, loadDictionary, searchEnglish, lookupChinese, segment } from '../../src/lookup/dictionary';
+import { cardMeaning, loadDictionary, searchEnglish, lookupChinese, segment, toSimplified } from '../../src/lookup/dictionary';
 
 beforeAll(async () => { await loadDictionary(); });
 
@@ -99,4 +99,16 @@ test('a word card shows one short, plain meaning: measure words say so, labels a
 test('a word card never shows slang, internet, exclamation or sound-only meanings: no meaning rather than a wrong one', () => {
   expect(cardMeaning(lookupChinese('纳尼')[0])).toBeNull(); // only "(Internet slang) what?"
   expect(cardMeaning(lookupChinese('哈')[0])).toBeNull(); // "(interj.) ha!", "(onom.)", "(slang)", "(bound form)"
+});
+
+test('a translation mixing character styles is made all simplified, so its words are found (烏龙 → 乌龙, "oolong")', () => {
+  expect(toSimplified('1个桃子烏龙奶茶')).toBe('1个桃子乌龙奶茶');
+  expect(segment(toSimplified('1个桃子烏龙奶茶')).map((s) => s.word)).toContain('乌龙');
+});
+
+test('a word card picks the meaning matching what was typed, not just the first one listed', () => {
+  const oolong = lookupChinese('乌龙')[0]; // "black dragon/unexpected mistake…/oolong (tea)/…"
+  expect(cardMeaning(oolong, ['peach', 'oolong', 'milk', 'tea'])).toBe('oolong');
+  expect(cardMeaning(oolong)).toBe('black dragon'); // nothing typed to go on: the first everyday meaning
+  expect(cardMeaning(lookupChinese('个')[0], ['peach'])).toBe('measure word');
 });

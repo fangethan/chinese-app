@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
+import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
@@ -33,6 +33,9 @@ type View_ =
 /** A language pair whose translation model isn't downloaded yet. */
 type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
+
+/** The words typed (3+ letters), so a word card shows the meaning that was asked for ("oolong", not "black dragon"). */
+const typedWords = (english: string) => english.match(/[A-Za-z]{3,}/g) ?? [];
 
 const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
@@ -129,7 +132,9 @@ export default function Lookup() {
         return;
       }
       const asked = properCase(text); // names capitalised, or the translator spells them out by sound
-      const mandarin = await translate(asked, 'en', 'zh-Hans');
+      const raw = await translate(asked, 'en', 'zh-Hans');
+      // Apple sometimes mixes character styles (烏龙): the Mandarin box is all simplified, so its words are found.
+      const mandarin = raw.ok ? { ...raw, text: toSimplified(raw.text) } : raw;
       const yue = await cantoneseCode();
       const cantoTo = yue ?? 'zh-Hant';
       const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
@@ -236,11 +241,11 @@ export default function Lookup() {
   );
 
   /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
-  const breakdown = (text: string, lang?: Language) => (
+  const breakdown = (text: string, lang?: Language, typed: string[] = []) => (
     <View style={styles.breakdown}>
       {segment(text).map((s, i) => {
         const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
-        const meaning = s.entry && !s.number ? cardMeaning(s.entry) : null;
+        const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed) : null;
         return (
           <Tap
             key={`${s.word}-${i}`}
@@ -311,12 +316,12 @@ export default function Lookup() {
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
             {translation(view.mandarin)}
-            {breakdown(view.mandarin.text, 'mandarin')}
+            {breakdown(view.mandarin.text, 'mandarin', typedWords(view.source))}
             {sayRow(view.mandarin.text, 'mandarin')}
           </>)}
           {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', <>
             {translation(view.cantonese)}
-            {breakdown(view.cantonese.text, 'cantonese')}
+            {breakdown(view.cantonese.text, 'cantonese', typedWords(view.source))}
             {sayRow(view.cantonese.text, 'cantonese')}
           </>)}
           {/* Once, below both languages: the message names the language whose voice is missing. */}
