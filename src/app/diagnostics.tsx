@@ -34,6 +34,7 @@ export default function DiagnosticsScreen() {
         <Text style={[styles.big, { color: t.text }]}>{s.speechChecks} speech checks</Text>
         <Text style={{ color: t.muted }}>Heard something else: {s.mismatches} · Sounds not checked: {s.notChecked}</Text>
         <Text style={{ color: t.muted }}>Your own answers not on the list yet: {s.notListed}</Text>
+        <Text style={{ color: t.muted }}>Try again: {s.tryAgain} · Tone unclear: {s.unclearTone}</Text>
         <Text style={{ color: t.muted }}>Errors: {s.errors} · Crashes: {s.crashes}</Text>
       </View>
       {s.recentMismatches.length > 0 && <Text style={[styles.h, { color: t.text }]}>Heard something else</Text>}

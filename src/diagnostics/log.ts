@@ -64,6 +64,9 @@ export interface DiagSummary {
   notChecked: number;
   /** Answer it your way: a reply that isn't on the list of natural answers yet. */
   notListed: number;
+  /** Attempts answered with "try again", and how many of those were because the tone was unclear. */
+  tryAgain: number;
+  unclearTone: number;
   errors: number;
   crashes: number;
   recentMismatches: { t: string; lang?: unknown; expected: unknown; heard: unknown }[];
@@ -80,6 +83,8 @@ export function summarize(events: DiagEvent[]): DiagSummary {
     mismatches: mismatched.length,
     notChecked: speech.filter((e) => e.data.ok === false).length,
     notListed: speech.filter((e) => e.data.outcome === 'not-listed').length,
+    tryAgain: speech.filter((e) => e.data.outcome === 'retry').length,
+    unclearTone: speech.filter((e) => e.data.retry === 'unsure').length,
     errors: events.filter((e) => e.kind === 'error' || e.kind === 'voice').length,
     crashes: events.filter((e) => e.kind === 'crash').length,
     recentMismatches: mismatched.slice(-30).reverse().map((e) => ({ t: e.t, lang: e.data.lang, expected: e.data.expected, heard: e.data.heard })),
@@ -95,6 +100,7 @@ export function formatReport(events: DiagEvent[], info: Record<string, string>):
     ...Object.entries(info).map(([k, v]) => `${k}: ${v}`),
     '',
     `Speech checks: ${s.speechChecks} · dictation heard something else: ${s.mismatches} · sounds not checked: ${s.notChecked} · answers not on the list: ${s.notListed}`,
+    `Try again: ${s.tryAgain} of ${s.speechChecks} (tone unclear: ${s.unclearTone})`,
     `Errors: ${s.errors} · crashes: ${s.crashes}`,
     '',
     'Dictation mismatches (expected → heard):',

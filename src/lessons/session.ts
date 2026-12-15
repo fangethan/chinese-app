@@ -69,6 +69,8 @@ export function createSession(unit: CourseUnit, rand: () => number = Math.random
 function kindFor(t: Track): ExerciseKind {
   if (t.isLine) return 'use';
   if (t.isPhrase) return 'shadow';
+  // Hear it is a word's next turn once it has been said correctly: never asked about a word you haven't met.
+  if (!t.toneIdDone && t.correct > 0) return 'tone-id';
   if (t.correct === 0) return 'say';
   return t.correct % 2 === 1 ? 'recall' : 'say';
 }
@@ -76,9 +78,6 @@ function kindFor(t: Track): ExerciseKind {
 /** The next exercise, or null when every item is learned (or set aside). */
 export function nextExercise(s: Session): Exercise | null {
   if (s.current) return s.current;
-
-  const hear = s.tracks.find((t) => !t.toneIdDone);
-  if (hear) return { kind: 'tone-id', itemId: hear.id };
 
   const items = s.tracks.filter((t) => !t.isPhrase);
   const itemsStarted = items.every((t) => t.correct > 0 || !unfinished(t));
