@@ -9,7 +9,7 @@ app's source code.
 
 ## Changes
 
-Made by `scripts/build-dictionaries.mjs` from the `cedict.dict` (JSON) package (release 2025-12-13):
+Made by `scripts/build-dictionaries.mjs` from the `cedict-json` package (release 2025-12-13):
 
 - Removed glosses that only point elsewhere ("variant of …", "old variant of …", "used in …", "see …",
   "surname …", "CL: …", "abbr. for …", "erhua variant of …"); entries left with no gloss were dropped.
