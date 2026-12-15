@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
-import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
+import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
-import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
 import { AudioButton } from '../../ui/AudioButton';
@@ -24,7 +24,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord }
+  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -136,7 +136,10 @@ export default function Lookup() {
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
       const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces: breakDownEnglish(text), phrase });
+      const pieces = breakDownEnglish(text);
+      // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
+      const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -236,6 +239,7 @@ export default function Lookup() {
     <View style={styles.breakdown}>
       {segment(text).map((s, i) => {
         const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
+        const meaning = s.entry && !s.number ? cardMeaning(s.entry) : null;
         return (
           <Tap
             key={`${s.word}-${i}`}
@@ -246,7 +250,7 @@ export default function Lookup() {
             <Text style={{ color: t.text, fontSize: 22 }}>{s.number && s.entry ? `${s.word} ${s.entry.simplified}` : s.word}</Text>
             {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
             {!!jyutping && <Text style={{ color: t.muted, fontSize: 12 }}>{jyutping}</Text>}
-            {s.entry && !s.number && <Text style={{ color: t.text, fontSize: 12 }} numberOfLines={1}>{s.entry.english[0]}</Text>}
+            {!!meaning && <Text style={{ color: t.text, fontSize: 12, textAlign: 'center' }}>{meaning}</Text>}
           </Tap>
         );
       })}
@@ -298,6 +302,11 @@ export default function Lookup() {
 
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
+          {view.fix && (
+            <Tap accessibilityRole="button" accessibilityLabel={`Did you mean ${view.fix}?`} onPress={() => { setQuery(view.fix!); void run(view.fix!); }}>
+              <Text style={{ color: t.muted, fontSize: 16 }}>Did you mean: <Text style={{ color: t.accent, fontWeight: '600' }}>{view.fix}</Text></Text>
+            </Tap>
+          )}
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
             {translation(view.mandarin)}

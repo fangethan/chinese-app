@@ -82,21 +82,45 @@ function distance(a: string, b: string, max: number): number {
 }
 
 /**
- * A dictionary word one typo away, preferring the same first letter and length. Only one: two letters away is
- * often a different word or a name ("Hainanese" isn't "Taiwanese"), and the iPhone's autocorrect catches the rest.
+ * The whole search with misspelled words fixed, for a "Did you mean" the person taps (so it may look further
+ * than the automatic one-letter fix: "Hanaineese" → "Hainanese"); null when every word is known.
  */
-export function suggestSpelling(word: string): string | null {
+export function didYouMean(text: string): string | null {
+  let changed = false;
+  const fixed = text.replace(/[A-Za-z]+/g, (w) => {
+    const fix = suggestSpelling(w, w.length >= 9 ? 3 : 2);
+    if (!fix) return w;
+    changed = true;
+    return w[0] === w[0].toUpperCase() ? fix[0].toUpperCase() + fix.slice(1) : fix;
+  });
+  return changed ? fixed : null;
+}
+
+/** How many letters two words have in common, counting repeats ("hanaineese" and "hainanese": 9). */
+function sharedLetters(a: string, b: string): number {
+  const left = new Map<string, number>();
+  for (const c of a) left.set(c, (left.get(c) ?? 0) + 1);
+  let n = 0;
+  for (const c of b) if ((left.get(c) ?? 0) > 0) { left.set(c, left.get(c)! - 1); n++; }
+  return n;
+}
+
+/**
+ * A dictionary word up to `max` typos away, preferring the same first letter and length. The automatic fix uses
+ * one: further away is often a different word or a name, so only "Did you mean" (which the person taps) looks further.
+ */
+export function suggestSpelling(word: string, max = 1): string | null {
   const w = word.toLowerCase();
   // Short words have too many lookalikes (a brand like "molly" isn't "moldy"): only suggest for 6+ letters.
   if (w.length < 6) return null;
   vocab ??= englishVocabulary();
   if (vocab.has(w)) return null;
-  const max = 1;
   let best: { word: string; score: number } | null = null;
   for (const [cand, uses] of vocab) {
     const d = distance(w, cand, max);
     if (d > max) continue;
-    const score = d * 10 - (cand[0] === w[0] ? 4 : 0) - (cand.length === w.length ? 3 : 0) - Math.log1p(uses);
+    // Ties go to the word made of the same letters ("hanaineese" is "hainanese", not "hunanese").
+    const score = d * 10 - (cand[0] === w[0] ? 4 : 0) - (cand.length === w.length ? 3 : 0) - 2 * sharedLetters(w, cand) - Math.log1p(uses);
     if (!best || score < best.score) best = { word: cand, score };
   }
   return best?.word ?? null;
