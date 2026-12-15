@@ -69,8 +69,13 @@ test('"chicken" is the bird, not a word that only mentions it in brackets ("(chi
   expect(['鸡', '鸡肉']).toContain(first('chicken'));
 });
 
-test('slurs and other derogatory words never come up in English search', () => {
+test('a word labelled as a slur or insult in any of its meanings never comes up in English search', () => {
   for (const q of ['taiwanese', 'japanese', 'chinese', 'foreigner']) {
-    expect(searchEnglish(q).filter((e) => e.english.some((g) => /derog|offensive|vulgar/i.test(g)))).toEqual([]);
+    expect(searchEnglish(q).filter((e) => e.english.some((g) => /\((derog|offensive|vulgar)/i.test(g)))).toEqual([]);
   }
+});
+
+test('ordinary words that mean "offensive" or "vulgar" are still found', () => {
+  expect(searchEnglish('offensive').map((e) => e.simplified)).toEqual(expect.arrayContaining(['攻势']));
+  expect(searchEnglish('vulgar').length).toBeGreaterThan(0);
 });

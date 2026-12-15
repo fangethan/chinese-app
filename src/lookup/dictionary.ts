@@ -29,7 +29,8 @@ let loading: Promise<void> | null = null;
 /** Labels that mark a word as rare, old or regional: pushed down the results. */
 const RARE = /\((literary|archaic|classical|old|dialect|Tw|obsolete|onom\.|bound form|hon\.|humble|slang|name|idiom|lit\.|fig\.|euphemism|Internet)[^)]*\)/i;
 
-const DEROGATORY = /\b(derog|offensive|vulgar)/i;
+/** CC-CEDICT's label on a slur or insult: "(derog.) Taiwanese", "(vulgar) …". Only the label, not the plain word. */
+const DEROGATORY = /\((derog|offensive|vulgar)[^)]*\)/i;
 const clean = (g: string) =>
   g.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^to /, '');
 const words = (s: string) => clean(s).split(' ').filter((w) => w.length > 0);
@@ -114,7 +115,8 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     if (s > best) { best = s; bestSense = pos; }
   });
   if (best === -Infinity) return best;
-  // Slurs and insults never come up for plain English ("Taiwanese" isn't 台巴子).
+  // A word that is a slur or insult in any of its meanings is never offered for plain English: "Taiwanese"
+  // isn't 台巴子, and "foreigner" isn't 毛子 (also "Russian (derog.)").
   if (e.english.some((g) => DEROGATORY.test(g))) return -Infinity;
   // An entry marked rare/honorific/literary anywhere is a specialist word: push it down as a whole.
   if (e.english.some((g) => RARE.test(g))) best -= 25;
