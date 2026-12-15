@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Home from '../../src/app/(tabs)/index';
@@ -15,7 +15,11 @@ let mockInstalled: boolean | null = true;
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
   translationInstalled: async () => mockInstalled,
-  prepareTranslation: (...a: unknown[]) => mockPrepare(...a),
+  prepareTranslations: async (pairs: [string, string][]) => {
+    let ok = true;
+    for (const [f, to] of pairs) ok = (await mockPrepare(f, to)) && ok;
+    return ok;
+  },
 }));
 
 beforeEach(() => { mockInstalled = true; mockPrepare.mockClear(); return AsyncStorage.clear(); });
@@ -156,6 +160,20 @@ test('first open: the free sentence translator is offered until it is downloaded
   expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hans');
   expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hant');
   expect(view.queryByText('Translate whole sentences')).toBeNull();
+});
+
+test('tapping Download again while iOS is asking starts no second download', async () => {
+  mockInstalled = false;
+  let finish = () => {};
+  mockPrepare.mockImplementationOnce(() => new Promise<boolean>((r) => { finish = () => r(true); }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  const button = await view.findByLabelText('Download the free translator');
+  await fireEvent.press(button);
+  await fireEvent.press(button);
+  expect(mockPrepare).toHaveBeenCalledTimes(1);
+  finish();
+  await waitFor(() => expect(view.queryByText('Translate whole sentences')).toBeNull());
+  expect(mockPrepare).toHaveBeenCalledTimes(2); // Mandarin, then Cantonese: once each
 });
 
 test.each<[boolean | null, string]>([[true, 'downloaded'], [null, 'an iPhone that cannot translate']])('no translator offer when %s (%s)', async (installed) => {

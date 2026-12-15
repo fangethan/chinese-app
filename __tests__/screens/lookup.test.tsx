@@ -17,7 +17,11 @@ let mockTranslate: (text: string, from: string, to: string) => Promise<any> = as
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
   translate: (t: string, f: string, to: string) => mockTranslate(t, f, to),
-  prepareTranslation: () => mockPrepare(),
+  prepareTranslations: async (pairs: unknown[]) => {
+    let ok = true;
+    for (const _ of pairs) ok = (await mockPrepare()) && ok;
+    return ok;
+  },
   cantoneseCode: async () => null,
 }));
 let mockLines: string[] = [];

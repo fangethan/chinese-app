@@ -11,7 +11,7 @@ jest.mock('expo-translate-text', () => ({
   onPrepareTranslation: (...a: unknown[]) => mockPrepare(...a),
 }));
 
-import { translate, prepareTranslation, cantoneseCode } from '../../src/lookup/translate';
+import { translate, prepareTranslation, prepareTranslations, cantoneseCode } from '../../src/lookup/translate';
 
 const setIOS = (v: string) => Object.defineProperty(Platform, 'Version', { get: () => v, configurable: true });
 beforeEach(() => { jest.clearAllMocks(); setIOS('27.1'); });
@@ -45,6 +45,14 @@ test('prepare asks iOS to download the language', async () => {
   expect(await prepareTranslation('en', 'zh-Hans')).toBe(true);
   mockPrepare.mockResolvedValue({ status: 'cancelled' });
   expect(await prepareTranslation('en', 'zh-Hans')).toBe(false);
+});
+
+test('preparing several languages asks iOS for each in turn, and is ok only if all worked', async () => {
+  mockPrepare.mockResolvedValueOnce({ status: 'cancelled' }).mockResolvedValueOnce({ status: 'prepared' });
+  expect(await prepareTranslations([['en', 'zh-Hans'], ['en', 'yue']])).toBe(false);
+  expect(mockPrepare).toHaveBeenCalledTimes(2); // a cancelled first one doesn't skip the second
+  mockPrepare.mockResolvedValue({ status: 'prepared' });
+  expect(await prepareTranslations([['en', 'zh-Hans'], ['en', 'yue']])).toBe(true);
 });
 
 test('Cantonese translation is used only if the framework lists it', async () => {

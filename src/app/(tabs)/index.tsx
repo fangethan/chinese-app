@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, router, useFocusEffect } from 'expo-router';
@@ -16,7 +16,7 @@ import { loadInstallInfo, signingDaysLeft, type InstallInfo } from '../../update
 import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
 import type { Language } from '../../types';
 import { Tap } from '../../ui/Tap';
-import { prepareTranslation, translationInstalled } from '../../lookup/translate';
+import { prepareTranslations, translationInstalled } from '../../lookup/translate';
 import { translationTarget } from '../../offline/readiness';
 
 /** The stages after the ones built so far (design §5), shown as what's coming. */
@@ -111,6 +111,7 @@ function TranslatorOffer() {
   const t = useTheme();
   const [show, setShow] = useState(false);
   const [failed, setFailed] = useState(false);
+  const busy = useRef(false); // iOS's prompt is open: a second tap starts nothing
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -123,9 +124,11 @@ function TranslatorOffer() {
   if (!show) return null;
 
   const download = async () => {
+    if (busy.current) return;
+    busy.current = true;
     setFailed(false);
-    let ok = true;
-    for (const l of LANGS) ok = (await prepareTranslation('en', await translationTarget(l))) && ok; // iOS asks for each
+    const ok = await prepareTranslations(await Promise.all(LANGS.map(async (l) => ['en', await translationTarget(l)] as [string, string])));
+    busy.current = false;
     if (ok) setShow(false);
     else setFailed(true);
   };
