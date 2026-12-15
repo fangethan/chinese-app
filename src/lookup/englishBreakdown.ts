@@ -38,6 +38,11 @@ const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to'
 
 const MAX_PHRASE = 4;
 
+/** The meaningful words typed (3+ letters, no filler), lowercase: what a word card's meaning may match. */
+export function meaningWords(english: string): string[] {
+  return (english.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !SKIP.has(w));
+}
+
 export function breakDownEnglish(text: string): EnglishPiece[] {
   // The iPhone keyboard types curly apostrophes: "don’t" must stay one word, not "don" + "t".
   const ws = text.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);

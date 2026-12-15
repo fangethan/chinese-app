@@ -5,7 +5,7 @@ import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toS
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
-import { breakDownEnglish, didYouMean, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
 import { AudioButton } from '../../ui/AudioButton';
@@ -24,7 +24,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null }
+  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -33,9 +33,6 @@ type View_ =
 /** A language pair whose translation model isn't downloaded yet. */
 type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
-
-/** The words typed (3+ letters), so a word card shows the meaning that was asked for ("oolong", not "black dragon"). */
-const typedWords = (english: string) => english.match(/[A-Za-z]{3,}/g) ?? [];
 
 const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
@@ -145,7 +142,7 @@ export default function Lookup() {
       const pieces = breakDownEnglish(text);
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
       const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix });
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix, typed: meaningWords(text) });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -316,12 +313,12 @@ export default function Lookup() {
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
             {translation(view.mandarin)}
-            {breakdown(view.mandarin.text, 'mandarin', typedWords(view.source))}
+            {breakdown(view.mandarin.text, 'mandarin', view.typed)}
             {sayRow(view.mandarin.text, 'mandarin')}
           </>)}
           {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', <>
             {translation(view.cantonese)}
-            {breakdown(view.cantonese.text, 'cantonese', typedWords(view.source))}
+            {breakdown(view.cantonese.text, 'cantonese', view.typed)}
             {sayRow(view.cantonese.text, 'cantonese')}
           </>)}
           {/* Once, below both languages: the message names the language whose voice is missing. */}

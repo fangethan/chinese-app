@@ -107,7 +107,6 @@ export function dictionaryAgrees(l: CheckLine): boolean {
   return !!l.english && lookupChinese(l.text).some((e) => e.english.some((g) => meaningAgrees(g, l.english!)));
 }
 
-
 /**
  * Register check: Cantonese sentence lines written exactly like their Mandarin counterpart (same unit, same
  * place). Often fine (三點半), but it can mean Standard Written Chinese read aloud instead of spoken Cantonese,
