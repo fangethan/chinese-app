@@ -185,7 +185,6 @@ export function lookupChinese(word: string): DictEntry[] {
 
 const CJK = /\p{Script=Han}/u;
 
-/** Longest-match breakdown of Chinese text into dictionary words; other runs (A, 12, …) kept as one piece. */
 /** "25" as Chinese, so a number in a sentence has a reading: 二十五 er4 shi2 wu3. */
 function numberEntry(digits: string): DictEntry {
   const n = numerals(digits);
@@ -193,16 +192,23 @@ function numberEntry(digits: string): DictEntry {
   return { simplified: n, traditional: n, pinyin, english: [digits] };
 }
 
-export function segment(text: string): { word: string; entry: DictEntry | null }[] {
+/** One piece of a segmented sentence. `number`: digits ("25"), with their Chinese reading as the entry. */
+export interface Segment { word: string; entry: DictEntry | null; number?: true }
+
+/**
+ * Longest-match breakdown of Chinese text into dictionary words. Other runs are kept as one piece: digits
+ * ("12") come with their Chinese number reading, anything else (A, …) has no entry.
+ */
+export function segment(text: string): Segment[] {
   const chars = [...text.replace(/\s+/g, '')];
-  const out: { word: string; entry: DictEntry | null }[] = [];
+  const out: Segment[] = [];
   let i = 0;
   while (i < chars.length) {
     if (!CJK.test(chars[i])) {
       let j = i;
       while (j < chars.length && !CJK.test(chars[j])) j++;
       const run = chars.slice(i, j).join('');
-      out.push({ word: run, entry: /^[0-9]+$/.test(run) ? numberEntry(run) : null });
+      out.push(/^[0-9]+$/.test(run) ? { word: run, entry: numberEntry(run), number: true } : { word: run, entry: null });
       i = j;
       continue;
     }

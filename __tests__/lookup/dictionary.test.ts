@@ -83,6 +83,6 @@ test('ordinary words that mean "offensive" or "vulgar" are still found', () => {
 test('numbers in Chinese text are read out as Chinese numbers ("1个" → 一 yi1)', () => {
   const [one] = segment('1个海南鸡饭');
   expect(one.word).toBe('1');
-  expect(one.entry).toMatchObject({ simplified: '一', pinyin: 'yi1' });
+  expect(one).toMatchObject({ number: true, entry: { simplified: '一', pinyin: 'yi1' } });
   expect(segment('25块')[0].entry).toMatchObject({ simplified: '二十五', pinyin: 'er4 shi2 wu3' });
 });

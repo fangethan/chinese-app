@@ -260,6 +260,8 @@ test('a number in a translated sentence shows its Chinese and its reading in eac
   const mandarin = within(await view.findByLabelText('Mandarin sentence'));
   const cantonese = within(view.getByLabelText('Cantonese sentence'));
   expect(mandarin.getByText('1 一')).toBeTruthy();
+  await fireEvent.press(mandarin.getByText('1 一'));
+  expect(view.queryByLabelText('Save to My words')).toBeNull(); // a number opens no dictionary entry to save
   expect(mandarin.getByText('yī')).toBeTruthy();
   expect(cantonese.getByText('1 一')).toBeTruthy();
   expect(cantonese.getByText('jat1')).toBeTruthy();
