@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the compact dictionary assets the app ships (design §7h).
 // CC-CEDICT (CC BY-SA 4.0, https://www.mdbg.net/chinese/dictionary?page=cc-cedict) via the cedict-json package.
-// Output: assets/dict/cedict.json = [[simplified, traditional, pinyin, "gloss/gloss"], ...]
+// Output: assets/dict/cedict.dict = [[simplified, traditional, pinyin, "gloss/gloss"], ...]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,5 +19,5 @@ for (const e of src) {
   out.push([e.simplified, e.traditional, e.pinyin.replace(/u:/g, 'ü'), glosses.join('/')]);
 }
 mkdirSync(join(root, 'assets/dict'), { recursive: true });
-writeFileSync(join(root, 'assets/dict/cedict.json'), JSON.stringify(out));
+writeFileSync(join(root, 'assets/dict/cedict.dict'), JSON.stringify(out));
 console.log(`cedict: ${out.length} of ${src.length} entries`);

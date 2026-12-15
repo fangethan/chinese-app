@@ -1,6 +1,8 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
 import { numerals } from '../feedback/transcript';
 import { cantoneseGlosses, loadCantonese, lookupCantonese } from './cantonese';
+import { readDictFile } from './dictFile';
+import cedictFile from '../../assets/dict/cedict.dict';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -78,9 +80,9 @@ export function loadDictionary(): Promise<void> {
   loading ??= (async () => {
     await yieldToScreen(); // let the screen show "Loading…" first
     // Lazy: the dictionary data is only read when Look it up is first used.
-    const raw = require('../../assets/dict/cedict.json') as Raw[];
+    const raw = await readDictFile<Raw[]>(cedictFile);
     await build(raw);
-    loadCantonese();
+    await loadCantonese();
   })().catch((e: unknown) => {
     loading = null; // a later call can try again
     throw e;

@@ -1,6 +1,6 @@
 # Dictionary data licence
 
-`cedict.json` is an adaptation of **CC-CEDICT** (MDBG, https://www.mdbg.net/chinese/dictionary?page=cc-cedict),
+`cedict.dict` (JSON) is an adaptation of **CC-CEDICT** (MDBG, https://www.mdbg.net/chinese/dictionary?page=cc-cedict),
 licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**:
 https://creativecommons.org/licenses/by-sa/4.0/
 
@@ -18,7 +18,7 @@ Made by `scripts/build-dictionaries.mjs` from the `cedict-json` package (release
 
 # Cantonese dictionary data licence
 
-`cccanto.json` and `canto-readings.json` are adaptations of **CC-Canto** and the **CC-CEDICT Cantonese readings**,
+`cccanto.dict` (JSON) and `canto-readings.json` are adaptations of **CC-Canto** and the **CC-CEDICT Cantonese readings**,
 copyright (c) 2015-16 Pleco Software Incorporated (https://cantonese.org/download.html: `cccanto-170202.zip` and
 `cccedict-canto-readings-150923.zip`), licensed under **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**:
 https://creativecommons.org/licenses/by-sa/3.0/
@@ -29,6 +29,6 @@ These adaptations are shared under the same licence (CC BY-SA 3.0), not the app'
 
 Made by `scripts/build-cantonese-dict.mjs` (run it on the unzipped downloads):
 
-- `cccanto.json`: every CC-Canto entry with a gloss, as `[traditional, simplified, pinyin, jyutping, "gloss/gloss"]`
+- `cccanto.dict`: every CC-Canto entry with a gloss, as `[traditional, simplified, pinyin, jyutping, "gloss/gloss"]`
   (pinyin lower-cased; trailing `# …` source notes removed).
 - `canto-readings.json`: only the readings that differ from what `to-jyutping` would give, as `{ traditional: jyutping }`.
