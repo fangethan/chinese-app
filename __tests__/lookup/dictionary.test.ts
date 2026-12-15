@@ -64,3 +64,25 @@ test('the dictionary data carries its licence notice (CC BY-SA 4.0, with the cha
   expect(notice).toMatch(/creativecommons\.org\/licenses\/by-sa\/4\.0/);
   expect(notice).toMatch(/Changes/);
 });
+
+test('"chicken" is the bird, not a word that only mentions it in brackets ("(chicken) egg")', () => {
+  expect(['鸡', '鸡肉']).toContain(first('chicken'));
+});
+
+test('a word labelled as a slur or insult in any of its meanings never comes up in English search', () => {
+  for (const q of ['taiwanese', 'japanese', 'chinese', 'foreigner']) {
+    expect(searchEnglish(q).filter((e) => e.english.some((g) => /\((derog|offensive|vulgar)/i.test(g)))).toEqual([]);
+  }
+});
+
+test('ordinary words that mean "offensive" or "vulgar" are still found', () => {
+  expect(searchEnglish('offensive').map((e) => e.simplified)).toEqual(expect.arrayContaining(['攻势']));
+  expect(searchEnglish('vulgar').length).toBeGreaterThan(0);
+});
+
+test('numbers in Chinese text are read out as Chinese numbers ("1个" → 一 yi1)', () => {
+  const [one] = segment('1个海南鸡饭');
+  expect(one.word).toBe('1');
+  expect(one).toMatchObject({ number: true, entry: { simplified: '一', pinyin: 'yi1' } });
+  expect(segment('25块')[0].entry).toMatchObject({ simplified: '二十五', pinyin: 'er4 shi2 wu3' });
+});

@@ -1,4 +1,5 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
+import { numerals } from '../feedback/transcript';
 import { loadCantonese, lookupCantonese } from './cantonese';
 
 /**
@@ -29,6 +30,8 @@ let loading: Promise<void> | null = null;
 /** Labels that mark a word as rare, old or regional: pushed down the results. */
 const RARE = /\((literary|archaic|classical|old|dialect|Tw|obsolete|onom\.|bound form|hon\.|humble|slang|name|idiom|lit\.|fig\.|euphemism|Internet)[^)]*\)/i;
 
+/** CC-CEDICT's label on a slur or insult: "(derog.) Taiwanese", "(vulgar) …". Only the label, not the plain word. */
+const DEROGATORY = /\((derog|offensive|vulgar)[^)]*\)/i;
 const clean = (g: string) =>
   g.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^to /, '');
 const words = (s: string) => clean(s).split(' ').filter((w) => w.length > 0);
@@ -103,7 +106,8 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     const gw = c.split(' ');
     let s = -Infinity;
     if (c === q) s = 100;
-    else if (bracketed(g).includes(q)) s = 70; // "hot (spicy)" for "spicy"
+    // "hot (spicy)" for "spicy"; a leading bracket only qualifies the word ("(chicken) egg" isn't "chicken").
+    else if (bracketed(g.replace(/^\s*\([^)]*\)/, '')).includes(q)) s = 70;
     else if (` ${c} `.includes(` ${q} `)) s = 60 - Math.min(gw.length, 10);
     else if (qWords.every((w) => gw.includes(w))) s = 30 - Math.min(gw.length, 10);
     if (s === -Infinity) return;
@@ -112,6 +116,9 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     if (s > best) { best = s; bestSense = pos; }
   });
   if (best === -Infinity) return best;
+  // A word that is a slur or insult in any of its meanings is never offered for plain English: "Taiwanese"
+  // isn't 台巴子, and "foreigner" isn't 毛子 (also "Russian (derog.)").
+  if (e.english.some((g) => DEROGATORY.test(g))) return -Infinity;
   // An entry marked rare/honorific/literary anywhere is a specialist word: push it down as a whole.
   if (e.english.some((g) => RARE.test(g))) best -= 25;
   // Everyday words win only when the query is one of their main meanings ("house" isn't the point of 门).
@@ -178,16 +185,30 @@ export function lookupChinese(word: string): DictEntry[] {
 
 const CJK = /\p{Script=Han}/u;
 
-/** Longest-match breakdown of Chinese text into dictionary words; other runs (A, 12, …) kept as one piece. */
-export function segment(text: string): { word: string; entry: DictEntry | null }[] {
+/** "25" as Chinese, so a number in a sentence has a reading: 二十五 er4 shi2 wu3. */
+function numberEntry(digits: string): DictEntry {
+  const n = numerals(digits);
+  const pinyin = [...n].map((c) => lookupChinese(c)[0]?.pinyin ?? '').join(' ');
+  return { simplified: n, traditional: n, pinyin, english: [digits] };
+}
+
+/** One piece of a segmented sentence. `number`: digits ("25"), with their Chinese reading as the entry. */
+export interface Segment { word: string; entry: DictEntry | null; number?: true }
+
+/**
+ * Longest-match breakdown of Chinese text into dictionary words. Other runs are kept as one piece: digits
+ * ("12") come with their Chinese number reading, anything else (A, …) has no entry.
+ */
+export function segment(text: string): Segment[] {
   const chars = [...text.replace(/\s+/g, '')];
-  const out: { word: string; entry: DictEntry | null }[] = [];
+  const out: Segment[] = [];
   let i = 0;
   while (i < chars.length) {
     if (!CJK.test(chars[i])) {
       let j = i;
       while (j < chars.length && !CJK.test(chars[j])) j++;
-      out.push({ word: chars.slice(i, j).join(''), entry: null });
+      const run = chars.slice(i, j).join('');
+      out.push(/^[0-9]+$/.test(run) ? { word: run, entry: numberEntry(run), number: true } : { word: run, entry: null });
       i = j;
       continue;
     }

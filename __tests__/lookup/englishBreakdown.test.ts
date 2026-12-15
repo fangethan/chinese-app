@@ -38,3 +38,10 @@ test('a contraction typed with the iPhone\'s curly apostrophe stays one word: "d
   expect(parts).toEqual(expect.arrayContaining(["don't=不", 'want to=想要', 'pay=付钱', 'you=你']));
   expect(parts.some((x) => /^(don|t)=/.test(x))).toBe(false);
 });
+
+test('a word two letters from a dictionary word is left as typed, never "corrected" into it (Hainanese is not Taiwanese)', () => {
+  const parts = summary('1 Hainanese chicken rice');
+  expect(parts[0]).toBe('hainanese=?');
+  expect(parts.some((p) => p.includes('(suggested)'))).toBe(false);
+  expect(summary('restarant')).toEqual(['restaurant=饭店(suggested)']);
+});

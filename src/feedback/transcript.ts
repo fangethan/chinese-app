@@ -3,7 +3,7 @@ import type { SoundOutcome, SoundResult } from '../types';
 const DIGITS = '零一二三四五六七八九';
 
 /** 0–99 as Chinese numerals (the recognizer may write 八 as "8"); larger numbers digit by digit. */
-function numerals(n: string): string {
+export function numerals(n: string): string {
   const v = Number(n);
   if (n.length > 2 || !Number.isFinite(v)) return [...n].map((d) => DIGITS[Number(d)]).join('');
   if (v < 10) return DIGITS[v];
