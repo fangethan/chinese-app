@@ -177,6 +177,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           heard: sound.ok ? sound.heard : undefined,
           ok: sound.ok, reason: sound.ok ? undefined : sound.reason,
           outcome: evaluation.kind === 'graded' ? (evaluation.verdicts.every((v) => v.pass) ? 'correct' : 'wrong') : 'retry',
+          retry: evaluation.kind === 'retry' ? evaluation.reason : undefined,
           tonesOnly: evaluation.kind === 'graded' ? !evaluation.soundChecked : undefined,
           score: evaluation.kind === 'graded' ? evaluation.score : undefined,
         });

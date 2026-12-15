@@ -377,6 +377,15 @@ test('sounds that couldn’t be checked are recorded with the reason', async () 
   expect(mockLogEvent).toHaveBeenCalledWith('speech', expect.objectContaining({ ok: false, reason: 'offline', outcome: 'correct' }));
 });
 
+test('a "try again" is recorded with why, so the try-again rate can be measured on the phone', async () => {
+  mockLogEvent.mockClear();
+  mockSound = { ok: true, perSyllable: [], heard: '妈' };
+  mockEvaluation = { kind: 'retry', reason: 'unsure' };
+  const view = await screen('say');
+  await attempt(view);
+  expect(mockLogEvent).toHaveBeenCalledWith('speech', expect.objectContaining({ outcome: 'retry', retry: 'unsure' }));
+});
+
 // Runs last: its overlapping presses leave the test renderer's act() state unusable for later tests.
 test('a double tap on Stop is analysed and recorded once', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };

@@ -3,6 +3,8 @@ import { toSemitones } from '../pitch/normalize';
 import { MANDARIN_T3_ALT, POINTS, TEMPLATES, templateSemitones } from './templates';
 
 const MIN_COVERAGE = 0.5;
+/** A Mandarin 3rd tone often goes creaky at its low point, so less of it is voiced (see classifyTone). */
+const MIN_COVERAGE_CREAKY_THIRD = 0.3;
 /** From voicing onset to segment end, at least this much must be voiced (catches whispered/creaky ends). */
 const MIN_TAIL_COVERAGE = 0.7;
 const MAX_INTERNAL_GAP_S = 0.06;
@@ -54,13 +56,18 @@ export function classifyTone(
   const unsure = (detected: Tone | null, confidence: number): ToneResult =>
     ({ expected, detected, confidence, status: 'unsure', contour, target });
 
-  if (inSeg.length === 0 || voiced.length / inSeg.length < MIN_COVERAGE) return unsure(null, 0);
+  // Creak at the bottom of a Mandarin 3rd tone is normal, not a bad recording: judge the voiced part.
+  const creakyThird = lang === 'mandarin' && expected === 3;
+  const minCoverage = creakyThird ? MIN_COVERAGE_CREAKY_THIRD : MIN_COVERAGE;
+  if (inSeg.length === 0 || voiced.length / inSeg.length < minCoverage) return unsure(null, 0);
   // voicing must carry through to the end of the syllable, without long holes
-  const onsetIdx = inSeg.findIndex((f) => f.hz !== null);
-  const tail = inSeg.slice(onsetIdx);
-  if (tail.filter((f) => f.hz !== null).length / tail.length < MIN_TAIL_COVERAGE) return unsure(null, 0);
-  for (let i = 1; i < voiced.length; i++) {
-    if (voiced[i].t - voiced[i - 1].t > MAX_INTERNAL_GAP_S + 0.011) return unsure(null, 0);
+  if (!creakyThird) {
+    const onsetIdx = inSeg.findIndex((f) => f.hz !== null);
+    const tail = inSeg.slice(onsetIdx);
+    if (tail.filter((f) => f.hz !== null).length / tail.length < MIN_TAIL_COVERAGE) return unsure(null, 0);
+    for (let i = 1; i < voiced.length; i++) {
+      if (voiced[i].t - voiced[i - 1].t > MAX_INTERNAL_GAP_S + 0.011) return unsure(null, 0);
+    }
   }
 
   if (lang === 'mandarin' && expected === 5) {
@@ -84,7 +91,8 @@ export function classifyTone(
   const [best, second] = scores;
   const confidence = second.d === 0 ? 0 : Math.max(0, Math.min(1, (second.d - best.d) / second.d));
 
-  if (confidence < MIN_CONFIDENCE) return unsure(best.tone, confidence);
+  // A close call that leans to the expected tone passes; one that leans away is unsure, never wrong.
+  if (confidence < MIN_CONFIDENCE && best.tone !== expected) return unsure(best.tone, confidence);
   if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(best.tone)) {
     return unsure(best.tone, confidence); // heard a level tone, but its height can't be judged
   }

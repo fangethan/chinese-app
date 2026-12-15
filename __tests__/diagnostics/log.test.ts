@@ -74,3 +74,14 @@ test('Clear is not undone by an event logged while it runs', async () => {
   const log = await loadLog();
   expect(log.map((e) => e.data.message)).toEqual(['new']);
 });
+
+test('"try again" results are counted, with how many were an unclear tone, so the rate can be measured', () => {
+  const t = '2026-12-16T10:00:00.000Z';
+  const events = [
+    { t, kind: 'speech' as const, data: { expected: '马', ok: true, outcome: 'retry', retry: 'unsure' } },
+    { t, kind: 'speech' as const, data: { expected: '马', ok: true, outcome: 'retry', retry: 'silence' } },
+    { t, kind: 'speech' as const, data: { expected: '马', heard: '马', ok: true, outcome: 'correct' } },
+  ];
+  expect(summarize(events)).toEqual(expect.objectContaining({ tryAgain: 2, unclearTone: 1 }));
+  expect(formatReport(events, {})).toMatch(/Try again: 2 of 3 \(tone unclear: 1\)/);
+});

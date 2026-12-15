@@ -92,3 +92,28 @@ test('normalisation helpers', () => {
   expect(p.stPerChao).toBeCloseTo(3);
   expect(p.calibrated).toBe(true);
 });
+
+describe('fewer "try again"s', () => {
+  test('a close call that leans to the expected tone counts as correct, not unsure', () => {
+    const r = classifyTone(chaoFrames([3.95, 5], base), seg, 'mandarin', 2, base);
+    expect(r).toMatchObject({ detected: 2, status: 'correct' });
+  });
+
+  test('a close call that leans the other way is still unsure, never marked wrong', () => {
+    const r = classifyTone(chaoFrames([4.05, 5], base), seg, 'mandarin', 2, base);
+    expect(r.status).toBe('unsure');
+  });
+
+  test('Mandarin 3rd tone whose low end goes creaky (voice drops out) still counts as 3', () => {
+    expect(classifyTone(chaoFrames([2, 1, 1, 4], base, 0, 0.6), seg, 'mandarin', 3, base)).toMatchObject({ status: 'correct', detected: 3 });
+    expect(classifyTone(chaoFrames([2, 1, 1, 4], base, 0, 0.4), seg, 'mandarin', 3, base).status).toBe('correct');
+    const f = chaoFrames([2, 1, 1, 4], base, 0, 0.6);
+    expect(classifyTone(f, seg, 'mandarin', 3, profileFromContour(f)).status).toBe('correct');
+  });
+
+  test('a 4th tone that fades out is not passed as a 3rd', () => {
+    const r = classifyTone(chaoFrames([5, 1], base, 0, 0.6), seg, 'mandarin', 3, base);
+    expect(r.detected).toBe(4);
+    expect(r.status).not.toBe('correct');
+  });
+});
