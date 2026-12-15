@@ -243,3 +243,12 @@ test('a translated sentence: Mandarin and Cantonese each in their own section, e
   expect(mockSpeakModel).toHaveBeenLastCalledWith('我唔想畀錢你', 'cantonese', { slow: true });
   expect(mandarin.queryByLabelText('Say it all in Cantonese')).toBeNull();
 });
+
+test('a voice that fails shows its message once, not under both languages', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我想喝粥' : '我想食粥' });
+  mockSpeakModel.mockImplementationOnce(async () => { throw new Error('no voice'); });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I would like some porridge please');
+  await fireEvent.press(within(await view.findByLabelText('Cantonese sentence')).getByLabelText('Say it all in Cantonese'));
+  expect(await view.findAllByText('The voice didn’t play. Try again.')).toHaveLength(1);
+});

@@ -182,12 +182,9 @@ export default function Lookup() {
   const sayRow = (text: string, lang: Language) => {
     const name = lang === 'mandarin' ? 'Mandarin' : 'Cantonese';
     return (
-      <View style={{ gap: 4 }}>
-        <View style={styles.sayPair}>
-          <AudioButton accent label={`▶ ${name}`} accessibilityLabel={`Say it all in ${name}`} play={() => say(text, lang, false)} />
-          <AudioButton label="🐢 Slow" accessibilityLabel={`Say it all in ${name} slowly`} play={() => say(text, lang, true)} />
-        </View>
-        {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
+      <View style={styles.sayPair}>
+        <AudioButton accent label={`▶ ${name}`} accessibilityLabel={`Say it all in ${name}`} play={() => say(text, lang, false)} />
+        <AudioButton label="🐢 Slow" accessibilityLabel={`Say it all in ${name} slowly`} play={() => say(text, lang, true)} />
       </View>
     );
   };
@@ -312,6 +309,8 @@ export default function Lookup() {
             {breakdown(view.cantonese.text, 'cantonese')}
             {sayRow(view.cantonese.text, 'cantonese')}
           </>)}
+          {/* Once, below both languages: the message names the language whose voice is missing. */}
+          {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
           {view.phrase && savePhrase(view.phrase)}
           {!view.mandarin.ok && wordByWord(view.pieces)}
         </View>
