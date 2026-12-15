@@ -127,8 +127,12 @@ function TranslatorOffer() {
     if (busy.current) return;
     busy.current = true;
     setFailed(false);
-    const ok = await prepareTranslations(await Promise.all(LANGS.map(async (l) => ['en', await translationTarget(l)] as [string, string])));
-    busy.current = false;
+    let ok = false;
+    try {
+      ok = await prepareTranslations(await Promise.all(LANGS.map(async (l) => ['en', await translationTarget(l)] as [string, string])));
+    } catch { /* counts as failed */ } finally {
+      busy.current = false;
+    }
     if (ok) setShow(false);
     else setFailed(true);
   };

@@ -8,8 +8,12 @@ import { getStages } from '../../src/content/course';
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
+let mockTargetFails = false;
 jest.mock('../../src/offline/readiness', () => ({
-  translationTarget: async (l: string) => (l === 'mandarin' ? 'zh-Hans' : 'zh-Hant'),
+  translationTarget: async (l: string) => {
+    if (mockTargetFails) throw new Error('no language list');
+    return l === 'mandarin' ? 'zh-Hans' : 'zh-Hant';
+  },
 }));
 let mockInstalled: boolean | null = true;
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
@@ -22,7 +26,7 @@ jest.mock('../../src/lookup/translate', () => ({
   },
 }));
 
-beforeEach(() => { mockInstalled = true; mockPrepare.mockClear(); return AsyncStorage.clear(); });
+beforeEach(() => { mockInstalled = true; mockTargetFails = false; mockPrepare.mockClear(); return AsyncStorage.clear(); });
 const Stub = () => <Text>stub</Text>;
 const routes = { index: Home, calibrate: Stub, 'practice/index': Stub, 'unit/[id]': Stub, settings: Stub, 'weak/[lang]': Stub };
 
@@ -174,6 +178,18 @@ test('tapping Download again while iOS is asking starts no second download', asy
   finish();
   await waitFor(() => expect(view.queryByText('Translate whole sentences')).toBeNull());
   expect(mockPrepare).toHaveBeenCalledTimes(2); // Mandarin, then Cantonese: once each
+});
+
+test('if the download can\'t start, it says so and the button still works', async () => {
+  mockInstalled = false;
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  const button = await view.findByLabelText('Download the free translator');
+  mockTargetFails = true;
+  await fireEvent.press(button);
+  expect(await view.findByText(/Connect to Wi-Fi/)).toBeTruthy();
+  mockTargetFails = false;
+  await fireEvent.press(button);
+  await waitFor(() => expect(view.queryByText('Translate whole sentences')).toBeNull());
 });
 
 test.each<[boolean | null, string]>([[true, 'downloaded'], [null, 'an iPhone that cannot translate']])('no translator offer when %s (%s)', async (installed) => {
