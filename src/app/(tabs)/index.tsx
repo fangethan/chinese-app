@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, router, useFocusEffect } from 'expo-router';
 import { getStages, type CourseStage } from '../../content/course';
@@ -15,6 +16,8 @@ import { loadInstallInfo, signingDaysLeft, type InstallInfo } from '../../update
 import { upNext, wordsLearned, type UpNext } from '../../lessons/upNext';
 import type { Language } from '../../types';
 import { Tap } from '../../ui/Tap';
+import { prepareTranslations, translationInstalled } from '../../lookup/translate';
+import { translationTarget } from '../../offline/readiness';
 
 /** The stages after the ones built so far (design §5), shown as what's coming. */
 const COMING: Record<number, string> = { 1: 'Survival', 2: 'Everyday', 3: 'Conversational', 4: 'Independent', 5: 'Fluent', 6: 'Advanced' };
@@ -54,6 +57,7 @@ export default function Home() {
         </View>
       )}
       {next && <UpNextCard next={next} lang={lang} />}
+      <TranslatorOffer />
 
       <View style={styles.today}>
         {learned > 0 && <Text style={{ color: t.muted, flex: 1 }}>{learned} words learned</Text>}
@@ -93,6 +97,64 @@ export default function Home() {
         <Text style={[styles.coming, { color: t.muted }]}>Stage {nextStage} · {COMING[nextStage]}: coming next</Text>
       )}
     </ScrollView>
+  );
+}
+
+const LANGS: Language[] = ['mandarin', 'cantonese'];
+const OFFER_DISMISSED = 'translatorOffer.dismissed';
+
+/**
+ * Offered from the first open: Apple's free on-device translator, so Look it up translates whole sentences
+ * (without it, only word meanings). iOS needs the person to approve the download, so it can't happen silently.
+ */
+function TranslatorOffer() {
+  const t = useTheme();
+  const [show, setShow] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const busy = useRef(false); // iOS's prompt is open: a second tap starts nothing
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (await AsyncStorage.getItem(OFFER_DISMISSED)) return;
+      const installed = await Promise.all(LANGS.map(async (l) => translationInstalled('en', await translationTarget(l))));
+      if (alive) setShow(installed.includes(false)); // null: this iPhone can't translate, so nothing to offer
+    })().catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  if (!show) return null;
+
+  const download = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setFailed(false);
+    let ok = false;
+    try {
+      ok = await prepareTranslations(await Promise.all(LANGS.map(async (l) => ['en', await translationTarget(l)] as [string, string])));
+    } catch { /* counts as failed */ } finally {
+      busy.current = false;
+    }
+    if (ok) setShow(false);
+    else setFailed(true);
+  };
+  const notNow = () => { setShow(false); void AsyncStorage.setItem(OFFER_DISMISSED, '1'); };
+
+  return (
+    <View style={[styles.tip, { borderColor: t.accent, borderStyle: 'solid', gap: 8 }]}>
+      <Text style={{ color: t.text, fontWeight: '700' }}>Translate whole sentences</Text>
+      <Text style={{ color: t.muted, lineHeight: 20 }}>
+        Download Apple’s free Mandarin and Cantonese translator once, on Wi-Fi, and Look it up turns anything you type into a
+        real sentence, offline. Without it you get word meanings only.
+      </Text>
+      <View style={{ flexDirection: 'row', gap: 20 }}>
+        <Tap accessibilityRole="button" accessibilityLabel="Download the free translator" onPress={() => { void download(); }}>
+          <Text style={{ color: t.accent, fontWeight: '700' }}>⬇ Download (free)</Text>
+        </Tap>
+        <Tap accessibilityRole="button" onPress={notNow}>
+          <Text style={{ color: t.muted }}>Not now</Text>
+        </Tap>
+      </View>
+      {failed && <Text style={{ color: t.bad, lineHeight: 20 }}>Couldn’t download. Connect to Wi-Fi (and turn off Airplane Mode), then try again.</Text>}
+    </View>
   );
 }
 

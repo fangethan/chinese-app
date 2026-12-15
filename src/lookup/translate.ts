@@ -42,6 +42,13 @@ export async function prepareTranslation(from: TranslationLang, to: TranslationL
   }
 }
 
+/** Downloads several language pairs, one iOS prompt after another; true only if every one worked. */
+export async function prepareTranslations(pairs: [TranslationLang, TranslationLang][]): Promise<boolean> {
+  let ok = true;
+  for (const [from, to] of pairs) ok = (await prepareTranslation(from, to)) && ok;
+  return ok;
+}
+
 /** Apple's code for Cantonese if this iPhone's translator offers it (iOS 27+), else null. */
 export async function cantoneseCode(): Promise<string | null> {
   if (!supportedIOS()) return null;

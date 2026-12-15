@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Home from '../../src/app/(tabs)/index';
@@ -8,7 +8,25 @@ import { getStages } from '../../src/content/course';
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 
-beforeEach(() => AsyncStorage.clear());
+let mockTargetFails = false;
+jest.mock('../../src/offline/readiness', () => ({
+  translationTarget: async (l: string) => {
+    if (mockTargetFails) throw new Error('no language list');
+    return l === 'mandarin' ? 'zh-Hans' : 'zh-Hant';
+  },
+}));
+let mockInstalled: boolean | null = true;
+const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
+jest.mock('../../src/lookup/translate', () => ({
+  translationInstalled: async () => mockInstalled,
+  prepareTranslations: async (pairs: [string, string][]) => {
+    let ok = true;
+    for (const [f, to] of pairs) ok = (await mockPrepare(f, to)) && ok;
+    return ok;
+  },
+}));
+
+beforeEach(() => { mockInstalled = true; mockTargetFails = false; mockPrepare.mockClear(); return AsyncStorage.clear(); });
 const Stub = () => <Text>stub</Text>;
 const routes = { index: Home, calibrate: Stub, 'practice/index': Stub, 'unit/[id]': Stub, settings: Stub, 'weak/[lang]': Stub };
 
@@ -136,4 +154,73 @@ test('no reinstall warning early in the week', async () => {
   const view = await renderRouter(routes, { initialUrl: '/' });
   await view.findByText(/Stage 0/);
   expect(view.queryByText(/Reinstall within/)).toBeNull();
+});
+
+test('first open: the free sentence translator is offered until it is downloaded', async () => {
+  mockInstalled = false;
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  expect(await view.findByText('Translate whole sentences')).toBeTruthy();
+  await fireEvent.press(view.getByLabelText('Download the free translator'));
+  expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hans');
+  expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hant');
+  expect(view.queryByText('Translate whole sentences')).toBeNull();
+});
+
+test('tapping Download again while iOS is asking starts no second download', async () => {
+  mockInstalled = false;
+  let finish = () => {};
+  mockPrepare.mockImplementationOnce(() => new Promise<boolean>((r) => { finish = () => r(true); }));
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  const button = await view.findByLabelText('Download the free translator');
+  await fireEvent.press(button);
+  await fireEvent.press(button);
+  expect(mockPrepare).toHaveBeenCalledTimes(1);
+  finish();
+  await waitFor(() => expect(view.queryByText('Translate whole sentences')).toBeNull());
+  expect(mockPrepare).toHaveBeenCalledTimes(2); // Mandarin, then Cantonese: once each
+});
+
+test('if the download can\'t start, it says so and the button still works', async () => {
+  mockInstalled = false;
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  const button = await view.findByLabelText('Download the free translator');
+  mockTargetFails = true;
+  await fireEvent.press(button);
+  expect(await view.findByText(/Connect to Wi-Fi/)).toBeTruthy();
+  mockTargetFails = false;
+  await fireEvent.press(button);
+  await waitFor(() => expect(view.queryByText('Translate whole sentences')).toBeNull());
+});
+
+test.each<[boolean | null, string]>([[true, 'downloaded'], [null, 'an iPhone that cannot translate']])('no translator offer when %s (%s)', async (installed) => {
+  mockInstalled = installed;
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findAllByText(/Stage 0/);
+  expect(view.queryByText('Translate whole sentences')).toBeNull();
+});
+
+test('"Not now" hides the translator offer, and it stays hidden', async () => {
+  mockInstalled = false;
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await fireEvent.press(await view.findByText('Not now'));
+  expect(view.queryByText('Translate whole sentences')).toBeNull();
+  expect(await AsyncStorage.getItem('translatorOffer.dismissed')).toBe('1');
+});
+
+test('once dismissed, the translator offer is not shown again', async () => {
+  mockInstalled = false;
+  await AsyncStorage.setItem('translatorOffer.dismissed', '1');
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await view.findAllByText(/Stage 0/);
+  expect(view.queryByText('Translate whole sentences')).toBeNull();
+});
+
+test('a failed translator download says to connect to Wi-Fi and keeps the offer', async () => {
+  mockInstalled = false;
+  mockPrepare.mockImplementation(async () => false);
+  const view = await renderRouter(routes, { initialUrl: '/' });
+  await fireEvent.press(await view.findByLabelText('Download the free translator'));
+  expect(await view.findByText(/Connect to Wi-Fi/)).toBeTruthy();
+  expect(view.getByText('Translate whole sentences')).toBeTruthy();
+  mockPrepare.mockImplementation(async () => true);
 });

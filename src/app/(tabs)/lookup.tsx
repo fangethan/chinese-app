@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { loadDictionary, lookupChinese, searchEnglish, segment, type DictEntry } from '../../lookup/dictionary';
-import { cantoneseCode, prepareTranslation, translate, type TranslateResult } from '../../lookup/translate';
+import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
 import { breakDownEnglish, type EnglishPiece } from '../../lookup/englishBreakdown';
@@ -164,8 +164,7 @@ export default function Lookup() {
   const downloadAll = async () => {
     setBusy(true);
     setDownloadError(false);
-    let ok = true;
-    for (const d of downloads) ok = (await prepareTranslation(d.from, d.to)) && ok;
+    const ok = await prepareTranslations(downloads.map((d) => [d.from, d.to]));
     setBusy(false);
     if (ok) void run(query);
     else setDownloadError(true); // keep what's on screen
