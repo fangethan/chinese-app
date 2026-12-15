@@ -5,7 +5,7 @@ import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, typ
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
-import { breakDownEnglish, didYouMean, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
 import { AudioButton } from '../../ui/AudioButton';
@@ -128,10 +128,11 @@ export default function Lookup() {
         setView({ kind: 'words', results: hits });
         return;
       }
-      const mandarin = await translate(text, 'en', 'zh-Hans');
+      const asked = properCase(text); // names capitalised, or the translator spells them out by sound
+      const mandarin = await translate(asked, 'en', 'zh-Hans');
       const yue = await cantoneseCode();
       const cantoTo = yue ?? 'zh-Hant';
-      const cantonese = { ...(await translate(text, 'en', cantoTo)), written: !yue };
+      const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
