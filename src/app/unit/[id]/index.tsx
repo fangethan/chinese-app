@@ -58,7 +58,7 @@ export default function LessonPage() {
       <Text style={{ color: t.muted, textAlign: 'center' }}>{unit.goal}</Text>
       {done && <Text style={{ color: t.good, textAlign: 'center', fontWeight: '700' }}>Done ✓</Text>}
       {/* The first Sounds lesson: explain tones before asking for any. */}
-      {unit.stage === 0 && unit.index === 0 && <ToneGuide lang={unit.lang} />}
+      {unit.stage === 0 && unit.index === 0 && <ToneGuide unit={unit} />}
 
       {saved === undefined ? null : saved && p ? (
         <>

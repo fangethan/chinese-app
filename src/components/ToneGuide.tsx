@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { Language } from '../types';
-import { getUnit } from '../content/course';
+import type { CourseUnit } from '../content/course';
 import { speakModel } from '../speech/voice';
 import { romanizeWithTone, toneDescription } from '../tones/describe';
 import { useTheme } from '../ui/theme';
@@ -16,14 +16,14 @@ const OUTRO: Record<Language, string> = {
 };
 
 /** What tones are, with the first tones lesson's own words as examples (shown on that lesson's page). */
-export function ToneGuide({ lang }: { lang: Language }) {
+export function ToneGuide({ unit }: { unit: CourseUnit }) {
   const t = useTheme();
-  const examples = getUnit(lang === 'mandarin' ? 'm0-u1' : 'c0-u1')?.items ?? [];
+  const lang = unit.lang;
   return (
     <View style={[styles.card, { backgroundColor: t.card, borderColor: t.line }]}>
       <Text style={[styles.heading, { color: t.text }]}>How tones work</Text>
       <Text style={{ color: t.text, lineHeight: 21 }}>{INTRO[lang]}</Text>
-      {examples.map((i) => {
+      {unit.items.map((i) => {
         const s = i.spoken[0];
         const roman = romanizeWithTone(lang, s.base, s.tone);
         return (
