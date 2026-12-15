@@ -29,6 +29,7 @@ let loading: Promise<void> | null = null;
 /** Labels that mark a word as rare, old or regional: pushed down the results. */
 const RARE = /\((literary|archaic|classical|old|dialect|Tw|obsolete|onom\.|bound form|hon\.|humble|slang|name|idiom|lit\.|fig\.|euphemism|Internet)[^)]*\)/i;
 
+const DEROGATORY = /\b(derog|offensive|vulgar)/i;
 const clean = (g: string) =>
   g.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^to /, '');
 const words = (s: string) => clean(s).split(' ').filter((w) => w.length > 0);
@@ -103,7 +104,8 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     const gw = c.split(' ');
     let s = -Infinity;
     if (c === q) s = 100;
-    else if (bracketed(g).includes(q)) s = 70; // "hot (spicy)" for "spicy"
+    // "hot (spicy)" for "spicy"; a leading bracket only qualifies the word ("(chicken) egg" isn't "chicken").
+    else if (bracketed(g.replace(/^\s*\([^)]*\)/, '')).includes(q)) s = 70;
     else if (` ${c} `.includes(` ${q} `)) s = 60 - Math.min(gw.length, 10);
     else if (qWords.every((w) => gw.includes(w))) s = 30 - Math.min(gw.length, 10);
     if (s === -Infinity) return;
@@ -112,6 +114,8 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     if (s > best) { best = s; bestSense = pos; }
   });
   if (best === -Infinity) return best;
+  // Slurs and insults never come up for plain English ("Taiwanese" isn't 台巴子).
+  if (e.english.some((g) => DEROGATORY.test(g))) return -Infinity;
   // An entry marked rare/honorific/literary anywhere is a specialist word: push it down as a whole.
   if (e.english.some((g) => RARE.test(g))) best -= 25;
   // Everyday words win only when the query is one of their main meanings ("house" isn't the point of 门).

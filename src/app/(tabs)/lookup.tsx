@@ -34,12 +34,6 @@ type View_ =
 type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
 
-/** The Cantonese reading under a word; when Cantonese says it differently, the Cantonese word too (粵 少甜 siu2 tim4). */
-function cantoneseLine(e: DictEntry): string {
-  const c = cantoneseFor(e);
-  return c.text === e.traditional || c.text === e.simplified ? c.jyutping : `粵 ${c.text} ${c.jyutping}`;
-}
-
 const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
   'needs-download': 'To translate sentences offline, download this language once (free, from Apple).',
@@ -184,27 +178,34 @@ export default function Lookup() {
       setSayError(e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.');
     });
   };
-  /** ▶ Mandarin · 🐢 Slow · ▶ Cantonese · 🐢 Slow for a whole piece of Chinese. */
-  const sayRow = (mandarin: string, cantonese: string) => (
-    <View style={{ gap: 4 }}>
-      <View style={styles.sayRow}>
-        {([['mandarin', 'Mandarin', mandarin], ['cantonese', 'Cantonese', cantonese]] as const).map(([lang, name, text]) => (
-          <View key={lang} style={styles.sayPair}>
-            <AudioButton accent label={`▶ ${name}`} accessibilityLabel={`Say it all in ${name}`} play={() => say(text, lang, false)} />
-            <AudioButton label="🐢 Slow" accessibilityLabel={`Say it all in ${name} slowly`} play={() => say(text, lang, true)} />
-          </View>
-        ))}
+  /** ▶ and 🐢 Slow for a whole piece of Chinese in one language. */
+  const sayRow = (text: string, lang: Language) => {
+    const name = lang === 'mandarin' ? 'Mandarin' : 'Cantonese';
+    return (
+      <View style={{ gap: 4 }}>
+        <View style={styles.sayPair}>
+          <AudioButton accent label={`▶ ${name}`} accessibilityLabel={`Say it all in ${name}`} play={() => say(text, lang, false)} />
+          <AudioButton label="🐢 Slow" accessibilityLabel={`Say it all in ${name} slowly`} play={() => say(text, lang, true)} />
+        </View>
+        {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
       </View>
-      {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
+    );
+  };
+
+  /** One language's answer in its own box, so Mandarin and Cantonese are never mixed in one place. */
+  const section = (label: string, a11y: string, children: React.ReactNode) => (
+    <View accessibilityLabel={a11y} style={[styles.section, { borderColor: t.line }]}>
+      <Text style={[styles.label, { color: t.muted }]}>{label}</Text>
+      {children}
     </View>
   );
 
   // Each word's meaning, in English order: never played or shown as a Chinese sentence (word order differs).
-  const wordByWord = (pieces: EnglishPiece[]) => (
-    <View style={{ gap: 6 }}>
-      <Text style={[styles.label, { color: t.muted }]}>Word meanings, in English order — not a sentence</Text>
-      <View style={styles.breakdown}>
-        {pieces.map((p, i) => (
+  const wordCards = (pieces: EnglishPiece[], lang: Language) => (
+    <View style={styles.breakdown}>
+      {pieces.map((p, i) => {
+        const c = p.entry && lang === 'cantonese' ? cantoneseFor(p.entry) : null;
+        return (
           <Tap
             key={`${p.english}-${i}`}
             accessibilityRole="button"
@@ -215,19 +216,27 @@ export default function Lookup() {
             <Text style={{ color: t.muted, fontSize: 12 }} numberOfLines={1}>{p.typed ? `${p.typed} → ${p.english}?` : p.english}</Text>
             {p.entry ? (
               <>
-                <Text style={{ color: t.text, fontSize: 22 }}>{p.entry.simplified}</Text>
-                <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(p.entry.pinyin)}</Text>
-                <Text style={{ color: t.muted, fontSize: 12 }}>{cantoneseLine(p.entry)}</Text>
+                <Text style={{ color: t.text, fontSize: 22 }}>{c ? c.text : p.entry.simplified}</Text>
+                <Text style={{ color: t.muted, fontSize: 12 }}>{c ? c.jyutping : pinyinMarks(p.entry.pinyin)}</Text>
               </>
             ) : <Text style={{ color: t.muted, fontSize: 12, fontStyle: 'italic' }}>not in the dictionary</Text>}
           </Tap>
-        ))}
-      </View>
+        );
+      })}
+    </View>
+  );
+
+  const wordByWord = (pieces: EnglishPiece[]) => (
+    <View style={{ gap: 10 }}>
+      <Text style={[styles.label, { color: t.muted }]}>Word meanings, in English order — not a sentence</Text>
+      {section('Mandarin', 'Mandarin word meanings', wordCards(pieces, 'mandarin'))}
+      {section('Cantonese', 'Cantonese word meanings', wordCards(pieces, 'cantonese'))}
       <Text style={{ color: t.muted, fontSize: 12 }}>Tap a word for more. Names and brands stay as they are.</Text>
     </View>
   );
 
-  const breakdown = (text: string) => (
+  /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
+  const breakdown = (text: string, lang?: Language) => (
     <View style={styles.breakdown}>
       {segment(text).map((s, i) => (
         <Tap
@@ -237,17 +246,20 @@ export default function Lookup() {
           style={[styles.piece, { borderColor: t.line, backgroundColor: t.card }]}
         >
           <Text style={{ color: t.text, fontSize: 22 }}>{s.word}</Text>
-          {s.entry && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
-          {s.entry && <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(s.entry.traditional)}</Text>}
+          {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
+          {(s.entry || lang === 'cantonese') && lang !== 'mandarin' && (
+            <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(s.entry?.traditional ?? s.word)}</Text>
+          )}
           {s.entry && <Text style={{ color: t.text, fontSize: 12 }} numberOfLines={1}>{s.entry.english[0]}</Text>}
         </Tap>
       ))}
     </View>
   );
 
-  const translation = (label: string, r: TranslateResult & { written?: boolean }) => (
+  /** A translation, with its label unless it sits in a section that already names the language. */
+  const translation = (r: TranslateResult, label?: string) => (
     <View style={{ gap: 4 }}>
-      <Text style={[styles.label, { color: t.muted }]}>{label}{r.written ? ' · written' : ''}</Text>
+      {label && <Text style={[styles.label, { color: t.muted }]}>{label}</Text>}
       {r.ok ? <Text style={[styles.translation, { color: t.text }]}>{r.text}</Text>
         : <Text style={{ color: t.muted }}>{TRANSLATION_COPY[r.reason]}</Text>}
     </View>
@@ -258,6 +270,7 @@ export default function Lookup() {
       <Stack.Screen options={{ title: 'Look it up' }} />
       <TextInput
         accessibilityLabel="Search"
+        clearButtonMode="while-editing"
         value={query}
         onChangeText={(q) => {
           setQuery(q);
@@ -289,10 +302,16 @@ export default function Lookup() {
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
-          {view.mandarin.ok && translation('Mandarin', view.mandarin)}
-          {view.mandarin.ok && breakdown(view.mandarin.text)}
-          {view.cantonese.ok && translation('Cantonese', view.cantonese)}
-          {view.mandarin.ok && view.cantonese.ok && sayRow(view.mandarin.text, view.cantonese.text)}
+          {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
+            {translation(view.mandarin)}
+            {breakdown(view.mandarin.text, 'mandarin')}
+            {sayRow(view.mandarin.text, 'mandarin')}
+          </>)}
+          {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', <>
+            {translation(view.cantonese)}
+            {breakdown(view.cantonese.text, 'cantonese')}
+            {sayRow(view.cantonese.text, 'cantonese')}
+          </>)}
           {view.phrase && savePhrase(view.phrase)}
           {!view.mandarin.ok && wordByWord(view.pieces)}
         </View>
@@ -315,7 +334,7 @@ export default function Lookup() {
       {view.kind === 'chinese' && (
         <View style={{ gap: 12 }}>
           {breakdown(view.text)}
-          {translation('English', view.english)}
+          {translation(view.english, 'English')}
           {!open && segment(view.text).length === 1 && lookupChinese(view.text).map((e) => (
             <LookupResult key={`${e.simplified}|${e.pinyin}`} entry={e} saved={isSaved(e)} onToggleSave={() => toggle(e)} />
           ))}
@@ -365,7 +384,7 @@ const styles = StyleSheet.create({
   download: { borderWidth: 1.5, borderRadius: 12, padding: 12, alignItems: 'center' },
   breakdown: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   piece: { borderWidth: 1, borderRadius: 10, padding: 8, alignItems: 'center', minWidth: 64, maxWidth: 140 },
-  sayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  section: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 10 },
   sayPair: { flexDirection: 'row', gap: 6 },
   label: { fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
   translation: { fontSize: 24 },

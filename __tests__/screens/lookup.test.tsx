@@ -1,7 +1,7 @@
 // Loads the 10 MB dictionary: allow time when the whole suite runs in parallel.
 jest.setTimeout(30000);
 import { Text } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { fireEvent, within } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -85,9 +85,10 @@ test('translator not downloaded: one download card that says why, and a word-by-
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'May I get a molly tea peach ooling less ice less sugar');
   expect(await view.findByText('Word meanings, in English order — not a sentence')).toBeTruthy();
-  expect(view.getByText('少冰')).toBeTruthy();
-  expect(view.getByText('少糖')).toBeTruthy();
-  expect(view.getByText(/ooling → oolong\?/)).toBeTruthy();
+  const mandarin = within(view.getByLabelText('Mandarin word meanings'));
+  expect(mandarin.getByText('少冰')).toBeTruthy();
+  expect(mandarin.getByText('少糖')).toBeTruthy();
+  expect(mandarin.getByText(/ooling → oolong\?/)).toBeTruthy();
   expect(view.getAllByText(/Download/)).toHaveLength(1);
   expect(view.getByText(/as a whole sentence/)).toBeTruthy();
   await fireEvent.press(view.getByText(/Download/));
@@ -108,7 +109,7 @@ test('no "translation isn’t available" text above the words', async () => {
   await search(view, 'Can i get a peach oolong milk tea');
   await view.findByText('Word meanings, in English order — not a sentence');
   expect(view.queryByText(/isn’t available/)).toBeNull();
-  expect(view.queryByText(/^Mandarin$/i)).toBeNull();
+  expect(view.queryByLabelText('Mandarin sentence')).toBeNull(); // no empty translation box, only the word meanings
 });
 
 test('a failed download keeps the answer on screen and says to connect to Wi-Fi', async () => {
@@ -207,4 +208,38 @@ test('camera not allowed: says how to allow it', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await fireEvent.press(await view.findByText(/Take photo/));
   expect(await view.findByText(/Allow camera access/)).toBeTruthy();
+});
+
+test('the search box has a ✕ to clear it while typing', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  expect(view.getByLabelText('Search').props.clearButtonMode).toBe('while-editing');
+});
+
+test('word by word: Mandarin and Cantonese each get their own section with their own words and readings', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I don’t want to pay you');
+  const mandarin = within(await view.findByLabelText('Mandarin word meanings'));
+  const cantonese = within(view.getByLabelText('Cantonese word meanings'));
+  expect(mandarin.getByText('付钱')).toBeTruthy();
+  expect(mandarin.getByText('fù qián')).toBeTruthy();
+  expect(mandarin.queryByText(/bei2|粵/)).toBeNull();
+  expect(cantonese.getByText('畀錢')).toBeTruthy();
+  expect(cantonese.getByText('bei2 cin2')).toBeTruthy();
+  expect(cantonese.getByText('唔')).toBeTruthy();
+  expect(cantonese.queryByText('fù qián')).toBeNull();
+});
+
+test('a translated sentence: Mandarin and Cantonese each in their own section, each with its own ▶', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我不想付钱给你' : '我唔想畀錢你' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'I don’t want to pay you money');
+  const mandarin = within(await view.findByLabelText('Mandarin sentence'));
+  const cantonese = within(view.getByLabelText('Cantonese sentence'));
+  expect(mandarin.getByText('我不想付钱给你')).toBeTruthy();
+  await fireEvent.press(mandarin.getByLabelText('Say it all in Mandarin'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('我不想付钱给你', 'mandarin', { slow: false });
+  expect(cantonese.getByText('我唔想畀錢你')).toBeTruthy();
+  await fireEvent.press(cantonese.getByLabelText('Say it all in Cantonese slowly'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('我唔想畀錢你', 'cantonese', { slow: true });
+  expect(mandarin.queryByLabelText('Say it all in Cantonese')).toBeNull();
 });

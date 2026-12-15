@@ -64,3 +64,13 @@ test('the dictionary data carries its licence notice (CC BY-SA 4.0, with the cha
   expect(notice).toMatch(/creativecommons\.org\/licenses\/by-sa\/4\.0/);
   expect(notice).toMatch(/Changes/);
 });
+
+test('"chicken" is the bird, not a word that only mentions it in brackets ("(chicken) egg")', () => {
+  expect(['鸡', '鸡肉']).toContain(first('chicken'));
+});
+
+test('slurs and other derogatory words never come up in English search', () => {
+  for (const q of ['taiwanese', 'japanese', 'chinese', 'foreigner']) {
+    expect(searchEnglish(q).filter((e) => e.english.some((g) => /derog|offensive|vulgar/i.test(g)))).toEqual([]);
+  }
+});

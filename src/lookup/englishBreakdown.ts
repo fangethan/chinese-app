@@ -81,14 +81,17 @@ function distance(a: string, b: string, max: number): number {
   return prev[b.length];
 }
 
-/** A dictionary word one typo away (two for 7+ letters), preferring the same first letter and length. */
+/**
+ * A dictionary word one typo away, preferring the same first letter and length. Only one: two letters away is
+ * often a different word or a name ("Hainanese" isn't "Taiwanese"), and the iPhone's autocorrect catches the rest.
+ */
 export function suggestSpelling(word: string): string | null {
   const w = word.toLowerCase();
   // Short words have too many lookalikes (a brand like "molly" isn't "moldy"): only suggest for 6+ letters.
   if (w.length < 6) return null;
   vocab ??= englishVocabulary();
   if (vocab.has(w)) return null;
-  const max = w.length <= 6 ? 1 : 2;
+  const max = 1;
   let best: { word: string; score: number } | null = null;
   for (const [cand, uses] of vocab) {
     const d = distance(w, cand, max);
