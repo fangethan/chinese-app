@@ -248,6 +248,28 @@ export function englishVocabulary(): Map<string, number> {
   return v;
 }
 
+let names: Map<string, string> | null = null;
+
+/**
+ * Words the dictionaries nearly always write with a capital (places, peoples, languages: "Hainanese", "Japanese"
+ * 678 times to 3), lowercase → capitalised. Ordinary words ("chicken": 8 to 190) aren't. Worked out once.
+ */
+export function capitalisedNames(): Map<string, string> {
+  if (names) return names;
+  const caps = new Map<string, { word: string; n: number }>();
+  const lower = new Map<string, number>();
+  for (const g of [...(entries ?? []).flatMap((e) => e.english), ...cantoneseGlosses()]) {
+    for (const w of g.match(/[A-Za-z]{2,}/g) ?? []) {
+      if (/^[A-Z][a-z]+$/.test(w)) {
+        const k = w.toLowerCase();
+        caps.set(k, { word: w, n: (caps.get(k)?.n ?? 0) + 1 });
+      } else if (/^[a-z]+$/.test(w)) lower.set(w, (lower.get(w) ?? 0) + 1);
+    }
+  }
+  names = new Map([...caps].filter(([k, c]) => c.n >= 10 * (lower.get(k) ?? 0)).map(([k, c]) => [k, c.word]));
+  return names;
+}
+
 /** Meanings a word card never shows: slang, exclamations, sounds, fragments, regional or proper-name senses. */
 const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|abbr|phonetic|archaic|literary|old|obsolete|Tw|name|loanword)[^)]*\)/i;
 

@@ -1,7 +1,7 @@
 // Loads the 10 MB dictionary.
 jest.setTimeout(30000);
 import { loadDictionary } from '../../src/lookup/dictionary';
-import { breakDownEnglish, didYouMean, suggestSpelling } from '../../src/lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, properCase, suggestSpelling } from '../../src/lookup/englishBreakdown';
 
 beforeAll(async () => { await loadDictionary(); });
 
@@ -58,4 +58,14 @@ test('"Did you mean" fixes a misspelling, keeping the rest of what was typed', (
 test('no "Did you mean" when everything is spelled right, or for short names and brands', () => {
   expect(didYouMean('1 Hainanese chicken rice')).toBeNull();
   expect(didYouMean('May I get a molly tea')).toBeNull();
+});
+
+test('names the dictionary always capitalises are capitalised for the translator ("hainanese" → "Hainanese")', () => {
+  expect(properCase('1 hainanese chicken rice')).toBe('1 Hainanese chicken rice');
+  expect(properCase('japanese food in beijing')).toBe('Japanese food in Beijing');
+  expect(properCase('I want chicken rice')).toBe('I want chicken rice'); // ordinary words stay as typed
+});
+
+test('"Did you mean" suggests a name with its capital, even when typed in lowercase', () => {
+  expect(didYouMean('1 hanaineese chicken rice')).toBe('1 Hainanese chicken rice');
 });

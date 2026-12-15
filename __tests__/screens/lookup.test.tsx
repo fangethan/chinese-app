@@ -291,3 +291,13 @@ test('word cards show their whole meaning, never cut off with "…"', async () =
   expect(mandarin.getByText('measure word')).toBeTruthy();
   expect(mandarin.getByText('Hainanese chicken rice').props.numberOfLines).toBeUndefined();
 });
+
+test('a name typed in lowercase goes to the translator capitalised, and the search box keeps what was typed', async () => {
+  const seen: string[] = [];
+  mockTranslate = async (t, _f, to) => { seen.push(t); return { ok: true, text: to === 'zh-Hans' ? '1个海南鸡饭' : '1份海南雞飯' }; };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '1 hainanese chicken rice');
+  await view.findByLabelText('Mandarin sentence');
+  expect(seen).toEqual(['1 Hainanese chicken rice', '1 Hainanese chicken rice']);
+  expect(view.getByLabelText('Search').props.value).toBe('1 hainanese chicken rice');
+});

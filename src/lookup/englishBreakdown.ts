@@ -1,4 +1,4 @@
-import { englishVocabulary, exactEnglish, searchEnglish, type DictEntry } from './dictionary';
+import { capitalisedNames, englishVocabulary, exactEnglish, searchEnglish, type DictEntry } from './dictionary';
 
 /**
  * Any English the user types, broken into the phrases that matter, each with its Chinese (works offline;
@@ -82,6 +82,15 @@ function distance(a: string, b: string, max: number): number {
 }
 
 /**
+ * The search with names capitalised the way the dictionary writes them ("hainanese" → "Hainanese"). Apple's
+ * translator reads a lowercase name as an unknown word and spells it out by sound (海纳斯 for "hainanese").
+ */
+export function properCase(text: string): string {
+  const names = capitalisedNames();
+  return text.replace(/[A-Za-z]+/g, (w) => (w === w.toLowerCase() ? names.get(w) ?? w : w));
+}
+
+/**
  * The whole search with misspelled words fixed, for a "Did you mean" the person taps (so it may look further
  * than the automatic one-letter fix: "Hanaineese" → "Hainanese"); null when every word is known.
  */
@@ -93,7 +102,7 @@ export function didYouMean(text: string): string | null {
     changed = true;
     return w[0] === w[0].toUpperCase() ? fix[0].toUpperCase() + fix.slice(1) : fix;
   });
-  return changed ? fixed : null;
+  return changed ? properCase(fixed) : null;
 }
 
 /** How many letters two words have in common, counting repeats ("hanaineese" and "hainanese": 9). */
