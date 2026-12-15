@@ -136,7 +136,10 @@ export default function Lookup() {
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       setOpen(null);
       const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces: breakDownEnglish(text), phrase, fix: didYouMean(text) });
+      const pieces = breakDownEnglish(text);
+      // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
+      const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
+      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
