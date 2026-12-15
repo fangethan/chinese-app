@@ -1,7 +1,7 @@
 // Loads the 10 MB dictionary.
 jest.setTimeout(30000);
 import { loadDictionary } from '../../src/lookup/dictionary';
-import { breakDownEnglish, suggestSpelling } from '../../src/lookup/englishBreakdown';
+import { breakDownEnglish, didYouMean, suggestSpelling } from '../../src/lookup/englishBreakdown';
 
 beforeAll(async () => { await loadDictionary(); });
 
@@ -44,4 +44,18 @@ test('a word two letters from a dictionary word is left as typed, never "correct
   expect(parts[0]).toBe('hainanese=?');
   expect(parts.some((p) => p.includes('(suggested)'))).toBe(false);
   expect(summary('restarant')).toEqual(['restaurant=饭店(suggested)']);
+});
+
+test('words only in the Cantonese dictionary count as real words: "Hainanese" is never "corrected"', () => {
+  expect(suggestSpelling('hainanese', 3)).toBeNull();
+});
+
+test('"Did you mean" fixes a misspelling, keeping the rest of what was typed', () => {
+  expect(didYouMean('1 Hanaineese chicken rice')).toBe('1 Hainanese chicken rice');
+  expect(didYouMean('I want a resturant')).toBe('I want a restaurant');
+});
+
+test('no "Did you mean" when everything is spelled right, or for short names and brands', () => {
+  expect(didYouMean('1 Hainanese chicken rice')).toBeNull();
+  expect(didYouMean('May I get a molly tea')).toBeNull();
 });

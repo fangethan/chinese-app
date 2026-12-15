@@ -1,7 +1,7 @@
 // Loads the 10 MB dictionary: allow time when the whole suite runs in parallel.
 jest.setTimeout(30000);
 import { Text } from 'react-native';
-import { fireEvent, within } from '@testing-library/react-native';
+import { fireEvent, waitFor, within } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -270,4 +270,24 @@ test('a number in a translated sentence shows its Chinese and its reading in eac
   expect(cantonese.getByText('1 一')).toBeTruthy();
   expect(cantonese.getByText('jat1')).toBeTruthy();
   expect(cantonese.queryByText('')).toBeNull(); // no empty reading under the 。
+});
+
+test('a misspelled search offers "Did you mean", and tapping it searches the fixed words', async () => {
+  const seen: string[] = [];
+  mockTranslate = async (t, _f, to) => { seen.push(t); return { ok: true, text: to === 'zh-Hans' ? '1个海南鸡饭' : '1份海南雞飯' }; };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '1 Hanaineese chicken rice');
+  await fireEvent.press(await view.findByLabelText('Did you mean 1 Hainanese chicken rice?'));
+  await waitFor(() => expect(view.getByLabelText('Search').props.value).toBe('1 Hainanese chicken rice'));
+  await waitFor(() => expect(seen).toContain('1 Hainanese chicken rice'));
+  expect(view.queryByLabelText(/Did you mean/)).toBeNull();
+});
+
+test('word cards show their whole meaning, never cut off with "…"', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '1个海南鸡饭' : '1份海南雞飯' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '1 Hainanese chicken rice');
+  const mandarin = within(await view.findByLabelText('Mandarin sentence'));
+  expect(mandarin.getByText('measure word')).toBeTruthy();
+  expect(mandarin.getByText('Hainanese chicken rice').props.numberOfLines).toBeUndefined();
 });

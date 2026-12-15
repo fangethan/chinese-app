@@ -2,7 +2,7 @@
 jest.setTimeout(30000);
 import * as fs from 'fs';
 import * as path from 'path';
-import { loadDictionary, searchEnglish, lookupChinese, segment } from '../../src/lookup/dictionary';
+import { cardMeaning, loadDictionary, searchEnglish, lookupChinese, segment } from '../../src/lookup/dictionary';
 
 beforeAll(async () => { await loadDictionary(); });
 
@@ -85,4 +85,18 @@ test('numbers in Chinese text are read out as Chinese numbers ("1个" → 一 yi
   expect(one.word).toBe('1');
   expect(one).toMatchObject({ number: true, entry: { simplified: '一', pinyin: 'yi1' } });
   expect(segment('25块')[0].entry).toMatchObject({ simplified: '二十五', pinyin: 'er4 shi2 wu3' });
+});
+
+test('a word card shows one short, plain meaning: measure words say so, labels and notes are dropped', () => {
+  const first = (w: string) => cardMeaning(lookupChinese(w)[0]);
+  expect(first('个')).toBe('measure word');
+  expect(first('份')).toBe('measure word');
+  expect(first('鸡肉')).toBe('chicken meat');
+  expect(first('饭')).toBe('cooked rice');
+  expect(first('雞飯')).toBe('chicken rice'); // "[written and colloquial]" dropped
+});
+
+test('a word card never shows slang, internet, exclamation or sound-only meanings: no meaning rather than a wrong one', () => {
+  expect(cardMeaning(lookupChinese('纳尼')[0])).toBeNull(); // only "(Internet slang) what?"
+  expect(cardMeaning(lookupChinese('哈')[0])).toBeNull(); // "(interj.) ha!", "(onom.)", "(slang)", "(bound form)"
 });

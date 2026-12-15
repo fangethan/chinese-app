@@ -1,6 +1,6 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
 import { numerals } from '../feedback/transcript';
-import { loadCantonese, lookupCantonese } from './cantonese';
+import { cantoneseGlosses, loadCantonese, lookupCantonese } from './cantonese';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -240,5 +240,26 @@ export function exactEnglish(phrase: string): DictEntry | null {
 
 /** Every English word the dictionary knows, with how many entries use it (for spelling suggestions). */
 export function englishVocabulary(): Map<string, number> {
-  return new Map([...byWord].map(([w, l]) => [w, l.length]));
+  const v = new Map([...byWord].map(([w, l]) => [w, l.length]));
+  // Words only CC-Canto uses ("Hainanese" in 海南雞飯) are real words too.
+  for (const g of cantoneseGlosses()) for (const w of words(g)) v.set(w, (v.get(w) ?? 0) + 1);
+  return v;
+}
+
+/** Meanings a word card never shows: slang, exclamations, sounds, fragments, regional or proper-name senses. */
+const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|abbr|phonetic|archaic|literary|old|obsolete|Tw|name|loanword)[^)]*\)/i;
+
+/**
+ * One short, plain meaning for a word card: the first everyday sense, with labels and notes dropped
+ * ("chicken rice [written and colloquial]" → "chicken rice"); measure words say "measure word".
+ * null when every sense is slang, an exclamation or a sound, so a card shows no meaning rather than a wrong one.
+ */
+export function cardMeaning(e: DictEntry): string | null {
+  // A label covers its whole meaning: "(slang) to be infatuated with; to adore" is slang throughout.
+  for (const sense of e.english.filter((g) => !NOT_FOR_CARDS.test(g)).flatMap((g) => g.split(/;\s*/))) {
+    if (/^\(?classifier\b/i.test(sense)) return 'measure word';
+    const plain = sense.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    if (plain) return plain;
+  }
+  return null;
 }

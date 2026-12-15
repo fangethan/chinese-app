@@ -15,6 +15,7 @@ export interface CantoneseForm {
 type CantoRaw = [string, string, string, string, string];
 let cantoByHead: Map<string, DictEntry[]> | null = null;
 let readingFixes: Record<string, string> = {};
+let cantoGlosses: string[] = [];
 
 /** Load the Cantonese dictionary (called by loadDictionary). */
 export function loadCantonese(): void {
@@ -30,7 +31,11 @@ export function loadCantonese(): void {
     }
   }
   cantoByHead = map;
+  cantoGlosses = words.map((w) => w[4]);
 }
+
+/** Every English meaning in CC-Canto, so its words ("Hainanese") count as real English words too. */
+export const cantoneseGlosses = (): string[] => cantoGlosses;
 
 /** Spoken-Cantonese dictionary entries for a headword (Traditional or Simplified). */
 export function lookupCantonese(word: string): DictEntry[] {
