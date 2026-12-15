@@ -280,18 +280,25 @@ const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|abbr|pho
  * slang, an exclamation or a sound, so a card shows no meaning rather than a wrong one.
  */
 export function cardMeaning(e: DictEntry, typed: string[] = []): string | null {
+  const senses = cardSenses(e);
   const wanted = new Set(typed.map((w) => w.toLowerCase()));
-  const match = wanted.size ? cardSenses(e).find((s) => words(s).some((w) => wanted.has(w))) : undefined;
-  if (match) return plainSense(match);
-  if (!meanings.has(e)) meanings.set(e, cardSenses(e).map(plainSense).find((m) => m) ?? null);
-  return meanings.get(e)!;
+  return (wanted.size ? senses.find((s) => s.words.some((w) => wanted.has(w))) : undefined)?.plain
+    ?? senses[0]?.plain ?? null;
 }
 
-/** The default meaning, worked out once per entry: cards are redrawn often. */
-const meanings = new WeakMap<DictEntry, string | null>();
-
-/** Every sense a card may show. A label covers its whole meaning: "(slang) to be infatuated with; to adore". */
-const cardSenses = (e: DictEntry) => e.english.filter((g) => !NOT_FOR_CARDS.test(g)).flatMap((g) => g.split(/;\s*/));
+/** Each sense a card may show, plain, with its words: worked out once per entry (cards are redrawn often). */
+function cardSenses(e: DictEntry): { plain: string; words: string[] }[] {
+  let senses = sensesByEntry.get(e);
+  if (!senses) {
+    // A label covers its whole meaning: "(slang) to be infatuated with; to adore" is slang throughout.
+    senses = e.english.filter((g) => !NOT_FOR_CARDS.test(g)).flatMap((g) => g.split(/;\s*/))
+      .map((sense) => ({ plain: plainSense(sense), words: words(sense) }))
+      .filter((s): s is { plain: string; words: string[] } => !!s.plain);
+    sensesByEntry.set(e, senses);
+  }
+  return senses;
+}
+const sensesByEntry = new WeakMap<DictEntry, { plain: string; words: string[] }[]>();
 
 function plainSense(sense: string): string | null {
   if (/^\(?classifier\b/i.test(sense)) return 'measure word';

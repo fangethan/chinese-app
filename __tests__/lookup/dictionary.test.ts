@@ -112,3 +112,8 @@ test('a word card picks the meaning matching what was typed, not just the first 
   expect(cardMeaning(oolong)).toBe('black dragon'); // nothing typed to go on: the first everyday meaning
   expect(cardMeaning(lookupChinese('个')[0], ['peach'])).toBe('measure word');
 });
+
+test('a typed-word match that has nothing left once its notes are dropped falls back to the everyday meaning', () => {
+  const e = { simplified: '乌龙', traditional: '烏龍', pinyin: 'wu1 long2', english: ['[oolong]', 'black dragon'] };
+  expect(cardMeaning(e, ['oolong'])).toBe('black dragon');
+});
