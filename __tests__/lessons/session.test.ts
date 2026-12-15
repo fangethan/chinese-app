@@ -25,11 +25,18 @@ function run(s: Session, decide: (ex: Exercise, n: number) => 'correct' | 'wrong
   return { s, log, finished: false };
 }
 
-test('starts with one Hear it (tone-id) per item, in order', () => {
+test('starts with Say it: you meet a word (characters, pinyin, meaning) before Hear it asks about it', () => {
   const { log } = run(createSession(unit(3), rng(1)), () => 'correct');
-  expect(log.slice(0, 3)).toEqual([
-    { kind: 'tone-id', itemId: 'i0' }, { kind: 'tone-id', itemId: 'i1' }, { kind: 'tone-id', itemId: 'i2' },
-  ]);
+  expect(log[0]).toEqual({ kind: 'say', itemId: 'i0' });
+});
+
+test('Hear it comes once per item, only after that item has been said', () => {
+  const { log } = run(createSession(unit(3), rng(1)), () => 'correct');
+  for (const id of ['i0', 'i1', 'i2']) {
+    const hears = log.map((e, i) => ({ e, i })).filter(({ e }) => e.itemId === id && e.kind === 'tone-id');
+    expect(hears).toHaveLength(1);
+    expect(log.findIndex((e) => e.itemId === id && e.kind === 'say')).toBeLessThan(hears[0].i);
+  }
 });
 
 test('an item is done after 3 correct spoken attempts; tone-id does not count', () => {
@@ -113,7 +120,6 @@ test('phrases get one Shadow it once every item has a correct attempt', () => {
 
 test('tones-only passes are counted and reported', () => {
   let s = createSession(unit(1), rng(9));
-  s = recordOutcome(s, nextExercise(s)!, 'correct'); // tone-id
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'correct', true);
   expect(sessionSummary(s).tonesOnly).toEqual(['i0']);

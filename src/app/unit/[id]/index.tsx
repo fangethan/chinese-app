@@ -7,6 +7,7 @@ import { clearSession, loadSession } from '../../../lessons/savedSession';
 import { sessionProgress, type Session } from '../../../lessons/session';
 import { isUnitDone, useProgress } from '../../../state/progress';
 import { romanizeWithTone } from '../../../tones/describe';
+import { ToneGuide } from '../../../components/ToneGuide';
 import { useTheme } from '../../../ui/theme';
 import { PrimaryButton } from '../../../ui/PrimaryButton';
 import { Tap } from '../../../ui/Tap';
@@ -56,6 +57,8 @@ export default function LessonPage() {
       <Text style={[styles.title, { color: t.text }]}>{unit.title}</Text>
       <Text style={{ color: t.muted, textAlign: 'center' }}>{unit.goal}</Text>
       {done && <Text style={{ color: t.good, textAlign: 'center', fontWeight: '700' }}>Done ✓</Text>}
+      {/* Stage 0 is Sounds: explain tones before asking for any. */}
+      {unit.stage === 0 && <ToneGuide lang={unit.lang} />}
 
       {saved === undefined ? null : saved && p ? (
         <>

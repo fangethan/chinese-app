@@ -77,10 +77,11 @@ async function answerNext(view: Awaited<ReturnType<typeof renderRouter>>) {
 
 test('walks a 2-item unit to the end, saves it as done and shows a summary', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  expect(await view.findByText('Hear it')).toBeTruthy();
+  expect(await view.findByText('Say it')).toBeTruthy();
   const seen: string[] = [];
   for (let i = 0; i < 8; i++) seen.push(await answerNext(view));
-  expect(seen.slice(0, 2)).toEqual(['answer tone-id a', 'answer tone-id b']);
+  expect(seen.slice(0, 2)).toEqual(['answer say a', 'answer say b']);
+  expect(seen.indexOf('answer tone-id a')).toBeGreaterThan(0);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a', 'b'], struggling: [], tonesOnly: [] });
   expect(view.getByText('Back to the course')).toBeTruthy();
@@ -135,17 +136,18 @@ test('progress is saved after every answer and cleared when the lesson is finish
 test('a saved lesson resumes where it was left', async () => {
   const { getUnit } = jest.requireMock('../../src/content/course');
   let s = createSession(getUnit('tu'));
-  for (let i = 0; i < 2; i++) s = recordOutcome(s, nextExercise(s)!, 'correct'); // both Hear it done
+  for (let i = 0; i < 2; i++) s = recordOutcome(s, nextExercise(s)!, 'correct'); // Say it a, Say it b
   mockSaved = s;
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  expect(await view.findByText(/^answer say /)).toBeTruthy();
-  expect(view.queryByText(/^answer tone-id/)).toBeNull();
+  const next = nextExercise(s)!;
+  expect(await view.findByText(`answer ${next.kind} ${next.itemId}`)).toBeTruthy();
+  expect(view.queryByText('answer say a')).toBeNull();
 });
 
 test('◀ Previous shows the last word again for practice, and coming back keeps the answer you just gave', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  await answerNext(view); // tone-id a
-  await fireEvent.press(await view.findByText('answer tone-id b')); // answered, not continued yet
+  await answerNext(view); // say a
+  await fireEvent.press(await view.findByText('answer say b')); // answered, not continued yet
   expect(view.getByText('Continue')).toBeTruthy();
   await fireEvent.press(view.getByText('◀ Previous'));
   expect(view.getByText('answer say a')).toBeTruthy();
@@ -157,7 +159,7 @@ test('◀ Previous shows the last word again for practice, and coming back keeps
 
 test('◀ Previous is hidden while you are recording, so only one microphone is ever on', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  await answerNext(view); await answerNext(view); // both Hear it
+  await answerNext(view); // say a; next is say b
   expect(await view.findByText('◀ Previous')).toBeTruthy();
   await fireEvent.press(await view.findByText(/^start recording /));
   expect(view.queryByText('◀ Previous')).toBeNull();
@@ -169,8 +171,8 @@ test('◀ Previous is hidden when it would show the word you are being asked rig
   const { UnitPlayer } = jest.requireActual('../../src/components/UnitPlayer');
   const Host = () => <UnitPlayer unit={one} />;
   const view = await renderRouter({ index: Host }, { initialUrl: '/' });
-  await answerNext(view); // tone-id a
-  await answerNext(view); // say a; next is a again
+  await answerNext(view); // say a
+  await answerNext(view); // tone-id a; next is a again
   expect(await view.findByText(/^answer (say|recall) a/)).toBeTruthy();
   expect(view.queryByText('◀ Previous')).toBeNull();
 });

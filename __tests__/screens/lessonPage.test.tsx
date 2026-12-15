@@ -37,7 +37,6 @@ test('shows the lesson’s parts: start, every word and phrase, and the conversa
 
 test('a lesson in progress offers Continue (with how far you got) and Start again, which clears it', async () => {
   let s = createSession(unit);
-  while (s.tracks.some((t) => !t.toneIdDone)) s = recordOutcome(s, nextExercise(s)!, 'correct');
   for (let i = 0; i < 3; i++) s = recordOutcome(s, nextExercise(s)!, 'correct');
   mockSaved = s;
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
@@ -67,4 +66,26 @@ test('tapping a word opens it on its own to practise', async () => {
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
   await fireEvent.press(await view.findByText(unit.items[0].text));
   expect(await view.findByText('practising')).toBeTruthy();
+});
+
+describe('tones explained before the first tones lesson', () => {
+  test('a Sounds lesson opens with what tones are, each tone with an example to play', async () => {
+    const view = await renderRouter(routes, { initialUrl: '/unit/m0-u1' });
+    expect(await view.findByText('How tones work')).toBeTruthy();
+    expect(view.getByText(/pitch of your voice/)).toBeTruthy();
+    expect(view.getByText(/low and dipping · horse/)).toBeTruthy();
+    expect(view.getByLabelText('Play mǎ')).toBeTruthy();
+  });
+
+  test('Cantonese lists all six tones', async () => {
+    const view = await renderRouter(routes, { initialUrl: '/unit/c0-u1' });
+    expect(await view.findByText('How tones work')).toBeTruthy();
+    for (const n of [1, 2, 3, 4, 5, 6]) expect(view.getByLabelText(`Play si${n}`)).toBeTruthy();
+  });
+
+  test('later lessons do not repeat it', async () => {
+    const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
+    expect(await view.findByText(unit.title)).toBeTruthy();
+    expect(view.queryByText('How tones work')).toBeNull();
+  });
 });
