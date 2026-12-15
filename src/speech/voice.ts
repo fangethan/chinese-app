@@ -8,7 +8,7 @@ import { setPlaybackMode } from '../audio/session';
 export type SpokenPart = { text: string; lang: 'en' | Language; slow?: boolean };
 
 /** 🐢 slow voice speed (design §7j). */
-export const SLOW_RATE = 0.6;
+export const SLOW_RATE = 0.4;
 
 const LOCALE: Record<'en' | Language, string> = { en: 'en-US', mandarin: 'zh-CN', cantonese: 'zh-HK' };
 
@@ -95,7 +95,7 @@ export async function speakParts(parts: SpokenPart[]): Promise<void> {
   }
 }
 
-/** The native model of a word or phrase; `slow` plays it at 0.6x. */
+/** The native model of a word or phrase; `slow` plays it at 0.4x. */
 export function speakModel(text: string, lang: Language, opts: { slow?: boolean } = {}): Promise<void> {
   return speakParts([{ text, lang, slow: opts.slow }]);
 }
