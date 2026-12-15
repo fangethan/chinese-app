@@ -1,7 +1,7 @@
 // Builds the Cantonese dictionary for Look it up from CC-Canto (by Pleco Software, CC BY-SA 3.0,
 // https://cantonese.org/download.html): pass the folder holding the unzipped cccanto-webdist.txt and
 // cccedict-canto-readings-*.txt. Outputs:
-//   assets/dict/cccanto.json       = [[traditional, simplified, pinyin, jyutping, "gloss/gloss"], ...]  spoken Cantonese words
+//   assets/dict/cccanto.dict       = [[traditional, simplified, pinyin, jyutping, "gloss/gloss"], ...]  spoken Cantonese words
 //   assets/dict/canto-readings.json = { traditional: jyutping }  only where CC-Canto's reading differs from to-jyutping's
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -32,6 +32,6 @@ for (const [, trad, , , jyut] of parse(readingsFile)) {
   if (!readings[trad] && guess(trad) !== j) readings[trad] = j;
 }
 
-writeFileSync(join(root, 'assets/dict/cccanto.json'), JSON.stringify(words));
+writeFileSync(join(root, 'assets/dict/cccanto.dict'), JSON.stringify(words));
 writeFileSync(join(root, 'assets/dict/canto-readings.json'), JSON.stringify(readings));
 console.log(`cccanto: ${words.length} words; readings that differ from to-jyutping: ${Object.keys(readings).length}`);

@@ -75,7 +75,10 @@
     "setupFiles": [
       "<rootDir>/jest.setup.js"
     ],
-    "testTimeout": 20000
+    "testTimeout": 20000,
+    "transform": {
+      "\\.dict$": "<rootDir>/__tests__/helpers/fileTransformer.js"
+    }
   },
   "overrides": {
     "react-dom": "19.3.0"

@@ -13,7 +13,7 @@ if (!code) throw new Error('usage: match-tatoeba.mjs <mandarin|cantonese> [dataD
 
 // Traditional → simplified, per character, from the dictionary's word pairs: both sides normalise the same way.
 const toSimple = new Map();
-for (const [simplified, traditional] of JSON.parse(fs.readFileSync('assets/dict/cedict.json', 'utf8'))) {
+for (const [simplified, traditional] of JSON.parse(fs.readFileSync('assets/dict/cedict.dict', 'utf8'))) {
   if (simplified.length !== traditional.length) continue;
   for (let i = 0; i < simplified.length; i++) if (simplified[i] !== traditional[i] && !toSimple.has(traditional[i])) toSimple.set(traditional[i], simplified[i]);
 }

@@ -1,5 +1,7 @@
 import ToJyutpingModule from 'to-jyutping';
 import type { DictEntry } from './dictionary';
+import { readDictFile } from './dictFile';
+import cccantoFile from '../../assets/dict/cccanto.dict';
 import { CANTONESE_WORDS } from './cantoneseWords';
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
@@ -18,9 +20,9 @@ let readingFixes: Record<string, string> = {};
 let cantoGlosses: string[] = [];
 
 /** Load the Cantonese dictionary (called by loadDictionary). */
-export function loadCantonese(): void {
+export async function loadCantonese(): Promise<void> {
   if (cantoByHead) return;
-  const words = require('../../assets/dict/cccanto.json') as CantoRaw[];
+  const words = await readDictFile<CantoRaw[]>(cccantoFile);
   readingFixes = require('../../assets/dict/canto-readings.json') as Record<string, string>;
   const map = new Map<string, DictEntry[]>();
   for (const [traditional, simplified, pinyin, jyutping, gloss] of words) {

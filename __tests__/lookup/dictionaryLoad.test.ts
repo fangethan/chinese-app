@@ -13,10 +13,10 @@ test('loading yields to the screen first (spinner can show), then finishes', asy
 
 test('a failed load is reported and can be retried', async () => {
   await jest.isolateModulesAsync(async () => {
-    jest.doMock('../../assets/dict/cedict.json', () => { throw new Error('corrupt'); });
+    jest.doMock('../../src/lookup/dictFile', () => ({ readDictFile: async () => { throw new Error('corrupt'); } }));
     const d = require('../../src/lookup/dictionary');
     await expect(d.loadDictionary()).rejects.toThrow();
-    jest.dontMock('../../assets/dict/cedict.json');
+    jest.dontMock('../../src/lookup/dictFile');
     jest.resetModules();
   });
 });
