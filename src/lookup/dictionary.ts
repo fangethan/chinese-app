@@ -1,4 +1,5 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
+import { numerals } from '../feedback/transcript';
 import { loadCantonese, lookupCantonese } from './cantonese';
 
 /**
@@ -185,6 +186,13 @@ export function lookupChinese(word: string): DictEntry[] {
 const CJK = /\p{Script=Han}/u;
 
 /** Longest-match breakdown of Chinese text into dictionary words; other runs (A, 12, …) kept as one piece. */
+/** "25" as Chinese, so a number in a sentence has a reading: 二十五 er4 shi2 wu3. */
+function numberEntry(digits: string): DictEntry {
+  const n = numerals(digits);
+  const pinyin = [...n].map((c) => lookupChinese(c)[0]?.pinyin ?? '').join(' ');
+  return { simplified: n, traditional: n, pinyin, english: [digits] };
+}
+
 export function segment(text: string): { word: string; entry: DictEntry | null }[] {
   const chars = [...text.replace(/\s+/g, '')];
   const out: { word: string; entry: DictEntry | null }[] = [];
@@ -193,7 +201,8 @@ export function segment(text: string): { word: string; entry: DictEntry | null }
     if (!CJK.test(chars[i])) {
       let j = i;
       while (j < chars.length && !CJK.test(chars[j])) j++;
-      out.push({ word: chars.slice(i, j).join(''), entry: null });
+      const run = chars.slice(i, j).join('');
+      out.push({ word: run, entry: /^[0-9]+$/.test(run) ? numberEntry(run) : null });
       i = j;
       continue;
     }

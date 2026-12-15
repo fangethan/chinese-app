@@ -235,21 +235,23 @@ export default function Lookup() {
   /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
   const breakdown = (text: string, lang?: Language) => (
     <View style={styles.breakdown}>
-      {segment(text).map((s, i) => (
-        <Tap
-          key={`${s.word}-${i}`}
-          disabled={!s.entry}
-          onPress={() => setOpen(s.entry)}
-          style={[styles.piece, { borderColor: t.line, backgroundColor: t.card }]}
-        >
-          <Text style={{ color: t.text, fontSize: 22 }}>{s.word}</Text>
-          {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
-          {(s.entry || lang === 'cantonese') && lang !== 'mandarin' && (
-            <Text style={{ color: t.muted, fontSize: 12 }}>{jyutpingOf(s.entry?.traditional ?? s.word)}</Text>
-          )}
-          {s.entry && <Text style={{ color: t.text, fontSize: 12 }} numberOfLines={1}>{s.entry.english[0]}</Text>}
-        </Tap>
-      ))}
+      {segment(text).map((s, i) => {
+        const number = !!s.entry && /^[0-9]+$/.test(s.word); // "1" → 1 一, yī / jat1
+        const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
+        return (
+          <Tap
+            key={`${s.word}-${i}`}
+            disabled={!s.entry}
+            onPress={() => setOpen(s.entry)}
+            style={[styles.piece, { borderColor: t.line, backgroundColor: t.card }]}
+          >
+            <Text style={{ color: t.text, fontSize: 22 }}>{number ? `${s.word} ${s.entry!.simplified}` : s.word}</Text>
+            {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
+            {!!jyutping && <Text style={{ color: t.muted, fontSize: 12 }}>{jyutping}</Text>}
+            {s.entry && !number && <Text style={{ color: t.text, fontSize: 12 }} numberOfLines={1}>{s.entry.english[0]}</Text>}
+          </Tap>
+        );
+      })}
     </View>
   );
 

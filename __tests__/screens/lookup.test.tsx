@@ -252,3 +252,16 @@ test('a voice that fails shows its message once, not under both languages', asyn
   await fireEvent.press(within(await view.findByLabelText('Cantonese sentence')).getByLabelText('Say it all in Cantonese'));
   expect(await view.findAllByText('The voice didn’t play. Try again.')).toHaveLength(1);
 });
+
+test('a number in a translated sentence shows its Chinese and its reading in each language', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '1个海南鸡饭' : '1份海南雞飯。' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '1 Hainanese chicken rice');
+  const mandarin = within(await view.findByLabelText('Mandarin sentence'));
+  const cantonese = within(view.getByLabelText('Cantonese sentence'));
+  expect(mandarin.getByText('1 一')).toBeTruthy();
+  expect(mandarin.getByText('yī')).toBeTruthy();
+  expect(cantonese.getByText('1 一')).toBeTruthy();
+  expect(cantonese.getByText('jat1')).toBeTruthy();
+  expect(cantonese.queryByText('')).toBeNull(); // no empty reading under the 。
+});
