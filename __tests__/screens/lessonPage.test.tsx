@@ -83,6 +83,12 @@ describe('tones explained before the first tones lesson', () => {
     for (const n of [1, 2, 3, 4, 5, 6]) expect(view.getByLabelText(`Play si${n}`)).toBeTruthy();
   });
 
+  test('the later Sounds lessons do not repeat it', async () => {
+    const view = await renderRouter(routes, { initialUrl: '/unit/m0-u2' });
+    expect(await view.findByText('Tones 1 and 4')).toBeTruthy();
+    expect(view.queryByText('How tones work')).toBeNull();
+  });
+
   test('later lessons do not repeat it', async () => {
     const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
     expect(await view.findByText(unit.title)).toBeTruthy();

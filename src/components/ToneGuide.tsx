@@ -15,7 +15,7 @@ const OUTRO: Record<Language, string> = {
   cantonese: 'Tones 3, 4 and 6 sit lower in your voice: say them relaxed. Listen to each one, then the lesson asks you to say them.',
 };
 
-/** What tones are, with the first tones lesson's own words as examples (shown on the Sounds lessons). */
+/** What tones are, with the first tones lesson's own words as examples (shown on that lesson's page). */
 export function ToneGuide({ lang }: { lang: Language }) {
   const t = useTheme();
   const examples = getUnit(lang === 'mandarin' ? 'm0-u1' : 'c0-u1')?.items ?? [];

@@ -57,8 +57,8 @@ export default function LessonPage() {
       <Text style={[styles.title, { color: t.text }]}>{unit.title}</Text>
       <Text style={{ color: t.muted, textAlign: 'center' }}>{unit.goal}</Text>
       {done && <Text style={{ color: t.good, textAlign: 'center', fontWeight: '700' }}>Done ✓</Text>}
-      {/* Stage 0 is Sounds: explain tones before asking for any. */}
-      {unit.stage === 0 && <ToneGuide lang={unit.lang} />}
+      {/* The first Sounds lesson: explain tones before asking for any. */}
+      {unit.stage === 0 && unit.index === 0 && <ToneGuide lang={unit.lang} />}
 
       {saved === undefined ? null : saved && p ? (
         <>
