@@ -17,9 +17,25 @@ describe('evaluate', () => {
   test('segmentation mismatch -> retry mismatch', () => {
     expect(evaluate([syl('妈', 'ma', 1)], { ok: false, reason: 'mismatch' }, null, noSound)).toEqual({ kind: 'retry', reason: 'mismatch' });
   });
-  test('any unsure tone -> retry unsure (never counted correct)', () => {
-    const e = evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, null, 'unsure')], noSound);
+  test('every tone unsure -> retry unsure', () => {
+    const e = evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, null, 'unsure'), tr(3, null, 'unsure')], noSound);
     expect(e).toEqual({ kind: 'retry', reason: 'unsure' });
+  });
+
+  test('most tones unsure -> retry: too little was judged to grade (e.g. 2 of 3, or uncalibrated Cantonese level tones)', () => {
+    const e = evaluate([syl('唔', 'm', 4), syl('該', 'goi', 1), syl('晒', 'saai', 3)], segOk(3),
+      [tr(4, 4, 'correct'), tr(1, null, 'unsure'), tr(3, null, 'unsure')], noSound);
+    expect(e).toEqual({ kind: 'retry', reason: 'unsure' });
+  });
+
+  test('one unclear syllable gets the benefit of the doubt: the rest is graded, not thrown away', () => {
+    const e = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, null, 'unsure')], noSound));
+    expect(e.verdicts.map((v) => v.pass)).toEqual([true, true]);
+    expect(e.score).toBe(100);
+    // ...but a tone that was clearly wrong still is.
+    const w = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 4, 'wrong'), tr(3, null, 'unsure')], noSound));
+    expect(w.verdicts.map((v) => v.pass)).toEqual([false, true]);
+    expect(w.worst).toBe(0);
   });
   test('tones correct, sound unavailable -> graded pass, score 100', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));

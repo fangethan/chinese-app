@@ -79,10 +79,11 @@ test('octave error frames are ignored', () => {
   expect(classifyTone(f, seg, 'mandarin', 1, base).status).toBe('correct');
 });
 
-test('neutral tone: correct when short, unsure when long', () => {
-  const f = chaoFrames([3, 2], base);
-  expect(classifyTone(f, { start: 0, end: 0.15 }, 'mandarin', 5, base)).toMatchObject({ status: 'correct', detected: 5 });
-  expect(classifyTone(f, { start: 0, end: 0.3 }, 'mandarin', 5, base).status).toBe('unsure');
+test('neutral tone: correct however long it lasts, and with a light fall', () => {
+  expect(classifyTone(chaoFrames([3, 2], base), { start: 0, end: 0.15 }, 'mandarin', 5, base))
+    .toMatchObject({ status: 'correct', detected: 5 });
+  // The app's own Slow 早上好: 上 is held ~0.3 s and falls ~7 semitones. It must pass, not ask to try again.
+  expect(classifyTone(chaoFrames([5, 2], base), seg, 'mandarin', 5, base)).toMatchObject({ status: 'correct', detected: 5 });
 });
 
 test('normalisation helpers', () => {
