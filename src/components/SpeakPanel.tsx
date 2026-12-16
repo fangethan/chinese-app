@@ -83,6 +83,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   /** `once`: the graded answer has been reported; later attempts are practice. */
   const answered = useRef(false);
   const [practising, setPractising] = useState(false);
+  /** The spoken explanation of a mistake is playing (it can be skipped). */
+  const [explaining, setExplaining] = useState(false);
   const report = (r: SpeakResult) => {
     if (once && answered.current) return;
     if (once && r.outcome !== 'retry') { answered.current = true; setPractising(true); }
@@ -204,7 +206,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         }
         if (correction) {
           // If speaking fails, the written correction is still on screen.
-          speakParts(correction.spoken).catch(() => {});
+          setExplaining(true);
+          speakParts(correction.spoken).catch(() => {}).finally(() => { if (alive.current) setExplaining(false); });
         }
       } catch (e) {
         if (!alive.current) return;
@@ -302,6 +305,10 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
             ? <ActivityIndicator color="#fff" />
             : <Text style={[styles.micText, { color: phase.kind === 'recording' ? '#fff' : t.onAccent }]}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
         </Tap>
+      )}
+
+      {explaining && phase.kind === 'result' && (
+        <SecondaryButton label="Skip explanation" onPress={() => { stopSpeaking(); setExplaining(false); }} />
       )}
 
       {practising && phase.kind !== 'recording' && (

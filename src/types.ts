@@ -30,5 +30,5 @@ export type SoundOutcome =
   | { ok: false; reason: 'offline' | 'not-allowed' | 'unavailable' | 'unsupported' | 'error' };
 export interface SyllableVerdict { syllable: Syllable; tone: ToneResult; sound: SoundResult | null; pass: boolean }
 export type Evaluation =
-  | { kind: 'graded'; verdicts: SyllableVerdict[]; score: number; worst: number | null; soundChecked: boolean }
+  | { kind: 'graded'; verdicts: SyllableVerdict[]; score: number; soundChecked: boolean }
   | { kind: 'retry'; reason: 'silence' | 'mismatch' | 'unsure' };

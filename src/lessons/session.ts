@@ -138,10 +138,19 @@ export function sessionSummary(s: Session): { done: string[]; struggling: string
   };
 }
 
-/** Progress for the bar: items done or set aside, out of all items. */
-export function sessionProgress(s: Session): { finished: number; total: number } {
+/**
+ * Progress: items done or set aside out of all items, and right answers out of those needed (each word needs
+ * CORRECT_TO_LEARN), so the bar moves with every right answer, not only when a word is finished.
+ */
+export function sessionProgress(s: Session): { finished: number; total: number; right: number; needed: number } {
   const words = s.tracks.filter((t) => !t.isPhrase);
   // Conversation practice has no words: count its lines instead.
   const items = words.length > 0 ? words : s.tracks.filter((t) => t.isLine);
-  return { finished: items.filter((t) => !unfinished(t)).length, total: items.length };
+  const need = (t: Track) => (t.isPhrase ? 1 : CORRECT_TO_LEARN);
+  return {
+    finished: items.filter((t) => !unfinished(t)).length,
+    total: items.length,
+    right: items.reduce((a, t) => a + (unfinished(t) ? Math.min(t.correct, need(t)) : need(t)), 0),
+    needed: items.reduce((a, t) => a + need(t), 0),
+  };
 }

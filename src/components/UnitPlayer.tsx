@@ -117,7 +117,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: unit.title }} />
       <View style={[styles.bar, { backgroundColor: t.line }]}>
-        <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.finished / progress.total) * 100}%` }]} />
+        <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.right / progress.needed) * 100}%` }]} />
       </View>
       {lookingBack && previous && (
         <View style={{ gap: 14 }}>

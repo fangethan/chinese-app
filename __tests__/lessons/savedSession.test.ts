@@ -53,9 +53,16 @@ test('a broken save is ignored', async () => {
 
 test('practising just the conversation asks only the "you" lines, and the bar counts them', () => {
   let s = createSession(unit(['a', 'b'], ['l1', 'l2']), Math.random, { part: 'conversation' });
-  expect(sessionProgress(s)).toEqual({ finished: 0, total: 2 });
+  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2 });
   const asked: string[] = [];
   for (let ex = nextExercise(s); ex; ex = nextExercise(s)) { asked.push(`${ex.kind}:${ex.itemId}`); s = recordOutcome(s, ex, 'correct'); }
   expect(asked).toEqual(['use:l1', 'use:l2']);
-  expect(sessionProgress(s)).toEqual({ finished: 2, total: 2 });
+  expect(sessionProgress(s)).toEqual({ finished: 2, total: 2, right: 2, needed: 2 });
+});
+
+test('the bar counts every right answer, not only finished words (each word needs 3)', () => {
+  let s = createSession(unit(['a', 'b']), () => 0);
+  const ex = nextExercise(s)!;
+  s = recordOutcome(s, ex, 'correct');
+  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, right: 1, needed: 6 });
 });

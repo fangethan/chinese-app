@@ -36,7 +36,7 @@ import SpeakScreen from '../../src/app/practice/[id]';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
 
 const passing = (soundChecked: boolean): Extract<Evaluation, { kind: 'graded' }> => ({
-  kind: 'graded', score: 100, worst: null, soundChecked,
+  kind: 'graded', score: 100, soundChecked,
   verdicts: [{
     syllable: { char: '妈', base: 'ma', tone: 1 },
     tone: { expected: 1, detected: 1, status: 'correct', confidence: 0.9, contour: [], target: [] },
@@ -95,7 +95,7 @@ test('dev: save buttons keep the recording for the strictness test', async () =>
 
 test('a failed result shows what the recognizer heard', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '是' };
-  mockEvaluation = { ...passing(true), worst: 0, score: 50,
+  mockEvaluation = { ...passing(true), score: 50,
     verdicts: [{ ...passing(true).verdicts[0], sound: { accuracy: 0, errorType: 'Mispronunciation' }, pass: false }] };
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
@@ -114,7 +114,7 @@ test('a passing result shows no "Heard as" line', async () => {
 test('a wrong attempt speaks the correction with built-in voices', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
   const wrong = passing(true);
-  mockEvaluation = { ...wrong, score: 50, worst: 0,
+  mockEvaluation = { ...wrong, score: 50,
     verdicts: [{ ...wrong.verdicts[0], pass: false,
       tone: { ...wrong.verdicts[0].tone, detected: 3, status: 'wrong' } }] };
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
@@ -143,7 +143,7 @@ test('speech recognition not allowed: tones-only result explains how to allow it
 test('a tone mistake with the right characters heard shows no "Heard as" line', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
   const wrong = passing(true);
-  mockEvaluation = { ...wrong, score: 50, worst: 0,
+  mockEvaluation = { ...wrong, score: 50,
     verdicts: [{ ...wrong.verdicts[0], pass: false,
       tone: { ...wrong.verdicts[0].tone, detected: 3, status: 'wrong' } }] };
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
