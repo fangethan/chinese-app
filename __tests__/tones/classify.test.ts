@@ -1,4 +1,4 @@
-import { classifyTone } from '../../src/tones/classify';
+import { classifyTone, classifyTones } from '../../src/tones/classify';
 import { TEMPLATES } from '../../src/tones/templates';
 import { toSemitones, profileFromCalibration, profileFromContour } from '../../src/pitch/normalize';
 import type { PitchFrame, SpeakerProfile, Tone, Language } from '../../src/types';
@@ -116,5 +116,38 @@ describe('fewer "try again"s', () => {
     const r = classifyTone(chaoFrames([5, 1], base, 0, 0.6), seg, 'mandarin', 3, base);
     expect(r.detected).toBe(4);
     expect(r.status).not.toBe('correct');
+  });
+});
+
+describe('a tone before a light syllable (native 谢谢 xièxie: the fall runs on into the light xie)', () => {
+  // Measured from a native speaker's 谢谢: 谢 stays high, then the pitch falls through xie. One voiced run, split mid-fall.
+  const hz = [345, 340, 335, 336, 330, 300, 278, 258, 238, 220, 206];
+  const frames: PitchFrame[] = hz.map((h, i) => ({ t: 1 + i * 0.01 + 0.005, hz: h }));
+  const segs = [{ start: 1, end: 1.05 }, { start: 1.05, end: 1.11 }];
+  const p = profileFromContour(frames);
+
+  test('the fall is judged across both syllables, so 谢 is a correct 4th tone', () => {
+    expect(classifyTone(frames, segs[0], 'mandarin', 4, p).status).not.toBe('correct'); // alone it looks flat
+    const [xie4, xie5] = classifyTones(frames, segs, 'mandarin', [4, 5], p);
+    expect(xie4).toMatchObject({ status: 'correct', detected: 4 });
+    expect(xie5).toMatchObject({ status: 'correct', detected: 5 });
+  });
+
+  test('also when the fall carries on through the unvoiced x between the syllables', () => {
+    // Native 谢谢 with a gap: 谢 high (182→173 Hz), silence on x, xie falls 141→96 Hz.
+    const gap: PitchFrame[] = [
+      ...[182, 184, 186, 180, 173].map((h, i) => ({ t: 0.9 + i * 0.02, hz: h })),
+      ...Array.from({ length: 20 }, (_, i) => ({ t: 1.0 + i * 0.01, hz: null })),
+      ...[141, 136, 117, 108, 101, 96].map((h, i) => ({ t: 1.25 + i * 0.04, hz: h })),
+    ];
+    const gp = profileFromContour(gap);
+    const [xie4, xie5] = classifyTones(gap, [{ start: 0.9, end: 1.0 }, { start: 1.25, end: 1.5 }], 'mandarin', [4, 5], gp);
+    expect(xie4.status).toBe('correct');
+    expect(xie5.status).toBe('correct');
+  });
+
+  test('a rising 4th tone is still wrong', () => {
+    const rise = hz.slice().reverse().map((h, i) => ({ t: 1 + i * 0.01 + 0.005, hz: h }));
+    expect(classifyTones(rise, segs, 'mandarin', [4, 5], profileFromContour(rise))[0].status).not.toBe('correct');
   });
 });

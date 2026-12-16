@@ -101,3 +101,28 @@ export function classifyTone(
   }
   return { expected, detected: best.tone, confidence, status: best.tone === expected ? 'correct' : 'wrong', contour, target };
 }
+
+/**
+ * Classify every syllable of an attempt. A neutral syllable carries on the pitch of the one before it, and in
+ * natural speech that tone's movement runs on into it (native 谢谢 xièxie: 谢 stays high and the fall lands on xie).
+ * So in Mandarin, a tone before a neutral syllable that isn't judged correct on its own gets a second look at the
+ * shape of the voiced pitch across both syllables; if that matches, both pass.
+ */
+export function classifyTones(
+  frames: PitchFrame[], segs: Segment[], lang: Language, tones: Tone[], profile: SpeakerProfile,
+): ToneResult[] {
+  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
+  if (lang !== 'mandarin') return results;
+  const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
+  for (let i = 0; i + 1 < segs.length; i++) {
+    if (tones[i + 1] !== 5 || tones[i] === 5 || (results[i].status === 'correct' && results[i + 1].status === 'correct')) continue;
+    // Judge the shape of the voiced pitch across both, closing the gap of the unvoiced consonant between them.
+    const voiced = frames.filter((f) => f.hz !== null && f.t >= segs[i].start && f.t <= segs[i + 1].end)
+      .map((f, k) => ({ t: k * hop, hz: f.hz }));
+    const both = classifyTone(voiced, { start: 0, end: voiced.length * hop }, lang, tones[i], profile);
+    if (both.status !== 'correct') continue;
+    results[i] = both;
+    results[i + 1] = { ...results[i + 1], detected: 5, status: 'correct' };
+  }
+  return results;
+}
