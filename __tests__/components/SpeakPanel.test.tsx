@@ -126,16 +126,31 @@ test('shadow: plays the native voice once by itself', async () => {
   expect(mockSpeakModel).toHaveBeenCalledWith('妈', 'mandarin');
 });
 
-test('once (lessons, tests): after a graded answer the learner cannot re-record over it', async () => {
+test('the result reads as how many syllables were right, plus how clear the sounds were (not a mixed score)', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(false);
+  const view = await screen('say');
+  await attempt(view);
+  expect(view.getByText('0 of 1 right')).toBeTruthy();
+  expect(view.getByText('Sounds: 95%')).toBeTruthy();
+  expect(view.queryByText(/^0$/)).toBeNull();
+});
+
+test('once (lessons, tests): Try again after a graded answer is practice; only the first answer is reported', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
   mockEvaluation = graded(false);
   const view = await screen('say', true);
-  await fireEvent.press(view.getByLabelText('Record'));
-  await fireEvent.press(await view.findByLabelText('Stop recording'));
-  await view.findByText(/^0$/);
-  expect(view.queryByLabelText('Record')).toBeNull();
-  expect(view.queryByText(/Try again/)).toBeNull();
-  expect(onResult).toHaveBeenCalledTimes(1);
+  await attempt(view);
+  expect(view.getByText('● Try again')).toBeTruthy();
+  expect(view.getByText('Practice: your first answer is the one that counts.')).toBeTruthy();
+  mockEvaluation = graded(true);
+  await attempt(view);
+  expect(view.getByText(/^1 of 1 right/)).toBeTruthy(); // the practice result is shown...
+  expect(onResult).toHaveBeenCalledTimes(1); // ...but never reported
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'wrong' }));
+  mockEvaluation = { kind: 'retry', reason: 'silence' };
+  await attempt(view);
+  expect(onResult).toHaveBeenCalledTimes(1); // an unclear practice attempt isn't counted either
 });
 
 test('once: "try again" (unclear) still lets the learner record again', async () => {
