@@ -9,8 +9,14 @@ test('exact match (punctuation ignored) passes every char', () => {
 test('same length marks only the wrong char', () => {
   expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你老', raw: '你 老' });
 });
-test('different length fails every char', () => {
-  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [miss, miss], heard: '你', raw: '你' });
+test('a dropped char fails only that char', () => {
+  expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你', raw: '你' });
+});
+test('an extra char (a filler, a particle) doesn\'t fail the rest', () => {
+  expect(per(transcriptOutcome('嗯没关系啊', '没关系'))).toEqual([pass, pass, pass]);
+});
+test('chars must still come in order', () => {
+  expect(per(transcriptOutcome('好你', '你好'))).toEqual([pass, miss]);
 });
 test('empty transcript fails every char', () => {
   expect(transcriptOutcome('', '事')).toEqual({ ok: true, perSyllable: [miss], heard: '', raw: '' });

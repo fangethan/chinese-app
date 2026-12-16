@@ -14,6 +14,8 @@ const MAX_INTERNAL_GAP_S = 0.06;
  */
 const NEUTRAL_MAX_CHAO_RANGE = 3.5;
 const MIN_CONFIDENCE = 0.15;
+/** The expected tone passes if its fit is within this fraction of the best tone's (beginners land near, not on). */
+const CLOSE_ENOUGH = 0.25;
 const OCTAVE_ST = 9;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */
 const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
@@ -82,7 +84,7 @@ export function classifyTone(
     return unsure(null, 0); // level-tone height can't be judged without calibration
   }
 
-  const heightWeight = profile.calibrated ? 1 : 0.25;
+  const heightWeight = profile.calibrated && lang === 'cantonese' ? 1 : 0.25;
   const scores: { tone: Tone; d: number }[] = [];
   for (const [k, chao] of Object.entries(TEMPLATES[lang])) {
     const tone = Number(k) as Tone;
@@ -94,7 +96,12 @@ export function classifyTone(
   const [best, second] = scores;
   const confidence = second.d === 0 ? 0 : Math.max(0, Math.min(1, (second.d - best.d) / second.d));
 
-  // A close call that leans to the expected tone passes; one that leans away is unsure, never wrong.
+  // Close enough passes: learners are imprecise, so the expected tone wins if it fits nearly as well as the best.
+  const exp = scores.find((s) => s.tone === expected)!;
+  if (best.tone !== expected && exp.d - best.d <= CLOSE_ENOUGH * exp.d) {
+    return { expected, detected: expected, confidence, status: 'correct', contour, target };
+  }
+  // A close call that leans away is unsure, never wrong.
   if (confidence < MIN_CONFIDENCE && best.tone !== expected) return unsure(best.tone, confidence);
   if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(best.tone)) {
     return unsure(best.tone, confidence); // heard a level tone, but its height can't be judged
