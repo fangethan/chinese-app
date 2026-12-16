@@ -8,10 +8,12 @@ const MIN_COVERAGE_CREAKY_THIRD = 0.3;
 /** From voicing onset to segment end, at least this much must be voiced (catches whispered/creaky ends). */
 const MIN_TAIL_COVERAGE = 0.7;
 const MAX_INTERNAL_GAP_S = 0.06;
-/** A neutral tone may move at most this many Chao steps. */
-const NEUTRAL_MAX_CHAO_RANGE = 2;
+/**
+ * A neutral tone may move at most this many Chao steps: a light fall after a 3rd tone passes (the app's own Slow
+ * 早上好 falls ~2.8), a full stressed 4th-tone fall (5→1) doesn't.
+ */
+const NEUTRAL_MAX_CHAO_RANGE = 3.5;
 const MIN_CONFIDENCE = 0.15;
-const NEUTRAL_MAX_S = 0.25;
 const OCTAVE_ST = 9;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */
 const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
@@ -72,7 +74,8 @@ export function classifyTone(
 
   if (lang === 'mandarin' && expected === 5) {
     const range = Math.max(...contour) - Math.min(...contour);
-    if (seg.end - seg.start > NEUTRAL_MAX_S || range > NEUTRAL_MAX_CHAO_RANGE * profile.stPerChao) return unsure(null, 0);
+    // No length limit: voicing can't measure it reliably, and the app's own Slow 上 (~0.3 s) failed one.
+    if (range > NEUTRAL_MAX_CHAO_RANGE * profile.stPerChao) return unsure(null, 0);
     return { expected, detected: 5, confidence: 1, status: 'correct', contour, target };
   }
   if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(expected)) {
