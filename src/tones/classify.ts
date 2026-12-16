@@ -42,7 +42,7 @@ function distance(contour: number[], target: number[], heightWeight: number): nu
 }
 
 export function classifyTone(
-  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile,
+  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile, midWord = false,
 ): ToneResult {
   const inSeg = frames.filter((f) => f.t >= seg.start && f.t <= seg.end);
   const expectedChao = TEMPLATES[lang][expected];
@@ -87,7 +87,11 @@ export function classifyTone(
   for (const [k, chao] of Object.entries(TEMPLATES[lang])) {
     const tone = Number(k) as Tone;
     let d = distance(contour, templateSemitones(chao!, profile), heightWeight);
-    if (lang === 'mandarin' && tone === 3) d = Math.min(d, distance(contour, templateSemitones(MANDARIN_T3_ALT, profile), heightWeight));
+    if (lang === 'mandarin' && tone === 3) {
+      const low = distance(contour, templateSemitones(MANDARIN_T3_ALT, profile), heightWeight);
+      // Mid-word a 3rd tone is said low with no rise, so a dip that rises at the end is a (slow) 2nd tone, not a 3rd.
+      d = midWord && expected !== 3 ? low : Math.min(d, low);
+    }
     scores.push({ tone, d });
   }
   scores.sort((a, b) => a.d - b.d);
@@ -111,7 +115,7 @@ export function classifyTone(
 export function classifyTones(
   frames: PitchFrame[], segs: Segment[], lang: Language, tones: Tone[], profile: SpeakerProfile,
 ): ToneResult[] {
-  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
+  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile, i < segs.length - 1));
   if (lang !== 'mandarin') return results;
   const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
   for (let i = 0; i + 1 < segs.length; i++) {

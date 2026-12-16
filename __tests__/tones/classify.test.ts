@@ -151,3 +151,23 @@ describe('a tone before a light syllable (native 谢谢 xièxie: the fall runs o
     expect(classifyTones(rise, segs, 'mandarin', [4, 5], profileFromContour(rise))[0].status).not.toBe('correct');
   });
 });
+
+describe('a slow 2nd tone that dips before it rises (a learner\'s 没 in 没关系)', () => {
+  // Measured: 160 Hz, down to 144 and held, then up to 194 at the end.
+  const hz = [160, 157, 152, 149, 148, 147, 151, 149, 147, 145, 144, 144, 146, 147, 152, 159, 168, 178, 189, 194];
+  const f: PitchFrame[] = hz.map((h, i) => ({ t: i * 0.02 + 0.005, hz: h }));
+  const s = { start: 0, end: 0.4 };
+  const p = profileFromContour(f);
+
+  test('mid-word it is a 2nd tone: a 3rd tone there is low with no rise', () => {
+    expect(classifyTone(f, s, 'mandarin', 2, p, true)).toMatchObject({ status: 'correct', detected: 2 });
+  });
+  test('on its own (end of a word) the full dip-and-rise still leans to a 3rd tone, not a pass', () => {
+    const r = classifyTone(f, s, 'mandarin', 2, p);
+    expect(r.detected).toBe(3);
+    expect(r.status).not.toBe('correct');
+  });
+  test('when a 3rd tone is asked for mid-word, saying it in full still counts', () => {
+    expect(classifyTone(f, s, 'mandarin', 3, p, true).status).toBe('correct');
+  });
+});
