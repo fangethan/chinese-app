@@ -128,9 +128,12 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       )}
       {/* Hidden, not unmounted, while looking back: an answer already given stays as it was. */}
       <View style={lookingBack ? styles.hidden : styles.exercise}>
-      {/* Not while recording, and not when it would show the word being asked right now (a peek at the answer). */}
-      {previous && !busy && previous.id !== item.id && (
-        <Tap accessibilityRole="button" onPress={() => setLookingBack(true)} style={styles.back}>
+      {/* Not when it would show the word being asked right now (a peek at the answer). While recording it can't be
+          used (one microphone) but keeps its space, so the Stop button doesn't jump up under the finger. */}
+      {previous && previous.id !== item.id && (
+        <Tap accessibilityRole="button" onPress={() => setLookingBack(true)} disabled={busy}
+          accessibilityElementsHidden={busy} importantForAccessibility={busy ? 'no-hide-descendants' : 'auto'}
+          style={[styles.back, busy && styles.invisible]}>
           <Text style={{ color: t.accent, fontSize: 16 }}>◀ Previous</Text>
         </Tap>
       )}
@@ -155,6 +158,7 @@ const styles = StyleSheet.create({
   bar: { height: 8, borderRadius: 4, overflow: 'hidden' },
   fill: { height: 8 },
   hidden: { display: 'none' },
+  invisible: { opacity: 0 },
   exercise: { gap: 14 },
   back: { alignSelf: 'flex-start', paddingVertical: 4 },
   kind: { textAlign: 'center', fontSize: 14, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
