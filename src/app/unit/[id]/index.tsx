@@ -63,7 +63,7 @@ export default function LessonPage() {
       {saved === undefined ? null : saved && p ? (
         <>
           <PrimaryButton label="Continue where you left off" onPress={() => play()} />
-          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words through</Text>
+          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words learned · {p.right} of {p.needed} right answers</Text>
           <Tap accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 16 }}>Start again</Text>
           </Tap>

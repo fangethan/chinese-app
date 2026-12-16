@@ -29,12 +29,5 @@ export function evaluate(
   });
   const score = Math.round(points.reduce((a, b) => a + b, 0) / points.length);
 
-  let worst: number | null = verdicts.findIndex((v) => v.tone.status === 'wrong');
-  if (worst < 0) {
-    worst = null;
-    verdicts.forEach((v, i) => {
-      if (!v.pass && v.sound && (worst === null || v.sound.accuracy < verdicts[worst].sound!.accuracy)) worst = i;
-    });
-  }
-  return { kind: 'graded', verdicts, score, worst, soundChecked: sound.ok };
+  return { kind: 'graded', verdicts, score, soundChecked: sound.ok };
 }

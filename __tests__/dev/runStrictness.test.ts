@@ -11,7 +11,7 @@ const verdict = (pass: boolean) => ({
   sound: null, pass,
 });
 const graded = (pass: boolean, soundChecked = true): Evaluation =>
-  ({ kind: 'graded', verdicts: [verdict(pass)], score: pass ? 100 : 0, worst: pass ? null : 0, soundChecked });
+  ({ kind: 'graded', verdicts: [verdict(pass)], score: pass ? 100 : 0, soundChecked });
 
 function deps(ev: Evaluation, sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' }): StrictnessDeps {
   return {

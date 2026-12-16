@@ -3,7 +3,7 @@ import { buildItems } from '../../src/content/practice';
 import type { Evaluation, SoundOutcome, Tone } from '../../src/types';
 
 const ev = (tones: [Tone, Tone | null, 'correct' | 'wrong'][], soundChecked = true): Evaluation => ({
-  kind: 'graded', score: 0, worst: null, soundChecked,
+  kind: 'graded', score: 0, soundChecked,
   verdicts: tones.map(([expected, detected, status], i) => ({
     syllable: { char: String(i), base: 'x', tone: expected },
     tone: { expected, detected, status, confidence: 0.9, contour: [], target: [] },

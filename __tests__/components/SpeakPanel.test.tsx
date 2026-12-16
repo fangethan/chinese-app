@@ -48,7 +48,7 @@ import { getPracticeItem } from '../../src/content/practice';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
 
 const graded = (pass: boolean, soundChecked = true): Evaluation => ({
-  kind: 'graded', score: pass ? 100 : 0, worst: pass ? null : 0, soundChecked,
+  kind: 'graded', score: pass ? 100 : 0, soundChecked,
   verdicts: [{
     syllable: { char: '妈', base: 'ma', tone: 1 },
     tone: { expected: 1, detected: pass ? 1 : 3, status: pass ? 'correct' : 'wrong', confidence: 0.9, contour: [], target: [] },
@@ -124,6 +124,20 @@ test('shadow: plays the native voice once by itself', async () => {
   await view.findByLabelText('Record');
   expect(mockSpeakModel).toHaveBeenCalledTimes(1);
   expect(mockSpeakModel).toHaveBeenCalledWith('妈', 'mandarin');
+});
+
+test('the spoken explanation of a mistake can be skipped', async () => {
+  const voice = jest.requireMock('../../src/speech/voice');
+  let finish = () => {};
+  mockSpeakParts.mockImplementationOnce(() => new Promise<void>((r) => { finish = r; }));
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(false);
+  const view = await screen('say');
+  await attempt(view);
+  await fireEvent.press(view.getByText('Skip explanation'));
+  expect(voice.stopSpeaking).toHaveBeenCalled();
+  expect(view.queryByText('Skip explanation')).toBeNull();
+  await act(async () => finish());
 });
 
 test('the result reads as how many syllables were right, plus how clear the sounds were (not a mixed score)', async () => {
