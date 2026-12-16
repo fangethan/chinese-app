@@ -15,8 +15,6 @@ const MAX_INTERNAL_GAP_S = 0.06;
 const NEUTRAL_MAX_CHAO_RANGE = 3.5;
 const MIN_CONFIDENCE = 0.15;
 const OCTAVE_ST = 9;
-/** Frame spacing used when voiced frames are joined up (see classifyTones). */
-const HOP_S = 0.01;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */
 const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
 
@@ -115,12 +113,13 @@ export function classifyTones(
 ): ToneResult[] {
   const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
   if (lang !== 'mandarin') return results;
+  const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
   for (let i = 0; i + 1 < segs.length; i++) {
     if (tones[i + 1] !== 5 || tones[i] === 5 || (results[i].status === 'correct' && results[i + 1].status === 'correct')) continue;
     // Judge the shape of the voiced pitch across both, closing the gap of the unvoiced consonant between them.
     const voiced = frames.filter((f) => f.hz !== null && f.t >= segs[i].start && f.t <= segs[i + 1].end)
-      .map((f, k) => ({ t: k * HOP_S, hz: f.hz }));
-    const both = classifyTone(voiced, { start: 0, end: voiced.length * HOP_S }, lang, tones[i], profile);
+      .map((f, k) => ({ t: k * hop, hz: f.hz }));
+    const both = classifyTone(voiced, { start: 0, end: voiced.length * hop }, lang, tones[i], profile);
     if (both.status !== 'correct') continue;
     results[i] = both;
     results[i + 1] = { ...results[i + 1], detected: 5, status: 'correct' };
