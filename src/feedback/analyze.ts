@@ -4,7 +4,7 @@ import { decodeWav } from '../audio/wav';
 import { trackPitch } from '../pitch/yin';
 import { segmentSyllables } from '../pitch/segment';
 import { profileFromContour } from '../pitch/normalize';
-import { classifyTone } from '../tones/classify';
+import { classifyTones } from '../tones/classify';
 import { evaluate } from './evaluate';
 
 export interface AttemptAnalysis { evaluation: Evaluation; frames: PitchFrame[]; segments: Segment[] }
@@ -19,6 +19,6 @@ export function analyzeAttempt(
   const seg = segmentSyllables(frames, item.spoken.length, sound.ok ? sound.timestamps : undefined);
   const profile = calibrated ?? profileFromContour(frames);
   let tones: ToneResult[] | null = null;
-  if (seg.ok) tones = seg.segments.map((s, i) => classifyTone(frames, s, item.lang, item.spoken[i].tone, profile));
+  if (seg.ok) tones = classifyTones(frames, seg.segments, item.lang, item.spoken.map((s) => s.tone), profile);
   return { evaluation: evaluate(item.spoken, seg, tones, sound), frames, segments: seg.ok ? seg.segments : [] };
 }

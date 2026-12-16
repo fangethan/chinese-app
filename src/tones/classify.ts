@@ -15,6 +15,8 @@ const MAX_INTERNAL_GAP_S = 0.06;
 const NEUTRAL_MAX_CHAO_RANGE = 3.5;
 const MIN_CONFIDENCE = 0.15;
 const OCTAVE_ST = 9;
+/** Frame spacing used when voiced frames are joined up (see classifyTones). */
+const HOP_S = 0.01;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */
 const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
 
@@ -100,4 +102,28 @@ export function classifyTone(
     return unsure(best.tone, confidence); // heard a level tone, but its height can't be judged
   }
   return { expected, detected: best.tone, confidence, status: best.tone === expected ? 'correct' : 'wrong', contour, target };
+}
+
+/**
+ * Classify every syllable of an attempt. A neutral syllable carries on the pitch of the one before it, and in
+ * natural speech that tone's movement runs on into it (native 谢谢 xièxie: 谢 stays high and the fall lands on xie).
+ * So in Mandarin, a tone before a neutral syllable that isn't judged correct on its own gets a second look at the
+ * shape of the voiced pitch across both syllables; if that matches, both pass.
+ */
+export function classifyTones(
+  frames: PitchFrame[], segs: Segment[], lang: Language, tones: Tone[], profile: SpeakerProfile,
+): ToneResult[] {
+  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
+  if (lang !== 'mandarin') return results;
+  for (let i = 0; i + 1 < segs.length; i++) {
+    if (tones[i + 1] !== 5 || tones[i] === 5 || (results[i].status === 'correct' && results[i + 1].status === 'correct')) continue;
+    // Judge the shape of the voiced pitch across both, closing the gap of the unvoiced consonant between them.
+    const voiced = frames.filter((f) => f.hz !== null && f.t >= segs[i].start && f.t <= segs[i + 1].end)
+      .map((f, k) => ({ t: k * HOP_S, hz: f.hz }));
+    const both = classifyTone(voiced, { start: 0, end: voiced.length * HOP_S }, lang, tones[i], profile);
+    if (both.status !== 'correct') continue;
+    results[i] = both;
+    results[i + 1] = { ...results[i + 1], detected: 5, status: 'correct' };
+  }
+  return results;
 }
