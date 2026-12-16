@@ -16,7 +16,7 @@ import { romanizeWithTone } from '../tones/describe';
 import { SyllableRow } from './SyllableRow';
 import { PitchChart } from './PitchChart';
 import { useTheme } from '../ui/theme';
-import type { Evaluation, SoundOutcome, SpeakerProfile } from '../types';
+import type { Evaluation, SoundOutcome, SpeakerProfile, SyllableVerdict } from '../types';
 import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../feedback/copy';
 import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
@@ -48,7 +48,7 @@ export interface SpeakResult { outcome: Outcome; tonesOnly: boolean; score?: num
  */
 export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers, hints = true, onBusyChange }: {
   item: PracticeItem; mode?: SpeakMode; onResult?: (r: SpeakResult) => void;
-  /** Lessons and tests: one graded answer per exercise (no re-recording over it). */
+  /** Lessons and tests: one graded answer per exercise. Trying again afterwards is practice and isn't reported. */
   once?: boolean;
   /**
    * Answer it your way (design §7k): the accepted answers; `item` is the example.
@@ -80,6 +80,14 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
    * your recording if nothing else started since (so it can't play into a new recording or over itself).
    */
   const playRun = useRef(0);
+  /** `once`: the graded answer has been reported; later attempts are practice. */
+  const answered = useRef(false);
+  const [practising, setPractising] = useState(false);
+  const report = (r: SpeakResult) => {
+    if (once && answered.current) return;
+    if (once && r.outcome !== 'retry') { answered.current = true; setPractising(true); }
+    onResult?.(r);
+  };
   /** Stop whatever is playing and claim the speaker; returns this run's number. */
   const takeSpeaker = () => {
     playRun.current += 1; // before stopSpeaking(): a cancelled voice resolves, and its follow-up must see it's stale
@@ -148,7 +156,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
               ? `Answering your own way needs internet, so HoneyTalk can hear which answer you chose. Say the example instead: ${item.text}`
               : `${SOUND_UNAVAILABLE_COPY[heardSound.reason]} HoneyTalk can’t tell which answer you chose. Say the example instead: ${item.text}`);
             setPhase({ kind: 'idle' });
-            onResult?.({ outcome: 'retry', tonesOnly: false });
+            report({ outcome: 'retry', tonesOnly: false });
             return;
           }
           // The raw transcript: checkSounds has already cleaned it against the example (e.g. "2" → 二, not 两).
@@ -162,7 +170,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
               ? `I heard ${heard || 'nothing'}. That’s not an answer I can check. Try one like ${m.closest.text}.`
               : `I heard ${heard || 'nothing'}. That’s not one of the answers. Listen again and try once more.`);
             setPhase({ kind: 'idle' });
-            onResult?.({ outcome: 'retry', tonesOnly: false });
+            report({ outcome: 'retry', tonesOnly: false });
             return;
           }
           target = m.item;
@@ -187,9 +195,9 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           setRevealed(true);
           recordAttempt(lang, confusionsFrom(target, evaluation, sound)).catch(() => {});
           const passed = evaluation.verdicts.every((v) => v.pass);
-          onResult?.({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score });
+          report({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score });
         } else {
-          onResult?.({ outcome: 'retry', tonesOnly: false });
+          report({ outcome: 'retry', tonesOnly: false });
         }
         if (evaluation.kind === 'graded' && !sound.ok && takeUncheckedWarning()) {
           Alert.alert('Sounds not checked', `${SOUND_UNAVAILABLE_COPY[sound.reason]} ${FALSE_PASS_SUFFIX}`);
@@ -277,7 +285,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       </View>
       {modelError && <Text style={{ color: t.muted, textAlign: 'center' }}>{modelError}</Text>}
 
-      {once && phase.kind === 'result' && phase.evaluation.kind === 'graded' ? null : rec.permission === 'denied' ? (
+      {rec.permission === 'denied' ? (
         <View style={[styles.notice, { backgroundColor: t.card, borderColor: t.bad }]}>
           <Text style={{ color: t.text }}>HoneyTalk needs the microphone to hear you.</Text>
           <SecondaryButton label="Open Settings" onPress={() => Linking.openSettings()} />
@@ -294,6 +302,10 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
             ? <ActivityIndicator color="#fff" />
             : <Text style={[styles.micText, { color: phase.kind === 'recording' ? '#fff' : t.onAccent }]}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
         </Tap>
+      )}
+
+      {practising && phase.kind !== 'recording' && (
+        <Text style={{ color: t.muted, textAlign: 'center' }}>Practice: your first answer is the one that counts.</Text>
       )}
 
       {phase.kind === 'error' && <Text style={{ color: t.bad, textAlign: 'center' }}>{phase.message}</Text>}
@@ -327,8 +339,11 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {phase.kind === 'result' && phase.evaluation.kind === 'graded' && (
         <View style={{ gap: 14 }}>
           <Text style={[styles.score, { color: phase.correction ? t.bad : phase.evaluation.soundChecked ? t.good : t.text }]}>
-            {phase.correction || !phase.evaluation.soundChecked ? `${phase.evaluation.score}` : `${phase.evaluation.score} ✓`}
+            {phase.correction || !phase.evaluation.soundChecked ? rightCount(phase.evaluation.verdicts) : `${rightCount(phase.evaluation.verdicts)} ✓`}
           </Text>
+          {phase.evaluation.soundChecked && (
+            <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>Sounds: {soundPercent(phase.evaluation.verdicts)}%</Text>
+          )}
           {!phase.evaluation.soundChecked && (
             <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>{TONES_ONLY_LABEL}</Text>
           )}
@@ -349,6 +364,11 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   );
 }
 
+/** The headline: how many syllables were right, e.g. "2 of 3 right". */
+const rightCount = (verdicts: SyllableVerdict[]) => `${verdicts.filter((v) => v.pass).length} of ${verdicts.length} right`;
+/** How clearly the sounds (not the tones) were said, averaged over the syllables. */
+const soundPercent = (verdicts: SyllableVerdict[]) =>
+  Math.round(verdicts.reduce((a, v) => a + (v.sound?.accuracy ?? 0), 0) / verdicts.length);
 
 const styles = StyleSheet.create({
   page: { gap: 14 },
