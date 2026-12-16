@@ -100,9 +100,31 @@ describe('fewer "try again"s', () => {
     expect(r).toMatchObject({ detected: 2, status: 'correct' });
   });
 
-  test('a close call that leans the other way is still unsure, never marked wrong', () => {
+  test('a close call that leans the other way still passes: close enough counts', () => {
     const r = classifyTone(chaoFrames([4.05, 5], base), seg, 'mandarin', 2, base);
-    expect(r.status).toBe('unsure');
+    expect(r).toMatchObject({ status: 'correct', detected: 2 });
+  });
+
+  test('right shape at a slightly wrong height still counts (a 1st tone a bit low, a short 4th a bit high)', () => {
+    expect(classifyTone(chaoFrames([4, 4], base), seg, 'mandarin', 1, base).status).toBe('correct');
+    expect(classifyTone(chaoFrames([5.2, 2.8], base), seg, 'mandarin', 4, base).status).toBe('correct');
+  });
+
+  test('a short 4th-tone fall still counts without calibration', () => {
+    const f = chaoFrames([3.8, 2.2], base);
+    expect(classifyTone(f, seg, 'mandarin', 4, profileFromContour(f)).status).toBe('correct');
+  });
+
+  test.each<Language>(['mandarin', 'cantonese'])('%s: a clearly different tone is never passed', (lang) => {
+    for (const [said, chao] of Object.entries(TEMPLATES[lang])) {
+      for (const k of Object.keys(TEMPLATES[lang])) {
+        if (k === said) continue;
+        const f = chaoFrames(chao!, base);
+        for (const p of [base, profileFromContour(f)]) {
+          expect(classifyTone(f, seg, lang, Number(k) as Tone, p).status).not.toBe('correct');
+        }
+      }
+    }
   });
 
   test('Mandarin 3rd tone whose low end goes creaky (voice drops out) still counts as 3', () => {
@@ -159,15 +181,12 @@ describe('a slow 2nd tone that dips before it rises (a learner\'s 没 in 没关�
   const s = { start: 0, end: 0.4 };
   const p = profileFromContour(f);
 
-  test('mid-word it is a 2nd tone: a 3rd tone there is low with no rise', () => {
-    expect(classifyTone(f, s, 'mandarin', 2, p, true)).toMatchObject({ status: 'correct', detected: 2 });
+  test('it counts as a 2nd tone, mid-word or on its own: it rises, and that is close enough', () => {
+    expect(classifyTone(f, s, 'mandarin', 2, p)).toMatchObject({ status: 'correct', detected: 2 });
+    const segs = [s, { start: 0.45, end: 0.8 }];
+    expect(classifyTones(f, segs, 'mandarin', [2, 1], p)[0].status).toBe('correct');
   });
-  test('on its own (end of a word) the full dip-and-rise still leans to a 3rd tone, not a pass', () => {
-    const r = classifyTone(f, s, 'mandarin', 2, p);
-    expect(r.detected).toBe(3);
-    expect(r.status).not.toBe('correct');
-  });
-  test('when a 3rd tone is asked for mid-word, saying it in full still counts', () => {
-    expect(classifyTone(f, s, 'mandarin', 3, p, true).status).toBe('correct');
+  test('when a 3rd tone is asked for, the same dip-and-rise still counts', () => {
+    expect(classifyTone(f, s, 'mandarin', 3, p).status).toBe('correct');
   });
 });

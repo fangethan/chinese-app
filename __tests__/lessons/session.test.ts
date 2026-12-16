@@ -101,10 +101,10 @@ test('retry repeats the same exercise and changes nothing else', () => {
   expect(nextExercise(s)).toEqual(ex);
 });
 
-test('6 wrong spoken attempts mark an item struggling; it stops being scheduled and the unit can finish', () => {
+test('4 wrong spoken attempts mark an item struggling; it stops being scheduled and the unit can finish', () => {
   const { s, log, finished } = run(createSession(unit(3), rng(7)), (ex) => (ex.itemId === 'i1' && ex.kind !== 'tone-id' ? 'wrong' : 'correct'));
   expect(finished).toBe(true);
-  expect(log.filter((e) => e.itemId === 'i1' && e.kind !== 'tone-id')).toHaveLength(6);
+  expect(log.filter((e) => e.itemId === 'i1' && e.kind !== 'tone-id')).toHaveLength(4);
   expect(sessionSummary(s).struggling).toEqual(['i1']);
 });
 

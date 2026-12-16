@@ -39,7 +39,7 @@ export interface Session {
 /** Correct attempts needed per item. */
 export const CORRECT_TO_LEARN = 3;
 /** Wrong spoken attempts before an item is set aside (flagged for review). */
-export const WRONG_LIMIT = 6;
+export const WRONG_LIMIT = 4;
 /** After a correct attempt, the item waits this many steps (= at least 2 other exercises in between). */
 const GAP_AFTER_CORRECT = 3;
 

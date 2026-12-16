@@ -39,18 +39,22 @@ const SAME_WORD: Record<string, string[]> = {
 export const sameChar = (heard: string, want: string) => heard === want || (SAME_WORD[want] ?? []).includes(heard);
 
 /**
- * Strict sound check from a transcript: the characters heard must equal the item exactly.
- * A transcript of a different length fails every character. `heard` is kept so the
- * screen can show what was recognised (e.g. a same-sounding character).
+ * Sound check from a transcript: each character of the item passes if it was heard, in order. An extra
+ * character (a filler such as 嗯, a particle) or a dropped one fails only itself, not the whole word. `heard`
+ * is kept so the screen can show what was recognised (e.g. a same-sounding character).
  */
 export function transcriptOutcome(transcript: string, reference: string): SoundOutcome {
   const heard = [...cleanTranscript(withTwo(transcript, reference))];
   const want = [...reference];
   const pass: SoundResult = { accuracy: 100, errorType: 'None' };
   const miss: SoundResult = { accuracy: 0, errorType: 'Mispronunciation' };
-  const perSyllable = heard.length === want.length
-    ? want.map((c, i) => (sameChar(heard[i], c) ? { ...pass } : { ...miss }))
-    : want.map(() => ({ ...miss }));
+  let j = 0;
+  const perSyllable = want.map((c) => {
+    const k = heard.findIndex((h, i) => i >= j && sameChar(h, c));
+    if (k < 0) return { ...miss };
+    j = k + 1;
+    return { ...pass };
+  });
   // `raw`: the transcript as the recognizer wrote it (open answers match against it, e.g. "2" → 两).
   return { ok: true, perSyllable, heard: heard.join(''), raw: transcript };
 }

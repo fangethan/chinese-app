@@ -14,6 +14,8 @@ const MAX_INTERNAL_GAP_S = 0.06;
  */
 const NEUTRAL_MAX_CHAO_RANGE = 3.5;
 const MIN_CONFIDENCE = 0.15;
+/** The expected tone passes if its fit is within this fraction of the best tone's (beginners land near, not on). */
+const CLOSE_ENOUGH = 0.25;
 const OCTAVE_ST = 9;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */
 const CANTONESE_LEVEL: Tone[] = [1, 3, 6];
@@ -42,7 +44,7 @@ function distance(contour: number[], target: number[], heightWeight: number): nu
 }
 
 export function classifyTone(
-  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile, midWord = false,
+  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile,
 ): ToneResult {
   const inSeg = frames.filter((f) => f.t >= seg.start && f.t <= seg.end);
   const expectedChao = TEMPLATES[lang][expected];
@@ -82,23 +84,24 @@ export function classifyTone(
     return unsure(null, 0); // level-tone height can't be judged without calibration
   }
 
-  const heightWeight = profile.calibrated ? 1 : 0.25;
+  const heightWeight = profile.calibrated && lang === 'cantonese' ? 1 : 0.25;
   const scores: { tone: Tone; d: number }[] = [];
   for (const [k, chao] of Object.entries(TEMPLATES[lang])) {
     const tone = Number(k) as Tone;
     let d = distance(contour, templateSemitones(chao!, profile), heightWeight);
-    if (lang === 'mandarin' && tone === 3) {
-      const low = distance(contour, templateSemitones(MANDARIN_T3_ALT, profile), heightWeight);
-      // Mid-word a 3rd tone is said low with no rise, so a dip that rises at the end is a (slow) 2nd tone, not a 3rd.
-      d = midWord && expected !== 3 ? low : Math.min(d, low);
-    }
+    if (lang === 'mandarin' && tone === 3) d = Math.min(d, distance(contour, templateSemitones(MANDARIN_T3_ALT, profile), heightWeight));
     scores.push({ tone, d });
   }
   scores.sort((a, b) => a.d - b.d);
   const [best, second] = scores;
   const confidence = second.d === 0 ? 0 : Math.max(0, Math.min(1, (second.d - best.d) / second.d));
 
-  // A close call that leans to the expected tone passes; one that leans away is unsure, never wrong.
+  // Close enough passes: learners are imprecise, so the expected tone wins if it fits nearly as well as the best.
+  const exp = scores.find((s) => s.tone === expected)!;
+  if (best.tone !== expected && exp.d - best.d <= CLOSE_ENOUGH * exp.d) {
+    return { expected, detected: expected, confidence, status: 'correct', contour, target };
+  }
+  // A close call that leans away is unsure, never wrong.
   if (confidence < MIN_CONFIDENCE && best.tone !== expected) return unsure(best.tone, confidence);
   if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(best.tone)) {
     return unsure(best.tone, confidence); // heard a level tone, but its height can't be judged
@@ -115,7 +118,7 @@ export function classifyTone(
 export function classifyTones(
   frames: PitchFrame[], segs: Segment[], lang: Language, tones: Tone[], profile: SpeakerProfile,
 ): ToneResult[] {
-  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile, i < segs.length - 1));
+  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
   if (lang !== 'mandarin') return results;
   const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
   for (let i = 0; i + 1 < segs.length; i++) {
