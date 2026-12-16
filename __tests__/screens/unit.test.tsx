@@ -1,4 +1,4 @@
-import { Pressable, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -157,12 +157,18 @@ test('◀ Previous shows the last word again for practice, and coming back keeps
   expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ step: 2 }));
 });
 
-test('◀ Previous is hidden while you are recording, so only one microphone is ever on', async () => {
+test('◀ Previous is unusable while you are recording (one microphone), but keeps its place so Stop does not jump', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   await answerNext(view); // say a; next is say b
   expect(await view.findByText('◀ Previous')).toBeTruthy();
   await fireEvent.press(await view.findByText(/^start recording /));
-  expect(view.queryByText('◀ Previous')).toBeNull();
+  const back = view.getByText('◀ Previous', { includeHiddenElements: true });
+  // On screen the opacities of all its parents multiply: it is invisible only if one of them is 0.
+  let opacity = 1;
+  for (let node = back.parent; node; node = node.parent) opacity *= StyleSheet.flatten(node.props.style)?.opacity ?? 1;
+  expect(opacity).toBe(0);
+  await fireEvent.press(back);
+  expect(view.queryByText('Looking back · practice only')).toBeNull();
 });
 
 test('◀ Previous is hidden when it would show the word you are being asked right now', async () => {
