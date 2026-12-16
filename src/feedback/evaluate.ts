@@ -7,13 +7,13 @@ const MISSING: SoundResult = { accuracy: 0, errorType: 'Omission' };
 
 /**
  * Merge tone and sound results into per-syllable verdicts. Learners speak slowly and unevenly, so a syllable whose
- * tone couldn't be judged gets the benefit of the doubt; only an attempt with no judgeable tone at all is retried.
+ * tone couldn't be judged gets the benefit of the doubt, as long as most of the attempt could be judged.
  */
 export function evaluate(
   syllables: Syllable[], seg: SegmentResult, tones: ToneResult[] | null, sound: SoundOutcome,
 ): Evaluation {
   if (!seg.ok) return { kind: 'retry', reason: seg.reason };
-  if (!tones || tones.length !== syllables.length || tones.every((t) => t.status === 'unsure')) {
+  if (!tones || tones.length !== syllables.length || tones.filter((t) => t.status === 'unsure').length * 2 > tones.length) {
     return { kind: 'retry', reason: 'unsure' };
   }
   const verdicts: SyllableVerdict[] = syllables.map((syllable, i) => {

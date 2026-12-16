@@ -22,6 +22,12 @@ describe('evaluate', () => {
     expect(e).toEqual({ kind: 'retry', reason: 'unsure' });
   });
 
+  test('most tones unsure -> retry: too little was judged to grade (e.g. 2 of 3, or uncalibrated Cantonese level tones)', () => {
+    const e = evaluate([syl('唔', 'm', 4), syl('該', 'goi', 1), syl('晒', 'saai', 3)], segOk(3),
+      [tr(4, 4, 'correct'), tr(1, null, 'unsure'), tr(3, null, 'unsure')], noSound);
+    expect(e).toEqual({ kind: 'retry', reason: 'unsure' });
+  });
+
   test('one unclear syllable gets the benefit of the doubt: the rest is graded, not thrown away', () => {
     const e = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, null, 'unsure')], noSound));
     expect(e.verdicts.map((v) => v.pass)).toEqual([true, true]);
