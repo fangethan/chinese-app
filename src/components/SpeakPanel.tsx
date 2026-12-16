@@ -351,7 +351,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
             {phase.evaluation.verdicts.map((v, i) => <SyllableRow key={i} lang={lang} verdict={v} />)}
           </View>
           {phase.correction && <Text style={[styles.message, { color: t.text }]}>{phase.correction}</Text>}
-          <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} />
+          <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} calibrated={!!phase.profile?.calibrated} />
           {phase.sound.ok && phase.sound.heard !== undefined && phase.sound.heard !== phase.target.text && phase.correction && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard)}</Text>
           )}

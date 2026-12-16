@@ -6,8 +6,12 @@ import { useTheme } from '../ui/theme';
 const H = 140;
 const RANGE = 10; // ± semitones shown
 
-/** Per syllable: dashed = correct tone shape, solid = your voice. */
-export function PitchChart({ verdicts, width }: { verdicts: SyllableVerdict[]; width: number }) {
+/**
+ * Per syllable: dashed = correct tone shape, solid = your voice. Until the voice is calibrated the tone is judged
+ * by its shape, hardly its height, so the correct tone is drawn starting where your voice starts: the gap shows
+ * only what was judged (up, down, flat or dip).
+ */
+export function PitchChart({ verdicts, width, calibrated }: { verdicts: SyllableVerdict[]; width: number; calibrated: boolean }) {
   const t = useTheme();
   const n = verdicts.length;
   const cell = width / n;
@@ -22,7 +26,7 @@ export function PitchChart({ verdicts, width }: { verdicts: SyllableVerdict[]; w
           <Line key={`d${i}`} x1={i * cell} y1={0} x2={i * cell} y2={H} stroke={i ? t.line : 'transparent'} strokeWidth={1} />
         ))}
         {verdicts.map((v, i) => (
-          <Polyline key={`t${i}`} points={pts(v.tone.target, i)} fill="none" stroke={t.target} strokeWidth={3} strokeDasharray="6,5" />
+          <Polyline key={`t${i}`} points={pts(calibrated ? v.tone.target : v.tone.target.map((x) => x - v.tone.target[0] + v.tone.contour[0]), i)} fill="none" stroke={t.target} strokeWidth={3} strokeDasharray="6,5" />
         ))}
         {verdicts.map((v, i) => (
           <Polyline key={`u${i}`} points={pts(v.tone.contour, i)} fill="none" stroke={v.pass ? t.good : t.bad} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
