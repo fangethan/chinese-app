@@ -1,4 +1,4 @@
-import { Pressable, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 
@@ -163,6 +163,10 @@ test('◀ Previous is unusable while you are recording (one microphone), but kee
   expect(await view.findByText('◀ Previous')).toBeTruthy();
   await fireEvent.press(await view.findByText(/^start recording /));
   const back = view.getByText('◀ Previous', { includeHiddenElements: true });
+  // On screen the opacities of all its parents multiply: it is invisible only if one of them is 0.
+  let opacity = 1;
+  for (let node = back.parent; node; node = node.parent) opacity *= StyleSheet.flatten(node.props.style)?.opacity ?? 1;
+  expect(opacity).toBe(0);
   await fireEvent.press(back);
   expect(view.queryByText('Looking back · practice only')).toBeNull();
 });

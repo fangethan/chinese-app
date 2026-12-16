@@ -131,11 +131,12 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       {/* Not when it would show the word being asked right now (a peek at the answer). While recording it can't be
           used (one microphone) but keeps its space, so the Stop button doesn't jump up under the finger. */}
       {previous && previous.id !== item.id && (
-        <Tap accessibilityRole="button" onPress={() => setLookingBack(true)} disabled={busy}
-          accessibilityElementsHidden={busy} importantForAccessibility={busy ? 'no-hide-descendants' : 'auto'}
-          style={[styles.back, busy && styles.invisible]}>
-          <Text style={{ color: t.accent, fontSize: 16 }}>◀ Previous</Text>
-        </Tap>
+        <View pointerEvents={busy ? 'none' : 'auto'} accessibilityElementsHidden={busy}
+          importantForAccessibility={busy ? 'no-hide-descendants' : 'auto'} style={busy && styles.invisible}>
+          <Tap accessibilityRole="button" onPress={() => setLookingBack(true)} style={styles.back}>
+            <Text style={{ color: t.accent, fontSize: 16 }}>◀ Previous</Text>
+          </Tap>
+        </View>
       )}
       <Text style={[styles.kind, { color: t.muted }]}>{KIND_LABEL[exercise.kind]}</Text>
 
