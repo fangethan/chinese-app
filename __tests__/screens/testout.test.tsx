@@ -8,9 +8,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 let mockOutcomeFor: (itemId: string) => 'correct' | 'wrong' = () => 'correct';
 let mockTonesOnly = false;
 jest.mock('../../src/components/SpeakPanel', () => ({
-  SpeakPanel: ({ item, mode, onResult }: any) => {
+  SpeakPanel: ({ item, mode, hints = true, onResult }: any) => {
     const { Pressable: P, Text: T } = require('react-native');
-    return <P onPress={() => onResult({ outcome: mockOutcomeFor(item.id), tonesOnly: mockTonesOnly })}><T>{`answer ${mode} ${item.id}`}</T></P>;
+    return <P onPress={() => onResult({ outcome: mockOutcomeFor(item.id), tonesOnly: mockTonesOnly })}><T>{`answer ${mode} ${item.id}${hints ? ' with hints' : ''}`}</T></P>;
   },
 }));
 

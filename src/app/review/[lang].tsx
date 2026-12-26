@@ -51,7 +51,8 @@ export default function ReviewScreen() {
   const onContinue = () => {
     if (!entry || !answer || advancing.current) return;
     advancing.current = true;
-    const outcome = answer.outcome === 'correct' ? 'correct' : 'wrong';
+    // Said with the hint: not remembered, so it comes back sooner.
+    const outcome = answer.outcome === 'correct' && !answer.hinted ? 'correct' : 'wrong';
     const rating = gradeFrom({ outcome, tonesOnly: answer.tonesOnly, score: answer.score ?? 0, firstTry });
     recordReview(lang, entry.item.id, rating, new Date()).catch(() => {});
     if (outcome === 'wrong') setMissed((m) => [...m, entry]);
