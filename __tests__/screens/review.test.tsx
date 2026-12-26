@@ -7,10 +7,11 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock'));
 let mockOutcome: (id: string) => 'correct' | 'wrong' | 'retry' = () => 'correct';
 let mockTonesOnly = false;
+let mockHinted = false;
 jest.mock('../../src/components/SpeakPanel', () => ({
   SpeakPanel: ({ item, mode, onResult }: any) => {
     const { Pressable: P, Text: T } = require('react-native');
-    return <P onPress={() => onResult({ outcome: mockOutcome(item.id), tonesOnly: mockTonesOnly, score: 100 })}><T>{`answer ${mode} ${item.id}`}</T></P>;
+    return <P onPress={() => onResult({ outcome: mockOutcome(item.id), tonesOnly: mockTonesOnly, hinted: mockHinted, score: 100 })}><T>{`answer ${mode} ${item.id}`}</T></P>;
   },
 }));
 
@@ -31,7 +32,7 @@ async function learnedLongAgo() {
   return entries;
 }
 
-beforeEach(async () => { await AsyncStorage.clear(); mockOutcome = () => 'correct'; mockTonesOnly = false; });
+beforeEach(async () => { await AsyncStorage.clear(); mockOutcome = () => 'correct'; mockTonesOnly = false; mockHinted = false; });
 
 test('each due word is asked once from the English; answers reschedule it (wrong comes back sooner)', async () => {
   const entries = await learnedLongAgo();
@@ -62,6 +63,16 @@ test('three "try again" on one word count as a miss, and a later pass can’t un
   await view.findByText(`2 / ${entries.length}`);
   const card = (await loadCards('mandarin'))[entries[0].item.id];
   expect(card.due.getTime()).toBeLessThan(Date.now() + 1.5 * DAY); // graded Again
+});
+
+test('a word said with a hint wasn’t remembered: it comes back as soon as a missed one', async () => {
+  const entries = await learnedLongAgo();
+  mockHinted = true;
+  const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
+  await fireEvent.press(await view.findByText(/^answer recall /));
+  await fireEvent.press(await view.findByText('Continue'));
+  await view.findByText(`2 / ${entries.length}`);
+  expect((await loadCards('mandarin'))[entries[0].item.id].due.getTime()).toBeLessThan(Date.now() + 1.5 * DAY);
 });
 
 test('a pass with sounds not checked (offline) is graded Hard, not Good', async () => {

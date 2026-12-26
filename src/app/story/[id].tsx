@@ -76,7 +76,6 @@ export default function StoryScreen() {
           exercises={exercises}
           findItem={(eid) => questionOf(eid)?.example}
           answersFor={(eid) => questionOf(eid)?.answers}
-          hints={false}
           header={(ex) => {
             const q = questionOf(ex.itemId);
             return q ? <Question q={q} /> : null;

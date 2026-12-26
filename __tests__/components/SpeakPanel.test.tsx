@@ -119,6 +119,31 @@ test('recall: English only until the first graded attempt, then the answer is re
   expect(view.getByText('▶ Native')).toBeTruthy();
 });
 
+test('recall: 💡 Hint shows the word, how it sounds and its voice before you speak, and the answer says a hint was used', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(true);
+  const view = await screen('recall');
+  await fireEvent.press(view.getByText('💡 Hint'));
+  expect(view.getByText('妈')).toBeTruthy();
+  expect(view.getByText('mā')).toBeTruthy();
+  expect(view.getByText('▶ Native')).toBeTruthy();
+  expect(view.queryByText('💡 Hint')).toBeNull();
+  expect(onResult).not.toHaveBeenCalled();
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', hinted: true }));
+});
+
+test('recall without the hint is not marked as hinted; other modes and tests offer none', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+  mockEvaluation = graded(true);
+  const view = await screen('recall');
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', hinted: false }));
+  expect((await screen('say')).queryByText('💡 Hint')).toBeNull();
+  const Test = () => <SpeakPanel item={item} mode="recall" hints={false} />;
+  expect((await renderRouter({ index: Test }, { initialUrl: '/' })).queryByText('💡 Hint')).toBeNull();
+});
+
 test('shadow: plays the native voice once by itself', async () => {
   const view = await screen('shadow');
   await view.findByLabelText('Record');
@@ -319,7 +344,7 @@ test('a graded result includes its score (daily review uses it to tell Easy from
   mockEvaluation = graded(true);
   const view = await screen('say');
   await attempt(view);
-  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false, score: 100 });
+  expect(onResult).toHaveBeenLastCalledWith({ outcome: 'correct', tonesOnly: false, score: 100, hinted: false });
 });
 
 test('shadow: ▶ Both plays the native line, then your recording (one after the other)', async () => {

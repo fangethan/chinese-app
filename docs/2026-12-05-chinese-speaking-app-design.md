@@ -217,7 +217,8 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 
 **Units (~5–10 min).** Each unit teaches a handful of items (words, syllables or phrases) through these steps, in order:
 1. **Say it** — model voice, then say it, scored.
-2. **Recall it** — English only, say the Chinese; model plays after the attempt.
+2. **Recall it** — English only, say the Chinese; model plays after the attempt. Stuck? **💡 Hint** shows the word and its
+   sounds first (2026-12-27): it still counts in a lesson, but in Daily review the word comes back sooner. No hints in tests.
 3. **Shadow it** — a phrase plays, repeat straight away.
 4. **Use it** — mini-dialogue: Sheng speaks one side, the learner the other (Stage 1).
 

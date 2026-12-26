@@ -38,13 +38,13 @@ type Phase =
   | { kind: 'error'; message: string };
 
 export type SpeakMode = 'say' | 'recall' | 'shadow';
-/** `score`: the graded attempt's score (0–100), when there was one. */
-export interface SpeakResult { outcome: Outcome; tonesOnly: boolean; score?: number }
+/** `score`: the graded attempt's score (0–100), when there was one. `hinted`: Recall it, with 💡 Hint used first. */
+export interface SpeakResult { outcome: Outcome; tonesOnly: boolean; score?: number; hinted?: boolean }
 
 /**
  * The speak-and-feedback panel shared by free practice and lessons.
  * - say: word, romanisation and native voice shown up front.
- * - recall: English only until the first graded attempt (say it from memory).
+ * - recall: English only until the first graded attempt (say it from memory), or until 💡 Hint is tapped.
  * - shadow: the native voice plays once by itself; repeat straight away.
  */
 export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers, hints = true, onBusyChange }: {
@@ -56,7 +56,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
    * The learner's answer is graded against whichever accepted answer they said.
    */
   answers?: PracticeItem[];
-  /** Answer your way: offer 💡 Ideas and example answers. Off for story questions, where they'd give the answer away. */
+  /** Offer 💡 Hint (Recall it), 💡 Ideas and example answers (Answer your way). Off in tests: they'd give the answer away. */
   hints?: boolean;
   /** Told when recording or checking starts and stops (so nothing else uses the microphone meanwhile). */
   onBusyChange?: (busy: boolean) => void;
@@ -67,6 +67,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [modelError, setModelError] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(mode !== 'recall' && !answers);
+  const [hinted, setHinted] = useState(false);
   /** Answer your way, switched to the example (no transcript to tell which answer was said). */
   const [guided, setGuided] = useState(!answers);
   const [ideas, setIdeas] = useState(false);
@@ -198,7 +199,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           setRevealed(true);
           recordAttempt(lang, confusionsFrom(target, evaluation, sound)).catch(() => {});
           const passed = evaluation.verdicts.every((v) => v.pass);
-          report({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score });
+          report({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score, hinted });
         } else {
           report({ outcome: 'retry', tonesOnly: false });
         }
@@ -247,6 +248,11 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {revealed && <Text style={[styles.roman, { color: t.text }]}>{roman}</Text>}
       <Text style={[{ color: revealed ? t.muted : t.text, textAlign: 'center' }, !revealed && styles.prompt]}>{item.english}</Text>
       {!revealed && !openMode && <Text style={{ color: t.muted, textAlign: 'center' }}>Say it in {lang === 'mandarin' ? 'Mandarin' : 'Cantonese'}</Text>}
+      {!revealed && !openMode && hints && (
+        <View style={styles.buttons}>
+          <SecondaryButton label="💡 Hint" accessibilityLabel="Hint: show how to say it" disabled={busy} onPress={() => { setHinted(true); setRevealed(true); }} />
+        </View>
+      )}
       {openMode && phase.kind !== 'result' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
           <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>{hints ? 'Answer your way' : 'Answer aloud'}</Text>
