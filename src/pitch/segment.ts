@@ -4,7 +4,7 @@ export type SegmentResult = { ok: true; segments: Segment[] } | { ok: false; rea
 
 const GAP_S = 0.03;
 const MIN_RUN_S = 0.06;
-const MIN_VOICED_S = 0.15;
+const MIN_VOICED_S = 0.1;
 const MAX_ADJUST = 2;
 
 /** Frame-index runs of voicing; short unvoiced gaps are bridged. */

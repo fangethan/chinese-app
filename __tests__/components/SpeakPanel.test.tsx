@@ -103,6 +103,18 @@ test('a long word heard right with one tone off counts: it reports correct, show
   expect(mockSpeakParts).not.toHaveBeenCalled();
 });
 
+test('every word heard right but no tone clear enough to check: it counts, and says the tones were not checked', async () => {
+  mockSound = { ok: true, perSyllable: Array.from({ length: 2 }, () => ({ accuracy: 100, errorType: 'None' })), heard: '妈妈' };
+  const [v] = (graded(true) as Extract<Evaluation, { kind: 'graded' }>).verdicts;
+  const unclear = { ...v, tone: { ...v.tone, detected: null, status: 'unsure' as const } };
+  mockEvaluation = { kind: 'graded', score: 100, soundChecked: true, verdicts: [unclear, unclear] };
+  const view = await screen('say');
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct' }));
+  expect(view.getByText('Every word was heard right. The tones weren’t clear enough to check this time.')).toBeTruthy();
+  expect(view.queryByText(/correct tone/)).toBeNull(); // no pitch chart: there is no pitch to show
+});
+
 test('"try again" reports retry', async () => {
   mockSound = { ok: false, reason: 'offline' };
   mockEvaluation = { kind: 'retry', reason: 'silence' };

@@ -189,6 +189,12 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - A set of the user's own recordings of deliberate mistakes (wrong tone, wrong initial such as z/zh, wrong final, dropped syllable) plus careful correct attempts, kept outside the public repo (they are the user's voice).
 - A test runs every recording through the same scoring: every mistake must fail, every correct attempt must pass. `SOUND_PASS` and tone thresholds are tuned against it. Tests that need Azure skip when no key is present.
 
+**Fairer marking (2026-12-27).** A native speaker's own recordings got every tone "right" in only 68% of 887 words, so good attempts were being failed.
+- Inside a word, a Mandarin 2nd tone only has to rise and a 4th only has to fall: a tone there starts from where the last one ended. That gets the native speaker to 86%.
+- A phrase where every word was heard right counts, unless every tone was off. The slips are still shown.
+- If its tones were too short or quiet to measure, it still counts, and the screen says the tones weren't checked.
+- A single syllable still needs its tone: there it's what tells one word from another. A short, sharp 4th tone (0.1 s of voice) is now heard instead of "I didn't hear you".
+
 **Repetition** (Plans 2 and 3, moved ahead of shadowing/translate).
 - Inside a lesson a word is done only after it's said correctly several times, spread through the lesson (not back to back).
 - Across days, FSRS review (6.6); failures come back sooner.
