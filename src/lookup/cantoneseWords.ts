@@ -1,4 +1,7 @@
-/** What people say where to-jyutping has another reading: in the phrasebook's sentences, and everyday words. Checked by hand. */
+/**
+ * What people say where to-jyutping has another reading: in the phrasebook's sentences, and everyday words. Checked by hand.
+ * A single character's reading is for that character looked up alone; in a sentence it depends on the word it's in.
+ */
 export const CANTONESE_READINGS: Record<string, string> = {
   一位: 'jat1 wai2',
   兩位: 'loeng5 wai2',
