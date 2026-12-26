@@ -4,6 +4,9 @@ export const RETRY_COPY = {
   unsure: "I couldn't tell the tone clearly — try again.",
 } as const;
 
+/** The words were heard right, but the voice was too short or quiet to measure its tones. */
+export const TONES_UNCLEAR_COPY = 'Every word was heard right. The tones weren’t clear enough to check this time.';
+
 /** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
   offline: 'No internet, so HoneyTalk can only check your tones, not your sounds.',

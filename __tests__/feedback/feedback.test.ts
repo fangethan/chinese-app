@@ -36,6 +36,18 @@ describe('evaluate', () => {
     const w = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 4, 'wrong'), tr(3, null, 'unsure')], noSound));
     expect(w.verdicts.map((v) => v.pass)).toEqual([false, true]);
   });
+  test('every word of a phrase heard right counts, even when its tones could not be measured', () => {
+    const zaoshanghao = [syl('早', 'zao', 3), syl('上', 'shang', 5), syl('好', 'hao', 3)];
+    const heard = (...accuracy: number[]): SoundOutcome =>
+      ({ ok: true, perSyllable: accuracy.map((a) => ({ accuracy: a, errorType: a ? 'None' : 'Mispronunciation' })) });
+    const mismatch = { ok: false as const, reason: 'mismatch' as const };
+    const e = graded(evaluate(zaoshanghao, mismatch, null, heard(100, 100, 100)));
+    expect(passes(e)).toBe(true);
+    expect(e.verdicts.map((v) => v.tone.status)).toEqual(['unsure', 'unsure', 'unsure']);
+    // One word not heard right, or a single syllable (its tone is the word): say it again.
+    expect(evaluate(zaoshanghao, mismatch, null, heard(100, 0, 100))).toEqual({ kind: 'retry', reason: 'mismatch' });
+    expect(evaluate([syl('妈', 'ma', 1)], mismatch, null, heard(100))).toEqual({ kind: 'retry', reason: 'mismatch' });
+  });
   test('tones correct, sound unavailable -> graded pass, score 100', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
     expect(e.verdicts[0].pass).toBe(true);
@@ -55,15 +67,14 @@ describe('evaluate', () => {
     const said = (n: number, off: number, sound: SoundOutcome) => graded(evaluate(
       Array.from({ length: n }, () => syl('好', 'hao', 3)), segOk(n),
       Array.from({ length: n }, (_, i) => (i < off ? tr(3, 4, 'wrong') : tr(3, 3, 'correct'))), sound));
-    test('every word heard right: one tone in three may be off', () => {
-      expect(passes(said(3, 1, heard(3)))).toBe(true);
-      expect(passes(said(3, 2, heard(3)))).toBe(false);
-      expect(passes(said(6, 2, heard(6)))).toBe(true);
+    test('every word heard right: it counts unless every tone was off', () => {
+      expect(passes(said(3, 2, heard(3)))).toBe(true);
+      expect(passes(said(2, 1, heard(2)))).toBe(true);
+      expect(passes(said(3, 3, heard(3)))).toBe(false);
+      expect(passes(said(2, 2, heard(2)))).toBe(false);
     });
-    test('one- and two-syllable words still need every tone', () => {
+    test('a single syllable needs its tone: it is what tells one word from another', () => {
       expect(passes(said(1, 1, heard(1)))).toBe(false);
-      expect(passes(said(2, 1, heard(2)))).toBe(false);
-      expect(passes(said(2, 0, heard(2)))).toBe(true);
     });
     test('a word that was not heard right, or not checked, gets no allowance', () => {
       expect(passes(said(3, 0, heard(3, 2)))).toBe(false);

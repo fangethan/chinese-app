@@ -18,7 +18,7 @@ import { SyllableRow } from './SyllableRow';
 import { PitchChart } from './PitchChart';
 import { useTheme } from '../ui/theme';
 import type { Evaluation, SoundOutcome, SpeakerProfile, SyllableVerdict } from '../types';
-import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL } from '../feedback/copy';
+import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL, TONES_UNCLEAR_COPY } from '../feedback/copy';
 import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
 import { matchAnswer } from '../lessons/openAnswer';
@@ -242,6 +242,12 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     ? [...new Set([0, 1, 2, 3].map((k) => Math.floor((k * answers.length) / 4)))].map((i) => answers[i])
     : [];
 
+  const calibrateLink = lang === 'cantonese' && calibrated === false && (
+    <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16, textAlign: 'center' }}>
+      Calibrate your voice so Cantonese level tones can be checked
+    </Link>
+  );
+
   return (
     <View style={styles.page}>
       {revealed && <Text style={[styles.hanzi, { color: t.text }]}>{shown.text}</Text>}
@@ -326,11 +332,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       {phase.kind === 'result' && phase.evaluation.kind === 'retry' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
           <Text style={[styles.message, { color: t.text }]}>{RETRY_COPY[phase.evaluation.reason]}</Text>
-          {phase.evaluation.reason === 'unsure' && lang === 'cantonese' && calibrated === false && (
-            <Link href="/calibrate?lang=cantonese" style={{ color: t.accent, fontSize: 16 }}>
-              Calibrate your voice so Cantonese level tones can be checked
-            </Link>
-          )}
+          {phase.evaluation.reason === 'unsure' && calibrateLink}
         </View>
       )}
 
@@ -364,7 +366,12 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
             {phase.evaluation.verdicts.map((v, i) => <SyllableRow key={i} lang={lang} verdict={v} />)}
           </View>
           {phase.correction && <Text style={[styles.message, { color: t.text }]}>{phase.correction}</Text>}
-          <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} calibrated={!!phase.profile?.calibrated} />
+          {phase.evaluation.verdicts.every((v) => v.tone.status === 'unsure') ? (
+            <>
+              <Text style={[styles.message, { color: t.text }]}>{TONES_UNCLEAR_COPY}</Text>
+              {calibrateLink}
+            </>
+          ) : <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} calibrated={!!phase.profile?.calibrated} />}
           {phase.sound.ok && phase.sound.heard !== undefined && phase.sound.heard !== phase.target.text && phase.correction && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard)}</Text>
           )}

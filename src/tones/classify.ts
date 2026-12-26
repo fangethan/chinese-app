@@ -8,6 +8,11 @@ const MIN_COVERAGE_CREAKY_THIRD = 0.3;
 /** From voicing onset to segment end, at least this much must be voiced (catches whispered/creaky ends). */
 const MIN_TAIL_COVERAGE = 0.7;
 const MAX_INTERNAL_GAP_S = 0.06;
+/** Less voice than this can't show a tone (a neutral one is short anyway). */
+const MIN_JUDGED_S = 0.12;
+/** Mid-word, how far (semitones) a Mandarin 2nd tone must rise from its lowest point, and a 4th tone fall. */
+const MIN_RISE = 2;
+const MIN_FALL = 2.5;
 /**
  * A neutral tone may move at most this many Chao steps: a light fall after a 3rd tone passes (the app's own Slow
  * 早上好 falls ~2.8), a full stressed 4th-tone fall (5→1) doesn't.
@@ -43,8 +48,18 @@ function distance(contour: number[], target: number[], heightWeight: number): nu
   return shape / contour.length + heightWeight * Math.abs(mc - mt);
 }
 
+/**
+ * Mid-word, a tone starts from wherever the last one ended, so its shape is rarely the textbook one (a native 前 in 空前
+ * comes down before it rises). What counts is where it goes: a 2nd tone rises, a 4th tone falls.
+ */
+function goesTheRightWay(contour: number[], tone: Tone): boolean {
+  const end = mean(contour.slice(-2));
+  return tone === 2 ? end - Math.min(...contour) >= MIN_RISE : tone === 4 && Math.max(...contour.slice(0, -3)) - end >= MIN_FALL;
+}
+
+/** `midWord`: another syllable comes before this one. */
 export function classifyTone(
-  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile,
+  frames: PitchFrame[], seg: Segment, lang: Language, expected: Tone, profile: SpeakerProfile, midWord = false,
 ): ToneResult {
   const inSeg = frames.filter((f) => f.t >= seg.start && f.t <= seg.end);
   const expectedChao = TEMPLATES[lang][expected];
@@ -98,9 +113,11 @@ export function classifyTone(
 
   // Close enough passes: learners are imprecise, so the expected tone wins if it fits nearly as well as the best.
   const exp = scores.find((s) => s.tone === expected)!;
-  if (best.tone !== expected && exp.d - best.d <= CLOSE_ENOUGH * exp.d) {
+  if (best.tone !== expected
+    && (exp.d - best.d <= CLOSE_ENOUGH * exp.d || (midWord && lang === 'mandarin' && goesTheRightWay(contour, expected)))) {
     return { expected, detected: expected, confidence, status: 'correct', contour, target };
   }
+  if (best.tone !== expected && seg.end - seg.start < MIN_JUDGED_S) return unsure(best.tone, confidence);
   // A close call that leans away is unsure, never wrong.
   if (confidence < MIN_CONFIDENCE && best.tone !== expected) return unsure(best.tone, confidence);
   if (lang === 'cantonese' && !profile.calibrated && CANTONESE_LEVEL.includes(best.tone)) {
@@ -118,7 +135,7 @@ export function classifyTone(
 export function classifyTones(
   frames: PitchFrame[], segs: Segment[], lang: Language, tones: Tone[], profile: SpeakerProfile,
 ): ToneResult[] {
-  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile));
+  const results = segs.map((s, i) => classifyTone(frames, s, lang, tones[i], profile, i > 0));
   if (lang !== 'mandarin') return results;
   const hop = frames.length > 1 ? frames[1].t - frames[0].t : 0.01;
   for (let i = 0; i + 1 < segs.length; i++) {

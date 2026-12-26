@@ -190,3 +190,36 @@ describe('a slow 2nd tone that dips before it rises (a learner\'s 没 in 没关�
     expect(classifyTone(f, s, 'mandarin', 3, p).status).toBe('correct');
   });
 });
+
+describe('the second syllable of a word starts from where the first one ended', () => {
+  /** Two syllables, 0.3 s each, from pitch in semitones above 200 Hz. */
+  const word = (...syllables: number[][]): [PitchFrame[], { start: number; end: number }[]] => [
+    syllables.flatMap((st, k) => st.map((x, i) => ({ t: k * 0.3 + i * 0.03 + 0.005, hz: 200 * 2 ** (x / 12) }))),
+    syllables.map((_, k) => ({ start: k * 0.3, end: k * 0.3 + 0.29 })),
+  ];
+  const high = Array(10).fill(3);
+  // Measured from a native speaker's 空前 and 花色.
+  const qian = [-1.24, -3.48, -3.79, -3.73, -3.28, -3.03, -2.26, -0.91, 0.17, 1.17];
+  const se = [-0.12, -1.22, -1.77, -2.47, -3.22, -3.93, -4.65, -5.37, -6.1, -7];
+  const second = (st: number[], tone: Tone) => {
+    const [f, segs] = word(high, st);
+    return classifyTones(f, segs, 'mandarin', [1, tone], profileFromContour(f))[1];
+  };
+
+  test('a 2nd tone that comes down before it rises is right (前 in 空前)', () => {
+    expect(second(qian, 2)).toMatchObject({ status: 'correct', detected: 2 });
+  });
+  test('a 4th tone that falls from lower down is right (色 in 花色)', () => {
+    expect(second(se, 4)).toMatchObject({ status: 'correct', detected: 4 });
+  });
+  test('but it still has to rise, or to fall', () => {
+    expect(second(high, 2).status).toBe('wrong');
+    expect(second(qian, 4).status).toBe('wrong');
+    expect(second(se, 2).status).toBe('wrong');
+  });
+});
+
+test('a syllable with too little voice to judge is unsure, not wrong', () => {
+  const blip = { start: 0, end: 0.06 };
+  expect(classifyTone(chaoFrames([1, 1], base).slice(0, 6), blip, 'mandarin', 1, base).status).toBe('unsure');
+});

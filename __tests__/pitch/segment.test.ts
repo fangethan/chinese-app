@@ -36,8 +36,9 @@ test('all unvoiced -> silence', () => {
   expect(segmentSyllables(frames([['u', 100]]), 1)).toEqual({ ok: false, reason: 'silence' });
 });
 
-test('under 150 ms voiced -> silence', () => {
-  expect(segmentSyllables(frames([['v', 200, 10], ['u', 50]]), 1)).toEqual({ ok: false, reason: 'silence' });
+test('a short sharp syllable is heard (a native 大 has 0.14 s of voice); under 0.1 s is silence', () => {
+  expect(segmentSyllables(frames([['v', 200, 14], ['u', 50]]), 1).ok).toBe(true);
+  expect(segmentSyllables(frames([['v', 200, 9], ['u', 50]]), 1)).toEqual({ ok: false, reason: 'silence' });
 });
 
 test('five runs, expected 1 -> mismatch', () => {
