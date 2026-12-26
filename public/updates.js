@@ -4,13 +4,14 @@
   const sw = navigator.serviceWorker;
   if (!sw) return;
   const home = new URL('./', document.currentScript.src).pathname;
+  const onHome = () => location.pathname === home;
   let updating = !!sw.controller; // the very first visit has nothing to replace
   sw.addEventListener('controllerchange', () => {
-    if (updating) location.reload();
+    if (updating && onHome()) location.reload();
     updating = true;
   });
   sw.register(`${home}sw.js`).then((app) => {
-    const useNew = () => { if (app.waiting && location.pathname === home) app.waiting.postMessage('use now'); };
+    const useNew = () => { if (app.waiting && onHome()) app.waiting.postMessage('use now'); };
     app.addEventListener('updatefound', () => app.installing.addEventListener('statechange', useNew));
     // iOS can keep the app open in the background for days, so look again each time it comes back.
     document.addEventListener('visibilitychange', () => {

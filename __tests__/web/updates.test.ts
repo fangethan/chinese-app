@@ -60,3 +60,9 @@ test('the first visit does not reload', async () => {
   t.takesOver();
   expect(t.location.reload).not.toHaveBeenCalled();
 });
+
+test('a lesson open in another tab is not reloaded when the home screen switches', async () => {
+  const t = await open({ path: '/chinese-app/unit/m0-u1' });
+  t.takesOver();
+  expect(t.location.reload).not.toHaveBeenCalled();
+});
