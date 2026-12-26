@@ -79,7 +79,7 @@ test('▶ and 🐢 play the word in each language', async () => {
 test('a sentence is translated, with a word-by-word breakdown', async () => {
   mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我想喝粥' : '我想喝粥' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'I would like some porridge please');
+  await search(view, 'I would like to eat porridge');
   expect((await view.findAllByText('我想喝粥')).length).toBe(2); // Mandarin, and Cantonese (written)
   expect(view.getAllByText('喝').length).toBeGreaterThan(0);
   expect(view.getAllByText('粥').length).toBeGreaterThan(0);
@@ -102,7 +102,7 @@ test('translator not downloaded: one download card that says why, and a word-by-
 
 test('word by word is labelled as word meanings and cannot be played as a sentence', async () => {
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'Can i get a peach oolong milk tea less ice less sugar');
+  await search(view, 'Can i get my friend a peach oolong milk tea less ice less sugar');
   expect(await view.findByText('Word meanings, in English order — not a sentence')).toBeTruthy();
   expect(view.queryByLabelText('Say it all in Mandarin')).toBeNull();
   expect(view.queryByLabelText('Say it all in Cantonese slowly')).toBeNull();
@@ -111,7 +111,7 @@ test('word by word is labelled as word meanings and cannot be played as a senten
 test('no "translation isn’t available" text above the words', async () => {
   mockTranslate = async () => ({ ok: false, reason: 'unavailable' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'Can i get a peach oolong milk tea');
+  await search(view, 'Can i get my friend a peach oolong milk tea');
   await view.findByText('Word meanings, in English order — not a sentence');
   expect(view.queryByText(/isn’t available/)).toBeNull();
   expect(view.queryByLabelText('Mandarin sentence')).toBeNull(); // no empty translation box, only the word meanings
@@ -121,7 +121,7 @@ test('a failed download keeps the answer on screen and says to connect to Wi-Fi'
   mockPrepare.mockClear();
   mockPrepare.mockImplementation(async () => false);
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'I would like some porridge please');
+  await search(view, 'I would like to eat porridge');
   await fireEvent.press(await view.findByText(/Download/));
   expect(await view.findByText(/Wi-Fi/)).toBeTruthy();
   expect(view.getByText('Word meanings, in English order — not a sentence')).toBeTruthy();
@@ -164,12 +164,12 @@ test('⭐ saves a word to My words', async () => {
 test('a translated phrase can be saved whole to My words, without its punctuation', async () => {
   mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我要少冰少糖。' : '我要少冰少甜。' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'I want less ice and less sugar');
+  await search(view, 'I want it with less ice and less sugar');
   await fireEvent.press(await view.findByLabelText('Save phrase to My words'));
   expect(view.getByText('★ Saved')).toBeTruthy();
   const saved = JSON.parse((await AsyncStorage.getItem('mywords'))!);
   expect(saved[0]).toEqual({ simplified: '我要少冰少糖', traditional: '我要少冰少甜', pinyin: 'wo3 yao4 shao3 bing1 shao3 tang2',
-    jyutping: 'ngo5 jiu3 siu2 bing1 siu2 tim4', english: 'I want less ice and less sugar' });
+    jyutping: 'ngo5 jiu3 siu2 bing1 siu2 tim4', english: 'I want it with less ice and less sugar' });
 });
 
 test('no Save phrase for a translation review could never use (Latin letters, digits)', async () => {
@@ -200,7 +200,7 @@ test('only the language still missing is downloaded; a new search clears the car
   mockPrepare.mockClear();
   mockTranslate = async (_t, _f, to) => (to === 'zh-Hans' ? { ok: true, text: '我想喝粥' } : { ok: false, reason: 'needs-download' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'I would like some porridge please');
+  await search(view, 'I would like to eat porridge');
   await fireEvent.press(await view.findByText(/Download/));
   expect(mockPrepare).toHaveBeenCalledTimes(1);
   await search(view, 'chopsticks');
@@ -253,7 +253,7 @@ test('a voice that fails shows its message once, not under both languages', asyn
   mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '我想喝粥' : '我想食粥' });
   mockSpeakModel.mockImplementationOnce(async () => { throw new Error('no voice'); });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, 'I would like some porridge please');
+  await search(view, 'I would like to eat porridge');
   await fireEvent.press(within(await view.findByLabelText('Cantonese sentence')).getByLabelText('Say it all in Cantonese'));
   expect(await view.findAllByText('The voice didn’t play. Try again.')).toHaveLength(1);
 });
@@ -362,4 +362,13 @@ test('similar phrases are offered; tapping one shows it', async () => {
   expect(view.queryByText('The voice didn’t play. Try again.')).toBeNull(); // not left over from the last phrase
   expect(within(view.getByLabelText('Mandarin phrase')).getByText('我对坚果过敏。')).toBeTruthy();
   expect(view.queryByText('Similar phrases')).toBeNull();
+});
+
+test('an order is a whole sentence in Chinese word order, with word cards that match what was ordered', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'less ice peach oolong milk tea, two please');
+  const mandarin = within(await view.findByLabelText('Mandarin phrase'));
+  expect(mandarin.getByText('我要两杯蜜桃乌龙奶茶，少冰。')).toBeTruthy();
+  expect(mandarin.getByText('oolong')).toBeTruthy(); // not "black dragon"
+  expect(within(view.getByLabelText('Cantonese phrase')).getByText('oolong')).toBeTruthy();
 });

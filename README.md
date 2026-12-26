@@ -10,6 +10,7 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
 - **Practice:** daily review, weak-spot drills, shadowing, free practice, and scenarios (Restaurant, Taxi, Family dinner).
 - **Look it up:** English or Chinese in, both languages out, with pronunciation and voices:
   - a dictionary, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), both offline;
+  - food and drink **orders** as whole sentences in Chinese word order, offline ("one peach oolong milk tea less sugar less ice" → 我要一杯蜜桃乌龙奶茶，少糖、少冰。); the dishes and options it knows are in `src/lookup/orders.ts`;
   - on the iPhone, Apple's translation of any other sentence, and reading Chinese from photos.
 
 Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
@@ -48,7 +49,9 @@ In Safari: **Share → Add to Home Screen**, open it from the Home Screen, then 
 After that it works offline, and it switches to a new version by itself a few seconds after opening (never during a lesson). Recordings and progress stay on the phone; **Settings → Move your progress** copies progress between the two.
 
 - Sounds are checked by [SenseVoice](https://github.com/modelscope/FunASR) (run on the phone by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)), not Apple.
-- Not included: translating sentences that aren't in the phrasebook, and reading text in photos (both are Apple features for apps).
+- **Look it up on the web** has the dictionary (English or Chinese: "milk tea" → 奶茶) and the phrasebook, in both languages with voices.
+  It also writes out food and drink orders. For any other sentence it shows similar phrases and what each word means, not a translated sentence.
+- Only in the iPhone app: translating any sentence, and reading Chinese from photos (both use Apple features that websites can't).
 - Where the web needs different code, a `.web.ts` file sits next to the iPhone one. `npm run web:build` builds it into `dist/`;
   every merge to `master` publishes it (`.github/workflows/web.yml`).
 

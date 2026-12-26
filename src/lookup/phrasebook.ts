@@ -2,17 +2,18 @@ import { getScenarios, getStages } from '../content/course';
 import type { Language } from '../types';
 import { toSimplified } from './dictionary';
 import { didYouMean } from './englishBreakdown';
+import { findOrder } from './orders';
 import { TRAVEL_PHRASES } from './travelPhrases';
 
 /**
  * Whole phrases written in advance (travel phrases and the lessons' own), found however casually they are typed:
- * "wheres the loo" → "Where's the toilet?". Offline, on the iPhone and the web.
+ * "wheres the loo" → "Where's the toilet?". Orders (orders.ts) are put together on the spot. Offline, on the iPhone and the web.
  */
 export interface Phrase {
   english: string;
   mandarin: string;
   cantonese: string;
-  /** Travel phrases only: the Traditional characters people in Taiwan read. */
+  /** Travel phrases and orders only: the Traditional characters people in Taiwan read. */
   taiwan?: string;
 }
 
@@ -119,6 +120,8 @@ export function findPhrases(typed: string): { exact?: Phrase; close: Phrase[] } 
       exact = exactly(words.join(' '));
     }
   }
+  const order = !exact && !single && findOrder(typed);
+  if (order) exact = { ...order, mandarin: toSimplified(order.taiwan) };
   if (exact || !words.length) return { exact, close: [] };
 
   const total = (list: string[]) => list.reduce((n, w) => n + weight(w), 0);

@@ -297,6 +297,7 @@ export default function Lookup() {
 
   const phraseCard = (p: Phrase) => {
     const saved = asPhrase(p.english, p.mandarin, p.cantonese);
+    const asked = meaningWords(p.english);
     return (
       <View style={{ gap: 12 }}>
         <View style={{ gap: 4 }}>
@@ -304,10 +305,10 @@ export default function Lookup() {
           <Text style={[styles.h, { color: t.text }]}>{p.english}</Text>
         </View>
         {section('Mandarin', 'Mandarin phrase', <>
-          {sentence(p.mandarin, 'mandarin')}
+          {sentence(p.mandarin, 'mandarin', asked)}
           {p.taiwan && <Text style={{ color: t.muted }}>To show someone in Taiwan: <Text style={{ color: t.text, fontSize: 20 }}>{p.taiwan}</Text></Text>}
         </>)}
-        {section('Cantonese', 'Cantonese phrase', sentence(p.cantonese, 'cantonese'))}
+        {section('Cantonese', 'Cantonese phrase', sentence(p.cantonese, 'cantonese', asked))}
         {saved && savePhrase(saved)}
       </View>
     );
