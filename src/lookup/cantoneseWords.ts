@@ -1,4 +1,44 @@
 /**
+ * What people say where to-jyutping has another reading: in the phrasebook's sentences, and everyday words. Checked by hand.
+ * A single character's reading is for that character looked up alone; in a sentence it depends on the word it's in.
+ */
+export const CANTONESE_READINGS: Record<string, string> = {
+  一位: 'jat1 wai2',
+  兩位: 'loeng5 wai2',
+  三位: 'saam1 wai2',
+  四位: 'sei3 wai2',
+  訂咗位: 'deng6 zo2 wai2',
+  空房: 'hung1 fong2',
+  房卡: 'fong2 kaat1',
+  唔要袋: 'm4 jiu3 doi2',
+  人坐: 'jan4 co5',
+  睇下: 'tai2 haa5',
+  用下: 'jung6 haa5',
+  悠遊卡: 'jau4 jau4 kaat1',
+  坐喺: 'co5 hai2',
+  坐船: 'co5 syun4',
+  坐巴士: 'co5 baa1 si2',
+  坐的士: 'co5 dik1 si2',
+  坐火車: 'co5 fo2 ce1',
+  坐地鐵: 'co5 dei6 tit3',
+  便宜: 'pin4 ji4',
+  阿姨: 'aa3 ji1',
+  雞排: 'gai1 paai4',
+  使: 'sai2',
+  嗎: 'maa3',
+  房: 'fong2',
+  扔: 'wing1',
+  淡: 'taam5',
+  粒: 'lap1',
+  腸: 'coeng2',
+  著: 'zoek3',
+  袋: 'doi2',
+  訂: 'deng6',
+  位: 'wai2',
+  處: 'cyu3',
+};
+
+/**
  * Everyday words where spoken Cantonese uses a different word from Mandarin (Mandarin simplified → Cantonese,
  * traditional). Checked by hand; each reading comes from CC-Canto or to-jyutping (see the tests).
  * Look it up shows these as the Cantonese side, e.g. 什么 → 乜嘢, 他 → 佢, 去冰 → 走冰.
