@@ -7,7 +7,6 @@ import { clearSession, saveSession } from '../lessons/savedSession';
 import type { PracticeItem } from '../content/types';
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
 import { useAnswer } from '../lessons/useAnswer';
-import { ToneIdExercise } from './ToneIdExercise';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
 import { unitAfter } from '../lessons/upNext';
@@ -15,7 +14,7 @@ import { useTheme } from '../ui/theme';
 import { PrimaryButton } from '../ui/PrimaryButton';
 import { Tap } from '../ui/Tap';
 
-const KIND_LABEL = { 'tone-id': 'Hear it', say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
+const KIND_LABEL = { say: 'Say it', recall: 'Recall it', shadow: 'Shadow it', use: 'Use it' } as const;
 
 /**
  * Runs one unit: exercises chosen by the session scheduler until every item is learned.
@@ -140,11 +139,9 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
       )}
       <Text style={[styles.kind, { color: t.muted }]}>{KIND_LABEL[exercise.kind]}</Text>
 
-      {exercise.kind === 'tone-id'
-        ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : exercise.kind === 'use'
-          ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} onBusyChange={setBusy} />
-          : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
+      {exercise.kind === 'use'
+        ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} onBusyChange={setBusy} />
+        : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
 
       {answer && (
         <PrimaryButton label="Continue" onPress={onContinue} />
