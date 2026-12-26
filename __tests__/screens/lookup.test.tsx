@@ -415,4 +415,5 @@ test('searches what is in the box when Search is tapped, even if autocorrect cha
   await fireEvent.changeText(await view.findByLabelText('Search'), 'wheres the lo');
   await fireEvent(view.getByLabelText('Search'), 'submitEditing', { nativeEvent: { text: 'wheres the loo' } });
   expect(await view.findByText("Where's the toilet?")).toBeTruthy();
+  expect(view.getByLabelText('Search').props.value).toBe('wheres the loo');
 });

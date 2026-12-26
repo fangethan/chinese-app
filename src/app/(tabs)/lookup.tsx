@@ -352,7 +352,12 @@ export default function Lookup() {
           setQuery(q);
           if (!q.trim()) clear();
         }}
-        onSubmitEditing={(e) => run(e.nativeEvent.text)}
+        onSubmitEditing={(e) => {
+          // What's in the box now: autocorrect can change the last word in the same instant.
+          const { text } = e.nativeEvent;
+          setQuery(text);
+          return run(text);
+        }}
         placeholder="Type English or Chinese, e.g. porridge"
         placeholderTextColor={t.muted}
         returnKeyType="search"

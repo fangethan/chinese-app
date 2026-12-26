@@ -38,7 +38,7 @@ let queue: Promise<unknown> = Promise.resolve();
 /** English into spoken Mandarin or Cantonese. */
 export function secondTranslation(text: string, lang: Language): Promise<string> {
   const result = queue.then(async () => {
-    // Sized for a sentence, not a document: the usual sizes take some 300 MB more, too close to an iPhone 13's limit.
+    // Working space for a sentence, not a document.
     const mine = (loaded ??= initLlama({ model: model().uri, n_ctx: 512, n_batch: 64, n_ubatch: 64, n_gpu_layers: 99, use_mlock: false }));
     const context = await mine.catch((e: unknown) => { loaded = null; throw e; });
     const { text: out } = await context.completion({
