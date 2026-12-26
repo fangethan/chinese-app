@@ -97,8 +97,6 @@ function load() {
   return (book = { ways, weight: (x) => Math.log(1 + ways.length / (uses.get(x) ?? 1)) });
 }
 
-export const allPhrases = (): Phrase[] => [...new Set(load().ways.map((w) => w.phrase))];
-
 const CLOSE = 0.55;
 const MAX_CLOSE = 3;
 

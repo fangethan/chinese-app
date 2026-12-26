@@ -353,7 +353,13 @@ test('similar phrases are offered; tapping one shows it', async () => {
   await search(view, "i'm allergic to sesame");
   expect(await view.findByText('Similar phrases')).toBeTruthy();
   expect(view.queryByLabelText('Mandarin phrase')).toBeNull();
-  await fireEvent.press(view.getByText("I'm allergic to nuts"));
+  mockSpeakModel.mockRejectedValueOnce(new Error('no sound'));
+  await fireEvent.press(view.getByText("I'm allergic to peanuts"));
+  await fireEvent.press(view.getByLabelText('Say it all in Mandarin'));
+  expect(await view.findByText('The voice didn’t play. Try again.')).toBeTruthy();
+  await search(view, "i'm allergic to sesame");
+  await fireEvent.press(await view.findByText("I'm allergic to nuts"));
+  expect(view.queryByText('The voice didn’t play. Try again.')).toBeNull(); // not left over from the last phrase
   expect(within(view.getByLabelText('Mandarin phrase')).getByText('我对坚果过敏。')).toBeTruthy();
   expect(view.queryByText('Similar phrases')).toBeNull();
 });

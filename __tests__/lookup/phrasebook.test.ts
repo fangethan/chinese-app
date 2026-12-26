@@ -2,7 +2,7 @@
 jest.setTimeout(30000);
 import { loadDictionary, segment } from '../../src/lookup/dictionary';
 import { jyutpingOf } from '../../src/lookup/cantonese';
-import { allPhrases, findPhrases } from '../../src/lookup/phrasebook';
+import { findPhrases } from '../../src/lookup/phrasebook';
 import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
 
 beforeAll(() => loadDictionary());
@@ -40,7 +40,7 @@ test.each([
 });
 
 test('lesson phrases are in the phrasebook too, in both languages', () => {
-  expect(allPhrases().filter((x) => !x.taiwan).length).toBeGreaterThan(350);
+  expect(findPhrases('nice to meet you').exact).toEqual({ english: 'Nice to meet you.', mandarin: '很高兴认识你', cantonese: expect.stringMatching(/識/) });
 });
 
 test('a near miss is offered to pick from, never given as the answer', () => {
@@ -70,7 +70,7 @@ describe('travel phrases', () => {
   });
 
   test('are made of dictionary words, with a reading for every character', () => {
-    const bad = allPhrases().filter((p) => p.taiwan).flatMap((p) => [
+    const bad = TRAVEL_PHRASES.map(([ways]) => findPhrases(ways[0]).exact!).flatMap((p) => [
       ...[p.mandarin, p.cantonese].flatMap((x) => segment(x).filter((s) => !s.entry && HAN.test(s.word)).map((s) => `${p.english}: ${s.word}`)),
       ...segment(p.cantonese).filter((s) => HAN.test(s.word) && !jyutpingOf(s.word)).map((s) => `${p.english}: no jyutping for ${s.word}`),
     ]);

@@ -80,6 +80,18 @@ export default function Lookup() {
     loadDictionary().then(() => setDictReady(true)).catch(() => setDictReady(true));
   }, []);
 
+  /** An empty page, and the number of the search that may now fill it. */
+  const clear = () => {
+    setBusy(false);
+    setDownloads([]);
+    setDownloadError(false);
+    setSayError(null);
+    setFound(null);
+    setOpen(null);
+    setView({ kind: 'idle' });
+    return ++request.current;
+  };
+
   const needs = (r: TranslateResult, from: string, to: string): Download[] =>
     !r.ok && r.reason === 'needs-download' ? [{ from, to, label: labelFor(to) }] : [];
 
@@ -93,10 +105,8 @@ export default function Lookup() {
     />
   );
 
-  const showChinese = async (text: string, id = ++request.current) => {
+  const showChinese = async (text: string, id = clear()) => {
     setBusy(true);
-    setDownloads([]);
-    setFound(null);
     try {
       await loadDictionary();
       const hasTrad = segment(text).some((x) => x.entry && x.entry.traditional === x.word && x.entry.simplified !== x.word);
@@ -104,7 +114,6 @@ export default function Lookup() {
       const english = await translate(text, from, 'en');
       if (id !== request.current) return;
       setDownloads(needs(english, from, 'en'));
-      setOpen(null);
       setView({ kind: 'chinese', text, english });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
@@ -116,11 +125,8 @@ export default function Lookup() {
 
   const run = async (q: string) => {
     const text = q.trim();
-    const id = ++request.current;
-    setDownloads([]);
-    setDownloadError(false);
-    setSayError(null);
-    if (!text) { setView({ kind: 'idle' }); setBusy(false); return; }
+    const id = clear();
+    if (!text) return;
     if (HAN.test(text)) { await showChinese(text, id); return; }
     setBusy(true);
     try {
@@ -128,8 +134,6 @@ export default function Lookup() {
       if (id !== request.current) return;
       // Shown at once: a phrase doesn't wait for the translator.
       setFound(findPhrases(text));
-      setOpen(null);
-      setView({ kind: 'idle' });
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
       if (hits.length > 0 && wordsCount <= 2) {
@@ -145,7 +149,6 @@ export default function Lookup() {
       const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
-      setOpen(null);
       const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
       const pieces = breakDownEnglish(text);
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
@@ -163,9 +166,8 @@ export default function Lookup() {
     const uri = await pickPhoto(source);
     if (uri === 'denied') { setView({ kind: 'camera-denied' }); return; }
     if (!uri) return;
-    const id = ++request.current;
+    const id = clear();
     setBusy(true);
-    setFound(null);
     try {
       const lines = await readChineseLines(uri);
       if (id !== request.current) return;
@@ -177,13 +179,9 @@ export default function Lookup() {
 
   /** A similar phrase, picked. */
   const showPhrase = (p: Phrase) => {
-    request.current++;
-    setBusy(false);
-    setDownloads([]);
+    clear();
     setQuery(p.english);
     setFound({ exact: p, close: [] });
-    setOpen(null);
-    setView({ kind: 'idle' });
   };
 
   /** One tap downloads every language still missing (iOS shows its own prompt for each). */
@@ -324,7 +322,7 @@ export default function Lookup() {
         value={query}
         onChangeText={(q) => {
           setQuery(q);
-          if (!q.trim()) { request.current++; setBusy(false); setDownloads([]); setDownloadError(false); setView({ kind: 'idle' }); setFound(null); setOpen(null); }
+          if (!q.trim()) clear();
         }}
         onSubmitEditing={() => run(query)}
         placeholder="Type English or Chinese, e.g. porridge"
@@ -424,7 +422,7 @@ export default function Lookup() {
         </View>
       )}
 
-      {view.kind === 'idle' && !open && !found && myWords.length > 0 && (
+      {view.kind === 'idle' && !busy && !open && !found && myWords.length > 0 && (
         <View style={{ gap: 8 }}>
           <Text style={[styles.h, { color: t.text }]}>My words</Text>
           {myWords.map((w) => (
