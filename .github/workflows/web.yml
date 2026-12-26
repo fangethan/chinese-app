@@ -1,0 +1,46 @@
+name: Web version
+
+# Publishes the web version to GitHub Pages: https://fangethan.github.io/chinese-app/
+# It is only the app itself; a learner's recordings and progress stay in their own browser.
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # After npm ci, which empties node_modules.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/sensevoice
+          key: sensevoice-${{ hashFiles('scripts/build-web.mjs') }}
+      - run: npm run web:build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v5

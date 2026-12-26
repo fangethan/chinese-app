@@ -25,9 +25,9 @@ export interface SoundResult {
   end?: number;
 }
 export type SoundOutcome =
-  /** `heard`: the characters Apple's recognizer heard (sounds are checked by matching them). */
+  /** `heard`: the characters the recognizer heard (sounds are checked by how they are read). */
   | { ok: true; perSyllable: SoundResult[]; heard?: string; raw?: string }
-  | { ok: false; reason: 'offline' | 'not-allowed' | 'unavailable' | 'unsupported' | 'error' };
+  | { ok: false; reason: 'offline' | 'not-downloaded' | 'not-allowed' | 'unavailable' | 'unsupported' | 'error' };
 export interface SyllableVerdict { syllable: Syllable; tone: ToneResult; sound: SoundResult | null; pass: boolean }
 export type Evaluation =
   | { kind: 'graded'; verdicts: SyllableVerdict[]; score: number; soundChecked: boolean }

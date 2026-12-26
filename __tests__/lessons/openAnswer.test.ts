@@ -24,15 +24,21 @@ test('an exact answer matches, with spelling variants and digits', () => {
   expect(matchAnswer('30块', answers)).toEqual({ kind: 'match', item: answers[4] });
 });
 
+test('an answer heard as same-sounding characters still matches; the exact answer wins over a same-sounding one', () => {
+  expect(matchAnswer('我是没国人', answers)).toEqual({ kind: 'match', item: answers[0] });
+  const trade = expandAnswers('mandarin', 'T', [{ text: '我要买', roman: 'wo3 yao4 mai3' }, { text: '我要卖', roman: 'wo3 yao4 mai4' }], {});
+  expect(matchAnswer('我要卖', trade)).toEqual({ kind: 'match', item: trade[1] });
+});
+
 test('a near miss of a listed answer is an attempt at it (graded, and fails)', () => {
-  expect(matchAnswer('我是没国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
+  expect(matchAnswer('我是飞国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
 });
 
 test('a near miss is at most one character off, on answers of 3+ characters (no meaning-reversing guesses)', () => {
   const yesNo = expandAnswers('mandarin', 'Y', [{ text: '有', roman: 'you3' }, { text: '没有', roman: 'mei2 you3' }], {});
   expect(matchAnswer('我有', yesNo).kind).toBe('none'); // not "没有"
   expect(matchAnswer('我是印度人', answers).kind).toBe('none'); // two characters off: not "我是美国人"
-  expect(matchAnswer('我是没国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
+  expect(matchAnswer('我是飞国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
 });
 
 test('anything else is not an answer the app can check, with the closest one to show', () => {

@@ -1,7 +1,7 @@
 import type { Language } from '../types';
 import type { PracticeItem } from '../content/types';
 import { buildItems, type Raw } from '../content/practice';
-import { cleanTranscript, sameChar, withTwo } from '../feedback/transcript';
+import { cleanTranscript, soundMatcher, withTwo } from '../feedback/transcript';
 
 /** An accepted-answer pattern: `{slot}` is replaced by each word in that slot's list (design §7k). */
 /** `spoken`: tones as said, when the automatic tone changes get it wrong (as content `spoken`). */
@@ -38,7 +38,7 @@ export type AnswerMatch =
 
 /**
  * Which accepted answer the learner said. Never judges meaning:
- * - match: the transcript is exactly one of the answers (spelling variants allowed);
+ * - match: the transcript is one of the answers, or sounds the same;
  * - attempt: one character off an answer of 3+ characters (a mispronounced answer, graded and failed) —
  *   never a guess between answers that mean different things (我有 is not 没有);
  * - none: not an answer the app can check.
@@ -49,9 +49,13 @@ export function matchAnswer(transcript: string, answers: PracticeItem[]): Answer
   const same = (a: PracticeItem) => {
     const h = heardFor(a);
     const w = [...a.text];
-    return h.length === w.length ? w.filter((c, i) => sameChar(h[i], c)).length : -1;
+    if (h.length !== w.length) return -1;
+    const alike = soundMatcher(h.join(''), a.text, a.lang);
+    return w.filter((_, i) => alike(i, i)).length;
   };
-  for (const a of answers) if (same(a) === [...a.text].length) return { kind: 'match', item: a };
+  // The same characters first, so 买 and 卖 (one sound, two answers) aren't mixed up.
+  const match = answers.find((a) => heardFor(a).join('') === a.text) ?? answers.find((a) => same(a) === [...a.text].length);
+  if (match) return { kind: 'match', item: match };
   let best = answers[0];
   let bestScore = -1;
   for (const a of answers) {

@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useTheme } from '../ui/theme';
 
 /** Settings → About & credits: licences the dictionaries require us to show. */
@@ -13,10 +13,12 @@ export default function Credits() {
       {p('Look it up uses CC-CEDICT by MDBG (mdbg.net/chinese/dictionary?page=cc-cedict), modified (pointer-only entries removed, compacted), shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).')}
       {p('Spoken Cantonese words and readings: CC-Canto and the CC-CEDICT Cantonese readings by Pleco Software (cantonese.org), modified, shared under CC BY-SA 3.0 (creativecommons.org/licenses/by-sa/3.0).')}
       {p('Cantonese readings: to-jyutping (BSD-2-Clause).')}
+      {Platform.OS === 'web' && <Text style={[styles.h, { color: t.text }]}>Sound checking</Text>}
+      {Platform.OS === 'web' && p('SenseVoiceSmall by FunASR, Alibaba Group (github.com/modelscope/FunASR), under the FunASR Model License 1.1, run on this phone by sherpa-onnx (github.com/k2-fsa/sherpa-onnx, Apache-2.0).')}
       <Text style={[styles.h, { color: t.text }]}>Checking the course</Text>
       {p('Course sentences are checked against sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr).')}
       <Text style={[styles.h, { color: t.text }]}>Apple</Text>
-      {p('Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
+      {p(Platform.OS === 'web' ? 'Voices are the ones built into this phone.' : 'Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
     </ScrollView>
   );
 }

@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -12,6 +12,9 @@ jest.mock('../../src/offline/readiness', () => ({
   offlineReadiness: async () => mockReady,
   translationTarget: async (l: string) => (l === 'mandarin' ? 'zh-Hans' : 'zh-Hant'),
 }));
+// The web version has a word check of its own to download; the iPhone app doesn't.
+let mockDownload: ((onProgress: (p: number) => void) => Promise<void>) | null = null;
+jest.mock('../../src/offline/wordCheck', () => ({ get downloadWordCheck() { return mockDownload; } }));
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
   prepareTranslation: (...a: unknown[]) => mockPrepare(...a),
@@ -24,6 +27,7 @@ import Credits from '../../src/app/credits';
 const Stub = () => <Text>stub</Text>;
 const routes = { settings: Settings, diagnostics: Stub, calibrate: Stub, credits: Credits };
 beforeEach(() => {
+  mockDownload = null;
   void AsyncStorage.clear();
   mockReady = {
     mandarin: { voice: 'Tingting', sounds: true, translation: true },
@@ -91,4 +95,31 @@ test('Appearance: pick System, Light or Dark', async () => {
   expect(set).toHaveBeenLastCalledWith('unspecified');
   expect(view.getByLabelText('Appearance: System').props.accessibilityRole).toBe('radio');
   set.mockRestore();
+});
+
+test('web version: the word check downloads with its progress, and a stopped download can be tried again', async () => {
+  mockReady.mandarin.sounds = false;
+  let fail: (e: Error) => void = () => {};
+  mockDownload = (onProgress) => new Promise((_, reject) => { onProgress(40); fail = reject; });
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  await fireEvent.press(await view.findByText(/^Download sound checking/));
+  expect(view.getByText(/Downloading: 40%/)).toBeTruthy();
+  await act(async () => fail(new Error('offline')));
+  expect(view.getByText(/The download stopped/)).toBeTruthy();
+
+  mockDownload = async () => { mockReady = { ...mockReady, mandarin: { ...mockReady.mandarin, sounds: true } }; };
+  await fireEvent.press(view.getByText(/^Download sound checking/));
+  expect(view.queryByText(/^Download sound checking/)).toBeNull();
+});
+
+test('progress pasted from another copy replaces this one; anything else is refused', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  await fireEvent.press(await view.findByText('Paste progress'));
+  await fireEvent.changeText(view.getByLabelText('Progress to paste'), 'hello');
+  await fireEvent.press(view.getByText('Replace progress here'));
+  expect(view.getByText(/isn’t a complete HoneyTalk copy/)).toBeTruthy();
+  await fireEvent.changeText(view.getByLabelText('Progress to paste'), '{"app":"HoneyTalk progress","data":{"mywords":"[]"}}');
+  await fireEvent.press(view.getByText('Replace progress here'));
+  expect(view.getByText(/Your progress is here now/)).toBeTruthy();
+  expect(await AsyncStorage.getItem('mywords')).toBe('[]');
 });

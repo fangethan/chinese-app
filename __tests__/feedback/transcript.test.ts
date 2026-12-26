@@ -1,4 +1,8 @@
-import { transcriptOutcome } from '../../src/feedback/transcript';
+import { transcriptOutcome as outcome } from '../../src/feedback/transcript';
+import type { Language } from '../../src/types';
+
+/** Reads the text as Mandarin unless the test says Cantonese. */
+const transcriptOutcome = (heard: string, want: string, lang: Language = 'mandarin') => outcome(heard, want, lang);
 
 const pass = { accuracy: 100, errorType: 'None' };
 const miss = { accuracy: 0, errorType: 'Mispronunciation' };
@@ -34,13 +38,13 @@ test('digits from the recognizer count as the Chinese numerals they stand for', 
 
 test('a heard "2" matches 两/兩 (two of something), but not inside a bigger number', () => {
   expect(per(transcriptOutcome('2个', '两个')).every((r) => r.errorType === 'None')).toBe(true);
-  expect(per(transcriptOutcome('2個', '兩個')).every((r) => r.errorType === 'None')).toBe(true);
+  expect(per(transcriptOutcome('2個', '兩個', 'cantonese')).every((r) => r.errorType === 'None')).toBe(true);
   expect(per(transcriptOutcome('2', '二'))[0].errorType).toBe('None');
   expect(per(transcriptOutcome('12个', '两个')).every((r) => r.errorType === 'None')).toBe(false);
 });
 
 test('everyday spellings of the same word count (喇/啦, 呀/啊, 嘢/野, 哋/地, 週/周, 伙記/夥計, 埋單/買單)', () => {
-  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  const ok = (heard: string, want: string, lang: Language = 'cantonese') => per(transcriptOutcome(heard, want, lang)).every((r) => r.errorType === 'None');
   expect(ok('太貴啦', '太貴喇')).toBe(true);
   expect(ok('係咪啊', '係咪呀')).toBe(true);
   expect(ok('乜野', '乜嘢')).toBe(true);
@@ -58,26 +62,44 @@ test('the raw transcript is kept (open answers match against it, e.g. "2" for �
 });
 
 test('same-sound Cantonese spellings dictation uses: 中意/鐘意 for 鍾意, 面 for 麵', () => {
-  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  const ok = (heard: string, want: string, lang: Language = 'cantonese') => per(transcriptOutcome(heard, want, lang)).every((r) => r.errorType === 'None');
   expect(ok('我中意睇書', '我鍾意睇書')).toBe(true);
   expect(ok('鐘意', '鍾意')).toBe(true);
   expect(ok('我想食面', '我想食麵')).toBe(true);
 });
 
 test('same-sound spellings: 他/她 (both tā), and the Cantonese particles 啦 喎 囉 㗎 as dictation writes them', () => {
-  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
-  expect(ok('他想买鞋子', '她想买鞋子')).toBe(true);
+  const ok = (heard: string, want: string, lang: Language = 'cantonese') => per(transcriptOutcome(heard, want, lang)).every((r) => r.errorType === 'None');
+  expect(ok('他想买鞋子', '她想买鞋子', 'mandarin')).toBe(true);
   expect(ok('要食藥喇', '要食藥啦')).toBe(true);
   expect(ok('聽日會落雨喔', '聽日會落雨喎')).toBe(true);
   expect(ok('八十蚊咯', '八十蚊囉')).toBe(true);
   expect(ok('包早餐架', '包早餐㗎')).toBe(true);
-  expect(ok('她', '你')).toBe(false);
+  expect(ok('她', '你', 'mandarin')).toBe(false);
 });
 
 test('Hong Kong spellings dictation also uses: 支 for 枝, 訓 for 瞓, 翻 for 返, 俾 for 畀', () => {
-  const ok = (heard: string, want: string) => per(transcriptOutcome(heard, want)).every((r) => r.errorType === 'None');
+  const ok = (heard: string, want: string, lang: Language = 'cantonese') => per(transcriptOutcome(heard, want, lang)).every((r) => r.errorType === 'None');
   expect(ok('要一支', '要一枝')).toBe(true);
   expect(ok('你幾點訓覺', '你幾點瞓覺')).toBe(true);
   expect(ok('翻工', '返工')).toBe(true);
   expect(ok('俾錢', '畀錢')).toBe(true); // lessons write the standard 畀; dictation often types 俾
+});
+
+describe('sounds are matched by how they are read, not by the character (tones are judged from pitch)', () => {
+  const ok = (heard: string, want: string, lang: Language) => per(transcriptOutcome(heard, want, lang)).map((r) => r.errorType === 'None');
+  test('Mandarin: a wrong tone or a same-sounding character still has the right sound', () => {
+    expect(ok('马', '妈', 'mandarin')).toEqual([true]);
+    expect(ok('在见', '再见', 'mandarin')).toEqual([true, true]);
+  });
+  test('Mandarin: a different consonant or vowel still fails', () => {
+    expect(ok('字', '是', 'mandarin')).toEqual([false]);
+    expect(ok('你号吗', '你会吗', 'mandarin')).toEqual([true, false, true]);
+    expect(ok('绿', '路', 'mandarin')).toEqual([false]); // lü is not lu
+  });
+  test('Cantonese: simplified characters (SenseVoice writes them) match the course’s traditional ones', () => {
+    expect(ok('唔该', '唔該', 'cantonese')).toEqual([true, true]);
+    expect(ok('对唔住', '對唔住', 'cantonese')).toEqual([true, true, true]);
+    expect(ok('多街', '多謝', 'cantonese')).toEqual([true, false]);
+  });
 });

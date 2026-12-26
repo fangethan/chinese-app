@@ -1,13 +1,17 @@
 import { useCallback, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
 import { currentUpdateState } from '../../updates/updateInfo';
 import { loadProfile } from '../../state/calibration';
 import { offlineReadiness, translationTarget, type LangReadiness } from '../../offline/readiness';
+import { downloadWordCheck } from '../../offline/wordCheck';
+import { DOWNLOAD_MB } from '../../speech/wordCheckModel';
+import { MoveProgress } from '../../components/MoveProgress';
 import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
 import { useTheme } from '../../ui/theme';
+import { SecondaryButton } from '../../ui/SecondaryButton';
 import { Tap } from '../../ui/Tap';
 import { setAppearance, useAppearance } from '../../state/appearance';
 import type { Language } from '../../types';
@@ -26,6 +30,8 @@ export default function Settings() {
   /** Which "how to fix" is open, e.g. "cantonese:voice". */
   const [howTo, setHowTo] = useState<string | null>(null);
   const [downloadFailed, setDownloadFailed] = useState<Language | null>(null);
+  /** The web version's word check: percent done while it downloads. */
+  const [wordCheck, setWordCheck] = useState<{ percent: number } | 'failed' | null>(null);
   useFocusEffect(useCallback(() => {
     let alive = true;
     loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
@@ -39,6 +45,17 @@ export default function Settings() {
     setDownloadFailed(null);
     const ok = await prepareTranslation('en', await translationTarget(lang)).catch(() => false);
     if (!ok) setDownloadFailed(lang);
+    setReady(await offlineReadiness().catch(() => ready));
+  };
+
+  const getWordCheck = async () => {
+    setWordCheck({ percent: 0 });
+    try {
+      await downloadWordCheck!((percent) => setWordCheck({ percent }));
+      setWordCheck(null);
+    } catch {
+      setWordCheck('failed');
+    }
     setReady(await offlineReadiness().catch(() => ready));
   };
 
@@ -123,10 +140,12 @@ export default function Settings() {
                   ? line(null, '? Sound checking: reinstall HoneyTalk from your Mac to check')
                   : r.sounds
                     ? line(true, '✓ Sound checking')
+                    : downloadWordCheck
+                      ? line(false, '✗ Sound checking (tones still checked)')
                     : line(false, '✗ Sound checking (tones still checked)', `${lang}:sounds`, `How to get ${name} sound checking offline`,
                       `Turn on Settings → General → Keyboard → Enable Dictation, and add the Chinese (${lang === 'mandarin' ? 'Simplified' : 'Cantonese'}) keyboard. On Wi-Fi, iPhone then downloads offline dictation. Some iPhones can’t do this for every language; your tones are always checked.`)}
                 {r.translation === null
-                  ? line(null, '– Sentence translation needs iOS 18 or newer')
+                  ? line(null, Platform.OS === 'web' ? '– Sentence translation is only in the iPhone app' : '– Sentence translation needs iOS 18 or newer')
                   : r.translation
                     ? line(true, '✓ Sentence translation')
                     : line(false, '✗ Sentence translation', undefined, undefined, undefined,
@@ -137,9 +156,19 @@ export default function Settings() {
           </View>
         );
       }))}
+      {downloadWordCheck && ready && !ready.mandarin.sounds && (
+        <View style={{ gap: 6 }}>
+          {wordCheck && wordCheck !== 'failed'
+            ? <Text style={{ color: t.text }}>Downloading: {wordCheck.percent}%. Keep HoneyTalk open.</Text>
+            : <SecondaryButton label={`Download sound checking (${DOWNLOAD_MB} MB)`} onPress={() => { void getWordCheck(); }} />}
+          {wordCheck === 'failed' && <Text style={{ color: t.bad }}>The download stopped. Try again on Wi-Fi: it carries on from where it got to.</Text>}
+        </View>
+      )}
       <Text style={[styles.note, { color: t.muted }]}>Lessons, review, your progress and the dictionary always work offline.</Text>
 
-      {section('This copy of HoneyTalk', (
+      {section('Move your progress', <MoveProgress />)}
+
+      {Platform.OS !== 'web' && section('This copy of HoneyTalk', (
         <>
           <Text style={{ color: t.text, fontSize: 16 }}>{codeLine}</Text>
           {until && left !== null && (

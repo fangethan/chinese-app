@@ -28,7 +28,11 @@ const MATCHES: Record<'en' | Language, (code: string) => boolean> = {
   cantonese: (c) => c === 'zh-hk' || c.startsWith('yue'),
 };
 
-const rank = (v: Voice) => (String(v.quality) === 'Default' ? 0 : 1);
+/** Apple's robotic Eloquence voices, by id (iPhone app) or by name (all a browser may give). */
+const ROBOTIC = /eloquence|^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
+/** Enhanced and Premium first, robotic last. Browsers only show quality in the id. */
+const rank = (v: Voice) =>
+  ROBOTIC.test(v.identifier) ? -1 : String(v.quality) === 'Default' && !/premium|enhanced/i.test(v.identifier) ? 0 : 1;
 
 /** Best installed voice for a language (Enhanced/Premium first). English falls back to any en-*. */
 export function pickVoice(voices: Voice[], lang: 'en' | Language): Voice | null {

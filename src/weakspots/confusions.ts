@@ -1,7 +1,6 @@
-import { pinyin } from 'pinyin-pro';
-import ToJyutpingModule from 'to-jyutping';
 import type { PracticeItem } from '../content/types';
 import type { Evaluation, Language, SoundOutcome } from '../types';
+import { readings } from '../tones/readings';
 
 /** One kind of mistake: a tone said as another, or a consonant/vowel heard as another (design §7i). */
 export interface Confusion { kind: 'tone' | 'initial' | 'final'; expected: string; heard: string }
@@ -10,8 +9,6 @@ export interface AttemptConfusions {
   /** What the attempt got right, e.g. "tone:3", "initial:zh" — these slowly clear matching weak spots. */
   correctTargets: string[];
 }
-
-const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
 const MANDARIN_INITIAL = /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])?(.*)$/;
 
@@ -51,16 +48,6 @@ export function splitSyllable(lang: Language, base: string): { initial: string; 
   return { initial: m[1] ?? '', final: m[2] ?? '' };
 }
 
-/** Toneless reading of one character, as the dictionary gives it. */
-function readingOf(lang: Language, char: string): string | null {
-  if (lang === 'mandarin') {
-    const r = pinyin(char, { toneType: 'none', type: 'array', v: true })[0];
-    return r ? r.replace(/v/g, 'ü') : null;
-  }
-  const r = ToJyutping.getJyutpingList(char)[0]?.[1] as string | null | undefined;
-  return r ? r.replace(/[1-6]$/, '') : null;
-}
-
 export const keyOf = (c: Confusion) => `${c.kind}:${c.expected}>${c.heard}`;
 
 /** Mistakes and correct targets from one graded attempt. */
@@ -86,7 +73,7 @@ export function confusionsFrom(item: PracticeItem, ev: Evaluation, sound: SoundO
         correctTargets.push(`initial:${want.initial}`, `final:${want.final}`);
         return;
       }
-      const reading = readingOf(lang, heard[i]);
+      const reading = readings(lang, heard[i])[0];
       if (!reading || (lang === 'mandarin' && !isMandarinSyllable(reading))) return;
       const got = splitSyllable(lang, reading);
       if (got.initial !== want.initial) mistakes.push({ kind: 'initial', expected: want.initial, heard: got.initial });

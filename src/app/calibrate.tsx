@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
-import { File } from 'expo-file-system';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
+import { MicHelp } from '../components/MicHelp';
+import { readRecording } from '../audio/readRecording';
 import { decodeWav } from '../audio/wav';
 import { trackPitch } from '../pitch/yin';
 import { medianHz, profileFromCalibration } from '../pitch/normalize';
@@ -41,7 +42,7 @@ export default function Calibrate() {
     }
     setBusy(true);
     try {
-      const { samples, sampleRate } = decodeWav(await new File(await rec.stop()).bytes());
+      const { samples, sampleRate } = decodeWav(await readRecording(await rec.stop()));
       const hz = medianHz(trackPitch(samples, sampleRate));
       if (!hz) { setMessage("I didn't hear you — try again."); return; }
       if (step === 'high') { setHighHz(hz); setStep('low'); return; }
@@ -63,8 +64,7 @@ export default function Calibrate() {
   if (rec.permission === 'denied') {
     return (
       <View style={[styles.page, { backgroundColor: t.bg }]}>
-        <Text style={{ color: t.text, textAlign: 'center' }}>HoneyTalk needs the microphone to calibrate.</Text>
-        <Tap onPress={() => Linking.openSettings()}><Text style={{ color: t.accent }}>Open Settings</Text></Tap>
+        <MicHelp />
       </View>
     );
   }

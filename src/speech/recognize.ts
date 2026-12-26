@@ -14,7 +14,7 @@ let current: { cancel: () => void } | null = null;
 /** Settles when the previous run's native task has ended (its `end` event), so its late events can't reach the next run. */
 let previousEnded: Promise<void> = Promise.resolve();
 
-function fromError(code: ExpoSpeechRecognitionErrorCode, ref: string, heard: string): SoundOutcome {
+function fromError(code: ExpoSpeechRecognitionErrorCode, ref: string, heard: string, lang: Language): SoundOutcome {
   switch (code) {
     case 'network': return { ok: false, reason: 'offline' };
     // Permission is checked before starting, so a native not-allowed is about the mic/permission;
@@ -23,7 +23,7 @@ function fromError(code: ExpoSpeechRecognitionErrorCode, ref: string, heard: str
     case 'service-not-allowed': return { ok: false, reason: 'unavailable' };
     case 'language-not-supported': return { ok: false, reason: 'unsupported' };
     case 'no-speech':
-    case 'speech-timeout': return transcriptOutcome(heard, ref); // judge whatever was heard (usually nothing: fails)
+    case 'speech-timeout': return transcriptOutcome(heard, ref, lang); // judge whatever was heard (usually nothing: fails)
     default: return { ok: false, reason: 'error' };
   }
 }
@@ -75,7 +75,7 @@ async function runCheck(
       ended = true;
       endSub.remove();
       markEnded();
-      finish(transcriptOutcome(heard(), referenceText));
+      finish(transcriptOutcome(heard(), referenceText, lang));
     });
     const subs: { remove: () => void }[] = [];
 
@@ -100,8 +100,8 @@ async function runCheck(
       ExpoSpeechRecognitionModule.addListener('result', (e) => {
         if (e.isFinal) finals.push(e.results[0]?.transcript ?? '');
       }),
-      ExpoSpeechRecognitionModule.addListener('nomatch', () => finish(transcriptOutcome(heard(), referenceText))),
-      ExpoSpeechRecognitionModule.addListener('error', (e) => finish(fromError(e.error, referenceText, heard()))),
+      ExpoSpeechRecognitionModule.addListener('nomatch', () => finish(transcriptOutcome(heard(), referenceText, lang))),
+      ExpoSpeechRecognitionModule.addListener('error', (e) => finish(fromError(e.error, referenceText, heard(), lang))),
     );
 
     try {

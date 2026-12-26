@@ -33,6 +33,17 @@ Pick your iPhone when asked. The first time, on the phone, go to **Settings → 
 
 **A free Apple ID install expires after 7 days.** When the app stops opening, plug in and rerun `npx expo run:ios --device`. Your progress is kept.
 
+## 2b. Web version (no 7-day limit, no Mac needed)
+
+https://fangethan.github.io/chinese-app/ is the same app in the browser, for when reinstalling isn't possible (e.g. travelling).
+In Safari: **Share → Add to Home Screen**, open it from the Home Screen, then **Settings → Download sound checking** once on Wi-Fi.
+After that it works offline. Recordings and progress stay on the phone; **Settings → Move your progress** copies progress between the two.
+
+- Sounds are checked by [SenseVoice](https://github.com/modelscope/FunASR) (run on the phone by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)), not Apple.
+- Not included: whole-sentence translation and reading text in photos (both are Apple features for apps).
+- Where the web needs different code, a `.web.ts` file sits next to the iPhone one. `npm run web:build` builds it into `dist/`;
+  every merge to `master` publishes it (`.github/workflows/web.yml`).
+
 ## 3. Development
 
 ```bash

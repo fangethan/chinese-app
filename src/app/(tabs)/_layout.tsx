@@ -18,6 +18,7 @@ export default function TabsLayout() {
         headerShadowVisible: false,
         tabBarActiveTintColor: t.accent,
         tabBarInactiveTintColor: t.muted,
+        tabBarLabelStyle: { flexShrink: 0 }, // on the web the taller icon would squeeze it
         tabBarStyle: { backgroundColor: t.card, borderTopColor: t.line },
         sceneStyle: { backgroundColor: t.bg },
       }}
