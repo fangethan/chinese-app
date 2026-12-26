@@ -109,7 +109,8 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - **Classify** each syllable's contour against expected tone shapes:
   - Mandarin: 1 high-level, 2 rising, 3 low-dipping (often just low in context), 4 falling, neutral short.
   - Cantonese: 1 high-level (55), 2 high-rising (25), 3 mid-level (33), 4 low-falling (21), 5 low-rising (23), 6 low-level (22).
-- Expected tones account for **sandhi** (Mandarin 3+3 → 2+3; 一 and 不 changes), so a correct sandhi is not marked wrong.
+- Expected tones account for **sandhi** (Mandarin 3+3 → 2+3; 一 and 不 changes), so a correct sandhi is not marked wrong. Three or more 3rd tones in a row (我很好) pass said either normal way, 2-2-3 or 3-2-3.
+- **What counts as right (2026-12-27):** every syllable right; or, when the recognizer heard every word right, at most one tone in three off (shown as a tip). Words of one or two syllables get no allowance: there the tone tells words apart.
 - Output per syllable: expected tone, detected tone, confidence, the two contours for the chart.
 
 ### 6.3 Sound checking (Azure, online)
@@ -224,7 +225,7 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 
 **Shorter lessons (decided 2026-12-27):** a first lesson was 36 questions, too many. Hear it (pick the tone) and the second Say it are gone, leaving about 20; Daily review does the later repetition. The stage test uses Recall it in place of Hear it.
 
-**Repetition rule:** an item is done only after **2 correct spoken attempts** (Say it, then Recall it, at least two other exercises between them). A wrong attempt brings the item back 2–3 exercises later. A tones-only pass (sounds not checked) counts toward the 2 but is marked, consistent with 7d.
+**Repetition rule:** each item gets **2 questions** (Say it, then Recall it, at least two other exercises between them). Continue always moves on, right or wrong (2026-12-27: words popping back up after Continue was frustrating); a word missed on Recall it is flagged and comes back in Daily review. A tones-only pass (sounds not checked) counts but is marked, consistent with 7d.
 
 **Progress:** units unlock in order; a stage test unlocks when every unit in the stage is done; the next stage unlocks at **80%** on the test. Failed test items are flagged for review (Plan 3). Stored on the phone.
 

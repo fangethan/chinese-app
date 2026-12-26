@@ -20,8 +20,6 @@ interface Track extends ItemState {
   isLine: boolean;
   /** Earliest step this track may be served again. */
   availableAt: number;
-  /** Came back after a wrong attempt: serve as soon as it's available. */
-  due: boolean;
 }
 
 export interface Session {
@@ -32,24 +30,23 @@ export interface Session {
   lastItemId: string | null;
   /** The exercise on screen (kept after a retry). */
   current: Exercise | null;
-  rand: () => number;
 }
 
-/** Correct attempts needed per item: Say it, then Recall it. Daily review repeats it on later days. */
-export const CORRECT_TO_LEARN = 2;
-/** Wrong spoken attempts before an item is set aside (flagged for review). */
-export const WRONG_LIMIT = 4;
-/** After a correct attempt, the item waits this many steps (= at least 2 other exercises in between). */
-const GAP_AFTER_CORRECT = 3;
+/** Questions per item: Say it, then Recall it. Right or wrong, Continue moves on; Daily review repeats it on later days. */
+const QUESTIONS = 2;
+/** After an answer, the item waits this many steps (= at least 2 other exercises in between). */
+const GAP_AFTER_ANSWER = 3;
 
+const answered = (t: Track) => t.correct + t.wrong;
+const needed = (t: Track) => (t.isPhrase ? 1 : QUESTIONS);
 const unfinished = (t: Track) => t.status !== 'done' && t.status !== 'struggling';
 
 /** Which part of a unit to run: the whole lesson, or just its conversation (design §7m). */
 export type UnitPart = 'all' | 'conversation';
 
-export function createSession(unit: CourseUnit, rand: () => number = Math.random, opts: { part?: UnitPart } = {}): Session {
+export function createSession(unit: CourseUnit, opts: { part?: UnitPart } = {}): Session {
   const track = (id: string, isPhrase: boolean, isLine = false): Track => ({
-    id, isPhrase, isLine, availableAt: 0, due: false,
+    id, isPhrase, isLine, availableAt: 0,
     correct: 0, wrong: 0, tonesOnly: 0, status: 'new',
   });
   const lines = unit.dialogue.filter((l) => l.speaker === 'you').map((l) => track(l.item.id, true, true));
@@ -61,22 +58,21 @@ export function createSession(unit: CourseUnit, rand: () => number = Math.random
     step: 0,
     lastItemId: null,
     current: null,
-    rand,
   };
 }
 
 function kindFor(t: Track): ExerciseKind {
   if (t.isLine) return 'use';
   if (t.isPhrase) return 'shadow';
-  return t.correct === 0 ? 'say' : 'recall';
+  return answered(t) === 0 ? 'say' : 'recall';
 }
 
-/** The next exercise, or null when every item is learned (or set aside). */
+/** The next exercise, or null when every item has had its questions. */
 export function nextExercise(s: Session): Exercise | null {
   if (s.current) return s.current;
 
   const items = s.tracks.filter((t) => !t.isPhrase);
-  const itemsStarted = items.every((t) => t.correct > 0 || !unfinished(t));
+  const itemsStarted = items.every((t) => answered(t) > 0);
   // Only the next line of the conversation can be asked.
   const nextLine = s.tracks.find((t) => t.isLine && unfinished(t));
   const candidates = s.tracks.filter((t) => unfinished(t) && (!t.isPhrase || itemsStarted) && (!t.isLine || t === nextLine));
@@ -88,8 +84,7 @@ export function nextExercise(s: Session): Exercise | null {
 
   let pick: Track;
   if (ready.length > 0) {
-    pick = ready.find((t) => t.due)
-      ?? [...ready].sort((a, b) => a.correct - b.correct || s.tracks.indexOf(a) - s.tracks.indexOf(b))[0];
+    pick = [...ready].sort((a, b) => answered(a) - answered(b) || s.tracks.indexOf(a) - s.tracks.indexOf(b))[0];
   } else {
     // Everything is cooling down: take whichever is free soonest rather than stall.
     pick = [...pool].sort((a, b) => a.availableAt - b.availableAt || s.tracks.indexOf(a) - s.tracks.indexOf(b))[0];
@@ -101,24 +96,20 @@ export function nextExercise(s: Session): Exercise | null {
 export function recordOutcome(s: Session, ex: Exercise, outcome: Outcome, tonesOnly = false): Session {
   if (outcome === 'retry') return { ...s, current: ex };
 
-  const servedAt = s.step;
   const tracks = s.tracks.map((t) => {
     if (t.id !== ex.itemId) return t;
-    const n: Track = { ...t, due: false };
+    const n: Track = { ...t, availableAt: s.step + GAP_AFTER_ANSWER };
     if (outcome === 'correct') {
       n.correct += 1;
       if (tonesOnly) n.tonesOnly += 1;
-      n.status = n.correct >= (t.isPhrase ? 1 : CORRECT_TO_LEARN) ? 'done' : 'learning';
-      n.availableAt = servedAt + GAP_AFTER_CORRECT;
     } else {
       n.wrong += 1;
-      if (n.wrong >= WRONG_LIMIT) n.status = 'struggling';
-      n.availableAt = servedAt + (s.rand() < 0.5 ? 2 : 3); // back as the 2nd or 3rd exercise
-      n.due = true;
     }
+    // The last question (from memory) decides: learned, or flagged for Daily review.
+    n.status = answered(n) < needed(n) ? 'learning' : outcome === 'correct' ? 'done' : 'struggling';
     return n;
   });
-  return { ...s, tracks, step: servedAt + 1, lastItemId: ex.itemId, current: null };
+  return { ...s, tracks, step: s.step + 1, lastItemId: ex.itemId, current: null };
 }
 
 export function sessionSummary(s: Session): { done: string[]; struggling: string[]; tonesOnly: string[] } {
@@ -130,19 +121,15 @@ export function sessionSummary(s: Session): { done: string[]; struggling: string
   };
 }
 
-/**
- * Progress: items done or set aside out of all items, and right answers out of those needed (each word needs
- * CORRECT_TO_LEARN), so the bar moves with every right answer, not only when a word is finished.
- */
-export function sessionProgress(s: Session): { finished: number; total: number; right: number; needed: number } {
+/** Progress: items finished out of all items, and questions answered out of all questions, so the bar moves every time. */
+export function sessionProgress(s: Session): { finished: number; total: number; answered: number; needed: number } {
   const words = s.tracks.filter((t) => !t.isPhrase);
   // Conversation practice has no words: count its lines instead.
   const items = words.length > 0 ? words : s.tracks.filter((t) => t.isLine);
-  const need = (t: Track) => (t.isPhrase ? 1 : CORRECT_TO_LEARN);
   return {
     finished: items.filter((t) => !unfinished(t)).length,
     total: items.length,
-    right: items.reduce((a, t) => a + (unfinished(t) ? Math.min(t.correct, need(t)) : need(t)), 0),
-    needed: items.reduce((a, t) => a + need(t), 0),
+    answered: items.reduce((a, t) => a + Math.min(answered(t), needed(t)), 0),
+    needed: items.reduce((a, t) => a + needed(t), 0),
   };
 }

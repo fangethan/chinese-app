@@ -1,10 +1,12 @@
 import type { Evaluation, Language } from '../types';
 import { romanizeWithTone, toneDescription, toneOrdinal } from '../tones/describe';
 import type { SpokenPart } from '../speech/voice';
+import { passes } from './evaluate';
 
 /**
  * Text shown + parts spoken when the attempt has errors: every syllable that didn't pass, in order. A wrong tone is
- * explained; a syllable whose sound was off is played again. Null when everything passed.
+ * explained; a syllable whose sound was off is played again. An attempt that counts anyway gets the tip as text only.
+ * Null when every syllable passed.
  */
 export function buildCorrection(
   lang: Language, ev: Extract<Evaluation, { kind: 'graded' }>,
@@ -12,7 +14,8 @@ export function buildCorrection(
   const failed = ev.verdicts.filter((v) => !v.pass);
   if (failed.length === 0) return null;
   const toneError = failed.some((v) => v.tone.status === 'wrong' && v.tone.detected !== null);
-  const opener = toneError ? 'Not quite.' : 'Close.';
+  const counts = passes(ev);
+  const opener = counts ? 'That counts. To sound better:' : toneError ? 'Not quite.' : 'Close.';
   const text: string[] = [opener];
   const spoken: SpokenPart[] = [{ text: opener, lang: 'en' }];
 
@@ -32,5 +35,5 @@ export function buildCorrection(
       spoken.push({ text: 'Listen to', lang: 'en' }, { text: char, lang }, { text: 'again.', lang: 'en' }, { text: char, lang });
     }
   }
-  return { text: text.join(' '), spoken };
+  return { text: text.join(' '), spoken: counts ? [] : spoken };
 }

@@ -90,6 +90,19 @@ test('a failed syllable reports wrong', async () => {
   expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'wrong', tonesOnly: false }));
 });
 
+test('a long word heard right with one tone off counts: it reports correct, shows the tip and does not talk over you', async () => {
+  mockSound = { ok: true, perSyllable: Array.from({ length: 3 }, () => ({ accuracy: 100, errorType: 'None' })), heard: '妈' };
+  const [right] = (graded(true) as Extract<Evaluation, { kind: 'graded' }>).verdicts, [off] = (graded(false) as Extract<Evaluation, { kind: 'graded' }>).verdicts;
+  mockEvaluation = { kind: 'graded', score: 83, soundChecked: true, verdicts: [off, right, right] };
+  mockSpeakParts.mockClear();
+  const view = await screen('say');
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', score: 83 }));
+  expect(view.getByText('2 of 3 right ✓')).toBeTruthy();
+  expect(view.getByText(/^That counts\. To sound better: 妈/)).toBeTruthy();
+  expect(mockSpeakParts).not.toHaveBeenCalled();
+});
+
 test('"try again" reports retry', async () => {
   mockSound = { ok: false, reason: 'offline' };
   mockEvaluation = { kind: 'retry', reason: 'silence' };

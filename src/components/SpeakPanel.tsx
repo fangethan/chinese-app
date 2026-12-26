@@ -10,6 +10,7 @@ import { checkSounds } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
 import { buildCorrection } from '../feedback/correction';
+import { passes } from '../feedback/evaluate';
 import { loadProfile } from '../state/calibration';
 import { useIsCalibrated } from '../state/useIsCalibrated';
 import { romanizeWithTone } from '../tones/describe';
@@ -188,7 +189,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           lang, mode, expected: target.text,
           heard: sound.ok ? sound.heard : undefined,
           ok: sound.ok, reason: sound.ok ? undefined : sound.reason,
-          outcome: evaluation.kind === 'graded' ? (evaluation.verdicts.every((v) => v.pass) ? 'correct' : 'wrong') : 'retry',
+          outcome: evaluation.kind === 'graded' ? (passes(evaluation) ? 'correct' : 'wrong') : 'retry',
           retry: evaluation.kind === 'retry' ? evaluation.reason : undefined,
           tonesOnly: evaluation.kind === 'graded' ? !evaluation.soundChecked : undefined,
           score: evaluation.kind === 'graded' ? evaluation.score : undefined,
@@ -198,15 +199,14 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         if (evaluation.kind === 'graded') {
           setRevealed(true);
           recordAttempt(lang, confusionsFrom(target, evaluation, sound)).catch(() => {});
-          const passed = evaluation.verdicts.every((v) => v.pass);
-          report({ outcome: passed ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score, hinted });
+          report({ outcome: passes(evaluation) ? 'correct' : 'wrong', tonesOnly: !evaluation.soundChecked, score: evaluation.score, hinted });
         } else {
           report({ outcome: 'retry', tonesOnly: false });
         }
         if (evaluation.kind === 'graded' && !sound.ok && takeUncheckedWarning()) {
           Alert.alert('Sounds not checked', `${SOUND_UNAVAILABLE_COPY[sound.reason]} ${FALSE_PASS_SUFFIX}`);
         }
-        if (correction) {
+        if (correction && correction.spoken.length > 0) {
           // If speaking fails, the written correction is still on screen.
           setExplaining(true);
           speakParts(correction.spoken).catch(() => {}).finally(() => { if (alive.current) setExplaining(false); });
@@ -351,8 +351,8 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       {phase.kind === 'result' && phase.evaluation.kind === 'graded' && (
         <View style={{ gap: 14 }}>
-          <Text style={[styles.score, { color: phase.correction ? t.bad : phase.evaluation.soundChecked ? t.good : t.text }]}>
-            {phase.correction || !phase.evaluation.soundChecked ? rightCount(phase.evaluation.verdicts) : `${rightCount(phase.evaluation.verdicts)} ✓`}
+          <Text style={[styles.score, { color: !passes(phase.evaluation) ? t.bad : phase.evaluation.soundChecked ? t.good : t.text }]}>
+            {!passes(phase.evaluation) || !phase.evaluation.soundChecked ? rightCount(phase.evaluation.verdicts) : `${rightCount(phase.evaluation.verdicts)} ✓`}
           </Text>
           {phase.evaluation.soundChecked && (
             <Text style={{ color: t.muted, textAlign: 'center', fontWeight: '600' }}>Sounds: {soundPercent(phase.evaluation.verdicts)}%</Text>

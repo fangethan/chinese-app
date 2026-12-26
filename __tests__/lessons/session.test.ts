@@ -26,7 +26,7 @@ function run(s: Session, decide: (ex: Exercise, n: number) => 'correct' | 'wrong
 }
 
 test('a word takes two questions: Say it (you meet it), then Recall it from memory', () => {
-  const { log, finished, s } = run(createSession(unit(3), rng(2)), () => 'correct');
+  const { log, finished, s } = run(createSession(unit(3)), () => 'correct');
   expect(finished).toBe(true);
   expect(log).toHaveLength(6);
   for (const id of ['i0', 'i1', 'i2']) {
@@ -35,19 +35,22 @@ test('a word takes two questions: Say it (you meet it), then Recall it from memo
   expect(sessionSummary(s).done.sort()).toEqual(['i0', 'i1', 'i2']);
 });
 
-test('a word got wrong comes back as the same question', () => {
-  let wrongOnce = true;
-  const { log } = run(createSession(unit(3), rng(2)), (ex) => {
-    if (ex.itemId === 'i1' && ex.kind === 'recall' && wrongOnce) { wrongOnce = false; return 'wrong'; }
-    return 'correct';
-  });
-  expect(log.filter((e) => e.itemId === 'i1').map((e) => e.kind)).toEqual(['say', 'recall', 'recall']);
+test('Continue after a wrong answer moves on: the word is not asked again, and the lesson keeps its length', () => {
+  const { s, log } = run(createSession(unit(3)), (ex) => (ex.itemId === 'i1' ? 'wrong' : 'correct'));
+  expect(log).toHaveLength(6);
+  expect(log.filter((e) => e.itemId === 'i1').map((e) => e.kind)).toEqual(['say', 'recall']);
+  expect(sessionSummary(s)).toMatchObject({ done: ['i0', 'i2'], struggling: ['i1'] }); // back in Daily review
+});
+
+test('missed on Say it but remembered on Recall it: learned', () => {
+  const { s } = run(createSession(unit(2)), (ex) => (ex.kind === 'say' ? 'wrong' : 'correct'));
+  expect(sessionSummary(s)).toMatchObject({ done: ['i0', 'i1'], struggling: [] });
 });
 
 test('never the same item twice in a row while another unfinished item exists (random outcomes)', () => {
   for (let seed = 1; seed <= 30; seed++) {
     const r = rng(seed);
-    const { log, finished } = run(createSession(unit(5, 1), rng(seed)), () => (r() < 0.35 ? 'wrong' : 'correct'));
+    const { log, finished } = run(createSession(unit(5, 1)), () => (r() < 0.35 ? 'wrong' : 'correct'));
     expect(finished).toBe(true);
     for (let i = 1; i < log.length; i++) {
       if (log[i].itemId === log[i - 1].itemId) {
@@ -59,41 +62,23 @@ test('never the same item twice in a row while another unfinished item exists (r
   }
 });
 
-test('after a correct attempt, at least 2 other exercises come before the same item again (when 3+ items remain)', () => {
-  const { log } = run(createSession(unit(5), rng(4)), () => 'correct');
+test('at least 2 other exercises come before the same item again (when 3+ items remain)', () => {
+  const { log } = run(createSession(unit(5)), () => 'correct');
   for (let i = 0; i < log.length; i++) {
     const next = log.slice(i + 1).findIndex((e) => e.itemId === log[i].itemId);
     if (next >= 0) expect(next).toBeGreaterThanOrEqual(2);
   }
 });
 
-test('a wrong attempt brings the item back 2-3 exercises later', () => {
-  let s = createSession(unit(5), rng(5));
-  for (let i = 0; i < 5; i++) s = recordOutcome(s, nextExercise(s)!, 'correct'); // every word said once
-  const ex = nextExercise(s)!;
-  s = recordOutcome(s, ex, 'wrong');
-  const after: Exercise[] = [];
-  for (let i = 0; i < 4; i++) { const e = nextExercise(s)!; after.push(e); s = recordOutcome(s, e, 'correct'); }
-  const at = after.findIndex((e) => e.itemId === ex.itemId);
-  expect(at === 1 || at === 2).toBe(true); // 2nd or 3rd exercise after
-});
-
 test('retry repeats the same exercise and changes nothing else', () => {
-  let s = createSession(unit(3), rng(6));
+  let s = createSession(unit(3));
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'retry');
   expect(nextExercise(s)).toEqual(ex);
 });
 
-test('4 wrong spoken attempts mark an item struggling; it stops being scheduled and the unit can finish', () => {
-  const { s, log, finished } = run(createSession(unit(3), rng(7)), (ex) => (ex.itemId === 'i1' ? 'wrong' : 'correct'));
-  expect(finished).toBe(true);
-  expect(log.filter((e) => e.itemId === 'i1')).toHaveLength(4);
-  expect(sessionSummary(s).struggling).toEqual(['i1']);
-});
-
-test('phrases get one Shadow it once every item has a correct attempt', () => {
-  const { log } = run(createSession(unit(3, 2), rng(8)), () => 'correct');
+test('phrases get one Shadow it once every item has been said', () => {
+  const { log } = run(createSession(unit(3, 2)), () => 'correct');
   const shadows = log.filter((e) => e.kind === 'shadow');
   expect(shadows.map((e) => e.itemId).sort()).toEqual(['p0', 'p1']);
   const firstShadow = log.findIndex((e) => e.kind === 'shadow');
@@ -103,7 +88,7 @@ test('phrases get one Shadow it once every item has a correct attempt', () => {
 });
 
 test('tones-only passes are counted and reported', () => {
-  let s = createSession(unit(1), rng(9));
+  let s = createSession(unit(1));
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'correct', true);
   expect(sessionSummary(s).tonesOnly).toEqual(['i0']);
@@ -120,8 +105,8 @@ describe('Use it (dialogue)', () => {
     ],
   });
 
-  test('each "you" line is said once, in conversation order, after every item has a correct attempt', () => {
-    const { log, finished } = run(createSession(withDialogue(3), rng(5)), () => 'correct');
+  test('each "you" line is said once, in conversation order, after every item has been said', () => {
+    const { log, finished } = run(createSession(withDialogue(3)), () => 'correct');
     expect(finished).toBe(true);
     const uses = log.map((e, i) => ({ e, i })).filter(({ e }) => e.kind === 'use');
     expect(uses.map(({ e }) => e.itemId)).toEqual(['d2', 'd4']);
@@ -133,19 +118,13 @@ describe('Use it (dialogue)', () => {
     expect(log.some((e) => e.itemId === 'd1' || e.itemId === 'd3')).toBe(false);
   });
 
-  test('a wrong line comes back, and the next line waits for it', () => {
-    let wrongOnce = true;
-    const { log, finished } = run(createSession(withDialogue(3), rng(6)), (ex) => {
-      if (ex.itemId === 'd2' && wrongOnce) { wrongOnce = false; return 'wrong'; }
-      return 'correct';
-    });
-    expect(finished).toBe(true);
-    const lines = log.filter((e) => e.kind === 'use').map((e) => e.itemId);
-    expect(lines).toEqual(['d2', 'd2', 'd4']);
+  test('after a wrong line, the conversation carries on', () => {
+    const { log } = run(createSession(withDialogue(3)), (ex) => (ex.itemId === 'd2' ? 'wrong' : 'correct'));
+    expect(log.filter((e) => e.kind === 'use').map((e) => e.itemId)).toEqual(['d2', 'd4']);
   });
 
   test('summary and progress count items only', () => {
-    const { s } = run(createSession(withDialogue(3), rng(7)), () => 'correct');
+    const { s } = run(createSession(withDialogue(3)), () => 'correct');
     expect(sessionSummary(s).done).toEqual(['i0', 'i1', 'i2']);
   });
 });

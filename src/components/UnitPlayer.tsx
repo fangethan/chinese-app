@@ -29,7 +29,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   part?: UnitPart;
 }) {
   const t = useTheme();
-  const [session, setSession] = useState<Session>(() => initial ?? createSession(unit, Math.random, { part }));
+  const [session, setSession] = useState<Session>(() => initial ?? createSession(unit, { part }));
   /** The last exercise's item, for ◀ Previous (practice only). */
   const [previous, setPrevious] = useState<PracticeItem | null>(null);
   const [lookingBack, setLookingBack] = useState(false);
@@ -116,7 +116,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: unit.title }} />
       <View style={[styles.bar, { backgroundColor: t.line }]}>
-        <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.right / progress.needed) * 100}%` }]} />
+        <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.answered / progress.needed) * 100}%` }]} />
       </View>
       {lookingBack && previous && (
         <View style={{ gap: 14 }}>
