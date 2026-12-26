@@ -23,6 +23,7 @@ const LANGS: { lang: Language; name: string }[] = [{ lang: 'mandarin', name: 'Ma
 /** Settings as status at a glance (UX review): your voice, the iPhone's voices, this copy of the app, help. */
 export default function Settings() {
   const t = useTheme();
+  const web = Platform.OS === 'web';
   const appearance = useAppearance();
   const [install, setInstall] = useState<InstallInfo | null>(null);
   const [calibrated, setCalibrated] = useState<Record<string, boolean>>({});
@@ -51,7 +52,7 @@ export default function Settings() {
   const getWordCheck = async () => {
     setWordCheck({ percent: 0 });
     try {
-      await downloadWordCheck!((percent) => setWordCheck({ percent }));
+      await downloadWordCheck((percent) => setWordCheck({ percent }));
       setWordCheck(null);
     } catch {
       setWordCheck('failed');
@@ -140,12 +141,12 @@ export default function Settings() {
                   ? line(null, '? Sound checking: reinstall HoneyTalk from your Mac to check')
                   : r.sounds
                     ? line(true, '✓ Sound checking')
-                    : downloadWordCheck
+                    : web
                       ? line(false, '✗ Sound checking (tones still checked)')
                     : line(false, '✗ Sound checking (tones still checked)', `${lang}:sounds`, `How to get ${name} sound checking offline`,
                       `Turn on Settings → General → Keyboard → Enable Dictation, and add the Chinese (${lang === 'mandarin' ? 'Simplified' : 'Cantonese'}) keyboard. On Wi-Fi, iPhone then downloads offline dictation. Some iPhones can’t do this for every language; your tones are always checked.`)}
                 {r.translation === null
-                  ? line(null, Platform.OS === 'web' ? '– Sentence translation is only in the iPhone app' : '– Sentence translation needs iOS 18 or newer')
+                  ? line(null, web ? '– Sentence translation is only in the iPhone app' : '– Sentence translation needs iOS 18 or newer')
                   : r.translation
                     ? line(true, '✓ Sentence translation')
                     : line(false, '✗ Sentence translation', undefined, undefined, undefined,
@@ -156,7 +157,7 @@ export default function Settings() {
           </View>
         );
       }))}
-      {downloadWordCheck && ready && !ready.mandarin.sounds && (
+      {web && ready && !ready.mandarin.sounds && (
         <View style={{ gap: 6 }}>
           {wordCheck && wordCheck !== 'failed'
             ? <Text style={{ color: t.text }}>Downloading: {wordCheck.percent}%. Keep HoneyTalk open.</Text>
@@ -168,7 +169,7 @@ export default function Settings() {
 
       {section('Move your progress', <MoveProgress />)}
 
-      {Platform.OS !== 'web' && section('This copy of HoneyTalk', (
+      {!web && section('This copy of HoneyTalk', (
         <>
           <Text style={{ color: t.text, fontSize: 16 }}>{codeLine}</Text>
           {until && left !== null && (
