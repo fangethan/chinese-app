@@ -4,6 +4,7 @@ jest.mock('../../src/audio/play', () => ({ stopPlayback: jest.fn() }));
 jest.mock('../../src/speech/voice', () => ({ stopSpeaking: jest.fn() }));
 
 import { useRecorder } from '../../src/audio/useRecorder.web';
+import { isPlaying, MIC } from '../../src/speech/nowPlaying';
 
 const track = { stop: jest.fn() };
 let resume: () => Promise<void>;
@@ -24,9 +25,11 @@ test('a microphone that never starts (a call, Siri) is given up on and switched 
   const { result } = await renderHook(() => useRecorder());
   resume = () => new Promise(() => {});
   const failed = expect(result.current.start()).rejects.toThrow();
+  expect(isPlaying(MIC)).toBe(true); // nothing may start playing while it opens
   await jest.advanceTimersByTimeAsync(5000);
   await failed;
   expect(track.stop).toHaveBeenCalled();
+  expect(isPlaying(MIC)).toBe(false);
 
   resume = async () => {};
   await act(() => result.current.start());

@@ -85,6 +85,7 @@ export function useRecorder() {
   const start = useCallback(async () => {
     if (starting.current || mic.current) return; // ignore double taps
     starting.current = true;
+    beginPlaying(MIC); // already now: it can take a moment to open
     try {
       stopPlayback();
       stopSpeaking();
@@ -93,10 +94,10 @@ export function useRecorder() {
       if (left.current) { closeMic(opened); return; } // left while iPhone was asking for permission
       mic.current = opened;
       setPermission('granted');
-      beginPlaying(MIC);
       setRecording(true);
     } catch (e) {
       setAudioSession('playback');
+      endPlaying(MIC);
       if (e instanceof DOMException && e.name === 'NotAllowedError') { setPermission('denied'); throw new MicDenied(); }
       throw e;
     } finally {

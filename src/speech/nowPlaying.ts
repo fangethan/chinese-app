@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/** The microphone, while it records: it counts as playing, so nothing else can play into the recording. */
+/** The microphone, while it opens and records: it counts as playing, so nothing else can play into the recording. */
 export const MIC = 'mic';
 
 /** Which audio button is playing right now (one at a time across the app). */

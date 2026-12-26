@@ -54,6 +54,7 @@ export function useRecorder() {
   const start = useCallback(async () => {
     if (startingRef.current || recordingRef.current) return; // ignore double taps
     startingRef.current = true;
+    beginPlaying(MIC); // already now: it can take a moment to open
     try {
       const p = await requestRecordingPermissionsAsync();
       if (!p.granted) { setPermission('denied'); throw new MicDenied(); }
@@ -64,10 +65,10 @@ export function useRecorder() {
       await recorder.prepareToRecordAsync();
       recorder.record();
       recordingRef.current = true;
-      beginPlaying(MIC);
       setRecording(true);
     } finally {
       startingRef.current = false;
+      if (!recordingRef.current) endPlaying(MIC);
     }
   }, [recorder]);
 
