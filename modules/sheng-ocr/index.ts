@@ -14,3 +14,8 @@ export function recognizeChinese(uri: string): Promise<string[]> {
 export function speechWorksOffline(locale: string): boolean | null {
   return typeof ShengOcr.speechWorksOffline === 'function' ? !!ShengOcr.speechWorksOffline(locale) : null;
 }
+
+/** Keeps a file that can be downloaded again out of the iCloud backup. */
+export function keepOutOfBackup(uri: string): void {
+  ShengOcr.keepOutOfBackup(uri);
+}

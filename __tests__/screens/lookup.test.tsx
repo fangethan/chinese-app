@@ -24,6 +24,13 @@ jest.mock('../../src/lookup/translate', () => ({
   },
   cantoneseCode: async () => null,
 }));
+let mockSecond: ((text: string, lang: string) => Promise<string>) | null = null;
+const mockCloseSecond = jest.fn(async () => {});
+jest.mock('../../src/lookup/secondTranslator', () => ({
+  secondTranslatorReady: () => !!mockSecond,
+  secondTranslation: (text: string, lang: string) => mockSecond!(text, lang),
+  closeSecondTranslator: () => mockCloseSecond(),
+}));
 let mockLines: string[] = [];
 let mockPhoto: string | null | 'denied' = 'file:///menu.jpg';
 jest.mock('../../src/lookup/ocr', () => ({
@@ -44,12 +51,13 @@ beforeEach(async () => {
   mockPhoto = 'file:///menu.jpg';
   await AsyncStorage.clear();
   mockSpeakModel.mockClear();
+  mockSecond = null;
   mockTranslate = async () => ({ ok: false, reason: 'needs-download' });
 });
 
 async function search(view: Awaited<ReturnType<typeof renderRouter>>, q: string) {
   await fireEvent.changeText(await view.findByLabelText('Search'), q);
-  await fireEvent(view.getByLabelText('Search'), 'submitEditing');
+  await fireEvent(view.getByLabelText('Search'), 'submitEditing', { nativeEvent: { text: q } });
 }
 
 test('the search box follows the iPhone\'s autocorrect, so "dont" becomes "don\'t"', async () => {
@@ -371,4 +379,41 @@ test('an order is a whole sentence in Chinese word order, with word cards that m
   expect(mandarin.getByText('我要两杯蜜桃乌龙奶茶，少冰。')).toBeTruthy();
   expect(mandarin.getByText('oolong')).toBeTruthy(); // not "black dragon"
   expect(within(view.getByLabelText('Cantonese phrase')).getByText('oolong')).toBeTruthy();
+});
+
+test('the second translator’s answers come under Apple’s, each labelled, once it’s downloaded', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '苹果' : '蘋果' });
+  mockSecond = async (_t, lang) => (lang === 'mandarin' ? '你们在招人吗？' : '你哋請唔請人呀？');
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'are you guys hiring');
+  expect(await view.findByText('你哋請唔請人呀？')).toBeTruthy();
+  expect(within(view.getByLabelText('Tencent’s Mandarin')).getByText('你们在招人吗？')).toBeTruthy();
+  expect(view.getByText('Apple’s translation')).toBeTruthy();
+  expect(view.getByText('Tencent’s translation')).toBeTruthy();
+  expect(view.queryByText('Translating…')).toBeNull();
+});
+
+test('the second translator failing leaves Apple’s answer up', async () => {
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '你们在招人吗' : '你哋請人嗎' });
+  mockSecond = async () => { throw new Error('no memory'); };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'are you guys hiring');
+  expect(await view.findByText('It didn’t work this time. Search again.')).toBeTruthy();
+  expect(view.getByText('你们在招人吗')).toBeTruthy();
+});
+
+test('leaving the page frees the second translator’s memory', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await view.findByLabelText('Search');
+  mockCloseSecond.mockClear();
+  await view.unmount();
+  expect(mockCloseSecond).toHaveBeenCalled();
+});
+
+test('searches what is in the box when Search is tapped, even if autocorrect changed it that instant', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await fireEvent.changeText(await view.findByLabelText('Search'), 'wheres the lo');
+  await fireEvent(view.getByLabelText('Search'), 'submitEditing', { nativeEvent: { text: 'wheres the loo' } });
+  expect(await view.findByText("Where's the toilet?")).toBeTruthy();
+  expect(view.getByLabelText('Search').props.value).toBe('wheres the loo');
 });

@@ -12,6 +12,7 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
   - a dictionary, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), both offline;
   - food and drink **orders** as whole sentences in Chinese word order, offline ("one peach oolong milk tea less sugar less ice" → 我要一杯蜜桃乌龙奶茶，少糖、少冰。); the dishes and options it knows are in `src/lookup/orders.ts`;
   - on the iPhone, Apple's translation of any other sentence, and reading Chinese from photos.
+  - on the iPhone, an optional second translation to compare with Apple's: Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF), run on the phone (Settings → Second translator, 1.35 GB).
 
 Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
 

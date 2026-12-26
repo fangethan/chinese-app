@@ -24,4 +24,6 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        env:
+          RNLLAMA_SKIP_POSTINSTALL: '1' # its iPhone and Android files are only for building the app
       - run: npm run verify

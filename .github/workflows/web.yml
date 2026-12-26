@@ -33,6 +33,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        env:
+          RNLLAMA_SKIP_POSTINSTALL: '1' # its iPhone and Android files are only for building the app
       # After npm ci, which empties node_modules.
       - uses: actions/cache@v6
         with:
