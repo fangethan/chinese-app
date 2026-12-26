@@ -1,0 +1,90 @@
+// Loads the 10 MB dictionary.
+jest.setTimeout(30000);
+import { loadDictionary, segment } from '../../src/lookup/dictionary';
+import { jyutpingOf } from '../../src/lookup/cantonese';
+import { findPhrases } from '../../src/lookup/phrasebook';
+import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
+
+beforeAll(() => loadDictionary());
+
+const HAN = /\p{Script=Han}/u;
+
+test.each([
+  ['where is the bathroom', "Where's the toilet?"],
+  ['wheres the loo', "Where's the toilet?"],
+  ['Where’s the washroom?', "Where's the toilet?"],
+  ['where the toilet at', "Where's the toilet?"],
+  ['how much is this', 'How much is this?'],
+  ['how much', 'How much is this?'],
+  ['hey how much does this cost pls', 'How much is this?'],
+  ['can i have the bill', 'The bill, please'],
+  ['can we get the check please', 'The bill, please'],
+  ['i wanna pay', 'The bill, please'],
+  ['im allergic to peanuts', "I'm allergic to peanuts"],
+  ['i dont eat meat', "I don't eat meat"],
+  ['no ice', 'No ice'],
+  ['i don’t want ice', 'No ice'],
+  ['could u speak slower', 'Please speak more slowly'],
+  ['i dont understand', "I don't understand"],
+  ['how do i get to the mrt', 'How do I get to the metro station?'],
+  ['gimme a fork', 'Do you have a fork?'],
+  ['where is the toliet', "Where's the toilet?"],
+  ['ive lost my passport', 'I lost my passport'],
+  ['table for 2', 'A table for two'],
+  ['how much is this one', 'How much is this?'],
+  ['wheres the nearest toilet', 'Is there a toilet nearby?'],
+  ['u take card?', 'Can I pay by card?'],
+  ['call an ambulence', 'Please call an ambulance'],
+])('"%s" finds "%s"', (typed, english) => {
+  expect(findPhrases(typed).exact?.english).toBe(english);
+});
+
+test('lesson phrases are in the phrasebook too, in both languages', () => {
+  expect(findPhrases('nice to meet you').exact).toEqual({ english: 'Nice to meet you.', mandarin: '很高兴认识你', cantonese: expect.stringMatching(/識/) });
+});
+
+test('a near miss is offered to pick from, never given as the answer', () => {
+  const r = findPhrases("i'm allergic to sesame");
+  expect(r.exact).toBeUndefined();
+  expect(r.close.length).toBeGreaterThan(0);
+  expect(r.close.length).toBeLessThanOrEqual(3);
+  expect(r.close.every((p) => /allergic/.test(p.english))).toBe(true);
+});
+
+test('"not" is never lost: the opposite phrase is not offered', () => {
+  const said = (q: string) => { const r = findPhrases(q); return [r.exact, ...r.close].map((p) => p?.english); };
+  expect(said('i need a bag')).not.toContain("I don't need a bag");
+  expect(said('i eat meat')).not.toContain("I don't eat meat");
+});
+
+test.each(['porridge', 'my cat likes tuna', 'my sister is getting married in june', '', '???'])('"%s" matches nothing', (typed) => {
+  expect(findPhrases(typed)).toEqual({ exact: undefined, close: [] });
+});
+
+describe('travel phrases', () => {
+  test('no English wording belongs to two phrases', () => {
+    const clash = TRAVEL_PHRASES.flatMap(([ways]) => ways
+      .filter((w) => findPhrases(w).exact?.english !== ways[0])
+      .map((w) => `${w} → ${findPhrases(w).exact?.english}, expected ${ways[0]}`));
+    expect(clash).toEqual([]);
+  });
+
+  test('are made of dictionary words, with a reading for every character', () => {
+    const bad = TRAVEL_PHRASES.map(([ways]) => findPhrases(ways[0]).exact!).flatMap((p) => [
+      ...[p.mandarin, p.cantonese].flatMap((x) => segment(x).filter((s) => !s.entry && HAN.test(s.word)).map((s) => `${p.english}: ${s.word}`)),
+      ...segment(p.cantonese).filter((s) => HAN.test(s.word) && !jyutpingOf(s.word)).map((s) => `${p.english}: no jyutping for ${s.word}`),
+    ]);
+    expect(bad).toEqual([]);
+  });
+
+  test('Mandarin shown is Simplified; the Taiwan line is Traditional', () => {
+    const p = findPhrases('where is the toilet').exact!;
+    expect([p.mandarin, p.taiwan]).toEqual(['洗手间在哪里？', '洗手間在哪裡？']);
+    expect(findPhrases('what is this').exact!.mandarin).toBe('这是什么？');
+  });
+
+  // Written Chinese read aloud isn't how anyone speaks Cantonese.
+  test('Cantonese is spoken Cantonese, without Mandarin-only words', () => {
+    expect(TRAVEL_PHRASES.filter(([, , c]) => /[是在不沒們他她這那嗎吃喝看說]|什麼|的(?!士)/.test(c)).map(([w]) => w[0])).toEqual([]);
+  });
+});

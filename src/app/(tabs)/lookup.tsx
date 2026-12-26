@@ -5,6 +5,7 @@ import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toS
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
+import { findPhrases, type Phrase } from '../../lookup/phrasebook';
 import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
@@ -62,6 +63,8 @@ export default function Lookup() {
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<View_>({ kind: 'idle' });
+  /** What the phrasebook has for this search. */
+  const [found, setFound] = useState<ReturnType<typeof findPhrases> | null>(null);
   const [open, setOpen] = useState<DictEntry | null>(null);
   const [myWords, setMyWords] = useState<MyWord[]>([]);
   const [downloads, setDownloads] = useState<Download[]>([]);
@@ -77,6 +80,18 @@ export default function Lookup() {
     loadDictionary().then(() => setDictReady(true)).catch(() => setDictReady(true));
   }, []);
 
+  /** An empty page, and the number of the search that may now fill it. */
+  const clear = () => {
+    setBusy(false);
+    setDownloads([]);
+    setDownloadError(false);
+    setSayError(null);
+    setFound(null);
+    setOpen(null);
+    setView({ kind: 'idle' });
+    return ++request.current;
+  };
+
   const needs = (r: TranslateResult, from: string, to: string): Download[] =>
     !r.ok && r.reason === 'needs-download' ? [{ from, to, label: labelFor(to) }] : [];
 
@@ -90,9 +105,8 @@ export default function Lookup() {
     />
   );
 
-  const showChinese = async (text: string, id = ++request.current) => {
+  const showChinese = async (text: string, id = clear()) => {
     setBusy(true);
-    setDownloads([]);
     try {
       await loadDictionary();
       const hasTrad = segment(text).some((x) => x.entry && x.entry.traditional === x.word && x.entry.simplified !== x.word);
@@ -100,7 +114,6 @@ export default function Lookup() {
       const english = await translate(text, from, 'en');
       if (id !== request.current) return;
       setDownloads(needs(english, from, 'en'));
-      setOpen(null);
       setView({ kind: 'chinese', text, english });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
@@ -112,19 +125,18 @@ export default function Lookup() {
 
   const run = async (q: string) => {
     const text = q.trim();
-    const id = ++request.current;
-    setDownloads([]);
-    setDownloadError(false);
-    if (!text) { setView({ kind: 'idle' }); setBusy(false); return; }
+    const id = clear();
+    if (!text) return;
     if (HAN.test(text)) { await showChinese(text, id); return; }
     setBusy(true);
     try {
       await loadDictionary();
+      if (id !== request.current) return;
+      // Shown at once: a phrase doesn't wait for the translator.
+      setFound(findPhrases(text));
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
       if (hits.length > 0 && wordsCount <= 2) {
-        if (id !== request.current) return;
-        setOpen(null);
         setView({ kind: 'words', results: hits });
         return;
       }
@@ -137,7 +149,6 @@ export default function Lookup() {
       const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
-      setOpen(null);
       const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
       const pieces = breakDownEnglish(text);
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
@@ -155,7 +166,7 @@ export default function Lookup() {
     const uri = await pickPhoto(source);
     if (uri === 'denied') { setView({ kind: 'camera-denied' }); return; }
     if (!uri) return;
-    const id = ++request.current;
+    const id = clear();
     setBusy(true);
     try {
       const lines = await readChineseLines(uri);
@@ -164,6 +175,13 @@ export default function Lookup() {
     } finally {
       if (id === request.current) setBusy(false);
     }
+  };
+
+  /** A similar phrase, picked. */
+  const showPhrase = (p: Phrase) => {
+    clear();
+    setQuery(p.english);
+    setFound({ exact: p, close: [] });
   };
 
   /** One tap downloads every language still missing (iOS shows its own prompt for each). */
@@ -240,7 +258,7 @@ export default function Lookup() {
   /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
   const breakdown = (text: string, lang?: Language, typed: string[] = []) => (
     <View style={styles.breakdown}>
-      {segment(text).map((s, i) => {
+      {segment(text).filter((s) => /[\p{L}\p{N}]/u.test(s.word)).map((s, i) => {
         const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
         const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed) : null;
         return (
@@ -260,14 +278,40 @@ export default function Lookup() {
     </View>
   );
 
-  /** A translation, with its label unless it sits in a section that already names the language. */
-  const translation = (r: TranslateResult, label?: string) => (
+  const translation = (r: TranslateResult, label: string) => (
     <View style={{ gap: 4 }}>
-      {label && <Text style={[styles.label, { color: t.muted }]}>{label}</Text>}
+      <Text style={[styles.label, { color: t.muted }]}>{label}</Text>
       {r.ok ? <Text style={[styles.translation, { color: t.text }]}>{r.text}</Text>
         : <Text style={{ color: t.muted }}>{TRANSLATION_COPY[r.reason]}</Text>}
     </View>
   );
+
+  /** A whole Chinese sentence in one language: the text, each word with its reading, and ▶. */
+  const sentence = (text: string, lang: Language, typed?: string[]) => (
+    <>
+      <Text style={[styles.translation, { color: t.text }]}>{text}</Text>
+      {breakdown(text, lang, typed)}
+      {sayRow(text, lang)}
+    </>
+  );
+
+  const phraseCard = (p: Phrase) => {
+    const saved = asPhrase(p.english, p.mandarin, p.cantonese);
+    return (
+      <View style={{ gap: 12 }}>
+        <View style={{ gap: 4 }}>
+          <Text style={[styles.label, { color: t.muted }]}>From the phrasebook</Text>
+          <Text style={[styles.h, { color: t.text }]}>{p.english}</Text>
+        </View>
+        {section('Mandarin', 'Mandarin phrase', <>
+          {sentence(p.mandarin, 'mandarin')}
+          {p.taiwan && <Text style={{ color: t.muted }}>To show someone in Taiwan: <Text style={{ color: t.text, fontSize: 20 }}>{p.taiwan}</Text></Text>}
+        </>)}
+        {section('Cantonese', 'Cantonese phrase', sentence(p.cantonese, 'cantonese'))}
+        {saved && savePhrase(saved)}
+      </View>
+    );
+  };
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
@@ -278,7 +322,7 @@ export default function Lookup() {
         value={query}
         onChangeText={(q) => {
           setQuery(q);
-          if (!q.trim()) { request.current++; setBusy(false); setDownloads([]); setDownloadError(false); setView({ kind: 'idle' }); setOpen(null); }
+          if (!q.trim()) clear();
         }}
         onSubmitEditing={() => run(query)}
         placeholder="Type English or Chinese, e.g. porridge"
@@ -297,6 +341,18 @@ export default function Lookup() {
       {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
 
+      {found?.exact && phraseCard(found.exact)}
+      {!!found?.close.length && (
+        <View style={{ gap: 8 }}>
+          <Text style={[styles.label, { color: t.muted }]}>Similar phrases</Text>
+          {found.close.map((p) => (
+            <Tap key={p.english} accessibilityRole="button" onPress={() => showPhrase(p)} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
+              <Text style={{ color: t.text, fontSize: 16 }}>{p.english}</Text>
+            </Tap>
+          ))}
+        </View>
+      )}
+
       {open && <LookupResult entry={open} saved={isSaved(open)} onToggleSave={() => toggle(open)} />}
 
       {view.kind === 'words' && view.results.map((e) => (
@@ -305,30 +361,23 @@ export default function Lookup() {
 
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
-          {view.fix && (
+          {view.fix && !found?.exact && (
             <Tap accessibilityRole="button" accessibilityLabel={`Did you mean ${view.fix}?`} onPress={() => { setQuery(view.fix!); void run(view.fix!); }}>
               <Text style={{ color: t.muted, fontSize: 16 }}>Did you mean: <Text style={{ color: t.accent, fontWeight: '600' }}>{view.fix}</Text></Text>
             </Tap>
           )}
+          {found?.exact && view.mandarin.ok && <Text style={[styles.label, { color: t.muted }]}>Apple’s translation</Text>}
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
-          {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', <>
-            {translation(view.mandarin)}
-            {breakdown(view.mandarin.text, 'mandarin', view.typed)}
-            {sayRow(view.mandarin.text, 'mandarin')}
-          </>)}
-          {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', <>
-            {translation(view.cantonese)}
-            {breakdown(view.cantonese.text, 'cantonese', view.typed)}
-            {sayRow(view.cantonese.text, 'cantonese')}
-          </>)}
-          {/* Once, below both languages: the message names the language whose voice is missing. */}
-          {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
+          {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', sentence(view.mandarin.text, 'mandarin', view.typed))}
+          {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', sentence(view.cantonese.text, 'cantonese', view.typed))}
           {view.phrase && savePhrase(view.phrase)}
-          {!view.mandarin.ok && wordByWord(view.pieces)}
+          {!view.mandarin.ok && !found?.exact && wordByWord(view.pieces)}
         </View>
       )}
+      {/* Once, below both languages: the message names the language whose voice is missing. */}
+      {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
 
-      {downloads.length > 0 && (
+      {downloads.length > 0 && !found?.exact && (
         <View style={[styles.download, { borderColor: t.accent, gap: 8 }]}>
           <Text style={{ color: t.text, lineHeight: 20 }}>
             Want it as a whole sentence? Apple’s {downloads.map((d) => d.label).join(' and ')} translation download does that: free, once, then offline.
@@ -373,7 +422,7 @@ export default function Lookup() {
         </View>
       )}
 
-      {view.kind === 'idle' && !open && myWords.length > 0 && (
+      {view.kind === 'idle' && !busy && !open && !found && myWords.length > 0 && (
         <View style={{ gap: 8 }}>
           <Text style={[styles.h, { color: t.text }]}>My words</Text>
           {myWords.map((w) => (
