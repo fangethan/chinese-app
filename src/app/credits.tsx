@@ -15,6 +15,8 @@ export default function Credits() {
       {p('Cantonese readings: to-jyutping (BSD-2-Clause).')}
       {Platform.OS === 'web' && <Text style={[styles.h, { color: t.text }]}>Sound checking</Text>}
       {Platform.OS === 'web' && p('SenseVoiceSmall by FunASR, Alibaba Group (github.com/modelscope/FunASR), under the FunASR Model License 1.1, run on this phone by sherpa-onnx (github.com/k2-fsa/sherpa-onnx, Apache-2.0).')}
+      {Platform.OS !== 'web' && <Text style={[styles.h, { color: t.text }]}>Second translator</Text>}
+      {Platform.OS !== 'web' && p('Hy-MT3 1.8B by Tencent (huggingface.co/tencent, Apache-2.0), run on this iPhone by llama.rn (github.com/mybigday/llama.rn, MIT) and llama.cpp (github.com/ggml-org/llama.cpp, MIT).')}
       <Text style={[styles.h, { color: t.text }]}>Checking the course</Text>
       {p('Course sentences are checked against sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr).')}
       <Text style={[styles.h, { color: t.text }]}>Apple</Text>

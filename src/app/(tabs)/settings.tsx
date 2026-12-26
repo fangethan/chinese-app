@@ -7,6 +7,7 @@ import { loadProfile } from '../../state/calibration';
 import { offlineReadiness, translationTarget, type LangReadiness } from '../../offline/readiness';
 import { downloadWordCheck } from '../../offline/wordCheck';
 import { DOWNLOAD_MB } from '../../speech/wordCheckModel';
+import { deleteSecondTranslator, downloadSecondTranslator, secondTranslatorReady } from '../../lookup/secondTranslator';
 import { MoveProgress } from '../../components/MoveProgress';
 import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
@@ -33,6 +34,7 @@ export default function Settings() {
   const [downloadFailed, setDownloadFailed] = useState<Language | null>(null);
   /** The web version's word check: percent done while it downloads. */
   const [wordCheck, setWordCheck] = useState<{ percent: number } | 'failed' | null>(null);
+  const [second, setSecond] = useState<'none' | 'ready' | 'failed' | 'no-space' | { percent: number }>(() => (secondTranslatorReady() ? 'ready' : 'none'));
   useFocusEffect(useCallback(() => {
     let alive = true;
     loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
@@ -58,6 +60,16 @@ export default function Settings() {
       setWordCheck('failed');
     }
     setReady(await offlineReadiness().catch(() => ready));
+  };
+
+  const getSecondTranslator = async () => {
+    setSecond({ percent: 0 });
+    try {
+      await downloadSecondTranslator((percent) => setSecond({ percent }));
+      setSecond('ready');
+    } catch (e) {
+      setSecond(e instanceof Error && e.message === 'no-space' ? 'no-space' : 'failed');
+    }
   };
 
   const now = new Date();
@@ -166,6 +178,24 @@ export default function Settings() {
         </View>
       )}
       <Text style={[styles.note, { color: t.muted }]}>Lessons, review, your progress and the dictionary always work offline.</Text>
+
+      {!web && section('Second translator (optional)', (
+        <>
+          <Text style={{ color: t.muted, lineHeight: 20 }}>Shows Tencent’s translation next to Apple’s in Look it up, so you can compare. Free, and works offline. Neither is always right.</Text>
+          {typeof second === 'object'
+            ? <Text style={{ color: t.text }}>Downloading: {second.percent}%</Text>
+            : second === 'ready'
+              ? (
+                <View style={styles.split}>
+                  <Text style={{ color: t.good, fontSize: 15 }}>✓ Downloaded</Text>
+                  {link('Delete', () => { deleteSecondTranslator(); setSecond('none'); }, 'Delete the second translator')}
+                </View>
+              )
+              : <SecondaryButton label="Download (1.35 GB, use Wi-Fi)" onPress={() => { void getSecondTranslator(); }} />}
+          {second === 'failed' && <Text style={{ color: t.bad }}>Couldn’t download. Connect to Wi-Fi and try again.</Text>}
+          {second === 'no-space' && <Text style={{ color: t.bad }}>Not enough space on this iPhone: it needs about 2 GB free.</Text>}
+        </>
+      ))}
 
       {section('Move your progress', <MoveProgress />)}
 

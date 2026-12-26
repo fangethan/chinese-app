@@ -14,6 +14,13 @@ jest.mock('../../src/offline/readiness', () => ({
 }));
 let mockDownload: (onProgress: (p: number) => void) => Promise<void>;
 jest.mock('../../src/offline/wordCheck', () => ({ downloadWordCheck: (f: (p: number) => void) => mockDownload(f) }));
+let mockSecondReady = false;
+let mockGetSecond: (onProgress: (p: number) => void) => Promise<void> = async () => {};
+jest.mock('../../src/lookup/secondTranslator', () => ({
+  secondTranslatorReady: () => mockSecondReady,
+  downloadSecondTranslator: (f: (p: number) => void) => mockGetSecond(f),
+  deleteSecondTranslator: () => { mockSecondReady = false; },
+}));
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
   prepareTranslation: (...a: unknown[]) => mockPrepare(...a),
@@ -122,4 +129,20 @@ test('progress pasted from another copy replaces this one; anything else is refu
   await fireEvent.press(view.getByText('Replace progress here'));
   expect(view.getByText(/Your progress is here now/)).toBeTruthy();
   expect(await AsyncStorage.getItem('mywords')).toBe('[]');
+});
+
+test('the second translator: says when there’s no room, then downloads, and can be deleted', async () => {
+  const label = 'Download (1.35 GB, use Wi-Fi)';
+  mockGetSecond = async () => { throw new Error('no-space'); };
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  await fireEvent.press(await view.findByText(label));
+  expect(await view.findByText(/Not enough space/)).toBeTruthy();
+  let finish = () => {};
+  mockGetSecond = (onProgress) => { onProgress(42); return new Promise((r) => { finish = r; }); };
+  await fireEvent.press(view.getByText(label));
+  expect(await view.findByText('Downloading: 42%')).toBeTruthy();
+  await act(async () => finish());
+  expect(await view.findByText('✓ Downloaded')).toBeTruthy();
+  await fireEvent.press(view.getByLabelText('Delete the second translator'));
+  expect(view.getByText(label)).toBeTruthy();
 });

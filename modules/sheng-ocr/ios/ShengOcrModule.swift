@@ -3,7 +3,7 @@ import ImageIO
 import Speech
 import Vision
 
-/// Sheng's own native helpers: reading text in photos (Vision) and checking offline speech support.
+/// Sheng's own native helpers: reading text in photos (Vision), checking offline speech support, and backups.
 public class ShengOcrModule: Module {
   public func definition() -> ModuleDefinition {
     Name("ShengOcr")
@@ -11,6 +11,14 @@ public class ShengOcrModule: Module {
     /// Whether Apple can recognize speech in this language on the phone itself (offline), e.g. "zh-CN".
     Function("speechWorksOffline") { (locale: String) -> Bool in
       return SFSpeechRecognizer(locale: Locale(identifier: locale))?.supportsOnDeviceRecognition ?? false
+    }
+
+    /// Keeps a file that can be downloaded again out of the iCloud backup.
+    Function("keepOutOfBackup") { (uri: URL) in
+      var url = uri
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try url.setResourceValues(values)
     }
 
     AsyncFunction("recognizeChinese") { (uri: URL, promise: Promise) in

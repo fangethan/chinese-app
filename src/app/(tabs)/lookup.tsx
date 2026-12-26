@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Stack } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, AppState, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Stack, useFocusEffect } from 'expo-router';
 import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
+import { closeSecondTranslator, secondTranslation, secondTranslatorReady } from '../../lookup/secondTranslator';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
 import { findPhrases, type Phrase } from '../../lookup/phrasebook';
@@ -65,6 +66,8 @@ export default function Lookup() {
   const [view, setView] = useState<View_>({ kind: 'idle' });
   /** What the phrasebook has for this search. */
   const [found, setFound] = useState<ReturnType<typeof findPhrases> | null>(null);
+  /** The second translator's answers, as they come. */
+  const [second, setSecond] = useState<{ mandarin?: string; cantonese?: string; failed?: boolean } | null>(null);
   const [open, setOpen] = useState<DictEntry | null>(null);
   const [myWords, setMyWords] = useState<MyWord[]>([]);
   const [downloads, setDownloads] = useState<Download[]>([]);
@@ -80,6 +83,12 @@ export default function Lookup() {
     loadDictionary().then(() => setDictReady(true)).catch(() => setDictReady(true));
   }, []);
 
+  // The second translator only holds its memory while this page is on screen.
+  useFocusEffect(useCallback(() => {
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'background') void closeSecondTranslator(); });
+    return () => { sub.remove(); void closeSecondTranslator(); };
+  }, []));
+
   /** An empty page, and the number of the search that may now fill it. */
   const clear = () => {
     setBusy(false);
@@ -87,6 +96,7 @@ export default function Lookup() {
     setDownloadError(false);
     setSayError(null);
     setFound(null);
+    setSecond(null);
     setOpen(null);
     setView({ kind: 'idle' });
     return ++request.current;
@@ -123,6 +133,20 @@ export default function Lookup() {
     }
   };
 
+  const translateAgain = async (text: string, id: number) => {
+    setSecond({});
+    try {
+      const mandarin = toSimplified(await secondTranslation(text, 'mandarin'));
+      if (id !== request.current) return;
+      setSecond({ mandarin });
+      const cantonese = await secondTranslation(text, 'cantonese');
+      if (id === request.current) setSecond({ mandarin, cantonese });
+    } catch (e) {
+      logEvent('error', { where: 'second-translator', message: e instanceof Error ? e.message : String(e) });
+      if (id === request.current) setSecond((s) => ({ ...s, failed: true }));
+    }
+  };
+
   const run = async (q: string) => {
     const text = q.trim();
     const id = clear();
@@ -154,6 +178,7 @@ export default function Lookup() {
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
       const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
       setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix, typed: meaningWords(text) });
+      if (secondTranslatorReady()) void translateAgain(asked, id);
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -314,6 +339,8 @@ export default function Lookup() {
     );
   };
 
+  const secondPhrase = view.kind === 'sentence' && second?.mandarin && second.cantonese && asPhrase(view.source, second.mandarin, second.cantonese);
+
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
       <Stack.Screen options={{ title: 'Look it up' }} />
@@ -325,7 +352,7 @@ export default function Lookup() {
           setQuery(q);
           if (!q.trim()) clear();
         }}
-        onSubmitEditing={() => run(query)}
+        onSubmitEditing={(e) => run(e.nativeEvent.text)}
         placeholder="Type English or Chinese, e.g. porridge"
         placeholderTextColor={t.muted}
         returnKeyType="search"
@@ -367,11 +394,20 @@ export default function Lookup() {
               <Text style={{ color: t.muted, fontSize: 16 }}>Did you mean: <Text style={{ color: t.accent, fontWeight: '600' }}>{view.fix}</Text></Text>
             </Tap>
           )}
-          {found?.exact && view.mandarin.ok && <Text style={[styles.label, { color: t.muted }]}>Apple’s translation</Text>}
+          {(found?.exact || second) && view.mandarin.ok && <Text style={[styles.label, { color: t.muted }]}>Apple’s translation</Text>}
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', sentence(view.mandarin.text, 'mandarin', view.typed))}
           {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', sentence(view.cantonese.text, 'cantonese', view.typed))}
           {view.phrase && savePhrase(view.phrase)}
+          {second && (
+            <>
+              <Text style={[styles.label, { color: t.muted }]}>Tencent’s translation</Text>
+              {second.mandarin && section('Mandarin', 'Tencent’s Mandarin', sentence(second.mandarin, 'mandarin', view.typed))}
+              {second.cantonese && section('Cantonese', 'Tencent’s Cantonese', sentence(second.cantonese, 'cantonese', view.typed))}
+              {!second.cantonese && <Text style={{ color: t.muted }}>{second.failed ? 'It didn’t work this time. Search again.' : 'Translating…'}</Text>}
+              {secondPhrase && savePhrase(secondPhrase)}
+            </>
+          )}
           {!view.mandarin.ok && !found?.exact && wordByWord(view.pieces)}
         </View>
       )}
