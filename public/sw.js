@@ -1,5 +1,5 @@
 // Makes the web version open with no internet: every file is saved on the first visit. A new version is fetched in the
-// background and used the next time HoneyTalk is opened, so files never change under a lesson in progress.
+// background, and used once updates.js says so or the next time HoneyTalk is opened: never during a lesson.
 // scripts/build-web.mjs fills in these two lines.
 const VERSION = 'dev';
 const FILES = [];
@@ -17,6 +17,8 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {
     await cache.put(file, res);
   }));
 })()));
+
+self.addEventListener('message', () => self.skipWaiting()); // from updates.js: use this version now
 
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
   // Only older copies of the app: the speech model (sensevoice-…) stays.
