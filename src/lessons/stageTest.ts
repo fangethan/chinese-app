@@ -2,24 +2,18 @@ import type { CourseStage } from '../content/course';
 import type { Exercise, Outcome } from './session';
 import { shuffled } from './shuffled';
 
-const TEST_PER_KIND = 10;
-
+const TEST_WORDS = 20;
 
 /**
- * Stage test: up to 10 Hear it + 10 Say it on distinct items, alternating (design §7g),
+ * Stage test: up to 20 of the stage's words, alternating Say it and Recall it (design §7g),
  * then the stage's conversation lines from memory (Stage 1: introduce yourself aloud).
  */
 export function buildStageTest(stage: CourseStage, rand: () => number = Math.random): Exercise[] {
   const ids = stage.units.flatMap((u) => u.items.map((i) => i.id));
-  const hear = shuffled(ids, rand).slice(0, TEST_PER_KIND);
-  const say = shuffled(ids, rand).slice(0, TEST_PER_KIND);
-  const out: Exercise[] = [];
-  for (let i = 0; i < Math.max(hear.length, say.length); i++) {
-    if (hear[i]) out.push({ kind: 'tone-id', itemId: hear[i] });
-    if (say[i]) out.push({ kind: 'say', itemId: say[i] });
-  }
-  for (const id of stage.testLines) out.push({ kind: 'recall', itemId: id });
-  return out;
+  return [
+    ...shuffled(ids, rand).slice(0, TEST_WORDS).map((itemId, i): Exercise => ({ kind: i % 2 === 0 ? 'say' : 'recall', itemId })),
+    ...stage.testLines.map((itemId): Exercise => ({ kind: 'recall', itemId })),
+  ];
 }
 
 export const scoreTest = (results: Outcome[]): number =>

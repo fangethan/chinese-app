@@ -10,29 +10,17 @@ const unit = (id: string, index: number, n: number, tags?: string[]): CourseUnit
 const stage = (units: CourseUnit[]): CourseStage => ({ lang: 'cantonese', stage: 0, title: 'Sounds', units, testLines: [], stories: [] });
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
 
-test('stage test: 10 Hear it + 10 Say it, each set on distinct items, interleaved', () => {
+test('stage test: 10 Say it + 10 Recall it, alternating, no word twice (seeing one would give the other away)', () => {
   const ex = buildStageTest(stage([unit('a', 0, 8), unit('b', 1, 8), unit('c', 2, 8)]), rng(1));
-  expect(ex).toHaveLength(20);
-  const hear = ex.filter((e) => e.kind === 'tone-id').map((e) => e.itemId);
-  const say = ex.filter((e) => e.kind === 'say').map((e) => e.itemId);
-  expect(hear).toHaveLength(10);
-  expect(say).toHaveLength(10);
-  expect(new Set(hear).size).toBe(10);
-  expect(new Set(say).size).toBe(10);
-  expect(ex[0].kind).not.toBe(ex[1].kind);
-});
-
-test('stage test with few items uses each item at most once per kind', () => {
-  const ex = buildStageTest(stage([unit('a', 0, 4)]), rng(2));
-  expect(ex).toHaveLength(8);
+  expect(ex.map((e) => e.kind)).toEqual(Array.from({ length: 10 }, () => ['say', 'recall']).flat());
+  expect(new Set(ex.map((e) => e.itemId)).size).toBe(20);
 });
 
 test('a stage with test lines ends with one Recall it per line, in order', () => {
   const s = { ...stage([unit('a', 0, 8), unit('b', 1, 8)]), testLines: ['intro-1', 'intro-2'] };
   const ex = buildStageTest(s, rng(3));
-  expect(ex).toHaveLength(22);
+  expect(ex).toHaveLength(18);
   expect(ex.slice(-2)).toEqual([{ kind: 'recall', itemId: 'intro-1' }, { kind: 'recall', itemId: 'intro-2' }]);
-  expect(ex.slice(0, -2).some((e) => e.kind === 'recall')).toBe(false);
 });
 
 test('score is the percentage correct; 80 passes', () => {

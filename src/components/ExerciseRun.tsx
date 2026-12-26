@@ -4,7 +4,6 @@ import type { PracticeItem } from '../content/types';
 import type { Exercise, Outcome } from '../lessons/session';
 import { SpeakPanel } from './SpeakPanel';
 import { useAnswer } from '../lessons/useAnswer';
-import { ToneIdExercise } from './ToneIdExercise';
 import { useTheme } from '../ui/theme';
 import { PrimaryButton } from '../ui/PrimaryButton';
 
@@ -50,9 +49,7 @@ export function ExerciseRun({ exercises, findItem, onFinish, answersFor, header,
     <View style={{ gap: 14 }}>
       <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {exercises.length}</Text>
       {header && <View key={`h-${key}`}>{header(ex)}</View>}
-      {ex.kind === 'tone-id'
-        ? <ToneIdExercise key={key} item={item} onResult={onResult} />
-        : <SpeakPanel key={key} item={item} answers={answersFor?.(ex.itemId)} hints={hints} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />}
+      <SpeakPanel key={key} item={item} answers={answersFor?.(ex.itemId)} hints={hints} mode={ex.kind === 'recall' ? 'recall' : 'say'} onResult={onResult} once />
       {answer && (
         <PrimaryButton label="Continue" onPress={onContinue} />
       )}

@@ -1,7 +1,7 @@
 import type { CourseUnit } from '../content/course';
 
-/** Hear it, Say it, Recall it, Shadow it, Use it (design §7g). */
-export type ExerciseKind = 'tone-id' | 'say' | 'recall' | 'shadow' | 'use';
+/** Say it, Recall it, Shadow it, Use it (design §7g). */
+export type ExerciseKind = 'say' | 'recall' | 'shadow' | 'use';
 export interface Exercise { kind: ExerciseKind; itemId: string }
 export type Outcome = 'correct' | 'wrong' | 'retry';
 
@@ -18,7 +18,6 @@ interface Track extends ItemState {
   isPhrase: boolean;
   /** A "you" line of the unit's dialogue (Use it), served in conversation order. */
   isLine: boolean;
-  toneIdDone: boolean;
   /** Earliest step this track may be served again. */
   availableAt: number;
   /** Came back after a wrong attempt: serve as soon as it's available. */
@@ -36,8 +35,8 @@ export interface Session {
   rand: () => number;
 }
 
-/** Correct attempts needed per item. */
-export const CORRECT_TO_LEARN = 3;
+/** Correct attempts needed per item: Say it, then Recall it. Daily review repeats it on later days. */
+export const CORRECT_TO_LEARN = 2;
 /** Wrong spoken attempts before an item is set aside (flagged for review). */
 export const WRONG_LIMIT = 4;
 /** After a correct attempt, the item waits this many steps (= at least 2 other exercises in between). */
@@ -50,7 +49,7 @@ export type UnitPart = 'all' | 'conversation';
 
 export function createSession(unit: CourseUnit, rand: () => number = Math.random, opts: { part?: UnitPart } = {}): Session {
   const track = (id: string, isPhrase: boolean, isLine = false): Track => ({
-    id, isPhrase, isLine, toneIdDone: isPhrase, availableAt: 0, due: false,
+    id, isPhrase, isLine, availableAt: 0, due: false,
     correct: 0, wrong: 0, tonesOnly: 0, status: 'new',
   });
   const lines = unit.dialogue.filter((l) => l.speaker === 'you').map((l) => track(l.item.id, true, true));
@@ -69,10 +68,7 @@ export function createSession(unit: CourseUnit, rand: () => number = Math.random
 function kindFor(t: Track): ExerciseKind {
   if (t.isLine) return 'use';
   if (t.isPhrase) return 'shadow';
-  // Hear it is a word's next turn once it has been said correctly: never asked about a word you haven't met.
-  if (!t.toneIdDone && t.correct > 0) return 'tone-id';
-  if (t.correct === 0) return 'say';
-  return t.correct % 2 === 1 ? 'recall' : 'say';
+  return t.correct === 0 ? 'say' : 'recall';
 }
 
 /** The next exercise, or null when every item is learned (or set aside). */
@@ -109,10 +105,6 @@ export function recordOutcome(s: Session, ex: Exercise, outcome: Outcome, tonesO
   const tracks = s.tracks.map((t) => {
     if (t.id !== ex.itemId) return t;
     const n: Track = { ...t, due: false };
-    if (ex.kind === 'tone-id') {
-      n.toneIdDone = true; // ear training: doesn't count toward learning
-      return n;
-    }
     if (outcome === 'correct') {
       n.correct += 1;
       if (tonesOnly) n.tonesOnly += 1;

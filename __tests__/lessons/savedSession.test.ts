@@ -60,9 +60,9 @@ test('practising just the conversation asks only the "you" lines, and the bar co
   expect(sessionProgress(s)).toEqual({ finished: 2, total: 2, right: 2, needed: 2 });
 });
 
-test('the bar counts every right answer, not only finished words (each word needs 3)', () => {
+test('the bar counts every right answer, not only finished words (each word needs 2)', () => {
   let s = createSession(unit(['a', 'b']), () => 0);
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'correct');
-  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, right: 1, needed: 6 });
+  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, right: 1, needed: 4 });
 });

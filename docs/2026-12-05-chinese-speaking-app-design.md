@@ -59,7 +59,7 @@ Success = after working through the stages, the user can hold basic spoken conve
 
 | Stage | Goal | Content | Stage test |
 |---|---|---|---|
-| 0. Sounds | Hear and say every sound | Mandarin: pinyin initials/finals, 4 tones + neutral, tone sandhi (3-3, 一, 不), tone pairs. Cantonese: Jyutping initials/finals, 6 tones, entering tones (-p/-t/-k) | Identify tones by ear; say 20 syllables, scored |
+| 0. Sounds | Hear and say every sound | Mandarin: pinyin initials/finals, 4 tones + neutral, tone sandhi (3-3, 一, 不), tone pairs. Cantonese: Jyutping initials/finals, 6 tones, entering tones (-p/-t/-k) | Say 20 words, half from memory, scored |
 | 1. Survival (HSK1-ish, ~150 words) | Basic exchanges | Greetings, numbers, dates/time, family, "I want / have / am", yes/no questions | Introduce yourself aloud; understand a slow dialogue |
 | 2. Everyday (HSK2) | Daily errands | Shopping, food, directions, transport, aspect markers, measure words, comparisons | Role-play ordering food |
 | 3. Conversational (HSK3) | Sustain casual chat | Hobbies, plans, travel, complements, connectives | 2-minute conversation |
@@ -216,17 +216,18 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 **Why:** move from a fixed practice list to a path from complete beginner upward, built around repetition (in a unit and, with Plan 3, across days).
 
 **Units (~5–10 min).** Each unit teaches a handful of items (words, syllables or phrases) through these steps, in order:
-1. **Hear it** — listen and pick the tone(s) (ear training).
-2. **Say it** — model voice, then say it, scored.
-3. **Recall it** — English only, say the Chinese; model plays after the attempt.
-4. **Shadow it** — a phrase plays, repeat straight away.
-5. **Use it** — mini-dialogue: Sheng speaks one side, the learner the other (Stage 1).
+1. **Say it** — model voice, then say it, scored.
+2. **Recall it** — English only, say the Chinese; model plays after the attempt.
+3. **Shadow it** — a phrase plays, repeat straight away.
+4. **Use it** — mini-dialogue: Sheng speaks one side, the learner the other (Stage 1).
 
-**Repetition rule:** an item is done only after **3 correct spoken attempts spread through the unit** (at least two other exercises between them). A wrong attempt brings the item back 2–3 exercises later. A tones-only pass (sounds not checked) counts toward the 3 but is marked, consistent with 7d.
+**Shorter lessons (decided 2026-12-27):** a first lesson was 36 questions, too many. Hear it (pick the tone) and the second Say it are gone, leaving about 20; Daily review does the later repetition. The stage test uses Recall it in place of Hear it.
+
+**Repetition rule:** an item is done only after **2 correct spoken attempts** (Say it, then Recall it, at least two other exercises between them). A wrong attempt brings the item back 2–3 exercises later. A tones-only pass (sounds not checked) counts toward the 2 but is marked, consistent with 7d.
 
 **Progress:** units unlock in order; a stage test unlocks when every unit in the stage is done; the next stage unlocks at **80%** on the test. Failed test items are flagged for review (Plan 3). Stored on the phone.
 
-**Mandarin Stage 0 (Sounds), 10 units:** the 4 tones on *ma*; tones 1 & 4; tones 2 & 3; neutral tone; b p m f d t n l; g k h j q x; zh ch sh r vs z c s; finals incl. ü and -n/-ng; tone pairs (20 combinations); tone changes (3+3, 一, 不). Stage test: tone ID by ear + say 20 syllables.
+**Mandarin Stage 0 (Sounds), 10 units:** the 4 tones on *ma*; tones 1 & 4; tones 2 & 3; neutral tone; b p m f d t n l; g k h j q x; zh ch sh r vs z c s; finals incl. ü and -n/-ng; tone pairs (20 combinations); tone changes (3+3, 一, 不). Stage test: say 20 words, half of them from memory.
 
 **Mandarin Stage 1 (Survival, ~150 words), 15 units:** greetings; me & you (我 你 是 叫 名字); numbers 1–10; numbers to 99 & prices; questions (吗 什么 谁); family; countries & languages (我会说广东话); want/have (要 有 没有); food & drink; time; days & dates; where (在哪儿); likes (喜欢); dialogue: introduce yourself; dialogue: ordering. Stage test: introduce yourself aloud.
 
@@ -262,11 +263,11 @@ Each stage is a sequence of **units** (~5–10 min each). A unit mixes these exe
 - **Tracking:** every graded attempt (lessons, tests, free practice, Look it up) records mistakes per language: **tone confusions** (expected tone → tone heard, e.g. "3 → 2") and **sound confusions** (initial or final expected vs heard, worked out by comparing the readings of the expected and recognised characters, e.g. "zh → z", "n → l"). A correct attempt on the same target slowly reduces its count, so fixed habits fade out.
 - **Counting (builder's call):** per confusion type, not per word. Each mistake adds 1; a correct attempt that contains the target (e.g. any tone 3 said correctly) takes off 0.5; the card shows while a confusion's current count is 2 or more.
 - **Words (builder's call):** drills use course items only (preferring units already reached); the card appears only when at least 3 items contain the weak spot. More drill material arrives with Stage 1.
-- **Drill:** a **Practise my weak spots** card on the home screen when a confusion has happened at least twice. It builds a ~5-minute unit (Hear it, Say it, Recall it with the normal repetition rules) from words containing the top 1–2 weak spots, preferring words from units already reached, plus minimal pairs where the course has them. The card shows the weak spots in plain words ("tone 3 often comes out as tone 2").
+- **Drill:** a **Practise my weak spots** card on the home screen when a confusion has happened at least twice. It builds a ~5-minute unit (Say it, Recall it with the normal repetition rules) from words containing the top 1–2 weak spots, preferring words from units already reached, plus minimal pairs where the course has them. The card shows the weak spots in plain words ("tone 3 often comes out as tone 2").
 
 ## 7j. Slow voice (decided 2026-12-08)
 
-A 🐢 button next to every ▶ native voice (Speak panel, Hear it, Look it up) plays it at about 0.6× speed with the same built-in voice.
+A 🐢 button next to every ▶ native voice (Speak panel, Look it up) plays it at about 0.6× speed with the same built-in voice.
 
 ## 7k. Answer it your way (decided 2026-12-08)
 

@@ -18,12 +18,6 @@ jest.mock('../../src/components/SpeakPanel', () => ({
     );
   },
 }));
-jest.mock('../../src/components/ToneIdExercise', () => ({
-  ToneIdExercise: ({ item, onResult }: any) => {
-    const { Pressable: P, Text: T } = require('react-native');
-    return <P onPress={() => onResult({ outcome: 'correct', tonesOnly: false })}><T>{`answer tone-id ${item.id}`}</T></P>;
-  },
-}));
 const mockMarkUnitDone = jest.fn(async (..._a: unknown[]) => {});
 jest.mock('../../src/state/progress', () => ({ markUnitDone: (...a: unknown[]) => mockMarkUnitDone(...a) }));
 let mockSaved: unknown = null;
@@ -79,9 +73,8 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   expect(await view.findByText('Say it')).toBeTruthy();
   const seen: string[] = [];
-  for (let i = 0; i < 8; i++) seen.push(await answerNext(view));
-  expect(seen.slice(0, 2)).toEqual(['answer say a', 'answer say b']);
-  expect(seen.indexOf('answer tone-id a')).toBeGreaterThan(0);
+  for (let i = 0; i < 4; i++) seen.push(await answerNext(view));
+  expect(seen).toEqual(['answer say a', 'answer say b', 'answer recall a', 'answer recall b']);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a', 'b'], struggling: [], tonesOnly: [] });
   expect(view.getByText('Back to the course')).toBeTruthy();
@@ -90,7 +83,7 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
 test('the finish screen leads straight on to the next lesson', async () => {
   const Next = () => <Text>next lesson page</Text>;
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen, 'unit/[id]/index': Next }, { initialUrl: '/unit/tu/play' });
-  for (let i = 0; i < 8; i++) await answerNext(view);
+  for (let i = 0; i < 4; i++) await answerNext(view);
   await fireEvent.press(await view.findByText('Next lesson: Second unit'));
   expect(await view.findByText('next lesson page')).toBeTruthy();
   expect(view).toHavePathname('/unit/tu2');
@@ -101,8 +94,8 @@ test('a wrong answer brings the item back later', async () => {
   mockOutcomeFor = (_k, id) => { if (id === 'a' && wrongOnce) { wrongOnce = false; return 'wrong'; } return 'correct'; };
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   const seen: string[] = [];
-  for (let i = 0; i < 9; i++) seen.push(await answerNext(view));
-  expect(seen.filter((s) => s.endsWith(' a') && !s.includes('tone-id'))).toHaveLength(4); // 1 wrong + 3 correct
+  for (let i = 0; i < 5; i++) seen.push(await answerNext(view));
+  expect(seen.filter((s) => s.endsWith(' a'))).toHaveLength(3); // 1 wrong + 2 correct
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
 });
 
@@ -112,7 +105,7 @@ test('unknown unit shows a message', async () => {
 });
 
 test('three "try again" results on one exercise count as wrong, so an unjudgeable item cannot block the unit', async () => {
-  mockOutcomeFor = (kind, id) => (id === 'b' && kind !== 'tone-id' ? 'retry' : 'correct');
+  mockOutcomeFor = (_kind, id) => (id === 'b' ? 'retry' : 'correct');
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   for (let i = 0; i < 80 && !view.queryByText(/Unit complete/); i++) {
     const btn = view.queryByText(/^answer /);
@@ -128,7 +121,7 @@ test('progress is saved after every answer and cleared when the lesson is finish
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   await answerNext(view);
   expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ unitId: 'tu', step: 1 }));
-  for (let i = 0; i < 7; i++) await answerNext(view);
+  for (let i = 0; i < 3; i++) await answerNext(view);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
   expect(mockClear).toHaveBeenCalledWith('tu');
 });
@@ -177,9 +170,8 @@ test('◀ Previous is hidden when it would show the word you are being asked rig
   const { UnitPlayer } = jest.requireActual('../../src/components/UnitPlayer');
   const Host = () => <UnitPlayer unit={one} />;
   const view = await renderRouter({ index: Host }, { initialUrl: '/' });
-  await answerNext(view); // say a
-  await answerNext(view); // tone-id a; next is a again
-  expect(await view.findByText(/^answer (say|recall) a/)).toBeTruthy();
+  await answerNext(view); // say a; next is a again
+  expect(await view.findByText(/^answer recall a/)).toBeTruthy();
   expect(view.queryByText('◀ Previous')).toBeNull();
 });
 
