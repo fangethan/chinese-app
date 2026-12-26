@@ -245,11 +245,11 @@ describe('Answer it your way (answers)', () => {
   });
 
   test('a near miss is graded against the closest answer, with the wrong character marked', async () => {
-    mockSound = okSound('我是英过人');
+    mockSound = okSound('我是英黑人');
     mockEvaluation = graded(false);
     const view = await open();
     await attempt(view);
-    expect(view.getByText('I heard: 我是英过人')).toBeTruthy();
+    expect(view.getByText('I heard: 我是英黑人')).toBeTruthy();
     expect(view.getByText('Checked against: 我是英国人')).toBeTruthy();
     expect(view.queryByText(/^You said: /)).toBeNull();
     const [, gradedItem, , sound] = (analyzeAttempt as jest.Mock).mock.calls[0];

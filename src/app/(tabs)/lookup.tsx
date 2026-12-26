@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
-import { pickPhoto, readChineseLines } from '../../lookup/ocr';
+import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
 import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
@@ -35,7 +35,7 @@ type Download = { from: string; to: string; label: string };
 const labelFor = (to: string) => (to === 'en' ? 'English' : to === 'zh-Hans' ? 'Mandarin' : 'Cantonese');
 
 const TRANSLATION_COPY: Record<string, string> = {
-  'unsupported-ios': 'Sentence translation needs iOS 18 or later. Word lookup still works.',
+  'unsupported-ios': `Sentence translation needs ${Platform.OS === 'web' ? 'the iPhone app' : 'iOS 18 or later'}. Word lookup still works.`,
   'needs-download': 'To translate sentences offline, download this language once (free, from Apple).',
   unavailable: 'Translation isn’t available for this language on this iPhone.',
   error: 'Translation didn’t work this time. The word-by-word breakdown is below.',
@@ -286,14 +286,14 @@ export default function Lookup() {
         returnKeyType="search"
         style={[styles.input, { color: t.text, borderColor: t.line, backgroundColor: t.card }]}
       />
-      <View style={styles.photoRow}>
+      {canReadPhotos && <View style={styles.photoRow}>
         <Tap accessibilityRole="button" onPress={() => fromPhoto('camera')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>📷 Take photo</Text>
         </Tap>
         <Tap accessibilityRole="button" onPress={() => fromPhoto('library')} style={[styles.photo, { borderColor: t.line, backgroundColor: t.card }]}>
           <Text style={{ color: t.text, fontWeight: '600' }}>🖼 Choose photo</Text>
         </Tap>
-      </View>
+      </View>}
       {!dictReady && <Text style={{ color: t.muted, textAlign: 'center' }}>Loading dictionary…</Text>}
       {busy && <ActivityIndicator />}
 

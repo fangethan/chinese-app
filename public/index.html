@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <!-- /chinese-app is where GitHub Pages serves this repo (scripts/build-web.mjs builds for the same folder). -->
+    <link rel="manifest" href="/chinese-app/manifest.json" />
+    <link rel="apple-touch-icon" href="/chinese-app/icon.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF9EC" />
+    <style id="expo-reset">
+      html, body { height: 100%; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+    <script>
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('/chinese-app/sw.js').catch(console.error);
+    </script>
+  </head>
+  <body>
+    <noscript>HoneyTalk needs JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

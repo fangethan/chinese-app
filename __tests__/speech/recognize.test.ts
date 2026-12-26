@@ -69,8 +69,8 @@ test('exact transcript passes every char', async () => {
   expect(await run(() => final('你好。'))).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: '你好。' });
 });
 
-test('homophone fails, and what was heard is kept', async () => {
-  expect(await run(() => final('是'), '事', 'cantonese')).toEqual({ ok: true, perSyllable: [miss], heard: '是', raw: expect.any(String) });
+test('a same-sounding character passes (tones are judged from pitch), and what was heard is kept', async () => {
+  expect(await run(() => final('是'), '事', 'cantonese')).toEqual({ ok: true, perSyllable: [pass], heard: '是', raw: expect.any(String) });
 });
 
 test('partial results are ignored until the final one', async () => {

@@ -2,6 +2,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { recognizeChinese } from '../../modules/sheng-ocr';
 import { logEvent } from '../diagnostics/log';
 
+/** Whether this version of the app can read text in photos. */
+export const canReadPhotos = true;
+
 const HAN = /\p{Script=Han}/u;
 
 /** Lines containing Chinese characters, read on the device (Apple Vision). Empty on failure. */

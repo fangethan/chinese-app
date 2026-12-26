@@ -27,6 +27,11 @@ beforeEach(() => {
 
 describe('pickVoice', () => {
   test('prefers an Enhanced voice for the language', () => expect(pickVoice(VOICES, 'mandarin')?.identifier).toBe('lili-enh'));
+  test('robotic voices come last, whether the id or only the name says so', () => {
+    const robotic = [v('com.apple.eloquence.zh-CN.Flo', 'zh-CN'), v('Eddy (Chinese (China mainland))', 'zh-CN')];
+    expect(pickVoice([...robotic, v('Tingting', 'zh-CN')], 'mandarin')?.identifier).toBe('Tingting');
+    expect(pickVoice([v('Tingting', 'zh-CN'), v('com.apple.voice.premium.zh-CN.Yue', 'zh-CN')], 'mandarin')?.identifier).toMatch(/premium/);
+  });
   test('Cantonese uses zh-HK, not zh-TW', () => expect(pickVoice(VOICES, 'cantonese')?.identifier).toBe('sinji'));
   test('English prefers en-US', () => expect(pickVoice(VOICES, 'en')?.identifier).toBe('samantha'));
   test('English falls back to any en-*', () => expect(pickVoice([v('daniel', 'en-GB')], 'en')?.identifier).toBe('daniel'));

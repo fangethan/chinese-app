@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { File } from 'expo-file-system';
+import { ActivityIndicator, Alert, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link } from 'expo-router';
 import type { PracticeItem } from '../content/types';
 import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
+import { readRecording } from '../audio/readRecording';
 import { playUriToEnd, stopPlayback } from '../audio/play';
 import { checkSounds } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
@@ -27,6 +27,7 @@ import { Tap } from '../ui/Tap';
 import { transcriptOutcome } from '../feedback/transcript';
 import { confusionsFrom } from '../weakspots/confusions';
 import { recordAttempt } from '../weakspots/store';
+import { MicHelp } from './MicHelp';
 import { SecondaryButton } from '../ui/SecondaryButton';
 
 type Phase =
@@ -139,7 +140,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       setPhase({ kind: 'analyzing' });
       try {
         const uri = await rec.stop();
-        const bytes = await new File(uri).bytes();
+        const bytes = await readRecording(uri);
         const [heardSound, profile] = await Promise.all([
           checkSounds(uri, item.text, lang),
           loadProfile(lang),
@@ -178,7 +179,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           target = m.item;
           matched = m.kind;
           heardText = heard;
-          sound = transcriptOutcome(raw, target.text);
+          sound = transcriptOutcome(raw, target.text, lang);
         }
         const { evaluation } = analyzeAttempt(bytes, target, profile, sound);
         // Diagnostics: the words expected and heard, never the recording.
@@ -290,8 +291,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       {rec.permission === 'denied' ? (
         <View style={[styles.notice, { backgroundColor: t.card, borderColor: t.bad }]}>
-          <Text style={{ color: t.text }}>HoneyTalk needs the microphone to hear you.</Text>
-          <SecondaryButton label="Open Settings" onPress={() => Linking.openSettings()} />
+          <MicHelp />
         </View>
       ) : (
         <Tap

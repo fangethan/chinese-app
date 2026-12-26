@@ -29,6 +29,8 @@ export default ({ config, projectRoot }: ConfigContext): ExpoConfig => {
     ...config,
     name: config.name ?? 'Sheng',
     slug: config.slug ?? 'sheng',
+    // The web version only (scripts/build-web.mjs): the folder it is served from. Unset for the iPhone app.
+    ...(process.env.WEB_BASE_URL && { experiments: { baseUrl: process.env.WEB_BASE_URL } }),
     // Changes whenever native code or config changes, so an update only reaches builds that can run it.
     runtimeVersion: { policy: 'fingerprint' },
     updates: url

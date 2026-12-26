@@ -1,0 +1,10 @@
+{
+  "name": "HoneyTalk",
+  "short_name": "HoneyTalk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9EC",
+  "theme_color": "#FFF9EC",
+  "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}

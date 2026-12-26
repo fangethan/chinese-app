@@ -27,6 +27,7 @@ jest.mock('../../src/lookup/translate', () => ({
 let mockLines: string[] = [];
 let mockPhoto: string | null | 'denied' = 'file:///menu.jpg';
 jest.mock('../../src/lookup/ocr', () => ({
+  canReadPhotos: true,
   pickPhoto: async () => mockPhoto,
   readChineseLines: async () => mockLines,
 }));

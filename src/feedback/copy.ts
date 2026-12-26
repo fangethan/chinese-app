@@ -7,6 +7,7 @@ export const RETRY_COPY = {
 /** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
   offline: 'No internet, so HoneyTalk can only check your tones, not your sounds.',
+  'not-downloaded': 'The word check isn’t on this phone yet, so only your tones were checked. Download it once in Settings → Ready for offline.',
   'not-allowed': 'Allow Speech Recognition for HoneyTalk in iOS Settings so it can check your sounds.',
   unavailable: 'Speech recognition isn’t available right now (no internet, or Dictation is turned off), so HoneyTalk can only check your tones.',
   unsupported: 'Speech recognition for this language isn’t available on this iPhone, so only your tones were checked.',
@@ -22,6 +23,6 @@ export const noVoiceCopy = (lang: 'mandarin' | 'cantonese') =>
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
 export const FALSE_PASS_SUFFIX = 'This could be a false pass.';
 
-/** Shown when an attempt failed: a same-sounding character also counts as wrong. */
+/** Shown when an attempt failed. */
 export const heardAsCopy = (heard: string) =>
-  `Heard as ${heard || '(nothing)'}. Sounds here are checked by the characters heard, so a same-sounding character also counts as wrong.`;
+  `Heard as ${heard || '(nothing)'}. A different character that sounds the same counts as right.`;
