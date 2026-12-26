@@ -8,9 +8,15 @@
     <link rel="manifest" href="/chinese-app/manifest.json" />
     <link rel="apple-touch-icon" href="/chinese-app/icon.png" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFF9EC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161412" />
     <style id="expo-reset">
       html, body { height: 100%; }
-      body { overflow: hidden; }
+      /* The colours in src/ui/theme.ts: they fill the strip behind the clock (iOS uses the page's background). */
+      html, body { background: #FFF9EC; }
+      @media (prefers-color-scheme: dark) { html, body { background: #161412; } }
+      /* Like an app: no text selection on a long press, no browser outline around text boxes. */
+      body { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      input, textarea { -webkit-user-select: text; user-select: text; outline: none; }
       #root { display: flex; height: 100%; flex: 1; }
     </style>
     <script>

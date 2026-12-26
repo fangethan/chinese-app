@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { Appearance } from 'react-native';
+import { Appearance, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /** Light or dark look: follow the phone (System), or always Light / always Dark. */
@@ -17,7 +17,8 @@ const isChoice = (v: unknown): v is AppearanceChoice => v === 'system' || v === 
 /** Overrides the colour scheme for the whole app (screens, keyboard, alerts); 'unspecified' = the phone's own. */
 function apply(choice: AppearanceChoice) {
   current = choice;
-  Appearance.setColorScheme(choice === 'system' ? 'unspecified' : choice);
+  // A web page can't override it: there useTheme reads the choice itself.
+  if (Platform.OS !== 'web') Appearance.setColorScheme(choice === 'system' ? 'unspecified' : choice);
   listeners.forEach((l) => l());
 }
 

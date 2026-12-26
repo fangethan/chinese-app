@@ -1,4 +1,5 @@
 import { useColorScheme } from 'react-native';
+import { useAppearance } from '../state/appearance';
 
 /** HoneyTalk colours: cream pages, honey and amber accents, dark-honey brown text. */
 const light = { bg: '#FFF9EC', card: '#FFFFFF', text: '#2B1D0E', muted: '#7A6A55', line: '#F0E2C2', accent: '#B45309', onAccent: '#FFFFFF', honey: '#F6B800', good: '#15803D', bad: '#B91C1C', target: '#A8A29E' };
@@ -8,5 +9,7 @@ const dark = { bg: '#161412', card: '#211E1B', text: '#F3EFEA', muted: '#A39C94'
 export type Theme = typeof light;
 
 export function useTheme(): Theme {
-  return useColorScheme() === 'dark' ? dark : light;
+  const phone = useColorScheme();
+  const choice = useAppearance();
+  return (choice === 'system' ? phone : choice) === 'dark' ? dark : light;
 }
