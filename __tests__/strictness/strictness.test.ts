@@ -6,6 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { analyzeAttempt } from '../../src/feedback/analyze';
+import { passes } from '../../src/feedback/evaluate';
 import { getCourseItem } from '../../src/content/course';
 import type { SoundOutcome, SpeakerProfile } from '../../src/types';
 
@@ -33,7 +34,7 @@ for (const e of entries) describe(`${e.itemId}: ${e.expect} — ${e.note}`, () =
       // Offline only tones are judged, so only tone mistakes can be held to failing.
       const judged = /tone|said \S+\d/i.test(e.note);
       if (!judged) return;
-      const passed = ev.kind === 'graded' && ev.verdicts.every((v) => v.pass);
+      const passed = ev.kind === 'graded' && passes(ev);
       expect({ mistakeSlippedThrough: passed }).toEqual({ mistakeSlippedThrough: false });
     } else {
       expect(ev.kind).toBe('graded');
