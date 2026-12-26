@@ -50,7 +50,9 @@ In Safari: **Share → Add to Home Screen**, open it from the Home Screen, then 
 After that it works offline, and it switches to a new version by itself a few seconds after opening (never during a lesson). Recordings and progress stay on the phone; **Settings → Move your progress** copies progress between the two.
 
 - Sounds are checked by [SenseVoice](https://github.com/modelscope/FunASR) (run on the phone by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)), not Apple.
-- **Look it up on the web** has the dictionary (English or Chinese: "milk tea" → 奶茶) and the phrasebook, in both languages with voices.
+- **The Mandarin voice** is sound clips that come with the app, so it plays with the phone on silent too (the browser's own voice can stay
+  silent on an iPhone). After changing Mandarin lessons or travel phrases, rebuild them: see `scripts/build-voice.py`. No Cantonese voice yet.
+- **Look it up on the web** has the dictionary (English or Chinese: "milk tea" → 奶茶) and the phrasebook, in both languages.
   It also writes out food and drink orders. For any other sentence it shows similar phrases and what each word means, not a translated sentence.
 - Only in the iPhone app: translating any sentence, and reading Chinese from photos (both use Apple features that websites can't).
 - Where the web needs different code, a `.web.ts` file sits next to the iPhone one. `npm run web:build` builds it into `dist/`;
@@ -124,4 +126,7 @@ Recordings stay in `strictness-fixtures/`, which is gitignored.
 - **CC-Canto** and the **CC-CEDICT Cantonese readings** (Pleco Software), spoken Cantonese words and readings in Look
   it up: CC BY-SA 3.0. The adapted copies in `assets/dict/` stay under CC BY-SA 3.0; see `assets/dict/LICENSE.md`.
   Rebuild with `node scripts/build-cantonese-dict.mjs <folder with the unzipped downloads>`.
+- **Audio-CMN** (Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez), recorded Mandarin words and syllables for the web
+  version: CC BY-SA 4.0, and so is `assets/voice/mandarin.voice`. The rest of that voice is made with **Kokoro-82M v1.1-zh**
+  (hexgrad, Apache-2.0). See `assets/voice/LICENSE.md`.
 - **to-jyutping** (BSD-2-Clause) for Cantonese readings.

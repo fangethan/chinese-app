@@ -135,10 +135,10 @@ describe('buildCorrection', () => {
     expect(c.text).toBe('Not quite. 妈 should be first tone, high and flat: mā. You said mǎ.');
     expect(c.spoken).toEqual([
       { text: 'Not quite.', lang: 'en' },
-      { text: '妈', lang: 'mandarin' },
+      { text: '妈', lang: 'mandarin', roman: 'ma1' },
       { text: 'should be first tone, high and flat.', lang: 'en' },
       { text: 'You said it with a third tone. Listen.', lang: 'en' },
-      { text: '妈', lang: 'mandarin' },
+      { text: '妈', lang: 'mandarin', roman: 'ma1' },
     ]);
   });
   test('Cantonese tone error, exact copy', () => {
@@ -146,7 +146,7 @@ describe('buildCorrection', () => {
     const c = buildCorrection('cantonese', e)!;
     expect(c.text).toBe('Not quite. 試 should be third tone, mid and flat: si3. You said si1.');
     expect(c.spoken.filter((p) => p.lang !== 'en')).toEqual([
-      { text: '試', lang: 'cantonese' }, { text: '試', lang: 'cantonese' },
+      { text: '試', lang: 'cantonese', roman: 'si3' }, { text: '試', lang: 'cantonese', roman: 'si3' },
     ]);
   });
   test('sound-only error', () => {
@@ -155,8 +155,8 @@ describe('buildCorrection', () => {
     const c = buildCorrection('mandarin', e)!;
     expect(c.text).toBe('Close. Listen to 妈 again: mā.');
     expect(c.spoken).toEqual([
-      { text: 'Close.', lang: 'en' }, { text: 'Listen to', lang: 'en' }, { text: '妈', lang: 'mandarin' },
-      { text: 'again.', lang: 'en' }, { text: '妈', lang: 'mandarin' },
+      { text: 'Close.', lang: 'en' }, { text: 'Listen to', lang: 'en' }, { text: '妈', lang: 'mandarin', roman: 'ma1' },
+      { text: 'again.', lang: 'en' }, { text: '妈', lang: 'mandarin', roman: 'ma1' },
     ]);
   });
   test('every mistake is explained, in order, not just the worst one', () => {

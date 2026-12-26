@@ -20,7 +20,7 @@ export default function Credits() {
       <Text style={[styles.h, { color: t.text }]}>Checking the course</Text>
       {p('Course sentences are checked against sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr).')}
       <Text style={[styles.h, { color: t.text }]}>Apple</Text>
-      {p(Platform.OS === 'web' ? 'Voices are the ones built into this phone.' : 'Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
+      {p(Platform.OS === 'web' ? 'Mandarin words and sentences are made with Kokoro-82M v1.1-zh by hexgrad (Apache-2.0). Single characters and dictionary words: Audio-CMN (github.com/hugolpz/audio-cmn), 2015, by Chen Wang, Yue Tan, Nicolas Vion and Hugo Pierre Lopez, trimmed and compressed, shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).' : 'Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
     </ScrollView>
   );
 }
