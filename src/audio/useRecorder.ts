@@ -7,6 +7,7 @@ import {
 import { stopPlayback } from './play';
 import { PLAYBACK_MODE } from './session';
 import { stopSpeaking } from '../speech/voice';
+import { beginPlaying, endPlaying, MIC } from '../speech/nowPlaying';
 
 /** 16 kHz mono 16-bit linear PCM in a WAV container (iOS picks the container from the extension). */
 export const WAV_OPTIONS: RecordingOptions = {
@@ -46,12 +47,14 @@ export function useRecorder() {
   useEffect(() => () => {
     if (!recordingRef.current) return;
     recordingRef.current = false;
+    endPlaying(MIC);
     recorder.stop().catch(() => {}).finally(() => setAudioModeAsync(PLAYBACK_MODE).catch(() => {}));
   }, [recorder]);
 
   const start = useCallback(async () => {
     if (startingRef.current || recordingRef.current) return; // ignore double taps
     startingRef.current = true;
+    beginPlaying(MIC); // already now: it can take a moment to open
     try {
       const p = await requestRecordingPermissionsAsync();
       if (!p.granted) { setPermission('denied'); throw new MicDenied(); }
@@ -65,11 +68,13 @@ export function useRecorder() {
       setRecording(true);
     } finally {
       startingRef.current = false;
+      if (!recordingRef.current) endPlaying(MIC);
     }
   }, [recorder]);
 
   const stop = useCallback(async (): Promise<string> => {
     recordingRef.current = false;
+    endPlaying(MIC);
     setRecording(false);
     try {
       await recorder.stop();

@@ -41,6 +41,15 @@ test('a near miss is at most one character off, on answers of 3+ characters (no 
   expect(matchAnswer('我是飞国人', answers)).toEqual({ kind: 'attempt', item: answers[0] });
 });
 
+test('a close sound will do, as in the lessons (走辣 is heard as 走啦), but not a different word', () => {
+  const chilli = expandAnswers('cantonese', 'C', [{ text: '要辣', roman: 'jiu3 laat6' }, { text: '走辣', roman: 'zau2 laat6' }], {});
+  expect(matchAnswer('走啦', chilli)).toEqual({ kind: 'attempt', item: chilli[1] });
+  const trip = expandAnswers('cantonese', 'H', [{ text: '係呀', roman: 'hai6 aa3' }, { text: '我哋嚟旅行', roman: 'ngo5 dei6 lai4 leoi5 hang4' }], {});
+  expect(matchAnswer('我哋嚟女肯', trip)).toEqual({ kind: 'match', item: trip[1] }); // n and l are one sound in Cantonese
+  expect(matchAnswer('我哋唔嚟旅行', trip).kind).toBe('none'); // an extra word can turn the meaning around
+  expect(matchAnswer('走咗', chilli).kind).toBe('none');
+});
+
 test('anything else is not an answer the app can check, with the closest one to show', () => {
   const r = matchAnswer('我喜欢喝茶', answers);
   expect(r.kind).toBe('none');

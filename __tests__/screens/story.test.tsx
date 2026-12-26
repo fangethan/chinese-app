@@ -39,6 +39,7 @@ test('listen first: the story plays sentence by sentence; words hidden until "Sh
   expect(mockSpeakParts).toHaveBeenCalledWith(story.sentences.map((s) => ({ text: s.text, lang: 'mandarin' })));
   await fireEvent.press(view.getByText('Show words'));
   expect(view.getByText(story.sentences[0].text)).toBeTruthy();
+  expect(view.getByText('wáng míng shì měi guó rén')).toBeTruthy(); // for a beginner who can't read characters yet
   await fireEvent.press(view.getByText(story.sentences[0].text));
   expect(view.getByText(story.sentences[0].english)).toBeTruthy();
 });
@@ -50,6 +51,7 @@ test('then each question is asked aloud and answered your way; the score is save
     const q = story.questions[i];
     expect(await view.findByText(`answer ${q.example.id} (${q.answers.length} accepted)`)).toBeTruthy();
     expect(mockSpeakModel).toHaveBeenLastCalledWith(q.item.text, 'mandarin');
+    if (i === 0) expect(view.getByText('wáng míng shì nǎ guó rén')).toBeTruthy();
     if (i === 0) mockOutcome = 'wrong'; else mockOutcome = 'correct';
     await fireEvent.press(view.getByText(/^answer /));
     await fireEvent.press(await view.findByText('Continue'));

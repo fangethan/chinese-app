@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { SpeakPanel } from '../../components/SpeakPanel';
+import { ContinueButton } from '../../components/ContinueButton';
+import { SpeakPanel, type SpeakResult } from '../../components/SpeakPanel';
 import { useAnswer } from '../../lessons/useAnswer';
 import { gradeFrom } from '../../review/scheduler';
 import { recordReview } from '../../review/store';
@@ -48,8 +49,8 @@ export default function ReviewScreen() {
   if (!queue) return <View style={{ flex: 1, backgroundColor: t.bg, justifyContent: 'center' }}><ActivityIndicator /></View>;
   const entry = queue[index];
 
-  const onContinue = () => {
-    if (!entry || !answer || advancing.current) return;
+  const onContinue = (answer: SpeakResult) => {
+    if (!entry || advancing.current) return;
     advancing.current = true;
     // Said with the hint: not remembered, so it comes back sooner.
     const outcome = answer.outcome === 'correct' && !answer.hinted ? 'correct' : 'wrong';
@@ -79,9 +80,7 @@ export default function ReviewScreen() {
         <>
           <Text style={[styles.count, { color: t.muted }]}>{index + 1} / {queue.length}</Text>
           <SpeakPanel key={`${index}-${entry.item.id}`} item={entry.item} mode="recall" onResult={onResult} once />
-          {answer && (
-            <PrimaryButton label="Continue" onPress={onContinue} />
-          )}
+          <ContinueButton answer={answer} onContinue={onContinue} />
         </>
       )}
 

@@ -323,7 +323,7 @@ I|吃光|chi1 guang1|to eat it all up
 I|撞|zhuang4|to bump into; to crash into
 I|批评|pi1 ping2|to criticise
 I|弄坏|nong4 huai4|to break
-I|拿走|na2 zou3|to take away
+I|拿走|na2 zou3|to take something away
 I|淋湿|lin2 shi1|to get soaked
 P|我的钱包被偷了|wo3 de5 qian2 bao1 bei4 tou1 le5|my wallet's been stolen
 P|蛋糕被弟弟吃光了|dan4 gao1 bei4 di4 di5 chi1 guang1 le5|my little brother ate all the cake

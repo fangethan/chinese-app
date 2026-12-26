@@ -6,6 +6,7 @@ import { createSession, nextExercise, recordOutcome, sessionProgress, sessionSum
 import { clearSession, saveSession } from '../lessons/savedSession';
 import type { PracticeItem } from '../content/types';
 import { SpeakPanel, type SpeakResult } from './SpeakPanel';
+import { ContinueButton } from './ContinueButton';
 import { useAnswer } from '../lessons/useAnswer';
 import { UseItExercise } from './UseItExercise';
 import { markUnitDone } from '../state/progress';
@@ -48,8 +49,8 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
 
   const onResult = (r: SpeakResult) => { if (exercise) answerResult(r); };
 
-  const onContinue = () => {
-    if (!exercise || !answer) return;
+  const onContinue = (answer: SpeakResult) => {
+    if (!exercise) return;
     const next = recordOutcome(session, exercise, answer.outcome, answer.tonesOnly);
     setSession(next);
     reset();
@@ -84,9 +85,9 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
     return (
       <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
         <Stack.Screen options={{ title: unit.title }} />
-        <Text style={[styles.done, { color: t.good }]}>Unit complete ✓</Text>
+        <Text style={[styles.done, { color: t.good }]}>Lesson complete ✓</Text>
         <Text style={{ color: t.text, textAlign: 'center', fontSize: 17 }}>
-          You learned {sum.done.length} of {unit.items.length}.
+          You got {sum.done.length} of {unit.items.length} right from memory.
         </Text>
         {sum.struggling.length > 0 && (
           <Text style={{ color: t.text, textAlign: 'center' }}>
@@ -103,7 +104,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
           <>
             {after && <PrimaryButton label={`Next lesson: ${after.title}`} onPress={() => router.replace(`/unit/${after.id}`)} />}
             <Tap accessibilityRole="button" onPress={() => router.dismissTo('/')} style={{ alignSelf: 'center', padding: 10 }}>
-              <Text style={{ color: t.accent, fontSize: 16 }}>Back to the course</Text>
+              <Text style={{ color: t.accent, fontSize: 16 }}>Back to course</Text>
             </Tap>
           </>
         )}
@@ -143,9 +144,7 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
         ? <UseItExercise key={key} unit={unit} lineId={item.id} onResult={onResult} onBusyChange={setBusy} />
         : <SpeakPanel key={key} item={item} mode={exercise.kind} onResult={onResult} onBusyChange={setBusy} once />}
 
-      {answer && (
-        <PrimaryButton label="Continue" onPress={onContinue} />
-      )}
+      <ContinueButton answer={answer} onContinue={onContinue} />
       </View>
     </ScrollView>
   );

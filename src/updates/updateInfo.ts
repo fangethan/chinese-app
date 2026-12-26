@@ -2,6 +2,8 @@
 export interface UpdateState { isEnabled: boolean; isEmbeddedLaunch: boolean; createdAt: Date | null }
 
 export function appCodeLabel(u: UpdateState): string {
+  const webBuild = process.env.EXPO_PUBLIC_BUILT_AT; // set by scripts/build-web.mjs
+  if (webBuild) return `Web version · ${new Date(webBuild).toLocaleString()}`;
   if (!u.isEnabled) return 'Built-in (updates off)';
   if (u.isEmbeddedLaunch || !u.createdAt) return 'Built-in';
   return `Updated from your Mac · ${u.createdAt.toLocaleString()}`;

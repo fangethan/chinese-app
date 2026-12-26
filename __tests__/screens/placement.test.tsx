@@ -56,7 +56,7 @@ test('runs the check and fast-tracks only the units fully right', async () => {
     const c = view.queryByText('Continue');
     if (c) await fireEvent.press(c);
   }
-  expect(await view.findByText(/Skipped 1 unit/)).toBeTruthy();
+  expect(await view.findByText(/Skipped 1 lesson/)).toBeTruthy();
   expect((await loadProgress('cantonese')).fastTracked).toEqual(['u1']);
 });
 
@@ -78,7 +78,7 @@ test('tones-only passes (sounds not checked) do not fast-track anything', async 
     const c = view.queryByText('Continue');
     if (c) await fireEvent.press(c);
   }
-  expect(await view.findByText(/Skipped 0 units/)).toBeTruthy();
-  expect(view.getByText(/needs internet/)).toBeTruthy();
+  expect(await view.findByText(/Skipped 0 lessons/)).toBeTruthy();
+  expect(view.getByText(/Settings → Ready for offline/)).toBeTruthy();
   expect((await loadProgress('cantonese')).fastTracked).toEqual([]);
 });

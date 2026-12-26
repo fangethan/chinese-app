@@ -25,7 +25,7 @@ export default function PlayUnit() {
     return () => { alive = false; };
   }, [unit, part, fresh]);
 
-  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Unit not found.</Text>;
+  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Lesson not found.</Text>;
   if (initial === undefined) {
     return <View style={{ flex: 1, backgroundColor: t.bg, justifyContent: 'center' }}><ActivityIndicator /></View>;
   }

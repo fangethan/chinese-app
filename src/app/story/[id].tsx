@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { getStory, type StoryQuestion } from '../../content/course';
-import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../components/ExerciseRun';
+import { ExerciseRun, UNCHECKED_COPY, type RunResult } from '../../components/ExerciseRun';
 import type { Exercise } from '../../lessons/session';
 import { scoreTest } from '../../lessons/stageTest';
 import { speakModel, speakParts } from '../../speech/voice';
 import { recordStory } from '../../state/progress';
+import { romanize } from '../../tones/describe';
 import { useTheme } from '../../ui/theme';
 import { PrimaryButton } from '../../ui/PrimaryButton';
 import { AudioButton } from '../../ui/AudioButton';
@@ -58,9 +59,12 @@ export default function StoryScreen() {
           {story.sentences.map((s, i) => (
             <View key={s.id} style={[styles.sentence, { backgroundColor: t.card, borderColor: t.line }]}>
               <Tap accessibilityRole="button" accessibilityLabel={`Sentence ${i + 1}`} onPress={() => toggleEnglish(s.id)} style={{ flex: 1 }}>
-                {showWords
-                  ? <Text style={[styles.han, { color: t.text }]}>{s.text}</Text>
-                  : <Text style={{ color: t.muted }}>Sentence {i + 1}</Text>}
+                {showWords ? (
+                  <>
+                    <Text style={[styles.han, { color: t.text }]}>{s.text}</Text>
+                    <Text style={{ color: t.text }}>{romanize(s)}</Text>
+                  </>
+                ) : <Text style={{ color: t.muted }}>Sentence {i + 1}</Text>}
                 {english.has(s.id) && <Text style={{ color: t.muted, marginTop: 2 }}>{s.english}</Text>}
               </Tap>
               <AudioButton label="▶" accessibilityLabel={`Play sentence ${i + 1}`} play={() => speakModel(s.text, lang)} />
@@ -88,7 +92,7 @@ export default function StoryScreen() {
         <>
           <Text style={[styles.score, { color: result.score >= 75 ? t.good : t.text }]}>{result.score}%</Text>
           <Text style={{ color: t.text, textAlign: 'center', fontSize: 17 }}>Story done ✓</Text>
-          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
+          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{UNCHECKED_COPY}</Text>}
           <PrimaryButton label="Back to course" onPress={() => router.back()} />
         </>
       )}
@@ -108,6 +112,7 @@ function Question({ q }: { q: StoryQuestion }) {
   return (
     <View style={{ gap: 8, alignItems: 'center' }}>
       <Text style={[styles.han, { color: t.text }]}>{q.item.text}</Text>
+      <Text style={{ color: t.text, textAlign: 'center' }}>{romanize(q.item)}</Text>
       <View style={styles.row}>
         <AudioButton label="▶ Ask again" play={() => speakModel(q.item.text, lang)} />
         <AudioButton label="🐢 Slow" accessibilityLabel="Ask slowly" play={() => speakModel(q.item.text, lang, { slow: true })} />

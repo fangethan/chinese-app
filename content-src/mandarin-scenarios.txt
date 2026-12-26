@@ -55,6 +55,7 @@ T|四十分钟|si4 shi2 fen1 zhong1|Forty minutes.
 T|你是来旅游的吗|ni3 shi4 lai2 lü3 you2 de5 ma5|Are you here on holiday?
 Y|是的我来旅游|shi4 de5 wo3 lai2 lü3 you2|Yes, I'm on holiday.
 O|是的|shi4 de5
+O|是的我来旅游|shi4 de5 wo3 lai2 lü3 you2
 O|我来旅游|wo3 lai2 lü3 you2
 O|来旅游的|lai2 lü3 you2 de5
 O|不是我来工作|bu4 shi4 wo3 lai2 gong1 zuo4

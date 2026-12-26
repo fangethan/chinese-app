@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
 import { UnitPlayer } from '../../components/UnitPlayer';
 import { buildWeakSpotUnit } from '../../weakspots/drill';
 import { topWeakSpots } from '../../weakspots/store';
@@ -23,7 +23,14 @@ export default function WeakSpotDrill() {
     setUnit(buildWeakSpotUnit(lang, topWeakSpots(counts, 2), progress));
   }
   if (unit === undefined) return null;
-  if (!unit) return <Text style={{ padding: 24, color: t.text }}>No weak spots to practise right now. Nice work!</Text>;
+  if (!unit) {
+    return (
+      <>
+        <Stack.Screen options={{ title: 'Weak spots' }} />
+        <Text style={{ padding: 24, color: t.text }}>No weak spots to practise right now. Nice work!</Text>
+      </>
+    );
+  }
   // The drill isn't a course unit: nothing to mark done (mistakes keep feeding the weak-spot counts).
   return <UnitPlayer unit={unit} onComplete={() => {}} />;
 }

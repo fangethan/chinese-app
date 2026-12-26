@@ -75,6 +75,14 @@ test('a word said with a hint wasn’t remembered: it comes back as soon as a mi
   expect((await loadCards('mandarin'))[entries[0].item.id].due.getTime()).toBeLessThan(Date.now() + 1.5 * DAY);
 });
 
+test('a word you can’t say now can be skipped: it comes back as soon as a missed one', async () => {
+  const entries = await learnedLongAgo();
+  const view = await renderRouter({ 'review/[lang]': ReviewScreen, index: Stub }, { initialUrl: '/review/mandarin' });
+  await fireEvent.press(await view.findByText('Skip'));
+  await view.findByText(`2 / ${entries.length}`);
+  expect((await loadCards('mandarin'))[entries[0].item.id].due.getTime()).toBeLessThan(Date.now() + 1.5 * DAY);
+});
+
 test('a pass with sounds not checked (offline) is graded Hard, not Good', async () => {
   const entries = await learnedLongAgo();
   mockTonesOnly = true;

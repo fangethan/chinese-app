@@ -41,7 +41,7 @@ test('a lesson in progress offers Continue (with how far you got) and Start agai
   mockSaved = s;
   const view = await renderRouter(routes, { initialUrl: `/unit/${unit.id}` });
   expect(await view.findByText(/Continue where you left off/)).toBeTruthy();
-  expect(view.getByText(/0 of 8 words done · 3 of 16 questions/)).toBeTruthy();
+  expect(view.getByText('3 of 21 questions done')).toBeTruthy();
   await fireEvent.press(view.getByText('Start again'));
   expect(mockClear).toHaveBeenCalledWith(unit.id);
   expect(await view.findByText('playing')).toBeTruthy();

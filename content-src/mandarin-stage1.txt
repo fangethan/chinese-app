@@ -188,7 +188,7 @@ I|买|mai3|to buy
 I|不要|bu4 yao4|don't want
 P|我要这个|wo3 yao4 zhe4 ge5|I want this one
 P|你有没有水|ni3 you3 mei2 you3 shui3|do you have water?
-Y|你有水吗|ni3 you3 shui3 ma5|Do you have water?
+Y|你有没有水|ni3 you3 mei2 you3 shui3|Do you have water?
 T|有|you3|Yes, we do.
 Y|我要两个|wo3 yao4 liang3 ge5|I'd like two.
 T|好的|hao3 de5|OK.
@@ -196,7 +196,7 @@ U|Food and drink|Say what you'd like to eat and drink.
 I|水|shui3|water
 I|茶|cha2|tea
 I|咖啡|ka1 fei1|coffee
-I|米饭|mi3 fan4|rice
+I|米饭|mi3 fan4|cooked rice
 I|面条|mian4 tiao2|noodles
 I|包子|bao1 zi5|steamed bun
 I|吃|chi1|to eat

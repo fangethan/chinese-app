@@ -247,7 +247,7 @@ I|人口老化|jan4 hau2 lou5 faa3|an ageing population
 I|搵工|wan2 gung1|to look for a job
 I|買樓|maai5 lau2|to buy a flat
 I|平衡|ping4 hang4|balance
-I|生活|sang1 wut6|life
+I|生活|sang1 wut6|life (day to day)
 I|現象|jin6 zoeng6|phenomenon
 P|而家啲後生仔壓力好大|ji4 gaa1 di1 hau6 saang1 zai2 aat3 lik6 hou2 daai6|young people today are under a lot of pressure
 P|工作同生活要平衡|gung1 zok3 tung4 sang1 wut6 jiu3 ping4 hang4|work and life need to be balanced

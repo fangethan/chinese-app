@@ -11,7 +11,7 @@ function icon(glyph: string, fontFamily?: string) {
 /** Four tabs: the lesson path, practice outside it, the lookup tool, settings (UX review §1.1). */
 export default function TabsLayout() {
   const t = useTheme();
-  const web = webHeader();
+  const web = webHeader(t);
   return (
     <Tabs
       screenOptions={{

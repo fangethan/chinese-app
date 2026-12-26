@@ -15,6 +15,34 @@ test('follows a rising chirp', () => {
   expect(median(v.slice(0, q))).toBeLessThan(median(v.slice(-q)));
 });
 
+test('a voice that goes rough at the top of a rise is still read as rising, not an octave lower', () => {
+  // Every other pulse weaker, as in a strained or creaky voice: the sound now repeats exactly only every second pulse.
+  const rise = (t: number) => 200 + 100 * t;
+  const clean = synth(0.6, rise), half = synth(0.6, (t) => rise(t) / 2);
+  const rough = clean.map((x, i) => (i / 16000 < 0.4 ? x : x + 0.5 * half[i]));
+  const v = voiced(trackPitch(rough, 16000));
+  expect(Math.min(...v)).toBeGreaterThan(190);
+  expect(median(v.slice(-8))).toBeGreaterThan(240);
+});
+
+test('a moment that is read far too low does not pull the rest of the rise down with it', () => {
+  // A native 麻: 231 Hz, a crackle read as 87, then 265 rising to 302.
+  const v = voiced(trackPitch(synth(0.6, (t) => (t < 0.25 ? 231 : t < 0.3 ? 87 : 265 + 100 * (t - 0.3))), 16000));
+  expect(median(v.slice(0, 15))).toBeCloseTo(231, -1);
+  expect(median(v.slice(-15))).toBeCloseTo(285, -1);
+});
+
+test('the faint sound left after a word is not voice', () => {
+  const sound = synth(0.5, (t) => (t < 0.3 ? 220 : 140)).map((x, i) => (i / 16000 < 0.3 ? x : x * 0.04));
+  expect(trackPitch(sound, 16000).findLast((f) => f.hz !== null)!.t).toBeLessThan(0.33);
+});
+
+test('a soft voice is heard as well as a loud one', () => {
+  const word = synth(0.4, (t) => 200 + 100 * t);
+  const loud = trackPitch(word, 16000), soft = trackPitch(word.map((x) => x * 0.02), 16000);
+  expect(voiced(soft).length).toBe(voiced(loud).length);
+});
+
 test('silence is unvoiced', () => {
   const f = trackPitch(new Float32Array(4800), 16000);
   expect(f.length).toBeGreaterThan(0);

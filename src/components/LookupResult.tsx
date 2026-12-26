@@ -8,6 +8,7 @@ import { noVoiceCopy } from '../feedback/copy';
 import { logEvent } from '../diagnostics/log';
 import { AudioButton } from '../ui/AudioButton';
 import { romanizeWithTone } from '../tones/describe';
+import { applyMandarinSandhi } from '../tones/sandhi';
 import { useTheme } from '../ui/theme';
 import type { Language, Tone } from '../types';
 import { Tap } from '../ui/Tap';
@@ -15,12 +16,13 @@ import { Tap } from '../ui/Tap';
 /** Max characters for Practise saying it (the scorer can't split long free text reliably). */
 const PRACTISE_MAX = 6;
 
-/** "kuai4 zi5" → "kuài zi". */
-export function pinyinMarks(numbered: string): string {
-  return numbered.split(' ').map((p) => {
+/** "xi3 shou3 jian1" → "xí shǒu jiān": the tones as they're said, like the lessons and the voice. */
+export function pinyinMarks({ simplified, pinyin }: Pick<DictEntry, 'simplified' | 'pinyin'>): string {
+  const syllables = pinyin.split(' ').map((p, i) => {
     const m = /^([a-zü]+)([1-5])$/i.exec(p.replace(/v/g, 'ü'));
-    return m ? romanizeWithTone('mandarin', m[1].toLowerCase(), Number(m[2]) as Tone) : p;
-  }).join(' ');
+    return { char: simplified[i], base: m ? m[1].toLowerCase() : p, tone: (m ? Number(m[2]) : 5) as Tone };
+  });
+  return applyMandarinSandhi(syllables).map((s) => romanizeWithTone('mandarin', s.base, s.tone)).join(' ');
 }
 
 /** Numbered romanisation usable for scoring, or null if it doesn't line up with the characters. */
@@ -63,14 +65,14 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
         <View style={styles.col}>
           <Text style={[styles.label, { color: t.muted }]}>Mandarin</Text>
           <Text style={[styles.hanzi, { color: t.text }]}>{entry.simplified}</Text>
-          <Text style={{ color: t.text, fontSize: 17 }}>{pinyinMarks(entry.pinyin)}</Text>
+          <Text style={{ color: t.text, fontSize: 17 }}>{pinyinMarks(entry)}</Text>
           <View style={styles.row}>
             {small('▶', 'Play Mandarin', () => play('mandarin', false))}
             {small('🐢 Slow', 'Play Mandarin slowly', () => play('mandarin', true))}
           </View>
           {voiceError.mandarin && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.mandarin}</Text>}
           {practisable(entry.simplified, entry.pinyin) && (
-            <Tap onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
+            <Tap accessibilityRole="button" onPress={() => practise('mandarin', entry.simplified, entry.pinyin, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
             </Tap>
           )}
@@ -85,7 +87,7 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
           </View>
           {voiceError.cantonese && <Text style={{ color: t.bad, marginTop: 4 }}>{voiceError.cantonese}</Text>}
           {canto.spoken && practisable(canto.text, canto.jyutping) && (
-            <Tap onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
+            <Tap accessibilityRole="button" onPress={() => practise('cantonese', canto.text, canto.jyutping, english)}>
               <Text style={{ color: t.accent, marginTop: 4 }}>Practise saying it</Text>
             </Tap>
           )}

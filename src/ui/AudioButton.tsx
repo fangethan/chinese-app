@@ -3,11 +3,12 @@ import { StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
 import { Tap } from './Tap';
 import { useTheme } from './theme';
 import { stopSpeaking } from '../speech/voice';
-import { beginPlaying, endPlaying, isPlaying, useIsPlaying } from '../speech/nowPlaying';
+import { beginPlaying, endPlaying, isPlaying, MIC, useIsPlaying } from '../speech/nowPlaying';
 
 /**
  * Every play button in Sheng (▶ / 🐢 Slow / ▶ Mine…). The moment it's tapped it fills in and shows ■
  * until the audio has finished; tapping it again stops. Starting another one stops this one.
+ * None of them work while the microphone records.
  */
 /** Stop a recording that's playing; the player is loaded only if it exists (native audio). */
 function stopRecordingPlayback() {
@@ -31,6 +32,7 @@ export function AudioButton({ label, play, accessibilityLabel, accent, style, sm
   const t = useTheme();
   const id = useId();
   const active = useIsPlaying(id);
+  const recording = useIsPlaying(MIC);
   const rest = label.replace(/^\S+\s*/, '');
   const shown = active ? `■ ${rest || 'Stop'}` : label;
 
@@ -47,6 +49,7 @@ export function AudioButton({ label, play, accessibilityLabel, accent, style, sm
       accessibilityRole="button"
       accessibilityLabel={active ? 'Stop' : accessibilityLabel}
       accessibilityState={{ busy: active }}
+      disabled={recording}
       onPress={onPress}
       style={[
         small ? styles.small : styles.btn,

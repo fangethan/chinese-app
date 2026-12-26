@@ -97,7 +97,7 @@ I|叫嘢食|giu3 je5 sik6|to order food
 I|好辣|hou2 laat6|very spicy
 I|走辣|zau2 laat6|no chilli
 I|筷子|faai3 zi2|chopsticks
-I|拎走|ling1 zau2|to take away
+I|拎走|ling1 zau2|to take away (food)
 I|好肚餓|hou2 tou5 ngo6|very hungry
 I|食飽|sik6 baau2|full
 P|我哋想叫嘢食|ngo5 dei6 soeng2 giu3 je5 sik6|we'd like to order
@@ -185,8 +185,8 @@ T|八十蚊囉|baat3 sap6 man1 lo1|80 dollars, then.
 Y|好呀|hou2 aa3|OK.
 U|Weather|Hot, cold, rain and typhoons.
 I|天氣|tin1 hei3|weather
-I|好熱|hou2 jit6|hot
-I|好凍|hou2 dung3|cold
+I|好熱|hou2 jit6|very hot
+I|好凍|hou2 dung3|very cold
 I|落雨|lok6 jyu5|to rain
 I|天晴|tin1 cing4|sunny
 I|打風|daa2 fung1|a typhoon
@@ -286,7 +286,7 @@ U|Measure words|Counting things the Cantonese way.
 I|一本書|jat1 bun2 syu1|a book
 I|一張飛|jat1 zoeng1 fei1|a ticket
 I|一件衫|jat1 gin6 saam1|a piece of clothing
-I|一對鞋|jat1 deoi3 haai4|a pair of shoes
+I|一對鞋|jat1 deoi3 haai4|one pair of shoes
 I|一條魚|jat1 tiu4 jyu2|a fish
 I|一隻貓|jat1 zek3 maau1|a cat
 I|一枝水|jat1 zi1 seoi2|a bottle of water

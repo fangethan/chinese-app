@@ -1,4 +1,4 @@
-import { getStages, getUnit, getCourseItem } from '../../src/content/course';
+import { getScenarios, getStages, getUnit, getCourseItem } from '../../src/content/course';
 import { checkRomanisation } from '../../src/content/course/verify';
 import { getPracticeItems } from '../../src/content/practice';
 import type { Language } from '../../src/types';
@@ -22,6 +22,16 @@ describe.each(LANGS)('%s course', (lang) => {
       expect(u.items.length).toBeLessThanOrEqual(8);
       u.items.forEach((it) => expect(it.english.length).toBeGreaterThan(0));
     }
+  });
+  test('an English prompt has only one right answer: Recall it and Daily review show nothing else', () => {
+    const answers = new Map<string, Set<string>>();
+    for (const u of [...stages.flatMap((s) => s.units), ...getScenarios(lang)]) {
+      for (const it of [...u.items, ...u.phrases, ...u.dialogue.filter((l) => l.speaker === 'you' && !l.answers).map((l) => l.item)]) {
+        const prompt = it.english.toLowerCase().replace(/[.!?]/g, '');
+        answers.set(prompt, (answers.get(prompt) ?? new Set()).add(it.text));
+      }
+    }
+    expect([...answers].filter(([, texts]) => texts.size > 1).map(([prompt, texts]) => `${prompt}: ${[...texts].join(' ')}`)).toEqual([]);
   });
   test('every romanisation matches the dictionary', () => {
     const problems = stages.flatMap((s) => s.units.flatMap((u) => [...u.items, ...u.phrases, ...u.dialogue.map((l) => l.item)]))

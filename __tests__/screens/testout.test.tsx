@@ -35,7 +35,7 @@ test('each word once, from the English; all right marks the unit done', async ()
   const view = await renderRouter({ 'testout/[id]': TestOut, index: Stub, 'unit/[id]': Stub }, { initialUrl: `/testout/${unit.id}` });
   expect(await view.findByText(`answer recall ${unit.items[0].id}`)).toBeTruthy();
   await answerAll(view);
-  expect(await view.findByText(/Unit marked done/)).toBeTruthy();
+  expect(await view.findByText(/Lesson marked done/)).toBeTruthy();
   expect((await loadProgress('cantonese')).fastTracked).toContain(unit.id);
 });
 
@@ -46,7 +46,7 @@ test('one miss: the unit stays to do, and the missed word is shown', async () =>
   const view = await renderRouter({ 'testout/[id]': TestOut, index: Stub, 'unit/[id]': Stub }, { initialUrl: `/testout/${unit.id}` });
   await answerAll(view);
   expect(await view.findByText(new RegExp(missed.text))).toBeTruthy();
-  expect(view.getByText('Do the unit')).toBeTruthy();
+  expect(view.getByText('Do the lesson')).toBeTruthy();
   expect((await loadProgress('cantonese')).fastTracked).not.toContain(unit.id);
 });
 
@@ -55,7 +55,7 @@ test('tones-only passes (no sound check) do not test you out', async () => {
   mockTonesOnly = true;
   const view = await renderRouter({ 'testout/[id]': TestOut, index: Stub, 'unit/[id]': Stub }, { initialUrl: `/testout/${unit.id}` });
   await answerAll(view);
-  expect(await view.findByText(/needs internet/)).toBeTruthy();
+  expect(await view.findByText(/Settings → Ready for offline/)).toBeTruthy();
   expect((await loadProgress('cantonese')).fastTracked).not.toContain(unit.id);
 });
 

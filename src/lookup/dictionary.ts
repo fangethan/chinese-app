@@ -1,7 +1,9 @@
 import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
 import { numerals } from '../feedback/transcript';
+import type { Language } from '../types';
 import { cantoneseGlosses, loadCantonese, lookupCantonese } from './cantonese';
 import { readDictFile } from './dictFile';
+import { taught } from './taught';
 import cedictFile from '../../assets/dict/cedict.dict';
 
 /**
@@ -197,8 +199,13 @@ function numberEntry(digits: string): DictEntry {
 /** One piece of a segmented sentence. `number`: digits ("25"), with their Chinese reading as the entry. */
 export interface Segment { word: string; entry: DictEntry | null; number?: true }
 
-/** A headword that would cut 哪里 "where" in two (在哪 + 里 "lining"). */
-const SPLITS_A_WORD = '在哪';
+const lessonMeaning = (e: DictEntry, lang?: Language) => (lang !== 'cantonese' && taught('mandarin').get(e.simplified))
+  || (lang !== 'mandarin' && taught('cantonese').get(e.traditional));
+const isTaught = (word: string) => lookupChinese(word).some((e) => lessonMeaning(e));
+
+/** Whether a word nobody is taught would cut one that is: 用手 in 用手机 (手机 "phone"), 食豬 in 食豬肉 (豬肉 "pork"). */
+const cutsTaughtWord = (chars: string[], from: number, to: number) => to - from > 1 && !isTaught(chars.slice(from, to).join(''))
+  && [2, 3, 4].some((len) => to - 1 + len <= chars.length && isTaught(chars.slice(to - 1, to - 1 + len).join('')));
 
 /**
  * Longest-match breakdown of Chinese text into dictionary words. Other runs are kept as one piece: digits
@@ -220,8 +227,8 @@ export function segment(text: string): Segment[] {
     let matched = false;
     for (let len = Math.min(maxHead, chars.length - i); len >= 1; len--) {
       const w = chars.slice(i, i + len).join('');
-      const hit = w === SPLITS_A_WORD ? [] : lookupChinese(w);
-      if (hit.length > 0) {
+      const hit = lookupChinese(w);
+      if (hit.length > 0 && !cutsTaughtWord(chars, i, i + len)) {
         out.push({ word: w, entry: hit[0] });
         i += len;
         matched = true;
@@ -273,40 +280,29 @@ export function capitalisedNames(): Map<string, string> {
   return names;
 }
 
-/** Meanings a word card never shows: slang, exclamations, sounds, fragments, regional or proper-name senses. */
-const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|abbr|phonetic|archaic|literary|old|obsolete|Tw|name|loanword)[^)]*\)/i;
+/** Meanings a word card never shows: slang, exclamations, sounds, fragments, dated or proper-name senses, notes on how it's said. */
+const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|phonetic|archaic|literary|old|obsolete|name)[^)]*\)|\bpr\. \[/i;
 
 /**
- * One short, plain meaning for a word card: the sense matching a word the person typed ("oolong" for 乌龙,
- * not its first sense "black dragon"), else the first everyday sense. Labels and notes are dropped ("chicken
- * rice [written and colloquial]" → "chicken rice"); measure words say "measure word". null when every sense is
- * slang, an exclamation or a sound, so a card shows no meaning rather than a wrong one.
+ * One short, plain meaning for a word card: the sense the person typed ("oolong" for 乌龙, not its first
+ * sense "black dragon"), else what the lessons say it means, else the dictionary's first everyday sense. Labels
+ * and notes are dropped ("chicken rice [written and colloquial]" → "chicken rice"); measure words say "measure word".
+ * null when every sense is slang, an exclamation or a sound, so a card shows no meaning rather than a wrong one.
  */
-export function cardMeaning(e: DictEntry, typed: string[] = []): string | null {
-  const senses = cardSenses(e);
+export function cardMeaning(e: DictEntry, typed: string[] = [], lang?: Language): string | null {
   const wanted = new Set(typed.map((w) => w.toLowerCase()));
-  return (wanted.size ? senses.find((s) => s.words.some((w) => wanted.has(w))) : undefined)?.plain
-    ?? senses[0]?.plain ?? null;
+  const lesson = lessonMeaning(e, lang);
+  const senses = [...(lesson ? cardSenses([lesson]) : []), ...cardSenses(e.english)];
+  return (senses.find((s) => s.words.length > 0 && s.words.every((w) => wanted.has(w))) ?? senses[0])?.plain ?? null;
 }
 
-/** Each sense a card may show, plain, with its words: worked out once per entry (cards are redrawn often). */
-function cardSenses(e: DictEntry): { plain: string; words: string[] }[] {
-  let senses = sensesByEntry.get(e);
-  if (!senses) {
-    // A label covers its whole meaning: "(slang) to be infatuated with; to adore" is slang throughout.
-    senses = e.english.filter((g) => !NOT_FOR_CARDS.test(g)).flatMap((g) => g.split(/;\s*/))
-      .map((sense) => ({ plain: plainSense(sense), words: words(sense) }))
-      .filter((s): s is { plain: string; words: string[] } => !!s.plain);
-    sensesByEntry.set(e, senses);
-  }
-  return senses;
-}
-const sensesByEntry = new WeakMap<DictEntry, { plain: string; words: string[] }[]>();
+/** Each sense a card may show, plain, with its words. A label covers its whole meaning: "(slang) to be infatuated with; to adore". */
+const cardSenses = (english: string[]): { plain: string; words: string[] }[] => english.filter((g) => !NOT_FOR_CARDS.test(g))
+  .flatMap((g) => (/^\(?classifier\b/i.test(g) ? ['measure word'] : withoutNotes(g).split(';')))
+  .map((plain) => ({ plain: plain.trim(), words: words(plain) }))
+  .filter(({ plain }) => plain && !CJK.test(plain) && !/^(noun|verb|adj|adv)$/.test(plain));
 
-function plainSense(sense: string): string | null {
-  if (/^\(?classifier\b/i.test(sense)) return 'measure word';
-  return sense.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim() || null;
-}
+const withoutNotes = (gloss: string) => gloss.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ');
 
 /** Simplified form, word by word (么 alone looks like a Traditional 幺): "烏龙" becomes "乌龙", "什么" stays. */
 export const toSimplified = (text: string) =>

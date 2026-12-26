@@ -3,6 +3,7 @@ import type { DictEntry } from './dictionary';
 import { readDictFile } from './dictFile';
 import cccantoFile from '../../assets/dict/cccanto.dict';
 import { CANTONESE_WORDS } from './cantoneseWords';
+import { taught } from './taught';
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
@@ -26,7 +27,8 @@ export async function loadCantonese(): Promise<void> {
   readingFixes = require('../../assets/dict/canto-readings.json') as Record<string, string>;
   const map = new Map<string, DictEntry[]>();
   for (const [traditional, simplified, pinyin, jyutping, gloss] of words) {
-    const e: DictEntry & { jyutping: string } = { traditional, simplified, pinyin, english: gloss.split('/'), jyutping };
+    // Not at a / inside brackets: "(noun / adverb) yesterday" is one meaning.
+    const e: DictEntry & { jyutping: string } = { traditional, simplified, pinyin, english: gloss.split(/\/(?![^(]*\))/), jyutping };
     for (const k of new Set([traditional, simplified])) {
       const l = map.get(k);
       if (l) l.push(e); else map.set(k, [e]);
@@ -54,11 +56,12 @@ export function jyutpingOf(text: string): string {
 
 /**
  * Cantonese side of a result: the word Cantonese speakers actually say (everyday swaps like 什么 → 乜嘢, or the
- * same word when CC-Canto lists it), else the written form read in Cantonese, labelled as such.
+ * same word when the lessons or CC-Canto have it), else the written form read in Cantonese, labelled as such.
  */
 export function cantoneseFor(e: DictEntry): CantoneseForm {
   const swap = CANTONESE_WORDS[e.simplified];
   if (swap) return { text: swap, jyutping: jyutpingOf(swap), spoken: true };
-  if (lookupCantonese(e.traditional).length > 0) return { text: e.traditional, jyutping: jyutpingOf(e.traditional), spoken: true };
-  return { text: e.traditional, jyutping: jyutpingOf(e.traditional), spoken: false };
+  const lesson = taught('cantonese').get(e.traditional); // 因此 is taught as "therefore (written)"
+  const spoken = lesson ? !lesson.endsWith('(written)') : lookupCantonese(e.traditional).length > 0;
+  return { text: e.traditional, jyutping: jyutpingOf(e.traditional), spoken };
 }

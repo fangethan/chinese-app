@@ -11,7 +11,7 @@
           "id": "m0-u1-1",
           "text": "妈",
           "roman": "ma1",
-          "english": "mum"
+          "english": "mum (one syllable)"
         },
         {
           "id": "m0-u1-2",
@@ -48,7 +48,7 @@
           "id": "m0-u2-2",
           "text": "爸",
           "roman": "ba4",
-          "english": "dad"
+          "english": "dad (one syllable)"
         },
         {
           "id": "m0-u2-3",
@@ -215,7 +215,7 @@
           "id": "m0-u5-3",
           "text": "米",
           "roman": "mi3",
-          "english": "rice"
+          "english": "rice (uncooked)"
         },
         {
           "id": "m0-u5-4",
@@ -445,9 +445,9 @@
         },
         {
           "id": "m0-u9-5",
-          "text": "学生",
-          "roman": "xue2 sheng1",
-          "english": "student"
+          "text": "明天",
+          "roman": "ming2 tian1",
+          "english": "tomorrow"
         },
         {
           "id": "m0-u9-6",

@@ -78,7 +78,7 @@ U|Hobbies and sport|Talk about what you like doing in your free time.
 I|爱好|ai4 hao4|hobby
 I|有时候|you3 shi2 hou5|sometimes
 I|运动|yun4 dong4|sport; exercise
-I|跑步|pao3 bu4|to run
+I|跑步|pao3 bu4|to go running
 I|游泳|you2 yong3|to swim
 I|打篮球|da3 lan2 qiu2|to play basketball
 I|看电影|kan4 dian4 ying3|to watch a film
@@ -245,7 +245,7 @@ O|我今天{feeling}|wo3 jin1 tian1 {feeling}
 T|你怎么了|ni3 zen3 me5 le5|What's the matter?
 Y|我有点紧张|wo3 you3 dian3 jin3 zhang1|I'm a bit nervous.
 T|别担心|bie2 dan1 xin1|Don't worry.
-Y|谢谢你|xie4 xie5 ni3|Thank you.
+Y|谢谢|xie4 xie5|Thank you.
 U|Renting and home|Find a flat, ask about the rent, describe your home.
 I|租房子|zu1 fang2 zi5|to rent a flat
 I|房租|fang2 zu1|rent

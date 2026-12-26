@@ -14,23 +14,31 @@ const heard = (h: string, n: number): SoundOutcome => ({ ok: true, perSyllable: 
 
 const [ma3] = buildItems('mandarin', [{ id: 'a', text: '马', roman: 'ma3', english: 'horse' }]);
 const [shi4] = buildItems('mandarin', [{ id: 'b', text: '是', roman: 'shi4', english: 'is' }]);
-const [nei5] = buildItems('cantonese', [{ id: 'c', text: '你', roman: 'nei5', english: 'you' }]);
 const [nihao] = buildItems('mandarin', [{ id: 'd', text: '你好', roman: 'ni3 hao3', english: 'hello' }]);
+/** `text` heard as `as`, tones right. */
+const heardAs = (text: string, roman: string, as: string, lang: 'mandarin' | 'cantonese' = 'mandarin') => {
+  const [item] = buildItems(lang, [{ id: text, text, roman, english: '' }]);
+  return confusionsFrom(item, ev(item.spoken.map((s) => [s.tone, s.tone, 'correct'])), heard(as, item.spoken.length));
+};
 
 test('a wrong tone records "expected > heard"', () => {
   const r = confusionsFrom(ma3, ev([[3, 2, 'wrong']]), heard('马', 1));
   expect(r.mistakes).toContainEqual({ kind: 'tone', expected: '3', heard: '2' });
 });
 
-test('Mandarin: 是 heard as 四 records an initial confusion sh > s', () => {
-  const r = confusionsFrom(shi4, ev([[4, 4, 'correct']]), heard('四', 1));
+test('Mandarin: 不是 heard as 不四 records an initial confusion sh > s', () => {
+  const r = heardAs('不是', 'bu2 shi4', '不四');
   expect(r.mistakes).toContainEqual({ kind: 'initial', expected: 'sh', heard: 's' });
   expect(r.mistakes.find((m) => m.kind === 'final')).toBeUndefined(); // shi / si both final -i
 });
 
-test('Cantonese: 你 heard as 李 records n > l', () => {
-  const r = confusionsFrom(nei5, ev([[5, 5, 'correct']]), heard('李', 1));
-  expect(r.mistakes).toContainEqual({ kind: 'initial', expected: 'n', heard: 'l' });
+test('Cantonese: 你好 heard as 李好 records n > l', () => {
+  expect(heardAs('你好', 'nei5 hou2', '李好', 'cantonese').mistakes).toContainEqual({ kind: 'initial', expected: 'n', heard: 'l' });
+});
+
+test('one syllable on its own is misheard too often to call its sound a mistake; heard right, it still counts', () => {
+  expect(heardAs('是', 'shi4', '四').mistakes).toEqual([]);
+  expect(heardAs('是', 'shi4', '是').correctTargets).toEqual(expect.arrayContaining(['initial:sh', 'final:i']));
 });
 
 test('no sound confusions when the transcript length differs or sounds were not checked', () => {
@@ -71,27 +79,19 @@ test('Cantonese: syllabic ng and m, gw/kw', () => {
 });
 
 test('有 heard as 六: an initial confusion only (both are -iou)', () => {
-  const [you3] = buildItems('mandarin', [{ id: 'y', text: '有', roman: 'you3', english: 'have' }]);
-  const r = confusionsFrom(you3, ev([[3, 3, 'correct']]), heard('六', 1));
-  expect(r.mistakes).toEqual([{ kind: 'initial', expected: '', heard: 'l' }]);
+  expect(heardAs('没有', 'mei2 you3', '没六').mistakes).toEqual([{ kind: 'initial', expected: '', heard: 'l' }]);
 });
 
 test('鱼 heard as 女: no fake final confusion (both ü)', () => {
-  const [yu2] = buildItems('mandarin', [{ id: 'y2', text: '鱼', roman: 'yu2', english: 'fish' }]);
-  const r = confusionsFrom(yu2, ev([[2, 2, 'correct']]), heard('女', 1));
-  expect(r.mistakes.filter((m) => m.kind === 'final')).toEqual([]);
+  expect(heardAs('吃鱼', 'chi1 yu2', '吃女').mistakes.filter((m) => m.kind === 'final')).toEqual([]);
 });
 
 test('去 heard as 粗: catches ü → u as well as q → c', () => {
-  const [qu4] = buildItems('mandarin', [{ id: 'q', text: '去', roman: 'qu4', english: 'go' }]);
-  const r = confusionsFrom(qu4, ev([[4, 4, 'correct']]), heard('粗', 1));
-  expect(r.mistakes).toEqual(expect.arrayContaining([
+  expect(heardAs('不去', 'bu2 qu4', '不粗').mistakes).toEqual(expect.arrayContaining([
     { kind: 'initial', expected: 'q', heard: 'c' }, { kind: 'final', expected: 'ü', heard: 'u' },
   ]));
 });
 
 test('a heard reading that is not a Mandarin syllable (嗯 ng) is ignored', () => {
-  const [ren2] = buildItems('mandarin', [{ id: 'r', text: '人', roman: 'ren2', english: 'person' }]);
-  const r = confusionsFrom(ren2, ev([[2, 2, 'correct']]), heard('嗯', 1));
-  expect(r.mistakes.filter((m) => m.kind !== 'tone')).toEqual([]);
+  expect(heardAs('好人', 'hao3 ren2', '好嗯').mistakes).toEqual([]);
 });

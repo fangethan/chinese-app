@@ -1,6 +1,6 @@
 // Loads the 10 MB dictionary.
 jest.setTimeout(30000);
-import { loadDictionary, segment } from '../../src/lookup/dictionary';
+import { cardMeaning, loadDictionary, segment } from '../../src/lookup/dictionary';
 import { jyutpingOf } from '../../src/lookup/cantonese';
 import { findPhrases } from '../../src/lookup/phrasebook';
 import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
@@ -75,6 +75,12 @@ describe('travel phrases', () => {
       ...segment(p.cantonese).filter((s) => HAN.test(s.word) && !jyutpingOf(s.word)).map((s) => `${p.english}: no jyutping for ${s.word}`),
     ]);
     expect(bad).toEqual([]);
+  });
+
+  test('every word card has a meaning, except the little words 了 and 喇', () => {
+    const blank = TRAVEL_PHRASES.map(([ways]) => findPhrases(ways[0]).exact!).flatMap((p) => (['mandarin', 'cantonese'] as const)
+      .flatMap((lang) => segment(p[lang]).filter((s) => s.entry && !s.number && !cardMeaning(s.entry, [], lang)).map((s) => s.word)));
+    expect([...new Set(blank)].sort()).toEqual(['了', '喇']);
   });
 
   test('Mandarin shown is Simplified; the Taiwan line is Traditional', () => {

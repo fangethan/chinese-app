@@ -48,6 +48,15 @@ describe('evaluate', () => {
     expect(evaluate(zaoshanghao, mismatch, null, heard(100, 0, 100))).toEqual({ kind: 'retry', reason: 'mismatch' });
     expect(evaluate([syl('妈', 'ma', 1)], mismatch, null, heard(100))).toEqual({ kind: 'retry', reason: 'mismatch' });
   });
+  test('one word heard right counts when its tone fits as far as can be told (a Cantonese level tone before calibrating)', () => {
+    const si = [syl('詩', 'si', 1)];
+    const heard = (accuracy: number): SoundOutcome => ({ ok: true, perSyllable: [{ accuracy, errorType: 'None' }] });
+    expect(passes(graded(evaluate(si, segOk(1), [tr(1, 1, 'unsure')], heard(100))))).toBe(true);
+    // Said with another shape, another word, or with no sound check: say it again.
+    expect(evaluate(si, segOk(1), [tr(1, null, 'unsure')], heard(100))).toEqual({ kind: 'retry', reason: 'unsure' });
+    expect(evaluate(si, segOk(1), [tr(1, 1, 'unsure')], heard(0))).toEqual({ kind: 'retry', reason: 'unsure' });
+    expect(evaluate(si, segOk(1), [tr(1, 1, 'unsure')], noSound)).toEqual({ kind: 'retry', reason: 'unsure' });
+  });
   test('tones correct, sound unavailable -> graded pass, score 100', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));
     expect(e.verdicts[0].pass).toBe(true);
@@ -149,13 +158,19 @@ describe('buildCorrection', () => {
       { text: '試', lang: 'cantonese', roman: 'si3' }, { text: '試', lang: 'cantonese', roman: 'si3' },
     ]);
   });
+  test('a wrong tone that can’t be named says what it should be', () => {
+    const e = graded(evaluate([syl('史', 'si', 2)], segOk(1), [tr(2, null, 'wrong')], noSound));
+    const c = buildCorrection('cantonese', e)!;
+    expect(c.text).toBe('Not quite. 史 should be second tone, rising from mid to high: si2.');
+    expect(c.spoken.map((p) => p.text)).toEqual(['Not quite.', '史', 'should be second tone, rising from mid to high.', '史']);
+  });
   test('sound-only error', () => {
     const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 30, errorType: 'Mispronunciation' }] };
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], sound));
     const c = buildCorrection('mandarin', e)!;
-    expect(c.text).toBe('Close. Listen to 妈 again: mā.');
+    expect(c.text).toBe('Not quite. Listen to 妈 again: mā.');
     expect(c.spoken).toEqual([
-      { text: 'Close.', lang: 'en' }, { text: 'Listen to', lang: 'en' }, { text: '妈', lang: 'mandarin', roman: 'ma1' },
+      { text: 'Not quite.', lang: 'en' }, { text: 'Listen to', lang: 'en' }, { text: '妈', lang: 'mandarin', roman: 'ma1' },
       { text: 'again.', lang: 'en' }, { text: '妈', lang: 'mandarin', roman: 'ma1' },
     ]);
   });
@@ -176,6 +191,11 @@ describe('buildCorrection', () => {
     expect(buildCorrection('mandarin', e)).toEqual({
       text: 'That counts. To sound better: 没 should be second tone, rising: méi. You said měi.', spoken: [],
     });
+  });
+  test('a sound that was only close counts, with a tip as text only', () => {
+    const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 80, errorType: 'None' }, { accuracy: 100, errorType: 'None' }] };
+    const e = graded(evaluate([syl('您', 'nin', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, 3, 'correct')], sound));
+    expect(buildCorrection('mandarin', e)).toEqual({ text: 'That counts. To sound better: Listen to 您 again: nín.', spoken: [] });
   });
   test('all pass -> null', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));

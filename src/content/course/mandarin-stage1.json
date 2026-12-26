@@ -1427,8 +1427,8 @@
     {
      "id": "m1-u8-d1",
      "speaker": "you",
-     "text": "你有水吗",
-     "roman": "ni3 you3 shui3 ma5",
+     "text": "你有没有水",
+     "roman": "ni3 you3 mei2 you3 shui3",
      "english": "Do you have water?"
     },
     {
@@ -1481,7 +1481,7 @@
      "id": "m1-u9-4",
      "text": "米饭",
      "roman": "mi3 fan4",
-     "english": "rice"
+     "english": "cooked rice"
     },
     {
      "id": "m1-u9-5",

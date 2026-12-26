@@ -58,7 +58,7 @@ export function clearLog(): Promise<void> {
 
 export interface DiagSummary {
   speechChecks: number;
-  /** Dictation heard something other than what was expected. */
+  /** Not passed, and dictation heard something other than what was expected. */
   mismatches: number;
   /** Sounds couldn't be checked (offline, dictation off…). */
   notChecked: number;
@@ -76,7 +76,8 @@ export interface DiagSummary {
 export function summarize(events: DiagEvent[]): DiagSummary {
   const speech = events.filter((e) => e.kind === 'speech');
   const plain = (v: unknown) => String(v ?? '').replace(/[\s\p{P}]/gu, '');
-  const mismatched = speech.filter((e) => e.data.ok && e.data.outcome !== 'not-listed'
+  // 鱼 heard as 于 is the same sound, and passed: only what could be a false fail is a mismatch.
+  const mismatched = speech.filter((e) => e.data.ok && !['correct', 'not-listed'].includes(String(e.data.outcome))
     && typeof e.data.heard === 'string' && plain(e.data.heard) !== plain(e.data.expected));
   return {
     speechChecks: speech.length,

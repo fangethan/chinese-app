@@ -1,3 +1,4 @@
+import { exactEnglish } from './dictionary';
 import { didYouMean } from './englishBreakdown';
 
 /**
@@ -241,11 +242,19 @@ function say({ one, flavours, extras }: Line, pick: (b: Both) => string): string
   ].filter(Boolean).join('，');
 }
 
+/** "milk teas", "sandwiches"; "fried rice" and "stinky tofu" stay as they are. */
+const plural = (name: string) => (/(rice|tofu|chicken|s)$/.test(name) ? name : `${name.replace(/ch$/, 'che')}s`);
+
 /** What was understood, to check against what was meant. */
 function inEnglish({ one, flavours, extras }: Line): string {
   const name = (type: string) => one.get(type)?.english;
+  const many = name('number') && name('number') !== 'one';
+  const item = name('item');
   return [
-    one.has('item') && [name('number') ?? 'one', name('counted'), name('warmth'), ...flavours.map((f) => f.english), name('item')].filter(Boolean).join(' '),
+    item && [
+      name('number') ?? 'one', name('counted')?.replace(' ', many ? 's ' : ' '), name('warmth'), ...flavours.map((f) => f.english),
+      many && !one.has('counted') ? plural(item) : item,
+    ].filter(Boolean).join(' '),
     ...OPTIONS.map(([group]) => name(group)),
     ...extras.map((e) => `${e.type} ${e.english}`),
   ].filter(Boolean).join(', ');
@@ -264,8 +273,8 @@ export function findOrder(typed: string): Order | null {
   if (dishes.length ? dishes.length < lines.length : about(lines[0], ['number', 'counted', 'warmth', 'size']) || lines[0].flavours.length) return null;
   // Hot, iced and flavours are for drinks: "hot" noodles might mean spicy.
   if (dishes.some((l) => ![CUP, BOTTLE].includes(l.one.get('item')!.counted!) && (l.one.has('warmth') || l.flavours.length))) return null;
-  // Just a dish's name ("milk tea") is a dictionary search.
-  if (dishes.length < 2 && !lines.some((l) => l.extras.length || l.flavours.length || about(l, ['sugar', 'ice', 'spice', 'size']) || (l.one.has('item') && (asked || place || about(l, ['number', 'warmth']))))) return null;
+  // Just a dish's name ("milk tea") is a dictionary search, unless the dictionary hasn't got it ("chicken rice").
+  if (dishes.length < 2 && !lines.some((l) => l.extras.length || l.flavours.length || about(l, ['sugar', 'ice', 'spice', 'size']) || (l.one.has('item') && (asked || place || about(l, ['number', 'warmth']) || !exactEnglish(l.one.get('item')!.english))))) return null;
 
   const write = (pick: (b: Both) => string) =>
     `${dishes.length ? '我要' : ''}${lines.map((l) => say(l, pick)).join(pick(['，還有', '，同埋']))}${place ? `，${pick(place.text)}` : ''}。`;

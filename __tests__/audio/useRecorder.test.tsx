@@ -21,6 +21,7 @@ const mockStopSpeaking = jest.fn();
 jest.mock('../../src/speech/voice', () => ({ stopSpeaking: () => mockStopSpeaking() }));
 
 import { useRecorder } from '../../src/audio/useRecorder';
+import { isPlaying, MIC } from '../../src/speech/nowPlaying';
 
 beforeEach(() => { jest.clearAllMocks(); mockRecorder.stop.mockImplementation(async () => {}); });
 
@@ -56,4 +57,21 @@ test('stop resets audio mode even if the recorder throws', async () => {
   mockRecorder.stop.mockRejectedValueOnce(new Error('boom'));
   await act(async () => { await expect(result.current.stop()).rejects.toThrow('boom'); });
   expect(mockSetAudioMode).toHaveBeenLastCalledWith({ allowsRecording: false, playsInSilentMode: true });
+});
+
+test('the microphone holds the sound from the moment it’s asked to start, until it stops, fails or the screen closes', async () => {
+  const { result, unmount } = await renderHook(() => useRecorder());
+  let held = false;
+  mockRecorder.prepareToRecordAsync.mockImplementationOnce(async () => { held = isPlaying(MIC); });
+  await act(async () => { await result.current.start(); });
+  expect(held).toBe(true);
+  expect(isPlaying(MIC)).toBe(true);
+  await act(async () => { await result.current.stop(); });
+  expect(isPlaying(MIC)).toBe(false);
+  mockRecorder.prepareToRecordAsync.mockRejectedValueOnce(new Error('busy'));
+  await act(async () => { await expect(result.current.start()).rejects.toThrow('busy'); });
+  expect(isPlaying(MIC)).toBe(false);
+  await act(async () => { await result.current.start(); });
+  await act(async () => { unmount(); });
+  expect(isPlaying(MIC)).toBe(false);
 });

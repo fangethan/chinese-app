@@ -29,6 +29,10 @@ describe.each(['mandarin', 'cantonese'] as Language[])('%s scenarios', (lang) =>
     expect(problems).toEqual([]);
   });
 
+  test('each example is one of its accepted answers', () => {
+    for (const s of scenarios) for (const l of s.dialogue) if (l.answers) expect(l.answers.map((a) => a.text)).toContain(l.item.text);
+  });
+
   test('the sentence checks cover them', () => {
     expect(courseLines(lang).some((l) => l.id === `${scenarios[0].id}-d1`)).toBe(true);
   });

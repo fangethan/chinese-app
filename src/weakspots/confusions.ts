@@ -64,7 +64,8 @@ export function confusionsFrom(item: PracticeItem, ev: Evaluation, sound: SoundO
     }
   });
 
-  // Sounds: compare with what the recognizer heard, position by position, when it heard the right number.
+  // Sounds: compare with what the recognizer heard, position by position, when it heard the right number. On its own, a
+  // third of a native speaker's syllables are misheard, so a mistake there proves nothing.
   const heard = sound.ok && sound.heard !== undefined ? [...sound.heard] : null;
   if (heard && heard.length === item.spoken.length) {
     item.spoken.forEach((syl, i) => {
@@ -76,10 +77,10 @@ export function confusionsFrom(item: PracticeItem, ev: Evaluation, sound: SoundO
       const reading = readings(lang, heard[i])[0];
       if (!reading || (lang === 'mandarin' && !isMandarinSyllable(reading))) return;
       const got = splitSyllable(lang, reading);
-      if (got.initial !== want.initial) mistakes.push({ kind: 'initial', expected: want.initial, heard: got.initial });
-      else correctTargets.push(`initial:${want.initial}`);
-      if (got.final !== want.final) mistakes.push({ kind: 'final', expected: want.final, heard: got.final });
-      else correctTargets.push(`final:${want.final}`);
+      for (const kind of ['initial', 'final'] as const) {
+        if (got[kind] === want[kind]) correctTargets.push(`${kind}:${want[kind]}`);
+        else if (heard.length > 1) mistakes.push({ kind, expected: want[kind], heard: got[kind] });
+      }
     });
   }
   return { mistakes, correctTargets };

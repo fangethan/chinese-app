@@ -13,7 +13,7 @@ const RELEASE = `https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/
 const SHA256 = '839728551f3f3abbe05fba8e8e47e17756648298c9ac5fb59cf0f1e740ebd37b';
 
 execFileSync('npx', ['expo', 'export', '--platform', 'web', '--output-dir', DIST, '--clear'], {
-  stdio: 'inherit', env: { ...process.env, WEB_BASE_URL: BASE },
+  stdio: 'inherit', env: { ...process.env, WEB_BASE_URL: BASE, EXPO_PUBLIC_BUILT_AT: new Date().toISOString() },
 });
 fs.copyFileSync('assets/icon.png', `${DIST}/icon.png`);
 fs.copyFileSync(`${DIST}/index.html`, `${DIST}/404.html`); // GitHub Pages shows it for a screen's own address

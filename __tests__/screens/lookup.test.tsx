@@ -144,6 +144,18 @@ test('Chinese typed in → breakdown and English', async () => {
   expect(view.getByText('多謝')).toBeTruthy();
 });
 
+test('a Chinese sentence typed in (a sign, a menu) can be heard whole in either language; one word has its own ▶', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '這裡不能停車');
+  await fireEvent.press(await view.findByLabelText('Say it all in Mandarin'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('這裡不能停車', 'mandarin', { slow: false });
+  await fireEvent.press(view.getByLabelText('Say it all in Cantonese slowly'));
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('這裡不能停車', 'cantonese', { slow: true });
+  await search(view, '停車');
+  expect(await view.findByLabelText('Play Mandarin')).toBeTruthy();
+  expect(view.queryByLabelText('Say it all in Mandarin')).toBeNull();
+});
+
 test('photo: lines are listed; tapping one breaks it down', async () => {
   mockLines = ['皮蛋瘦肉粥', '叉燒飯'];
   mockTranslate = async () => ({ ok: true, text: 'Century egg and pork congee' });

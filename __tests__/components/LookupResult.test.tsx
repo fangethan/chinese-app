@@ -10,7 +10,7 @@ const mockLog = jest.fn();
 jest.mock('../../src/diagnostics/log', () => ({ logEvent: (...a: unknown[]) => mockLog(...a) }));
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
-import { LookupResult } from '../../src/components/LookupResult';
+import { LookupResult, pinyinMarks } from '../../src/components/LookupResult';
 
 const entry = { simplified: '奶茶', traditional: '奶茶', pinyin: 'nai3 cha2', english: ['milk tea'] } as never;
 
@@ -35,4 +35,10 @@ test('the save star says what it does', async () => {
   expect(view.getByText('☆ Save')).toBeTruthy();
   await view.rerender(<LookupResult entry={entry} saved onToggleSave={() => {}} />);
   expect(view.getByText('★ Saved')).toBeTruthy();
+});
+
+test('pinyin shows the tones as they are said, like the lessons and the voice', () => {
+  expect(pinyinMarks({ simplified: '洗手间', pinyin: 'xi3 shou3 jian1' })).toBe('xí shǒu jiān');
+  expect(pinyinMarks({ simplified: '不要', pinyin: 'bu4 yao4' })).toBe('bú yào');
+  expect(pinyinMarks({ simplified: '卡拉OK', pinyin: 'ka3 la1 O K' })).toBe('kǎ lā O K');
 });

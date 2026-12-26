@@ -19,7 +19,7 @@ test('everyday words come first', () => {
 test.each([
   ['beer', '啤酒'], ['father', '爸爸'], ['fire', '火'], ['spicy', '辣'], ['house', '房子'],
   ['east', '东'], ['west', '西'], ['like', '喜欢'], ['this', '这'], ['all right', '好'],
-  ['husband', '丈夫'], ['apples', '苹果'], ['eggs', '鸡蛋'], ['shoes', '鞋'],
+  ['husband', '丈夫'], ['coke', '可乐'], ['burger', '汉堡'], ['fried rice', '炒饭'], ['ice cream', '冰淇淋'], ['apples', '苹果'], ['eggs', '鸡蛋'], ['shoes', '鞋'],
   ['when', '什么时候'], ['yes', '是的'], ['okay', '行'], ['sorry', '对不起'], ['bye', '再见'],
 ])('everyday word: "%s" → %s first', (q, want) => {
   expect(first(q)).toBe(want);
@@ -91,8 +91,7 @@ test('a word card shows one short, plain meaning: measure words say so, labels a
   const first = (w: string) => cardMeaning(lookupChinese(w)[0]);
   expect(first('个')).toBe('measure word');
   expect(first('份')).toBe('measure word');
-  expect(first('鸡肉')).toBe('chicken meat');
-  expect(first('饭')).toBe('cooked rice');
+  expect(first('鸡汤')).toBe('chicken stock');
   expect(first('雞飯')).toBe('chicken rice'); // "[written and colloquial]" dropped
 });
 
@@ -111,6 +110,28 @@ test('a word card picks the meaning matching what was typed, not just the first 
   expect(cardMeaning(oolong, ['peach', 'oolong', 'milk', 'tea'])).toBe('oolong');
   expect(cardMeaning(oolong)).toBe('black dragon'); // nothing typed to go on: the first everyday meaning
   expect(cardMeaning(lookupChinese('个')[0], ['peach'])).toBe('measure word');
+});
+
+test('a word card says what the lessons say, not the dictionary’s first sense', () => {
+  const card = (w: string, lang?: 'mandarin' | 'cantonese', typed?: string[]) => cardMeaning(lookupChinese(w)[0], typed, lang);
+  expect(card('唔', 'cantonese')).toBe('not'); // first listed: "oh"
+  expect(card('多少', 'mandarin')).toBe('how much'); // "number"
+  expect(card('在', 'mandarin')).toBe('at, in'); // "to exist"
+  expect(card('行', 'cantonese')).toBe('to walk');
+  expect(card('行', 'mandarin')).toBe('capable');
+  expect(card('去', 'mandarin', ['how', 'get'])).toBe('to go'); // not "to get rid of"
+  expect(card('计程车')).toBe('taxi'); // "(Tw) taxi; cab"
+});
+
+test('a note in brackets never leaves a piece behind', () => {
+  expect(cardMeaning(lookupChinese('琴日')[0])).toBe('yesterday'); // "(noun / adverb) yesterday"
+  expect(lookupChinese('聽日')[0].english).toEqual(['(noun / adverb) tomorrow']);
+  expect(cardMeaning(lookupChinese('的')[0], ['one'])).toBe('of'); // … or 新的[xin1 de5] "new one")
+});
+
+test('a word nobody is taught never cuts one that is', () => {
+  expect(segment('我唔食豬肉').map((s) => s.word)).toEqual(['我', '唔', '食', '豬肉']); // 食豬 is rude slang
+  expect(segment('我用手机拍照').map((s) => s.word)).toEqual(['我', '用', '手机', '拍照']); // not 用手 + 机
 });
 
 test('a typed-word match that has nothing left once its notes are dropped falls back to the everyday meaning', () => {

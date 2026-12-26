@@ -41,7 +41,7 @@ export default function PracticeTab() {
       <LanguageSwitch value={lang} onChange={setLang} />
       {review && review.deckSize > 0 && card('review',
         review.due > 0 ? `Daily review · ${review.due} due` : 'Daily review · all caught up ✓',
-        review.due > 0 ? 'Words you’ve learned, back just before you’d forget them.' : 'Come back tomorrow.',
+        'Words you’ve learned, back just before you’d forget them.',
         `/review/${lang}`, review.due > 0 ? t.accent : undefined)}
       {showWeak && card('weak', 'Practise my weak spots', 'A short drill on the sounds that trip you up most:',
         `/weak/${lang}`, t.bad,

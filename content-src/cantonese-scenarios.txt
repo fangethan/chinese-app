@@ -55,6 +55,7 @@ T|半個鐘左右|bun3 go3 zung1 zo2 jau2|About half an hour.
 T|你嚟旅行呀|nei5 lai4 leoi5 hang4 aa3|Are you here on holiday?
 Y|係呀嚟旅行|hai6 aa3 lai4 leoi5 hang4|Yes, I'm on holiday.
 O|係呀|hai6 aa3
+O|係呀嚟旅行|hai6 aa3 lai4 leoi5 hang4
 O|嚟旅行|lai4 leoi5 hang4
 O|我嚟旅行|ngo5 lai4 leoi5 hang4
 O|唔係我嚟返工|m4 hai6 ngo5 lai4 faan1 gung1

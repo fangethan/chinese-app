@@ -643,6 +643,10 @@
        "roman": "hai2 dei6 tit3 zaam6 fu6 gan6"
       },
       {
+       "text": "好近",
+       "roman": "hou2 kan5"
+      },
+      {
        "text": "唔係好遠",
        "roman": "m4 hai6 hou2 jyun5"
       }
@@ -1553,7 +1557,7 @@
      "speaker": "you",
      "text": "多謝",
      "roman": "do1 ze6",
-     "english": "Thanks."
+     "english": "Thanks. (for kind words)"
     }
    ]
   },
@@ -1684,7 +1688,7 @@
      "speaker": "you",
      "text": "多謝你",
      "roman": "do1 ze6 nei5",
-     "english": "Thank you."
+     "english": "Thank you. (for kind words)"
     }
    ]
   },
@@ -2733,7 +2737,7 @@
      "id": "c3-u13-5",
      "text": "等陣",
      "roman": "dang2 zan6",
-     "english": "wait a moment"
+     "english": "wait a little while"
     },
     {
      "id": "c3-u13-6",

@@ -121,15 +121,10 @@ export function sessionSummary(s: Session): { done: string[]; struggling: string
   };
 }
 
-/** Progress: items finished out of all items, and questions answered out of all questions, so the bar moves every time. */
-export function sessionProgress(s: Session): { finished: number; total: number; answered: number; needed: number } {
-  const words = s.tracks.filter((t) => !t.isPhrase);
-  // Conversation practice has no words: count its lines instead.
-  const items = words.length > 0 ? words : s.tracks.filter((t) => t.isLine);
+/** Questions answered out of all questions (words, phrases and the conversation). */
+export function sessionProgress(s: Session): { answered: number; needed: number } {
   return {
-    finished: items.filter((t) => !unfinished(t)).length,
-    total: items.length,
-    answered: items.reduce((a, t) => a + Math.min(answered(t), needed(t)), 0),
-    needed: items.reduce((a, t) => a + needed(t), 0),
+    answered: s.tracks.reduce((a, t) => a + Math.min(answered(t), needed(t)), 0),
+    needed: s.tracks.reduce((a, t) => a + needed(t), 0),
   };
 }

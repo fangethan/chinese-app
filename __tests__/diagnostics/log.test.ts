@@ -28,11 +28,12 @@ test('a summary counts checks, dictation mismatches, offline checks, errors and 
   const s = summarize([
     { t, kind: 'speech', data: { expected: '你好', heard: '你好', ok: true, outcome: 'correct' } },
     { t, kind: 'speech', data: { expected: '四', heard: '是', ok: true, outcome: 'wrong' } },
+    { t, kind: 'speech', data: { expected: '鱼', heard: '于', ok: true, outcome: 'correct' } }, // the same sound: nothing to fix
     { t, kind: 'speech', data: { expected: '妈', ok: false, reason: 'offline', outcome: 'correct' } },
     { t, kind: 'error', data: { where: 'lookup', message: 'x' } },
     { t, kind: 'crash', data: { message: 'boom' } },
   ]);
-  expect(s).toEqual(expect.objectContaining({ speechChecks: 3, mismatches: 1, notChecked: 1, errors: 1, crashes: 1 }));
+  expect(s).toEqual(expect.objectContaining({ speechChecks: 4, mismatches: 1, notChecked: 1, errors: 1, crashes: 1 }));
   expect(s.recentMismatches).toEqual([expect.objectContaining({ expected: '四', heard: '是' })]);
 });
 

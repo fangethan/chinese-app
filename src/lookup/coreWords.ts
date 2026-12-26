@@ -1,3 +1,5 @@
+import type { Language } from '../types';
+
 /**
  * Everyday Mandarin words (roughly HSK 1–2 level) that should come first in English search,
  * so "what" finds 什么 and "eat" finds 吃 before rarer synonyms. Simplified characters.
@@ -20,6 +22,10 @@ export const EVERYDAY_ANSWERS: Record<string, { word: string; pinyin: string }[]
   ok: [{ word: '行', pinyin: 'xing2' }, { word: '没问题', pinyin: 'mei2 wen4 ti2' }],
   bye: [{ word: '再见', pinyin: 'zai4 jian4' }, { word: '拜拜', pinyin: 'bai2 bai2' }],
   sorry: [{ word: '对不起', pinyin: 'dui4 bu5 qi3' }],
+  coke: [{ word: '可乐', pinyin: 'ke3 le4' }],
+  burger: [{ word: '汉堡', pinyin: 'han4 bao3' }],
+  'fried rice': [{ word: '炒饭', pinyin: 'chao3 fan4' }],
+  'ice cream': [{ word: '冰淇淋', pinyin: 'bing1 qi2 lin2' }],
 };
 
 /** The everyday reading of common characters that have several (CC-CEDICT lists the rarer one first for some). */
@@ -29,4 +35,28 @@ export const PREFERRED_READING: Record<string, string> = {
   种: 'zhong3', 发: 'fa1', 少: 'shao3', 看: 'kan4', 教: 'jiao1', 没: 'mei2', 长: 'chang2', 好: 'hao3',
   大: 'da4', 觉: 'jue2', 数: 'shu4', 空: 'kong1', 干: 'gan4', 台: 'tai2', 差: 'cha4', 相: 'xiang1', 当: 'dang1',
   吗: 'ma5', 嗎: 'ma5',
+};
+
+/**
+ * What little words mean in a sentence, where the lessons don't teach them and the dictionary starts with another
+ * sense (在 "to exist", 張 "to open up"). Mandarin in simplified characters, Cantonese in traditional.
+ */
+export const EVERYDAY_MEANINGS: Record<Language, Record<string, string>> = {
+  mandarin: {
+    在: 'at, in', 请: 'please', 给: 'to give, for', 吗: 'question word', 位: 'measure word', 张: 'measure word', 条: 'measure word',
+    钱: 'money', 我的: 'my', 对: 'right, to', 太: 'too', 意思: 'meaning', 一次: 'once', 往: 'towards', 被: 'by', 几: 'how many, a few',
+    第: 'number', 上: 'on, up', 下: 'next, down', 一直: 'straight, all the time', 一点: 'a bit', 别的: 'other', 地图: 'map', 搭: 'to ride',
+    点餐: 'to order food', 内用: 'to eat in', 听不懂: "can't understand", 冷气: 'air conditioning', 看医生: 'to see a doctor',
+    救命: 'help!', 报警: 'to call the police', 烦: 'to bother',
+  },
+  cantonese: {
+    唔該: 'please, thank you', 點: "how, o'clock", 有冇: 'is there?, do you have?', 畀: 'to give, for', 咗: 'done', 緊: 'in progress', 得: 'can',
+    嘅: "of, 's", 位: 'measure word', 張: 'measure word', 條: 'measure word', 部: 'measure word', 架: 'measure word', 支: 'measure word',
+    本: 'measure word', 把: 'measure word', 對: 'right, to', 太: 'too', 意思: 'meaning', 一次: 'once', 行: 'to walk', 走: 'to leave, without',
+    平: 'cheap', 細: 'small', 訂: 'to book', 卡: 'card', 碌: 'to swipe', 飛: 'ticket, to fly', 咩: 'what', 係咩: 'is what', 唔係幾: 'not very',
+    落單: 'to order', 增值: 'to top up', 我嘅: 'my', 嚟: 'to come', 晒: 'all', 諗: 'to think', 電: 'electricity', 幾: 'quite, how many',
+    上: 'on, up', 下: 'next, down', 一直: 'straight, all the time', 冷氣: 'air conditioning', 救命: 'help!', 報警: 'to call the police',
+    煩: 'to bother', 好食: 'delicious', 啲: 'a bit, some', 食肉: 'to eat meat', 果仁: 'nut', 外賣: 'take-away', 火燭: 'fire!', 張飛: 'ticket',
+    幾號: 'which number', 蕩失路: 'to get lost',
+  },
 };
