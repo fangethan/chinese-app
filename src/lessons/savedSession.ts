@@ -6,8 +6,7 @@ import { createSession, type Session } from './session';
 const key = (unitId: string) => `session.${unitId}`;
 
 export async function saveSession(s: Session): Promise<void> {
-  const { rand: _rand, ...data } = s;
-  await AsyncStorage.setItem(key(s.unitId), JSON.stringify(data));
+  await AsyncStorage.setItem(key(s.unitId), JSON.stringify(s));
 }
 
 /** The saved lesson, or null if there is none or the lesson's content has changed since. */
@@ -15,13 +14,13 @@ export async function loadSession(unit: CourseUnit): Promise<Session | null> {
   const raw = await AsyncStorage.getItem(key(unit.id));
   if (!raw) return null;
   try {
-    const data = JSON.parse(raw) as Omit<Session, 'rand'>;
+    const data = JSON.parse(raw) as Session;
     const fresh = createSession(unit);
     // Same words, phrases and lines in the same places; anything else means the lesson changed.
     const shape = (xs: { id: string; isPhrase: boolean; isLine: boolean }[]) =>
       xs.map((t) => `${t.id}:${t.isPhrase}:${t.isLine}`).join('|');
     if (data.unitId === unit.id && Array.isArray(data.tracks) && shape(data.tracks) === shape(fresh.tracks)) {
-      return { ...data, rand: Math.random };
+      return data;
     }
   } catch {
     // unreadable: dropped below

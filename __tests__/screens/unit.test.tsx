@@ -89,14 +89,12 @@ test('the finish screen leads straight on to the next lesson', async () => {
   expect(view).toHavePathname('/unit/tu2');
 });
 
-test('a wrong answer brings the item back later', async () => {
-  let wrongOnce = true;
-  mockOutcomeFor = (_k, id) => { if (id === 'a' && wrongOnce) { wrongOnce = false; return 'wrong'; } return 'correct'; };
+test('Continue after a wrong answer moves on: the word is not asked again in this lesson', async () => {
+  mockOutcomeFor = (_k, id) => (id === 'a' ? 'wrong' : 'correct');
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  const seen: string[] = [];
-  for (let i = 0; i < 5; i++) seen.push(await answerNext(view));
-  expect(seen.filter((s) => s.endsWith(' a'))).toHaveLength(3); // 1 wrong + 2 correct
+  for (let i = 0; i < 4; i++) await answerNext(view);
   expect(await view.findByText(/Unit complete/)).toBeTruthy();
+  expect(view.getByText(/To practise again: 妈/)).toBeTruthy();
 });
 
 test('unknown unit shows a message', async () => {

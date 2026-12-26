@@ -1,4 +1,4 @@
-import { evaluate } from '../../src/feedback/evaluate';
+import { evaluate, passes } from '../../src/feedback/evaluate';
 import { buildCorrection } from '../../src/feedback/correction';
 import { romanizeWithTone, toneDescription, toneOrdinal } from '../../src/tones/describe';
 import type { Evaluation, Syllable, Tone, ToneResult, SoundOutcome } from '../../src/types';
@@ -47,6 +47,29 @@ describe('evaluate', () => {
     const e = graded(evaluate([syl('你', 'ni', 2), syl('好', 'hao', 3)], segOk(2), [tr(2, 2, 'correct'), tr(3, 4, 'wrong')], sound));
     expect(e.verdicts.map((v) => v.pass)).toEqual([true, false]);
     expect(e.score).toBe(Math.round(((50 + 45) + (0 + 40)) / 2));
+  });
+  describe('passes', () => {
+    const heard = (n: number, bad = -1): SoundOutcome => ({ ok: true, perSyllable: Array.from({ length: n }, (_, i) =>
+      (i === bad ? { accuracy: 0, errorType: 'Mispronunciation' } : { accuracy: 100, errorType: 'None' })) });
+    /** n syllables, the first `off` of them said with the wrong tone. */
+    const said = (n: number, off: number, sound: SoundOutcome) => graded(evaluate(
+      Array.from({ length: n }, () => syl('好', 'hao', 3)), segOk(n),
+      Array.from({ length: n }, (_, i) => (i < off ? tr(3, 4, 'wrong') : tr(3, 3, 'correct'))), sound));
+    test('every word heard right: one tone in three may be off', () => {
+      expect(passes(said(3, 1, heard(3)))).toBe(true);
+      expect(passes(said(3, 2, heard(3)))).toBe(false);
+      expect(passes(said(6, 2, heard(6)))).toBe(true);
+    });
+    test('one- and two-syllable words still need every tone', () => {
+      expect(passes(said(1, 1, heard(1)))).toBe(false);
+      expect(passes(said(2, 1, heard(2)))).toBe(false);
+      expect(passes(said(2, 0, heard(2)))).toBe(true);
+    });
+    test('a word that was not heard right, or not checked, gets no allowance', () => {
+      expect(passes(said(3, 0, heard(3, 2)))).toBe(false);
+      expect(passes(said(3, 1, heard(3, 2)))).toBe(false);
+      expect(passes(said(3, 1, noSound))).toBe(false);
+    });
   });
   test('sound below 60 fails even with correct tone', () => {
     const sound: SoundOutcome = { ok: true, perSyllable: [{ accuracy: 55, errorType: 'Mispronunciation' }] };
@@ -134,6 +157,14 @@ describe('buildCorrection', () => {
     const c = buildCorrection('mandarin', e)!;
     expect(c.text).toBe('Not quite. 没 should be second tone, rising: méi. You said měi. Listen to 关 again: guān.');
     expect(c.spoken.filter((p) => p.lang === 'mandarin').map((p) => p.text)).toEqual(['没', '没', '关', '关']);
+  });
+  test('a pass with one tone off gives the tip as text only, without "Not quite"', () => {
+    const sound: SoundOutcome = { ok: true, perSyllable: Array.from({ length: 3 }, () => ({ accuracy: 100, errorType: 'None' as const })) };
+    const e = graded(evaluate([syl('没', 'mei', 2), syl('关', 'guan', 1), syl('系', 'xi', 5)], segOk(3),
+      [tr(2, 3, 'wrong'), tr(1, 1, 'correct'), tr(5, 5, 'correct')], sound));
+    expect(buildCorrection('mandarin', e)).toEqual({
+      text: 'That counts. To sound better: 没 should be second tone, rising: méi. You said měi.', spoken: [],
+    });
   });
   test('all pass -> null', () => {
     const e = graded(evaluate([syl('妈', 'ma', 1)], segOk(1), [tr(1, 1, 'correct')], noSound));

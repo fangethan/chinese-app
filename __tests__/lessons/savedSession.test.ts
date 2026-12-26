@@ -23,8 +23,7 @@ test('a lesson in progress is saved and comes back exactly where it was', async 
   await saveSession(s);
   const back = await loadSession(u);
   expect(back).not.toBeNull();
-  expect({ ...back!, rand: null }).toEqual({ ...s, rand: null });
-  expect(typeof back!.rand).toBe('function');
+  expect(back).toEqual(s);
 });
 
 test('a save from before the lesson changed is thrown away', async () => {
@@ -52,17 +51,17 @@ test('a broken save is ignored', async () => {
 });
 
 test('practising just the conversation asks only the "you" lines, and the bar counts them', () => {
-  let s = createSession(unit(['a', 'b'], ['l1', 'l2']), Math.random, { part: 'conversation' });
+  let s = createSession(unit(['a', 'b'], ['l1', 'l2']), { part: 'conversation' });
   expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2 });
   const asked: string[] = [];
   for (let ex = nextExercise(s); ex; ex = nextExercise(s)) { asked.push(`${ex.kind}:${ex.itemId}`); s = recordOutcome(s, ex, 'correct'); }
   expect(asked).toEqual(['use:l1', 'use:l2']);
-  expect(sessionProgress(s)).toEqual({ finished: 2, total: 2, right: 2, needed: 2 });
+  expect(sessionProgress(s)).toEqual({ finished: 2, total: 2, answered: 2, needed: 2 });
 });
 
-test('the bar counts every right answer, not only finished words (each word needs 2)', () => {
-  let s = createSession(unit(['a', 'b']), () => 0);
+test('the bar counts every question answered, not only finished words (each word has 2)', () => {
+  let s = createSession(unit(['a', 'b']));
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'correct');
-  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, right: 1, needed: 4 });
+  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, answered: 1, needed: 4 });
 });

@@ -1,3 +1,4 @@
+import { passes } from '../feedback/evaluate';
 import { File, Paths } from 'expo-file-system';
 import { analyzeAttempt as realAnalyze } from '../feedback/analyze';
 import { checkSounds as realCheck } from '../speech/recognize';
@@ -38,7 +39,7 @@ export async function runStrictness(entries: StrictnessEntry[], deps: Strictness
     const wav = await deps.readWav(entry.file);
     const ev = deps.analyzeAttempt(wav, item, entry.profile ?? null, sound).evaluation;
     const heard = sound.ok ? sound.heard : undefined;
-    const passed = ev.kind === 'graded' && ev.verdicts.every((v) => v.pass);
+    const passed = ev.kind === 'graded' && passes(ev);
     const checked = ev.kind === 'graded' && ev.soundChecked;
     let outcome: StrictnessOutcome;
     if (entry.expect === 'pass') outcome = passed ? 'ok' : 'wrongly-failed';
