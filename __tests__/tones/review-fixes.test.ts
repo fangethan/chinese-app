@@ -37,9 +37,9 @@ test('I2: short, flat-ish neutral -> correct', () => {
   expect(classifyTone(f, { start: 0, end: 0.15 }, 'mandarin', 5, cal).status).toBe('correct');
 });
 
-test('I3: T4 voiced only for its first 55% -> unsure, not wrong', () => {
+test('I3: T4 voiced only for its first 55% -> correct: it fell, then went creaky', () => {
   const f = fr(30, (i) => (i < 17 ? 5 - (4 * i) / 29 : null));
-  expect(classifyTone(f, { start: 0, end: 0.3 }, 'mandarin', 4, cal).status).toBe('unsure');
+  expect(classifyTone(f, { start: 0, end: 0.3 }, 'mandarin', 4, cal).status).toBe('correct');
 });
 
 test('I3: internal voicing gap over 60 ms -> unsure', () => {

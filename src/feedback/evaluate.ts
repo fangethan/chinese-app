@@ -1,7 +1,7 @@
 import type { Evaluation, SoundOutcome, SoundResult, Syllable, SyllableVerdict, ToneResult } from '../types';
 import type { SegmentResult } from '../pitch/segment';
 
-/** Online sound pass mark (0–100). Strict on purpose: see design §7d. */
+/** Sound pass mark (0–100): what a sound that is only close gets (see transcriptOutcome). */
 export const SOUND_PASS = 80;
 const MISSING: SoundResult = { accuracy: 0, errorType: 'Omission' };
 
@@ -10,13 +10,14 @@ const soundOk = (s: SoundResult | null) => !s || (s.accuracy >= SOUND_PASS && s.
 /**
  * Merge tone and sound results into per-syllable verdicts. Learners speak slowly and unevenly, so a syllable whose
  * tone couldn't be judged gets the benefit of the doubt, as long as most of the attempt could be judged or every word
- * of a phrase was heard right.
+ * of a phrase was heard right. A word of one syllable is its tone, so that must fit as far as can be told.
  */
 export function evaluate(
   syllables: Syllable[], seg: SegmentResult, tones: ToneResult[] | null, sound: SoundOutcome,
 ): Evaluation {
   const judged = tones?.length === syllables.length && tones.filter((t) => t.status === 'unsure').length * 2 <= tones.length;
-  const understood = sound.ok && syllables.length > 1 && syllables.every((_, i) => soundOk(sound.perSyllable[i] ?? MISSING));
+  const understood = sound.ok && (syllables.length > 1 || tones?.[0].detected === syllables[0].tone)
+    && syllables.every((_, i) => soundOk(sound.perSyllable[i] ?? MISSING));
   if (!understood && !(seg.ok && judged)) return { kind: 'retry', reason: seg.ok ? 'unsure' : seg.reason };
   const verdicts: SyllableVerdict[] = syllables.map((syllable, i) => {
     const tone: ToneResult = tones?.[i]

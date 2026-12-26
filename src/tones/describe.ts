@@ -1,3 +1,4 @@
+import type { PracticeItem } from '../content/types';
 import type { Language, Tone } from '../types';
 
 const ORDINALS: Record<Tone, string> = { 1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth' };
@@ -34,3 +35,7 @@ export function romanizeWithTone(lang: Language, base: string, tone: Tone): stri
   if (at < 0) return s;
   return s.slice(0, at) + MARKS[s[at]][tone - 1] + s.slice(at + 1);
 }
+
+/** A whole word or sentence that way, as it's said. */
+export const romanize = ({ lang, spoken }: Pick<PracticeItem, 'lang' | 'spoken'>) =>
+  spoken.map((s) => romanizeWithTone(lang, s.base, s.tone)).join(' ');

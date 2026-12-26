@@ -39,7 +39,7 @@ ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'neutral']
 TONES = ['high and flat', 'rising', 'low and dipping', 'falling sharply', 'short and light', 'rising from mid to high',
          'mid and flat', 'low and falling', 'rising from low to mid', 'low and flat']
 PAUSE = np.zeros(RATE // 3), ['。']  # between sentences, and at a comma
-CORRECTION = ['Not quite.', 'Close.', 'Listen to', 'again.',
+CORRECTION = ['Not quite.', 'Listen to', 'again.',
               *[f'should be {o} tone, {d}.' for o in ORDINALS for d in TONES],
               *[f'You said it with a {o} tone. Listen.' for o in ORDINALS]]
 

@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import type { SoundOutcome } from '../types';
 
 export const RETRY_COPY = {
   silence: "I didn't hear you — try again, a little louder.",
@@ -6,13 +7,22 @@ export const RETRY_COPY = {
   unsure: "I couldn't tell the tone clearly — try again.",
 } as const;
 
-/** The words were heard right, but the voice was too short or quiet to measure its tones. */
-export const TONES_UNCLEAR_COPY = 'Every word was heard right. The tones weren’t clear enough to check this time.';
+/** When a word was misheard, saying what was heard shows which one. */
+export const retryCopy = (reason: keyof typeof RETRY_COPY, sound: SoundOutcome) =>
+  reason !== 'silence' && sound.ok && sound.heard && sound.perSyllable.some((s) => s.errorType !== 'None')
+    ? `I heard ${sound.heard} — try again.` : RETRY_COPY[reason];
+
+/** A call, Siri or another app was holding the microphone. */
+export const MIC_DID_NOT_START = 'The microphone didn’t start. If you’re on a call or another app is using it, end that and try again.';
+
+export const HEARD_RIGHT_COPY = 'Every word was understood.';
+/** The voice was too short or quiet to measure its tones. */
+export const TONES_UNCLEAR_COPY = `${HEARD_RIGHT_COPY} The tones weren’t clear enough to check this time.`;
 
 /** Why sounds weren't checked. Shown under a tones-only result and in the pop-up. */
 export const SOUND_UNAVAILABLE_COPY = {
   offline: 'No internet, so HoneyTalk can only check your tones, not your sounds.',
-  'not-downloaded': 'The word check isn’t on this phone yet, so only your tones were checked. Download it once in Settings → Ready for offline.',
+  'not-downloaded': 'Sound checking isn’t on this phone yet, so only your tones were checked. Download it once in Settings → Ready for offline.',
   'not-allowed': 'Allow Speech Recognition for HoneyTalk in iOS Settings so it can check your sounds.',
   unavailable: 'Speech recognition isn’t available right now (no internet, or Dictation is turned off), so HoneyTalk can only check your tones.',
   unsupported: 'Speech recognition for this language isn’t available on this iPhone, so only your tones were checked.',
@@ -29,6 +39,6 @@ export const noVoiceCopy = (lang: 'mandarin' | 'cantonese') =>
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
 export const FALSE_PASS_SUFFIX = 'This could be a false pass.';
 
-/** Shown when an attempt failed. */
-export const heardAsCopy = (heard: string) =>
-  `Heard as ${heard || '(nothing)'}. A different character that sounds the same counts as right.`;
+/** Shown when a sound was off. When the answer counted, it also says why other characters are fine. */
+export const heardAsCopy = (heard: string, counted: boolean) =>
+  `Heard as ${heard || '(nothing)'}.${counted ? ' Characters that sound the same or close count too.' : ''}`;

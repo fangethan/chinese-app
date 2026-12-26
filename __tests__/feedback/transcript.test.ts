@@ -5,13 +5,14 @@ import type { Language } from '../../src/types';
 const transcriptOutcome = (heard: string, want: string, lang: Language = 'mandarin') => outcome(heard, want, lang);
 
 const pass = { accuracy: 100, errorType: 'None' };
+const close = { accuracy: 80, errorType: 'None' };
 const miss = { accuracy: 0, errorType: 'Mispronunciation' };
 
 test('exact match (punctuation ignored) passes every char', () => {
   expect(transcriptOutcome('你好。', '你好')).toEqual({ ok: true, perSyllable: [pass, pass], heard: '你好', raw: '你好。' });
 });
 test('same length marks only the wrong char', () => {
-  expect(transcriptOutcome('你 老', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你老', raw: '你 老' });
+  expect(transcriptOutcome('你 都', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你都', raw: '你 都' });
 });
 test('a dropped char fails only that char', () => {
   expect(transcriptOutcome('你', '你好')).toEqual({ ok: true, perSyllable: [pass, miss], heard: '你', raw: '你' });
@@ -52,8 +53,7 @@ test('everyday spellings of the same word count (喇/啦, 呀/啊, 嘢/野, 哋/
   expect(ok('周末', '週末')).toBe(true);
   expect(ok('夥計', '伙記')).toBe(true);
   expect(ok('買單', '埋單')).toBe(true);
-  expect(ok('好嗎', '好呀')).toBe(false); // a different word still fails
-  expect(ok('啦', '呀')).toBe(false);
+  expect(ok('好未', '好呀')).toBe(false); // a different word still fails
 });
 
 test('the raw transcript is kept (open answers match against it, e.g. "2" for 两)', () => {
@@ -92,14 +92,41 @@ describe('sounds are matched by how they are read, not by the character (tones a
     expect(ok('马', '妈', 'mandarin')).toEqual([true]);
     expect(ok('在见', '再见', 'mandarin')).toEqual([true, true]);
   });
-  test('Mandarin: a different consonant or vowel still fails', () => {
-    expect(ok('字', '是', 'mandarin')).toEqual([false]);
-    expect(ok('你号吗', '你会吗', 'mandarin')).toEqual([true, false, true]);
-    expect(ok('绿', '路', 'mandarin')).toEqual([false]); // lü is not lu
+  test('Mandarin: a different consonant and vowel still fails', () => {
+    expect(ok('字', '路', 'mandarin')).toEqual([false]);
+    expect(ok('你都吗', '你会吗', 'mandarin')).toEqual([true, false, true]);
+  });
+  test('Cantonese: n and l are one sound, as most of Hong Kong says them (a native 李 is heard as 你, 男 as 蓝)', () => {
+    expect(per(transcriptOutcome('你', '李', 'cantonese'))).toEqual([pass]);
+    expect(per(transcriptOutcome('蓝', '男', 'cantonese'))).toEqual([pass]);
+    expect(per(transcriptOutcome('兰', '男', 'cantonese'))).toEqual([{ accuracy: 80, errorType: 'None' }]);
+    expect(per(transcriptOutcome('来', '奶'))[0].accuracy).toBeLessThan(100); // not in Mandarin
   });
   test('Cantonese: simplified characters (SenseVoice writes them) match the course’s traditional ones', () => {
     expect(ok('唔该', '唔該', 'cantonese')).toEqual([true, true]);
     expect(ok('对唔住', '對唔住', 'cantonese')).toEqual([true, true, true]);
     expect(ok('多街', '多謝', 'cantonese')).toEqual([true, false]);
+  });
+});
+
+describe('close enough: the recogniser itself mishears a third of a native speaker’s single syllables', () => {
+  test('the same consonant or the same vowel counts, but is not 100', () => {
+    expect(per(transcriptOutcome('顶', '景'))).toEqual([close]); // a native 景, 沙 and 您 were heard like this
+    expect(per(transcriptOutcome('伤', '沙'))).toEqual([close]);
+    expect(per(transcriptOutcome('你好', '您好'))).toEqual([close, pass]);
+    expect(per(transcriptOutcome('时', '史', 'cantonese'))).toEqual([pass]);
+    expect(per(transcriptOutcome('知', '詩', 'cantonese'))).toEqual([close]);
+    expect(per(transcriptOutcome('冇', '唔', 'cantonese'))).toEqual([close]); // a hum on its own is always heard like this
+    expect(per(transcriptOutcome('y', '魚', 'cantonese'))).toEqual([close]); // the check writes jyu as in English
+    expect(per(transcriptOutcome('四', '唔', 'cantonese'))).toEqual([{ accuracy: 0, errorType: 'Mispronunciation' }]);
+  });
+  test('at most half of a phrase may be only close', () => {
+    expect(per(transcriptOutcome('没光写', '没关系'))).toEqual([pass, close, close]);
+    expect(per(transcriptOutcome('米老', '你好'))).toEqual([miss, miss]);
+  });
+  test('it sometimes spells a word out in pinyin: that is read as sounds', () => {
+    expect(per(transcriptOutcome('wenping', '文凭'))).toEqual([pass, pass]);
+    expect(per(transcriptOutcome('zhen荣g', '阵容'))).toEqual([pass, pass]);
+    expect(per(transcriptOutcome('b', '爸'))).toEqual([close]);
   });
 });

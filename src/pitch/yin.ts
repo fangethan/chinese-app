@@ -2,6 +2,37 @@ import type { PitchFrame } from '../types';
 
 export interface PitchOptions { frameMs?: number; hopMs?: number; minHz?: number; maxHz?: number; threshold?: number }
 
+/** Voicing with gaps no longer than this many frames is one stretch of voice. */
+const JOIN_FRAMES = 3;
+
+/**
+ * A rough or strained voice is often read an octave off for a few frames (almost half of a native speaker's words). A
+ * voice can't leap like that within a stretch, so a frame most of an octave from the one before it moves to the octave
+ * nearest it, and the stretch stays in the octave most of it was read in.
+ */
+function joinOctaves(frames: PitchFrame[]): PitchFrame[] {
+  const shift = frames.map(() => 0);
+  let stretch: number[] = [];
+  const settle = () => {
+    const times = (octave: number) => stretch.filter((i) => shift[i] === octave).length;
+    const usual = stretch.map((i) => shift[i]).reduce((a, b) => (times(b) > times(a) ? b : a), 0);
+    for (const i of stretch) shift[i] -= usual;
+    stretch = [];
+  };
+  frames.forEach((f, i) => {
+    if (f.hz === null) return;
+    const before = stretch.at(-1);
+    if (before === undefined || i - before > JOIN_FRAMES) settle();
+    else {
+      const octavesOff = shift[before] + Math.log2(frames[before].hz! / f.hz);
+      shift[i] = Math.abs(octavesOff) < 0.75 ? 0 : Math.round(octavesOff);
+    }
+    stretch.push(i);
+  });
+  settle();
+  return frames.map((f, i) => (f.hz === null ? f : { ...f, hz: f.hz * 2 ** shift[i] }));
+}
+
 /** YIN pitch tracker (de Cheveigné & Kawahara 2002). Returns one frame per hop. */
 export function trackPitch(samples: Float32Array, sampleRate: number, opts: PitchOptions = {}): PitchFrame[] {
   const { frameMs = 40, hopMs = 10, minHz = 70, maxHz = 500, threshold = 0.15 } = opts;
@@ -12,12 +43,15 @@ export function trackPitch(samples: Float32Array, sampleRate: number, opts: Pitc
   const W = frame - tauMax;
   const d = new Float32Array(tauMax + 1);
   const frames: PitchFrame[] = [];
+  const starts: number[] = [];
+  for (let start = 0; start + frame <= samples.length; start += hop) starts.push(start);
+  const loudness = starts.map((s) => Math.sqrt(samples.subarray(s, s + frame).reduce((sum, x) => sum + x * x, 0) / frame));
+  // The faint sound left after a word isn't voice. A soft voice is: what counts is how loud this recording gets.
+  const quiet = Math.max(0.003, 0.1 * Math.max(...loudness));
 
-  for (let start = 0; start + frame <= samples.length; start += hop) {
+  for (const [n, start] of starts.entries()) {
     const t = (start + frame / 2) / sampleRate;
-    let energy = 0;
-    for (let i = 0; i < frame; i++) energy += samples[start + i] * samples[start + i];
-    if (Math.sqrt(energy / frame) < 0.01) { frames.push({ t, hz: null }); continue; }
+    if (loudness[n] < quiet) { frames.push({ t, hz: null }); continue; }
 
     // difference function
     for (let tau = 1; tau <= tauMax; tau++) {
@@ -59,5 +93,5 @@ export function trackPitch(samples: Float32Array, sampleRate: number, opts: Pitc
     }
     frames.push({ t, hz: sampleRate / refined });
   }
-  return frames;
+  return joinOctaves(frames);
 }
