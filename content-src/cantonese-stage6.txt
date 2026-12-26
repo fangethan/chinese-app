@@ -344,7 +344,7 @@ O|好呀|hou2 aa3
 T|咁下次啦|gam3 haa6 ci3 laa1|Next time, then.
 Y|好呀有機會先|hou2 aa3 jau5 gei1 wui6 sin1|Sure, another time.
 U|Open conversation|A whole conversation: life, choices and the future.
-I|人生|jan4 sang1|life
+I|人生|jan4 sang1|life (as a whole)
 I|選擇|syun2 zaak6|choice
 I|經歷|ging1 lik6|experience (lived)
 I|目標|muk6 biu1|goal

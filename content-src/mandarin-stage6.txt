@@ -94,7 +94,7 @@ Y|好我马上处理|hao3 wo3 ma3 shang4 chu3 li3|OK, I'll deal with it right aw
 U|Money matters|Prices, interest rates and saving: talking about it, not advice.
 I|物价|wu4 jia4|prices (of goods)
 I|通货膨胀|tong1 huo4 peng2 zhang4|inflation
-I|利息|li4 xi1|interest
+I|利息|li4 xi1|interest (on money)
 I|投资|tou2 zi1|to invest
 I|股票|gu3 piao4|shares; stocks
 I|风险|feng1 xian3|risk
@@ -281,7 +281,7 @@ I|教育|jiao4 yu4|education
 I|考试|kao3 shi4|exam
 I|补习班|bu3 xi2 ban1|tutoring classes
 I|成绩|cheng2 ji4|grades; results
-I|兴趣|xing4 qu4|interest
+I|兴趣|xing4 qu4|interest (in something)
 I|能力|neng2 li4|ability
 I|创造力|chuang4 zao4 li4|creativity
 I|负担|fu4 dan1|burden
@@ -343,7 +343,7 @@ O|好啊|hao3 a5
 T|那下次吧|na4 xia4 ci4 ba5|Next time, then.
 Y|好有机会再说|hao3 you3 ji1 hui4 zai4 shuo1|Sure, when there's a chance.
 U|Open conversation|A whole conversation: life, choices and the future.
-I|人生|ren2 sheng1|life
+I|人生|ren2 sheng1|life (as a whole)
 I|选择|xuan3 ze2|choice
 I|经历|jing1 li4|experience (lived)
 I|目标|mu4 biao1|goal

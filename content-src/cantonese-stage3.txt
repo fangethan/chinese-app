@@ -227,7 +227,7 @@ O|我有男朋友|ngo5 jau5 naam4 pang4 jau5
 T|你哋點識㗎|nei5 dei6 dim2 sik1 gaa3|How did you two meet?
 Y|我哋係大學同學|ngo5 dei6 hai6 daai6 hok6 tung4 hok6|We were at university together.
 T|好好呀|hou2 hou2 aa3|How lovely.
-Y|多謝|do1 ze6|Thanks.
+Y|多謝|do1 ze6|Thanks. (for kind words)
 U|Feelings|Say how you feel and why.
 I|開心|hoi1 sam1|happy
 I|攰|gui6|tired
@@ -248,7 +248,7 @@ O|我今日{feeling}|ngo5 gam1 jat6 {feeling}
 T|你做咩事呀|nei5 zou6 me1 si6 aa3|What's the matter?
 Y|我有啲緊張|ngo5 jau5 di1 gan2 zoeng1|I'm a bit nervous.
 T|唔使擔心|m4 sai2 daam1 sam1|Don't worry.
-Y|多謝你|do1 ze6 nei5|Thank you.
+Y|多謝你|do1 ze6 nei5|Thank you. (for kind words)
 U|Renting and home|Find a flat, ask about the rent, describe your home.
 I|租屋|zou1 uk1|to rent a flat
 I|租金|zou1 gam1|rent
@@ -432,7 +432,7 @@ I|唔該你|m4 goi1 nei5|excuse me; would you mind
 I|幫手|bong1 sau2|to help
 I|幫我|bong1 ngo5|help me
 I|麻煩你|maa4 faan4 nei5|sorry to trouble you
-I|等陣|dang2 zan6|wait a moment
+I|等陣|dang2 zan6|wait a little while
 I|講慢啲|gong2 maan6 di1|speak a bit slower
 I|開門|hoi1 mun4|to open the door
 I|唔使|m4 sai2|no need
@@ -537,6 +537,7 @@ SQ|間屋離地鐵站遠唔遠|gaan1 uk1 lei4 dei6 tit3 zaam6 jyun5 m4 jyun5|Is 
 SA|唔遠|m4 jyun5
 SA|就喺地鐵站附近|zau6 hai2 dei6 tit3 zaam6 fu6 gan6
 SA|喺地鐵站附近|hai2 dei6 tit3 zaam6 fu6 gan6
+SA|好近|hou2 kan5
 SA|唔係好遠|m4 hai6 hou2 jyun5
 SQ|廚房點呀|cyu4 fong2 dim2 aa3|What's the kitchen like?
 SA|有啲細|jau5 di1 sai3

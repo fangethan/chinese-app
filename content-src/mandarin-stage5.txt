@@ -251,7 +251,7 @@ I|老龄化|lao3 ling2 hua4|population ageing
 I|竞争|jing4 zheng1|competition
 I|买房|mai3 fang2|to buy a home
 I|平衡|ping2 heng2|balance
-I|生活|sheng1 huo2|life
+I|生活|sheng1 huo2|life (day to day)
 I|现象|xian4 xiang4|phenomenon
 P|现在的年轻人压力很大|xian4 zai4 de5 nian2 qing1 ren2 ya1 li4 hen3 da4|young people today are under a lot of pressure
 P|工作和生活要平衡|gong1 zuo4 he2 sheng1 huo2 yao4 ping2 heng2|work and life need to be balanced
@@ -316,7 +316,7 @@ O|我想去|wo3 xiang3 qu4
 T|下次去长城吧|xia4 ci4 qu4 chang2 cheng2 ba5|Let's do the Great Wall next time.
 Y|好主意|hao3 zhu3 yi4|Good idea.
 U|If and no matter what|要是, 即使, 不管, 只要: nuance in what you say.
-I|要是|yao4 shi5|if
+I|要是|yao4 shi5|if (casual)
 I|假如|jia3 ru2|supposing
 I|即使|ji2 shi3|even if
 I|不管|bu4 guan3|no matter

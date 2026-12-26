@@ -96,7 +96,7 @@ I|点菜|dian3 cai4|to order food
 I|很辣|hen3 la4|very spicy
 I|不要辣|bu4 yao4 la4|no chilli
 I|筷子|kuai4 zi5|chopsticks
-I|打包|da3 bao1|to take away
+I|打包|da3 bao1|to take away (food)
 I|我饿了|wo3 e4 le5|I'm hungry
 I|吃饱了|chi1 bao3 le5|I'm full
 P|我们要点菜|wo3 men5 yao4 dian3 cai4|we'd like to order
@@ -183,8 +183,8 @@ T|八十块|ba1 shi2 kuai4|80 yuan.
 Y|好的|hao3 de5|OK.
 U|Weather|Hot, cold, rain and snow.
 I|天气|tian1 qi4|weather
-I|很热|hen3 re4|hot
-I|很冷|hen3 leng3|cold
+I|很热|hen3 re4|very hot
+I|很冷|hen3 leng3|very cold
 I|下雨|xia4 yu3|to rain
 I|下雪|xia4 xue3|to snow
 I|晴天|qing2 tian1|a sunny day
@@ -264,7 +264,7 @@ I|住几晚|zhu4 ji3 wan3|how many nights
 I|一晚|yi1 wan3|one night
 I|钥匙|yao4 shi5|key
 I|退房|tui4 fang2|to check out
-I|早餐|zao3 can1|breakfast
+I|早餐|zao3 can1|breakfast (in a hotel)
 I|免费|mian3 fei4|free of charge
 P|我预订了房间|wo3 yu4 ding4 le5 fang2 jian1|I've booked a room
 P|早餐免费吗|zao3 can1 mian3 fei4 ma5|is breakfast free?
