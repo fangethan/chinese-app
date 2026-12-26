@@ -51,13 +51,14 @@ const COUNTED: [Both, [string, Both][], Both?][] = [
   [BOWL, [
     ['beef noodle soup|beef noodles', '牛肉麵'], ['noodle soup', '湯麵'], ['noodles', '麵'], ['wonton noodles|wonton noodle soup', ['餛飩麵', '雲吞麵']],
     ['wonton soup|wonton', ['餛飩湯', '雲吞湯']], ['hot and sour soup', '酸辣湯'], ['soup', '湯'], ['corn soup', ['玉米濃湯', '粟米湯']],
-    ['braised pork rice|lu rou fan|minced pork rice', '滷肉飯'], ['chicken rice', '雞肉飯'], ['rice|white rice|steamed rice', '白飯'],
+    ['braised pork rice|lu rou fan|minced pork rice', '滷肉飯'], ['chicken rice', '雞肉飯'], ['turkey rice', ['火雞肉飯', '火雞飯']], ['rice|white rice|steamed rice', '白飯'],
     ['congee|porridge|rice porridge', '粥'], ['tofu pudding|douhua', ['豆花', '豆腐花']], ['oyster vermicelli|oyster noodles', '蚵仔麵線'],
     ['mango shaved ice|mango ice', ['芒果冰', '芒果刨冰']], ['shaved ice', '刨冰'],
   ]],
   [PLATE, [
     ['fried rice', '炒飯'], ['egg fried rice', '蛋炒飯'], ['shrimp fried rice|prawn fried rice', '蝦仁炒飯'], ['fried noodles', '炒麵'],
-    ['cold noodles', ['涼麵', '冷麵']], ['pork chop rice', ['排骨飯', '豬扒飯']], ['vegetables|green vegetables', '青菜'], ['oyster omelette|oyster omelet|oyster pancake', ['蚵仔煎', '蠔餅']],
+    ['cold noodles', ['涼麵', '冷麵']], ['pork chop rice', ['排骨飯', '豬扒飯']], ['hainanese chicken rice|hainan chicken rice', '海南雞飯'],
+    ['curry rice', ['咖哩飯', '咖喱飯']], ['vegetables|green vegetables', '青菜'], ['oyster omelette|oyster omelet|oyster pancake', ['蚵仔煎', '蠔餅']],
   ]],
   [PLATE, [['dumplings|boiled dumplings', ['水餃', '餃子']], ['potstickers|pot stickers|fried dumplings', '鍋貼']], EGG],
   [['份', '籠'], [['soup dumplings|xiao long bao|xiaolongbao|xlb', '小籠包']], EGG],

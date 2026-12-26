@@ -31,6 +31,10 @@ describe('the same order is the same Chinese, wherever the words were in the Eng
 
 test.each([
   ['iced milk tea', '我要一杯冰奶茶。', '我要一杯凍奶茶。'],
+  ['1 Hainanese chicken rice', '我要一份海南雞飯。', '我要一碟海南雞飯。'],
+  ['1 Hanaineese chicken rice', '我要一份海南雞飯。', '我要一碟海南雞飯。'],
+  ['two curry rice', '我要兩份咖哩飯。', '我要兩碟咖喱飯。'],
+  ['a turkey rice', '我要一碗火雞肉飯。', '我要一碗火雞飯。'],
   ['a large bubble tea half sugar no ice', '我要一杯珍珠奶茶，大杯、半糖、去冰。', '我要一杯珍珠奶茶，大杯、半糖、走冰。'],
   ['milk tea 50% sugar', '我要一杯奶茶，半糖。', '我要一杯奶茶，半糖。'],
   ['milk tea with pearls', '我要一杯奶茶，加珍珠。', '我要一杯奶茶，加珍珠。'],
