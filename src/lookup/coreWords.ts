@@ -28,4 +28,5 @@ export const PREFERRED_READING: Record<string, string> = {
   和: 'he2', 要: 'yao4', 会: 'hui4', 只: 'zhi3', 重: 'zhong4', 便: 'bian4', 乐: 'le4', 中: 'zhong1',
   种: 'zhong3', 发: 'fa1', 少: 'shao3', 看: 'kan4', 教: 'jiao1', 没: 'mei2', 长: 'chang2', 好: 'hao3',
   大: 'da4', 觉: 'jue2', 数: 'shu4', 空: 'kong1', 干: 'gan4', 台: 'tai2', 差: 'cha4', 相: 'xiang1', 当: 'dang1',
+  吗: 'ma5', 嗎: 'ma5',
 };

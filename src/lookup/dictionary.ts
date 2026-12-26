@@ -197,6 +197,9 @@ function numberEntry(digits: string): DictEntry {
 /** One piece of a segmented sentence. `number`: digits ("25"), with their Chinese reading as the entry. */
 export interface Segment { word: string; entry: DictEntry | null; number?: true }
 
+/** A headword that would cut 哪里 "where" in two (在哪 + 里 "lining"). */
+const SPLITS_A_WORD = '在哪';
+
 /**
  * Longest-match breakdown of Chinese text into dictionary words. Other runs are kept as one piece: digits
  * ("12") come with their Chinese number reading, anything else (A, …) has no entry.
@@ -217,7 +220,7 @@ export function segment(text: string): Segment[] {
     let matched = false;
     for (let len = Math.min(maxHead, chars.length - i); len >= 1; len--) {
       const w = chars.slice(i, i + len).join('');
-      const hit = lookupChinese(w);
+      const hit = w === SPLITS_A_WORD ? [] : lookupChinese(w);
       if (hit.length > 0) {
         out.push({ word: w, entry: hit[0] });
         i += len;
@@ -305,6 +308,6 @@ function plainSense(sense: string): string | null {
   return sense.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim() || null;
 }
 
-/** Simplified form, character by character: a translation mixing styles (烏龙) becomes all simplified (乌龙). */
+/** Simplified form, word by word (么 alone looks like a Traditional 幺): "烏龙" becomes "乌龙", "什么" stays. */
 export const toSimplified = (text: string) =>
-  [...text].map((c) => lookupChinese(c).find((e) => e.traditional === c)?.simplified ?? c).join('');
+  text.replace(/\S+/g, (run) => segment(run).map((s) => (s.entry && !s.number ? s.entry.simplified : s.word)).join(''));

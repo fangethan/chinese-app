@@ -1,8 +1,16 @@
-# Sheng — Mandarin & Cantonese speaking practice
+# HoneyTalk — Mandarin & Cantonese speaking practice
 
-A personal iPhone app for speaking Mandarin and Cantonese: record yourself, get per-syllable tone and sound feedback, and hear a spoken correction.
+A personal app for speaking Mandarin and Cantonese: record yourself, get tone and sound feedback on every syllable, and hear a spoken correction. It runs on iPhone and, as a [web version](#2b-web-version-no-7-day-limit-no-mac-needed), in the browser. Free, no account, and your progress stays on your phone.
 
-Built so far: Stage 0 (Sounds), Stage 1 (Survival) and Stage 2 (Everyday) for both languages, with short spoken conversations (some you answer your own way), Storytime, lessons that resume where you left off with any part repeatable, daily review, shadowing, stage tests, a Cantonese placement check and test-out; weak-spot drills; a slow voice; and Look it up (dictionary, translation, menu photos).
+(The project's internal name is Sheng, so some commands and folders still use it.)
+
+**What's in it, for both languages**
+
+- **Learn:** about 100 lessons in seven stages, from Sounds (0) and Survival (1) to Advanced (6). They have short spoken conversations (some you answer your own way), Storytime, stage tests, test-out, and a Cantonese placement check. Lessons resume where you left off.
+- **Practice:** daily review, weak-spot drills, shadowing, free practice, and scenarios (Restaurant, Taxi, Family dinner).
+- **Look it up:** English or Chinese in, both languages out, with pronunciation and voices:
+  - a dictionary, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), both offline;
+  - on the iPhone, Apple's translation of any other sentence, and reading Chinese from photos.
 
 Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
 
@@ -14,11 +22,11 @@ Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese
 
 ## 1. Speech: free, built into the iPhone
 
-Sheng needs no account, key or card. Everything it uses is part of iOS:
+HoneyTalk needs no account, key or card. Everything it uses is part of iOS:
 
 - **Native voice and spoken corrections:** the iPhone's own Mandarin and Cantonese voices (work offline). For a more natural voice, download one in **Settings → Accessibility → Spoken Content → Voices → Chinese**.
-- **Sound checking:** Apple speech recognition. It needs internet unless Chinese dictation is downloaded on the iPhone; without it Sheng checks tones only and says so. The first time, iOS asks to allow **Speech Recognition**.
-- **Tone checking:** Sheng's own, fully on the phone.
+- **Sound checking:** Apple speech recognition. It needs internet unless Chinese dictation is downloaded on the iPhone; without it HoneyTalk checks tones only and says so. The first time, iOS asks to allow **Speech Recognition**.
+- **Tone checking:** HoneyTalk's own, fully on the phone.
 
 ## 2. Install on your iPhone
 
@@ -37,10 +45,10 @@ Pick your iPhone when asked. The first time, on the phone, go to **Settings → 
 
 https://fangethan.github.io/chinese-app/ is the same app in the browser, for when reinstalling isn't possible (e.g. travelling).
 In Safari: **Share → Add to Home Screen**, open it from the Home Screen, then **Settings → Download sound checking** once on Wi-Fi.
-After that it works offline. Recordings and progress stay on the phone; **Settings → Move your progress** copies progress between the two.
+After that it works offline, and it switches to a new version by itself a few seconds after opening (never during a lesson). Recordings and progress stay on the phone; **Settings → Move your progress** copies progress between the two.
 
 - Sounds are checked by [SenseVoice](https://github.com/modelscope/FunASR) (run on the phone by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)), not Apple.
-- Not included: whole-sentence translation and reading text in photos (both are Apple features for apps).
+- Not included: translating sentences that aren't in the phrasebook, and reading text in photos (both are Apple features for apps).
 - Where the web needs different code, a `.web.ts` file sits next to the iPhone one. `npm run web:build` builds it into `dist/`;
   every merge to `master` publishes it (`.github/workflows/web.yml`).
 
@@ -55,6 +63,7 @@ npx expo start        # dev server for the installed dev build
 
 GitHub Actions runs `npm run verify` on every push to `master` and every pull request (`.github/workflows/ci.yml`).
 After editing `content-src/*.txt`, run `npm run content:build`; CI fails if the lesson JSON is out of date.
+Travel phrases for the phrasebook are in `src/lookup/travelPhrases.ts`; its tests check the words, the readings and that no two phrases clash.
 
 **Diagnostics.** Settings → Diagnostics shows, on the phone only, what speech recognition heard when it differed
 from the expected words (never recordings), voice and recording failures, and crashes. **Share report** sends it
@@ -82,16 +91,16 @@ Settings → App version shows "Updated from your Mac" once an update is running
 - **Rolling back:** check out the earlier code and publish again (the newest publish always wins).
 - Needs CocoaPods 1.13 or newer (`brew install cocoapods`). A plain `npx expo prebuild` turns updates off in the next build; Settings then shows "Built-in (updates off)".
 
-**Dev build over Tailscale (live changes while away):** `npm run start:tailscale`, then open the Sheng dev build on the iPhone and enter the address it prints.
+**Dev build over Tailscale (live changes while away):** `npm run start:tailscale`, then open the HoneyTalk dev build on the iPhone and enter the address it prints.
 
 ## 4. Strictness test
 
-Sheng should never pass a mispronunciation. The strictness test proves it with your own voice.
+HoneyTalk accepts a tone that is close enough, but should still catch a wrong tone or sound. The strictness test checks that with your own voice.
 
 1. In a dev build, practise an item. After the result, tap **Save as correct** for a careful attempt, or **Save as mistake** for a deliberate one (wrong tone, *z* instead of *zh*, a dropped syllable) and say what was wrong, e.g. `said ma3 (tone)`.
 2. Copy the recordings to your Mac:
    - Simulator (uses your Mac's microphone): `scripts/pull-strictness.sh`
-   - iPhone: Xcode → Window → Devices and Simulators → Sheng → Download Container, then copy `AppData/Documents/strictness/*` into `strictness-fixtures/`.
+   - iPhone: Xcode → Window → Devices and Simulators → HoneyTalk → Download Container, then copy `AppData/Documents/strictness/*` into `strictness-fixtures/`.
 3. Run it:
 
    ```bash

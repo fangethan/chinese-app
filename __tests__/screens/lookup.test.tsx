@@ -315,3 +315,45 @@ test('word cards read the way the order was typed: 乌龙 "oolong", never "crow"
   expect(cantonese.getByText('oolong')).toBeTruthy();
   expect(view.queryByText(/crow|dragon/)).toBeNull();
 });
+
+test('a phrase in the phrasebook is shown whole in both languages, with Taiwan’s characters, however it is typed', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'wheres the loo');
+  const mandarin = within(await view.findByLabelText('Mandarin phrase'));
+  expect(view.getByText("Where's the toilet?")).toBeTruthy(); // what it means, so a wrong guess is noticed
+  expect(mandarin.getByText('洗手间在哪里？')).toBeTruthy();
+  expect(mandarin.getByText('洗手間在哪裡？')).toBeTruthy();
+  expect(mandarin.queryByText('？')).toBeNull(); // no word card for punctuation
+  expect(within(view.getByLabelText('Cantonese phrase')).getByText('洗手間喺邊度？')).toBeTruthy();
+  expect(view.queryByText('Word meanings, in English order — not a sentence')).toBeNull();
+  expect(view.queryByText(/as a whole sentence/)).toBeNull();
+  await fireEvent.press(mandarin.getByLabelText('Say it all in Mandarin'));
+  expect(mockSpeakModel).toHaveBeenCalledWith('洗手间在哪里？', 'mandarin', { slow: false });
+  await fireEvent.press(view.getByLabelText('Save phrase to My words'));
+  expect(await view.findByLabelText('Remove phrase from My words')).toBeTruthy();
+});
+
+test('a phrase doesn’t wait for Apple’s translation, which is shown under it', async () => {
+  let finish = () => {};
+  const waiting = new Promise<void>((r) => { finish = r; });
+  mockTranslate = async (_t, _f, to) => { await waiting; return { ok: true, text: to === 'zh-Hans' ? '厕所在哪' : '廁所在哪' }; };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  const searched = search(view, 'where is the bathroom'); // done only once the translator answers
+  expect(await view.findByLabelText('Mandarin phrase')).toBeTruthy();
+  expect(view.queryByLabelText('Mandarin sentence')).toBeNull();
+  finish();
+  await searched;
+  expect(await view.findByLabelText('Mandarin sentence')).toBeTruthy();
+  expect(view.getByText('Apple’s translation')).toBeTruthy();
+  expect(view.getByLabelText('Mandarin phrase')).toBeTruthy();
+});
+
+test('similar phrases are offered; tapping one shows it', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, "i'm allergic to sesame");
+  expect(await view.findByText('Similar phrases')).toBeTruthy();
+  expect(view.queryByLabelText('Mandarin phrase')).toBeNull();
+  await fireEvent.press(view.getByText("I'm allergic to nuts"));
+  expect(within(view.getByLabelText('Mandarin phrase')).getByText('我对坚果过敏。')).toBeTruthy();
+  expect(view.queryByText('Similar phrases')).toBeNull();
+});

@@ -117,3 +117,18 @@ test('a typed-word match that has nothing left once its notes are dropped falls 
   const e = { simplified: '乌龙', traditional: '烏龍', pinyin: 'wu1 long2', english: ['[oolong]', 'black dragon'] };
   expect(cardMeaning(e, ['oolong'])).toBe('black dragon');
 });
+
+test('making a translation Simplified keeps 什么 and 怎么, and spaces between English words', () => {
+  expect(toSimplified('这是什么？怎么走？')).toBe('这是什么？怎么走？');
+  expect(toSimplified('這是什麼？乾杯！')).toBe('这是什么？干杯！');
+  expect(toSimplified('我住在 New York')).toBe('我住在 New York');
+});
+
+test('吗 at the end of a question is the light "ma"', () => {
+  expect(segment('远吗').map((s) => s.entry?.pinyin)).toEqual(['yuan3', 'ma5']);
+});
+
+test('"where" stays one word: 在 + 哪里, not 在哪 + 里 ("lining")', () => {
+  expect(segment('洗手间在哪里').map((s) => s.word)).toEqual(['洗手间', '在', '哪里']);
+  expect(segment('捷運站在哪裡').map((s) => s.word)).toEqual(['捷運', '站', '在', '哪裡']);
+});
