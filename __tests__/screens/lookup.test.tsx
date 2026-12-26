@@ -79,9 +79,9 @@ test('▶ and 🐢 play the word in each language', async () => {
   await search(view, 'chopsticks');
   await view.findAllByText('筷子');
   await fireEvent.press(view.getAllByLabelText('Play Mandarin')[0]);
-  expect(mockSpeakModel).toHaveBeenLastCalledWith('筷子', 'mandarin', { slow: false });
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('筷子', 'mandarin', { slow: false, roman: 'kuai4 zi5' });
   await fireEvent.press(view.getAllByLabelText('Play Cantonese slowly')[0]);
-  expect(mockSpeakModel).toHaveBeenLastCalledWith('筷子', 'cantonese', { slow: true });
+  expect(mockSpeakModel).toHaveBeenLastCalledWith('筷子', 'cantonese', { slow: true, roman: 'faai3 zi2' });
 });
 
 test('a sentence is translated, with a word-by-word breakdown', async () => {

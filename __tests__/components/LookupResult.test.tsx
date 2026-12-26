@@ -27,7 +27,7 @@ test('the slow button says what it does', async () => {
   const view = await render(<LookupResult entry={entry} saved={false} onToggleSave={() => {}} />);
   expect(view.getAllByText('🐢 Slow')).toHaveLength(2);
   await fireEvent.press(view.getByLabelText('Play Mandarin slowly'));
-  expect(mockSpeak).toHaveBeenCalledWith('奶茶', 'mandarin', { slow: true });
+  expect(mockSpeak).toHaveBeenCalledWith('奶茶', 'mandarin', { slow: true, roman: 'nai3 cha2' });
 });
 
 test('the save star says what it does', async () => {

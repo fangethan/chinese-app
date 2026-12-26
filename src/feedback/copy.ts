@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const RETRY_COPY = {
   silence: "I didn't hear you — try again, a little louder.",
   mismatch: 'I heard a different number of syllables — try again.',
@@ -21,6 +23,7 @@ export const SOUND_UNAVAILABLE_COPY = {
 export const noVoiceCopy = (lang: 'mandarin' | 'cantonese') =>
   lang === 'mandarin'
     ? 'No Mandarin voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland).'
+    : Platform.OS === 'web' ? 'The web version has no Cantonese voice yet. The iPhone app does.'
     : 'No Cantonese voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Hong Kong), e.g. Sinji.';
 
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';

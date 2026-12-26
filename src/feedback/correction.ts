@@ -22,17 +22,18 @@ export function buildCorrection(
   for (const v of failed) {
     const { char, base, tone } = v.syllable;
     const right = romanizeWithTone(lang, base, tone);
+    const sound: SpokenPart = { text: char, lang, roman: `${base}${tone}` };
     if (v.tone.status === 'wrong' && v.tone.detected !== null) {
       const ord = toneOrdinal(tone, lang);
       const desc = toneDescription(lang, tone);
       text.push(`${char} should be ${ord} tone, ${desc}: ${right}. You said ${romanizeWithTone(lang, base, v.tone.detected)}.`);
       spoken.push(
-        { text: char, lang }, { text: `should be ${ord} tone, ${desc}.`, lang: 'en' },
-        { text: `You said it with a ${toneOrdinal(v.tone.detected, lang)} tone. Listen.`, lang: 'en' }, { text: char, lang },
+        sound, { text: `should be ${ord} tone, ${desc}.`, lang: 'en' },
+        { text: `You said it with a ${toneOrdinal(v.tone.detected, lang)} tone. Listen.`, lang: 'en' }, sound,
       );
     } else {
       text.push(`Listen to ${char} again: ${right}.`);
-      spoken.push({ text: 'Listen to', lang: 'en' }, { text: char, lang }, { text: 'again.', lang: 'en' }, { text: char, lang });
+      spoken.push({ text: 'Listen to', lang: 'en' }, sound, { text: 'again.', lang: 'en' }, sound);
     }
   }
   return { text: text.join(' '), spoken: counts ? [] : spoken };

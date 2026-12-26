@@ -41,7 +41,8 @@ export function LookupResult({ entry, saved, onToggleSave }: { entry: DictEntry;
   const [voiceError, setVoiceError] = useState<Partial<Record<Language, string>>>({});
   const play = (lang: Language, slow: boolean) => {
     setVoiceError((e) => ({ ...e, [lang]: undefined }));
-    return speakModel(lang === 'mandarin' ? entry.simplified : canto.text, lang, { slow }).catch((e: unknown) => {
+    const [text, roman] = lang === 'mandarin' ? [entry.simplified, entry.pinyin] : [canto.text, canto.jyutping];
+    return speakModel(text, lang, { slow, roman }).catch((e: unknown) => {
       logEvent('voice', { lang, where: 'lookup', error: e instanceof Error ? e.message : String(e) });
       setVoiceError((v) => ({ ...v, [lang]: e instanceof VoiceUnavailable ? noVoiceCopy(lang) : 'The voice didn’t play. Try again.' }));
     });

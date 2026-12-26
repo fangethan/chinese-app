@@ -2,23 +2,14 @@ import * as Speech from 'expo-speech';
 import type { Voice } from 'expo-speech';
 import type { Language } from '../types';
 import { setPlaybackMode } from '../audio/session';
+import { VoiceDidNotStart, VoiceUnavailable, type SpokenPart } from './voiceShared';
 
-/** One piece of a spoken message, in English or a Chinese language. */
-/** One piece of a spoken message. `slow` plays it at SLOW_RATE. */
-export type SpokenPart = { text: string; lang: 'en' | Language; slow?: boolean };
+export * from './voiceShared';
 
 /** 🐢 slow voice speed (design §7j). */
 export const SLOW_RATE = 0.4;
 
 const LOCALE: Record<'en' | Language, string> = { en: 'en-US', mandarin: 'zh-CN', cantonese: 'zh-HK' };
-
-/** No installed iPhone voice for this language. */
-export class VoiceUnavailable extends Error {
-  /** `chineseVoices`: the Chinese voice languages this iPhone does have (for diagnostics). */
-  constructor(public lang: Language, chineseVoices: string[] = []) {
-    super(`No ${lang} voice installed (Chinese voices: ${chineseVoices.join(', ') || 'none'})`);
-  }
-}
 
 const norm = (code: string) => code.replace(/_/g, '-').toLowerCase();
 /** iOS names voices zh-HK, zh_HK, yue-Hant-HK…; Mandarin zh-CN or cmn-*. */
@@ -41,10 +32,6 @@ export function pickVoice(voices: Voice[], lang: 'en' | Language): Voice | null 
   return [...pool].sort((a, b) => rank(b) - rank(a))[0] ?? null;
 }
 
-/** The voice didn't start (iOS sometimes stays silent without reporting an error). */
-export class VoiceDidNotStart extends Error {
-  constructor() { super('The voice did not start'); }
-}
 /** How long to wait for iOS to start speaking before giving up. */
 const START_TIMEOUT_MS = 4000;
 
@@ -100,8 +87,8 @@ export async function speakParts(parts: SpokenPart[]): Promise<void> {
 }
 
 /** The native model of a word or phrase; `slow` plays it at 0.4x. */
-export function speakModel(text: string, lang: Language, opts: { slow?: boolean } = {}): Promise<void> {
-  return speakParts([{ text, lang, slow: opts.slow }]);
+export function speakModel(text: string, lang: Language, opts: Pick<SpokenPart, 'slow' | 'roman'> = {}): Promise<void> {
+  return speakParts([{ text, lang, ...opts }]);
 }
 
 export function stopSpeaking(): void {
