@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { Link, router, Stack, useLocalSearchParams } from 'expo-router';
 import { getUnit } from '../../content/course';
-import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../components/ExerciseRun';
+import { ExerciseRun, UNCHECKED_COPY, type RunResult } from '../../components/ExerciseRun';
 import type { Exercise } from '../../lessons/session';
 import { useIsCalibrated } from '../../state/useIsCalibrated';
 import { fastTrackUnits } from '../../state/progress';
@@ -23,7 +23,7 @@ export default function TestOut() {
   const [exercises] = useState<Exercise[]>(() => (unit?.items ?? []).map((i) => ({ kind: 'recall', itemId: i.id })));
 
 
-  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Unit not found.</Text>;
+  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Lesson not found.</Text>;
   if (unit.lang !== 'cantonese') {
     return <Text style={[styles.message, { color: t.text }]}>Test-out is for Cantonese, where you may already know some words.</Text>;
   }
@@ -52,7 +52,7 @@ export default function TestOut() {
       {calibrated && !result && (
         <>
           <Text style={{ color: t.muted, textAlign: 'center' }}>
-            Say each word from the English. Get them all right and the unit is done. Needs internet, so your sounds can be checked.
+            Say each word from the English. Get them all right and the lesson is done.
           </Text>
           <ExerciseRun exercises={exercises} findItem={(i) => unit.items.find((x) => x.id === i)} onFinish={onFinish} />
         </>
@@ -60,16 +60,16 @@ export default function TestOut() {
       {result && (
         <>
           <Text style={[styles.done, { color: result.passed ? t.good : t.text }]}>
-            {result.passed ? 'Unit marked done ✓' : 'Not quite yet'}
+            {result.passed ? 'Lesson marked done ✓' : 'Not quite yet'}
           </Text>
-          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
+          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{UNCHECKED_COPY}</Text>}
           {result.missed.length > 0 && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>
               To practise: {unit.items.filter((i) => result.missed.includes(i.id)).map((i) => i.text).join('  ')}
             </Text>
           )}
           {!result.passed && (
-            <PrimaryButton label="Do the unit" onPress={() => router.replace(`/unit/${unit.id}`)} />
+            <PrimaryButton label="Do the lesson" onPress={() => router.replace(`/unit/${unit.id}`)} />
           )}
           <Tap accessibilityRole="button" onPress={() => router.back()} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 17 }}>Back to course</Text>

@@ -6,7 +6,7 @@ import type { PracticeItem } from '../../../content/types';
 import { clearSession, loadSession } from '../../../lessons/savedSession';
 import { sessionProgress, type Session } from '../../../lessons/session';
 import { isUnitDone, useProgress } from '../../../state/progress';
-import { romanizeWithTone } from '../../../tones/describe';
+import { romanize } from '../../../tones/describe';
 import { ToneGuide } from '../../../components/ToneGuide';
 import { useTheme } from '../../../ui/theme';
 import { PrimaryButton } from '../../../ui/PrimaryButton';
@@ -28,7 +28,7 @@ export default function LessonPage() {
     return () => { alive = false; };
   }, [unit]));
 
-  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Unit not found.</Text>;
+  if (!unit) return <Text style={{ padding: 24, color: t.text }}>Lesson not found.</Text>;
   const done = !!progress && isUnitDone(progress, unit.id);
   const play = (q = '') => router.push(`/unit/${unit.id}/play${q}`);
   const startAgain = async () => { await clearSession(unit.id); setSaved(null); play('?fresh=1'); };
@@ -44,7 +44,7 @@ export default function LessonPage() {
     >
       <Text style={[styles.han, { color: t.text }]}>{i.text}</Text>
       <View style={{ flex: 1 }}>
-        <Text style={{ color: t.text }}>{i.spoken.map((s) => romanizeWithTone(i.lang, s.base, s.tone)).join(' ')}</Text>
+        <Text style={{ color: t.text }}>{romanize(i)}</Text>
         <Text style={{ color: t.muted }}>{i.english}</Text>
       </View>
       <Text style={{ color: t.accent }}>Practise ›</Text>
@@ -63,7 +63,7 @@ export default function LessonPage() {
       {saved === undefined ? null : saved && p ? (
         <>
           <PrimaryButton label="Continue where you left off" onPress={() => play()} />
-          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.finished} of {p.total} words done · {p.answered} of {p.needed} questions</Text>
+          <Text style={{ color: t.muted, textAlign: 'center' }}>{p.answered} of {p.needed} questions done</Text>
           <Tap accessibilityRole="button" onPress={() => { void startAgain(); }} style={styles.secondary}>
             <Text style={{ color: t.accent, fontSize: 16 }}>Start again</Text>
           </Tap>

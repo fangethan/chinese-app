@@ -45,6 +45,7 @@ jest.mock('../../src/weakspots/store', () => ({ recordAttempt: (...a: unknown[])
 
 import { SpeakPanel } from '../../src/components/SpeakPanel';
 import { getPracticeItem } from '../../src/content/practice';
+import { RETRY_COPY } from '../../src/feedback/copy';
 import { resetUncheckedWarningForTests } from '../../src/feedback/uncheckedWarning';
 
 const graded = (pass: boolean, soundChecked = true): Evaluation => ({
@@ -111,8 +112,20 @@ test('every word heard right but no tone clear enough to check: it counts, and s
   const view = await screen('say');
   await attempt(view);
   expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct' }));
-  expect(view.getByText('Every word was heard right. The tones weren’t clear enough to check this time.')).toBeTruthy();
+  expect(view.getByText('Every word was understood. The tones weren’t clear enough to check this time.')).toBeTruthy();
   expect(view.queryByText(/correct tone/)).toBeNull(); // no pitch chart: there is no pitch to show
+});
+
+test('a Cantonese level tone before calibrating: it counts, and offers to calibrate', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '詩' };
+  const [v] = (graded(true) as Extract<Evaluation, { kind: 'graded' }>).verdicts;
+  mockEvaluation = { kind: 'graded', score: 100, soundChecked: true, verdicts: [{ ...v, tone: { ...v.tone, status: 'unsure' } }] };
+  const Host = () => <SpeakPanel item={getPracticeItem('c-si1')!} mode="say" onResult={onResult} />;
+  const view = await renderRouter({ index: Host }, { initialUrl: '/' });
+  await attempt(view);
+  expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct' }));
+  expect(view.getByText('Every word was understood.')).toBeTruthy();
+  expect(view.getByText(/^Calibrate your voice/)).toBeTruthy();
 });
 
 test('"try again" reports retry', async () => {
@@ -121,6 +134,15 @@ test('"try again" reports retry', async () => {
   const view = await screen('say');
   await attempt(view);
   expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'retry', tonesOnly: false }));
+});
+
+test('"try again" over a misheard word says what was heard, not that the number of syllables was off', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '打' };
+  mockEvaluation = { kind: 'retry', reason: 'mismatch' };
+  const view = await screen('say');
+  await attempt(view);
+  expect(view.getByText('I heard 打 — try again.')).toBeTruthy();
+  expect(view.queryByText(RETRY_COPY.mismatch)).toBeNull();
 });
 
 test('a pass without a sound check reports correct, tones only', async () => {
@@ -310,11 +332,29 @@ describe('Answer it your way (answers)', () => {
 
   test('an answer the app can’t check is "try again", with what it heard and an example', async () => {
     mockSound = okSound('我喜欢喝茶');
+    mockEvaluation = graded(false);
     const view = await open();
     await attempt(view);
-    expect(analyzeAttempt).not.toHaveBeenCalled();
     expect(view.getByText(/I heard 我喜欢喝茶/)).toBeTruthy();
+    expect(view.queryByText(/right/)).toBeNull();
     expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'retry', tonesOnly: false }));
+  });
+
+  test('saying nothing is "I didn’t hear you", even though the sound check makes a word up', async () => {
+    mockSound = okSound('被');
+    mockEvaluation = { kind: 'retry', reason: 'silence' };
+    const view = await open();
+    await attempt(view);
+    expect(view.getByText(RETRY_COPY.silence)).toBeTruthy();
+    expect(view.queryByText(/I heard/)).toBeNull();
+  });
+
+  test('a sound the check made no word of is "I didn’t hear you" too, not "I heard nothing"', async () => {
+    mockSound = okSound('');
+    mockEvaluation = graded(false);
+    const view = await open();
+    await attempt(view);
+    expect(view.getByText(RETRY_COPY.silence)).toBeTruthy();
   });
 
   test('"2" in the raw transcript matches 两 (checkSounds has already turned it into 二)', async () => {

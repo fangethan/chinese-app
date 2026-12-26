@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { getStage } from '../../../content/course';
 import { buildStageTest, scoreTest } from '../../../lessons/stageTest';
-import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../../../components/ExerciseRun';
+import { ExerciseRun, UNCHECKED_COPY, type RunResult } from '../../../components/ExerciseRun';
 import { PASS_MARK, recordStageTest } from '../../../state/progress';
 import { useTheme } from '../../../ui/theme';
 import type { Language } from '../../../types';
@@ -39,9 +39,9 @@ export default function StageTest() {
           <Text style={{ color: t.text, textAlign: 'center', fontSize: 17 }}>
             {passed
               ? getStage(lang, stage.stage + 1) ? `Passed! Stage ${stage.stage + 1} is open.` : "Passed! You've finished the whole course. Keep it fresh with Daily review and Practice."
-              : `You need ${PASS_MARK}% to pass. Practise the units and try again.`}
+              : `You need ${PASS_MARK}% to pass. Practise the lessons and try again.`}
           </Text>
-          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
+          {result.unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{UNCHECKED_COPY}</Text>}
           {result.missed.length > 0 && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>
               To practise: {items.filter((i) => result.missed.includes(i.id)).map((i) => i.text).join('  ')}

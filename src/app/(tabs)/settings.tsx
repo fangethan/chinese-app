@@ -2,7 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { loadInstallInfo, signingDaysLeft, SIGNING_DAYS, type InstallInfo } from '../../updates/install';
-import { currentUpdateState } from '../../updates/updateInfo';
+import { appCodeLabel, currentUpdateState } from '../../updates/updateInfo';
 import { loadProfile } from '../../state/calibration';
 import { offlineReadiness, translationTarget, type LangReadiness } from '../../offline/readiness';
 import { downloadWordCheck } from '../../offline/wordCheck';
@@ -199,7 +199,12 @@ export default function Settings() {
 
       {section('Move your progress', <MoveProgress />)}
 
-      {!web && section('This copy of HoneyTalk', (
+      {section('This copy of HoneyTalk', web ? (
+        <>
+          <Text style={{ color: t.text, fontSize: 16 }}>✓ {appCodeLabel(u)}</Text>
+          <Text style={{ color: t.muted, lineHeight: 20 }}>A new version arrives by itself, a few seconds after you open HoneyTalk with internet.</Text>
+        </>
+      ) : (
         <>
           <Text style={{ color: t.text, fontSize: 16 }}>{codeLine}</Text>
           {until && left !== null && (

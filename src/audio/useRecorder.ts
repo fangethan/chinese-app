@@ -7,6 +7,7 @@ import {
 import { stopPlayback } from './play';
 import { PLAYBACK_MODE } from './session';
 import { stopSpeaking } from '../speech/voice';
+import { beginPlaying, endPlaying, MIC } from '../speech/nowPlaying';
 
 /** 16 kHz mono 16-bit linear PCM in a WAV container (iOS picks the container from the extension). */
 export const WAV_OPTIONS: RecordingOptions = {
@@ -46,6 +47,7 @@ export function useRecorder() {
   useEffect(() => () => {
     if (!recordingRef.current) return;
     recordingRef.current = false;
+    endPlaying(MIC);
     recorder.stop().catch(() => {}).finally(() => setAudioModeAsync(PLAYBACK_MODE).catch(() => {}));
   }, [recorder]);
 
@@ -62,6 +64,7 @@ export function useRecorder() {
       await recorder.prepareToRecordAsync();
       recorder.record();
       recordingRef.current = true;
+      beginPlaying(MIC);
       setRecording(true);
     } finally {
       startingRef.current = false;
@@ -70,6 +73,7 @@ export function useRecorder() {
 
   const stop = useCallback(async (): Promise<string> => {
     recordingRef.current = false;
+    endPlaying(MIC);
     setRecording(false);
     try {
       await recorder.stop();

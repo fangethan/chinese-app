@@ -6,6 +6,7 @@ jest.mock('../../src/speech/voice', () => ({ stopSpeaking: () => mockStop() }));
 jest.mock('../../src/audio/play', () => ({ stopPlayback: jest.fn() }));
 
 import { AudioButton } from '../../src/ui/AudioButton';
+import { beginPlaying, endPlaying, MIC } from '../../src/speech/nowPlaying';
 
 function deferred() {
   let resolve!: () => void;
@@ -43,4 +44,15 @@ test('starting another audio button resets the first: one plays at a time', asyn
   await fireEvent.press(view.getByText('▶ Cantonese'));
   expect(view.getByText('▶ Mandarin')).toBeTruthy();
   expect(view.getByText('■ Cantonese')).toBeTruthy();
+});
+
+test('nothing can be played while the microphone records: it would end up in the recording', async () => {
+  const play = jest.fn(async () => {});
+  const view = await render(<AudioButton label="▶ Native" play={play} />);
+  await act(async () => beginPlaying(MIC));
+  await fireEvent.press(view.getByText('▶ Native'));
+  expect(play).not.toHaveBeenCalled();
+  await act(async () => endPlaying(MIC));
+  await fireEvent.press(view.getByText('▶ Native'));
+  expect(play).toHaveBeenCalledTimes(1);
 });

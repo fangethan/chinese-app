@@ -3,6 +3,7 @@ import { encodeWav } from './encodeWav';
 import { stopPlayback } from './play';
 import { setAudioSession } from './session.web';
 import { stopSpeaking } from '../speech/voice';
+import { beginPlaying, endPlaying, MIC } from '../speech/nowPlaying';
 import { webFile } from '../web/files';
 import type { MicPermission } from './useRecorder';
 
@@ -10,6 +11,8 @@ export class MicDenied extends Error {}
 
 /** What the tone and sound checks expect. */
 const RATE = 16000;
+/** While a call, Siri or another app holds the phone's sound, recording never starts: give up after this long. */
+const START_MS = 5000;
 
 interface Mic { stream: MediaStream; ctx: AudioContext; chunks: Float32Array[] }
 
@@ -21,8 +24,10 @@ async function openMic(): Promise<Mic> {
   const ctx = new AudioContext();
   const mic: Mic = { stream, ctx, chunks: [] };
   try {
-    await ctx.audioWorklet.addModule(webFile('recorder.js'));
-    await ctx.resume();
+    await Promise.race([
+      ctx.audioWorklet.addModule(webFile('recorder.js')).then(() => ctx.resume()),
+      new Promise((_, giveUp) => setTimeout(() => giveUp(new Error('The microphone did not start')), START_MS)),
+    ]);
     const node = new AudioWorkletNode(ctx, 'recorder');
     node.port.onmessage = (e: MessageEvent<Float32Array>) => mic.chunks.push(e.data);
     ctx.createMediaStreamSource(stream).connect(node).connect(ctx.destination); // the node itself outputs silence
@@ -37,6 +42,7 @@ function closeMic({ stream, ctx }: Mic) {
   stream.getTracks().forEach((t) => t.stop());
   void ctx.close();
   setAudioSession('playback');
+  endPlaying(MIC);
 }
 
 /** The recording at 16 kHz (the browser records at the phone's own rate, usually 48 kHz). */
@@ -87,6 +93,7 @@ export function useRecorder() {
       if (left.current) { closeMic(opened); return; } // left while iPhone was asking for permission
       mic.current = opened;
       setPermission('granted');
+      beginPlaying(MIC);
       setRecording(true);
     } catch (e) {
       setAudioSession('playback');

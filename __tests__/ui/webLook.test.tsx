@@ -1,6 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { Platform, Text } from 'react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Platform, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
+import { setAppearance } from '../../src/state/appearance';
+import { dark, light } from '../../src/ui/theme';
 import { WebBack, webHeader, WebPage } from '../../src/ui/webLook';
 
 const phone = { width: 390 };
@@ -26,7 +28,7 @@ test('no back button on the first screen', async () => {
 });
 
 test('the iPhone app keeps iOS’s own top bar', () => {
-  expect(webHeader()).toEqual({});
+  expect(webHeader(light)).toEqual({});
 });
 
 describe('on the web', () => {
@@ -35,11 +37,20 @@ describe('on the web', () => {
   afterEach(() => { os.restore(); });
 
   test('the top bar is iOS’s: centred bold title, 44 points, with room below on screens with a back button', () => {
-    expect(webHeader()).toMatchObject({
+    expect(webHeader(light)).toMatchObject({
       options: { headerTitleAlign: 'center', headerTitleStyle: { fontSize: 17, fontWeight: '600' } },
       bar: { height: 44 },
       backBar: { height: 54 },
     });
+  });
+
+  test('its buttons are white, and dark in the dark look', async () => {
+    expect(webHeader(light).button).toMatchObject({ backgroundColor: '#FCFCFC' });
+    expect(webHeader(dark).button).toMatchObject({ backgroundColor: '#191816' });
+    await act(() => setAppearance('dark'));
+    await render(<WebBack canGoBack label="HoneyTalk" screenLayout={phone} />);
+    expect(StyleSheet.flatten(screen.getByText('HoneyTalk').props.style)).toMatchObject({ color: '#FDFCFA' });
+    await act(() => setAppearance('system'));
   });
 
   test('the page takes the app’s colour, and only the base text styles take iOS’s line height', async () => {

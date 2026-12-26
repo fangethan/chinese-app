@@ -1,5 +1,5 @@
 import { Alert } from 'react-native';
-import { fireEvent } from '@testing-library/react-native';
+import { act, fireEvent } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import type { Evaluation, SoundOutcome } from '../../src/types';
 
@@ -8,9 +8,10 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('expo-file-system', () => ({
   File: class { async bytes() { return new Uint8Array([1]); } },
 }));
+let mockStart = async () => {};
 jest.mock('../../src/audio/useRecorder', () => ({
   MicDenied: class extends Error {},
-  useRecorder: () => ({ start: async () => {}, stop: async () => 'file:///rec.wav', recording: false, permission: 'granted' }),
+  useRecorder: () => ({ start: () => mockStart(), stop: async () => 'file:///rec.wav', recording: false, permission: 'granted' }),
 }));
 jest.mock('../../src/audio/play', () => ({ playUri: jest.fn(), stopPlayback: jest.fn() }));
 const mockSpeakParts = jest.fn(async (..._a: unknown[]) => {});
@@ -40,13 +41,13 @@ const passing = (soundChecked: boolean): Extract<Evaluation, { kind: 'graded' }>
   verdicts: [{
     syllable: { char: '妈', base: 'ma', tone: 1 },
     tone: { expected: 1, detected: 1, status: 'correct', confidence: 0.9, contour: [], target: [] },
-    sound: soundChecked ? { accuracy: 95, errorType: 'None' } : null,
+    sound: soundChecked ? { accuracy: 100, errorType: 'None' } : null,
     pass: true,
   }],
 });
 
 const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-beforeEach(() => { alertSpy.mockClear(); mockSpeakParts.mockClear(); mockSpeakModel.mockReset(); resetUncheckedWarningForTests(); });
+beforeEach(() => { mockStart = async () => {}; alertSpy.mockClear(); mockSpeakParts.mockClear(); mockSpeakModel.mockReset(); resetUncheckedWarningForTests(); });
 
 async function attempt(view: Awaited<ReturnType<typeof renderRouter>>) {
   await fireEvent.press(view.getByLabelText('Record'));
@@ -93,17 +94,43 @@ test('dev: save buttons keep the recording for the strictness test', async () =>
   promptSpy.mockRestore();
 });
 
+test('while the microphone is starting, tapping again does nothing; if it cannot start, that is said', async () => {
+  let fail = (_e: Error) => {};
+  mockStart = jest.fn(() => new Promise<void>((_, no) => { fail = no; }));
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await fireEvent.press(view.getByLabelText('Record'));
+  await fireEvent.press(view.getByLabelText('Record'));
+  expect(mockStart).toHaveBeenCalledTimes(1);
+  expect(view.queryByLabelText('Stop recording')).toBeNull();
+  await act(async () => fail(new Error('held by a call')));
+  expect(view.getByText(/The microphone didn’t start/)).toBeTruthy();
+  mockStart = async () => {};
+  await fireEvent.press(view.getByLabelText('Record'));
+  expect(view.getByLabelText('Stop recording')).toBeTruthy();
+});
+
 test('a failed result shows what the recognizer heard', async () => {
   mockSound = { ok: true, perSyllable: [{ accuracy: 0, errorType: 'Mispronunciation' }], heard: '是' };
   mockEvaluation = { ...passing(true), score: 50,
     verdicts: [{ ...passing(true).verdicts[0], sound: { accuracy: 0, errorType: 'Mispronunciation' }, pass: false }] };
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
-  expect(await view.findByText(/Heard as 是/)).toBeTruthy();
+  // 是 doesn't sound like it, so nothing about characters that count too.
+  expect(await view.findByText('Heard as 是.')).toBeTruthy();
+});
+
+test('a sound that was only close counts, and shows what was heard', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 80, errorType: 'None' }], heard: '八' };
+  const near = passing(true);
+  mockEvaluation = { ...near, verdicts: [{ ...near.verdicts[0], sound: { accuracy: 80, errorType: 'None' } }] };
+  const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
+  await attempt(view);
+  expect(await view.findByText(/1 of 1 right ✓/)).toBeTruthy();
+  expect(view.getByText('Heard as 八. Characters that sound the same or close count too.')).toBeTruthy();
 });
 
 test('a passing result shows no "Heard as" line', async () => {
-  mockSound = { ok: true, perSyllable: [{ accuracy: 95, errorType: 'None' }] };
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '马' };
   mockEvaluation = passing(true);
   const view = await renderRouter({ 'practice/[id]': SpeakScreen }, { initialUrl: '/practice/m-ma1' });
   await attempt(view);
@@ -140,8 +167,8 @@ test('speech recognition not allowed: tones-only result explains how to allow it
   expect(view.getByText(/Allow Speech Recognition for HoneyTalk/)).toBeTruthy();
 });
 
-test('a tone mistake with the right characters heard shows no "Heard as" line', async () => {
-  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '妈' };
+test('a tone mistake with the right sound heard shows no "Heard as" line', async () => {
+  mockSound = { ok: true, perSyllable: [{ accuracy: 100, errorType: 'None' }], heard: '马' };
   const wrong = passing(true);
   mockEvaluation = { ...wrong, score: 50,
     verdicts: [{ ...wrong.verdicts[0], pass: false,

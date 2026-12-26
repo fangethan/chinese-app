@@ -52,16 +52,24 @@ test('a broken save is ignored', async () => {
 
 test('practising just the conversation asks only the "you" lines, and the bar counts them', () => {
   let s = createSession(unit(['a', 'b'], ['l1', 'l2']), { part: 'conversation' });
-  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2 });
+  expect(sessionProgress(s)).toMatchObject({ answered: 0, needed: 2 });
   const asked: string[] = [];
   for (let ex = nextExercise(s); ex; ex = nextExercise(s)) { asked.push(`${ex.kind}:${ex.itemId}`); s = recordOutcome(s, ex, 'correct'); }
   expect(asked).toEqual(['use:l1', 'use:l2']);
-  expect(sessionProgress(s)).toEqual({ finished: 2, total: 2, answered: 2, needed: 2 });
+  expect(sessionProgress(s)).toMatchObject({ answered: 2, needed: 2 });
 });
 
 test('the bar counts every question answered, not only finished words (each word has 2)', () => {
   let s = createSession(unit(['a', 'b']));
   const ex = nextExercise(s)!;
   s = recordOutcome(s, ex, 'correct');
-  expect(sessionProgress(s)).toMatchObject({ finished: 0, total: 2, answered: 1, needed: 4 });
+  expect(sessionProgress(s)).toMatchObject({ answered: 1, needed: 4 });
+});
+
+test('the bar moves after every answer: phrases and the conversation count too', () => {
+  let s = createSession({ ...unit(['a', 'b'], ['l1']), phrases: [item('p')] });
+  const seen: number[] = [];
+  for (let ex = nextExercise(s); ex; ex = nextExercise(s)) { s = recordOutcome(s, ex, 'correct'); seen.push(sessionProgress(s).answered); }
+  expect(seen).toEqual([1, 2, 3, 4, 5, 6]);
+  expect(sessionProgress(s).needed).toBe(6);
 });

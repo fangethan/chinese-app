@@ -75,9 +75,10 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
   const seen: string[] = [];
   for (let i = 0; i < 4; i++) seen.push(await answerNext(view));
   expect(seen).toEqual(['answer say a', 'answer say b', 'answer recall a', 'answer recall b']);
-  expect(await view.findByText(/Unit complete/)).toBeTruthy();
+  expect(await view.findByText(/Lesson complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a', 'b'], struggling: [], tonesOnly: [] });
-  expect(view.getByText('Back to the course')).toBeTruthy();
+  expect(view.getByText('You got 2 of 2 right from memory.')).toBeTruthy();
+  expect(view.getByText('Back to course')).toBeTruthy();
 });
 
 test('the finish screen leads straight on to the next lesson', async () => {
@@ -93,25 +94,32 @@ test('Continue after a wrong answer moves on: the word is not asked again in thi
   mockOutcomeFor = (_k, id) => (id === 'a' ? 'wrong' : 'correct');
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
   for (let i = 0; i < 4; i++) await answerNext(view);
-  expect(await view.findByText(/Unit complete/)).toBeTruthy();
+  expect(await view.findByText(/Lesson complete/)).toBeTruthy();
   expect(view.getByText(/To practise again: 妈/)).toBeTruthy();
+});
+
+test('Skip moves on without speaking (quiet train, no microphone); the word comes back in review', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  for (let i = 0; i < 4; i++) await fireEvent.press(await view.findByText('Skip'));
+  expect(await view.findByText(/Lesson complete/)).toBeTruthy();
+  expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: [], struggling: ['a', 'b'], tonesOnly: [] });
 });
 
 test('unknown unit shows a message', async () => {
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/nope/play' });
-  expect(await view.findByText('Unit not found.')).toBeTruthy();
+  expect(await view.findByText('Lesson not found.')).toBeTruthy();
 });
 
 test('three "try again" results on one exercise count as wrong, so an unjudgeable item cannot block the unit', async () => {
   mockOutcomeFor = (_kind, id) => (id === 'b' ? 'retry' : 'correct');
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
-  for (let i = 0; i < 80 && !view.queryByText(/Unit complete/); i++) {
+  for (let i = 0; i < 80 && !view.queryByText(/Lesson complete/); i++) {
     const btn = view.queryByText(/^answer /);
     if (btn) await fireEvent.press(btn);
     const cont = view.queryByText('Continue');
     if (cont) await fireEvent.press(cont);
   }
-  expect(view.getByText(/Unit complete/)).toBeTruthy();
+  expect(view.getByText(/Lesson complete/)).toBeTruthy();
   expect(mockMarkUnitDone).toHaveBeenCalledWith('mandarin', 'tu', { done: ['a'], struggling: ['b'], tonesOnly: [] });
 });
 
@@ -120,7 +128,7 @@ test('progress is saved after every answer and cleared when the lesson is finish
   await answerNext(view);
   expect(mockSave).toHaveBeenLastCalledWith(expect.objectContaining({ unitId: 'tu', step: 1 }));
   for (let i = 0; i < 3; i++) await answerNext(view);
-  expect(await view.findByText(/Unit complete/)).toBeTruthy();
+  expect(await view.findByText(/Lesson complete/)).toBeTruthy();
   expect(mockClear).toHaveBeenCalledWith('tu');
 });
 

@@ -13,12 +13,12 @@ import { buildCorrection } from '../feedback/correction';
 import { passes } from '../feedback/evaluate';
 import { loadProfile } from '../state/calibration';
 import { useIsCalibrated } from '../state/useIsCalibrated';
-import { romanizeWithTone } from '../tones/describe';
+import { romanize } from '../tones/describe';
 import { SyllableRow } from './SyllableRow';
 import { PitchChart } from './PitchChart';
 import { useTheme } from '../ui/theme';
 import type { Evaluation, SoundOutcome, SpeakerProfile, SyllableVerdict } from '../types';
-import { FALSE_PASS_SUFFIX, heardAsCopy, noVoiceCopy, RETRY_COPY, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL, TONES_UNCLEAR_COPY } from '../feedback/copy';
+import { FALSE_PASS_SUFFIX, heardAsCopy, HEARD_RIGHT_COPY, MIC_DID_NOT_START, noVoiceCopy, RETRY_COPY, retryCopy, SOUND_UNAVAILABLE_COPY, TONES_ONLY_LABEL, TONES_UNCLEAR_COPY } from '../feedback/copy';
 import { takeUncheckedWarning } from '../feedback/uncheckedWarning';
 import { saveStrictnessSample } from '../dev/strictnessCapture';
 import { matchAnswer } from '../lessons/openAnswer';
@@ -34,7 +34,7 @@ import { SecondaryButton } from '../ui/SecondaryButton';
 type Phase =
   | { kind: 'idle' }
   | { kind: 'recording' }
-  | { kind: 'analyzing' }
+  | { kind: 'waiting' }
   | { kind: 'result'; evaluation: Evaluation; sound: SoundOutcome; correction: string | null; recordingUri: string; profile: SpeakerProfile | null; target: PracticeItem; matched: 'match' | 'attempt' | null; heard: string }
   | { kind: 'error'; message: string };
 
@@ -108,7 +108,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   }, []);
 
 
-  const busy = phase.kind === 'recording' || phase.kind === 'analyzing';
+  const busy = phase.kind === 'recording' || phase.kind === 'waiting';
   useEffect(() => {
     onBusyChange?.(busy);
     // report only when busy changes
@@ -139,7 +139,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     if (phase.kind === 'recording') {
       if (stopping.current) return;
       stopping.current = true;
-      setPhase({ kind: 'analyzing' });
+      setPhase({ kind: 'waiting' });
       try {
         const uri = await rec.stop();
         const bytes = await readRecording(uri);
@@ -169,11 +169,14 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           const heard = heardSound.heard ?? '';
           const m = matchAnswer(raw, answers);
           if (m.kind === 'none') {
+            // The sound check makes a word up out of silence: only the recording tells that nothing was said.
+            const { evaluation: said } = analyzeAttempt(bytes, m.closest, profile, heardSound);
+            const silent = !heard || (said.kind === 'retry' && said.reason === 'silence');
             // Diagnostics: an answer that isn't on the list shows which natural answers are missing.
-            logEvent('speech', { lang, mode: 'open', expected: m.closest.text, heard, ok: true, outcome: 'not-listed' });
-            setOpenMessage(hints
-              ? `I heard ${heard || 'nothing'}. That’s not an answer I can check. Try one like ${m.closest.text}.`
-              : `I heard ${heard || 'nothing'}. That’s not one of the answers. Listen again and try once more.`);
+            logEvent('speech', { lang, mode: 'open', expected: m.closest.text, heard, ok: true, outcome: silent ? 'silence' : 'not-listed' });
+            setOpenMessage(silent ? RETRY_COPY.silence : hints
+              ? `I heard ${heard}. That’s not an answer I can check. Try one like ${m.closest.text}.`
+              : `I heard ${heard}. That’s not one of the answers. Listen again and try once more.`);
             setPhase({ kind: 'idle' });
             report({ outcome: 'retry', tonesOnly: false });
             return;
@@ -223,19 +226,18 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
     try {
       setOpenMessage(null);
       playRun.current += 1; // a ▶ Both waiting on the voice must not play into this recording
+      setPhase({ kind: 'waiting' }); // the microphone can take a moment to start
       await rec.start();
       setPhase({ kind: 'recording' });
     } catch (e) {
-      if (!(e instanceof MicDenied)) {
-        logEvent('error', { where: 'record', message: e instanceof Error ? e.message : String(e) });
-        setPhase({ kind: 'error', message: 'Could not start recording.' });
-      }
+      if (e instanceof MicDenied) { setPhase({ kind: 'idle' }); return; }
+      logEvent('error', { where: 'record', message: e instanceof Error ? e.message : String(e) });
+      setPhase({ kind: 'error', message: MIC_DID_NOT_START });
     }
   };
 
   // What's shown: the answer the learner chose (Answer your way), else the item.
   const shown = phase.kind === 'result' ? phase.target : item;
-  const roman = shown.spoken.map((s) => romanizeWithTone(lang, s.base, s.tone)).join(' ');
   const openMode = !!answers && !guided;
   // A few varied examples for 💡 Ideas.
   const ideaList = answers
@@ -251,7 +253,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
   return (
     <View style={styles.page}>
       {revealed && <Text style={[styles.hanzi, { color: t.text }]}>{shown.text}</Text>}
-      {revealed && <Text style={[styles.roman, { color: t.text }]}>{roman}</Text>}
+      {revealed && <Text style={[styles.roman, { color: t.text }]}>{romanize(shown)}</Text>}
       <Text style={[{ color: revealed ? t.muted : t.text, textAlign: 'center' }, !revealed && styles.prompt]}>{item.english}</Text>
       {!revealed && !openMode && <Text style={{ color: t.muted, textAlign: 'center' }}>Say it in {lang === 'mandarin' ? 'Mandarin' : 'Cantonese'}</Text>}
       {!revealed && !openMode && hints && (
@@ -265,7 +267,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           {hints && <SecondaryButton label="💡 Ideas" onPress={() => setIdeas((v) => !v)} />}
           {ideas && ideaList.map((a) => (
             <Text key={a.id} style={{ color: t.muted, textAlign: 'center' }}>
-              {a.text}  {a.spoken.map((x) => romanizeWithTone(lang, x.base, x.tone)).join(' ')}
+              {a.text}  {romanize(a)}
             </Text>
           ))}
         </View>
@@ -309,11 +311,11 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
         <Tap
           accessibilityRole="button"
           accessibilityLabel={phase.kind === 'recording' ? 'Stop recording' : 'Record'}
-          onPress={onRecordPress}
-          disabled={phase.kind === 'analyzing'}
+          onPress={() => { void onRecordPress(); }}
+          disabled={phase.kind === 'waiting'}
           style={[styles.mic, { backgroundColor: phase.kind === 'recording' ? t.bad : t.accent }]}
         >
-          {phase.kind === 'analyzing'
+          {phase.kind === 'waiting'
             ? <ActivityIndicator color="#fff" />
             : <Text style={[styles.micText, { color: phase.kind === 'recording' ? '#fff' : t.onAccent }]}>{phase.kind === 'recording' ? '■ Stop' : phase.kind === 'result' ? '● Try again' : '● Speak'}</Text>}
         </Tap>
@@ -331,7 +333,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
 
       {phase.kind === 'result' && phase.evaluation.kind === 'retry' && (
         <View style={{ gap: 8, alignItems: 'center' }}>
-          <Text style={[styles.message, { color: t.text }]}>{RETRY_COPY[phase.evaluation.reason]}</Text>
+          <Text style={[styles.message, { color: t.text }]}>{retryCopy(phase.evaluation.reason, phase.sound)}</Text>
           {phase.evaluation.reason === 'unsure' && calibrateLink}
         </View>
       )}
@@ -368,12 +370,12 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
           {phase.correction && <Text style={[styles.message, { color: t.text }]}>{phase.correction}</Text>}
           {phase.evaluation.verdicts.every((v) => v.tone.status === 'unsure') ? (
             <>
-              <Text style={[styles.message, { color: t.text }]}>{TONES_UNCLEAR_COPY}</Text>
+              <Text style={[styles.message, { color: t.text }]}>{calibrateLink ? HEARD_RIGHT_COPY : TONES_UNCLEAR_COPY}</Text>
               {calibrateLink}
             </>
           ) : <PitchChart verdicts={phase.evaluation.verdicts} width={width - 32} calibrated={!!phase.profile?.calibrated} />}
-          {phase.sound.ok && phase.sound.heard !== undefined && phase.sound.heard !== phase.target.text && phase.correction && (
-            <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard)}</Text>
+          {phase.sound.ok && phase.sound.heard !== undefined && soundPercent(phase.evaluation.verdicts) < 100 && (
+            <Text style={{ color: t.muted, textAlign: 'center' }}>{heardAsCopy(phase.sound.heard, passes(phase.evaluation))}</Text>
           )}
           {!phase.sound.ok && (
             <Text style={{ color: t.muted, textAlign: 'center' }}>{SOUND_UNAVAILABLE_COPY[phase.sound.reason]}</Text>

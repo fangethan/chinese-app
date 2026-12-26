@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { Tap } from './Tap';
-import { useTheme } from './theme';
+import { useTheme, type Theme } from './theme';
 
 const MARGIN = 16;
 /** On screens with a back button iOS leaves this much under the bar's buttons and title. */
@@ -12,33 +12,37 @@ const BELOW = 10;
 
 type BackProps = { canGoBack?: boolean; label?: string; titleLayout?: { width: number }; screenLayout?: { width: number } };
 
-/** iOS's back button: a white pill naming the last screen, or just the arrow when a long title needs the room. */
+/** iOS's back button: a pill naming the last screen, or just the arrow when a long title needs the room. */
 export function WebBack({ canGoBack, label = 'Back', titleLayout, screenLayout }: BackProps) {
+  const t = useTheme();
   if (!canGoBack) return null;
   // Left over beside the title once the 🔍 circle, the arrow and the gaps have theirs; a letter is about 9 points.
   const room = (screenLayout?.width ?? 0) - (titleLayout?.width ?? 0) - 44 - 52 - MARGIN * 4;
   const named = label.length * 9 <= room;
   return (
-    <Tap accessibilityRole="button" accessibilityLabel={`Back to ${label}`} onPress={() => router.back()} style={[styles.pill, styles.back]}>
+    <Tap accessibilityRole="button" accessibilityLabel={`Back to ${label}`} onPress={() => router.back()} style={[pill(t), styles.back]}>
       <Svg width={13} height={21} viewBox="0 0 13 21">
-        <Path d="M11 2 2.5 10.5 11 19" stroke="#000" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <Path d="M11 2 2.5 10.5 11 19" stroke={t.pillText} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </Svg>
-      {named && <Text numberOfLines={1} style={styles.label}>{label}</Text>}
+      {named && <Text numberOfLines={1} style={[styles.label, { color: t.pillText }]}>{label}</Text>}
     </Tap>
   );
 }
 
+const pill = (t: Theme): ViewStyle => ({
+  height: 44, minWidth: 44, borderRadius: 22, borderWidth: 1, borderColor: t.pillEdge, backgroundColor: t.pill,
+  alignItems: 'center', justifyContent: 'center',
+});
 const styles = StyleSheet.create({
-  pill: { height: 44, minWidth: 44, borderRadius: 22, backgroundColor: '#FCFCFC', alignItems: 'center', justifyContent: 'center' },
-  back: { flexDirection: 'row', gap: 9, paddingHorizontal: 13 },
-  label: { fontSize: 17, fontWeight: '500', color: '#000', paddingRight: 4 },
+  back: { flexDirection: 'row', gap: 9, paddingHorizontal: 12 },
+  label: { fontSize: 17, fontWeight: '500', paddingRight: 4 },
 });
 
 /**
- * The iPhone app's top bar, for the web version: a centred bold title, 44 points tall, with round white buttons. The web
+ * The iPhone app's top bar, for the web version: a centred bold title, 44 points tall, with round buttons. The web
  * default is a taller bar with the title on the left. Empty in the iPhone app, where iOS draws all of this itself.
  */
-export function webHeader() {
+export function webHeader(t: Theme) {
   if (Platform.OS !== 'web') return {};
   return {
     options: {
@@ -54,7 +58,7 @@ export function webHeader() {
     },
     bar: { height: 44 },
     backBar: { height: 44 + BELOW },
-    button: styles.pill,
+    button: pill(t),
   };
 }
 

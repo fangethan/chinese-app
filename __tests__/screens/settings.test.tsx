@@ -102,6 +102,15 @@ test('Appearance: pick System, Light or Dark', async () => {
   set.mockRestore();
 });
 
+test('web version: says when this copy was updated, so you can tell it has arrived', async () => {
+  const os = jest.replaceProperty(Platform, 'OS', 'web' as typeof Platform.OS);
+  process.env.EXPO_PUBLIC_BUILT_AT = '2026-12-27T04:10:00Z';
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  expect(await view.findByText(/^✓ Web version · .*2026/)).toBeTruthy();
+  delete process.env.EXPO_PUBLIC_BUILT_AT;
+  os.restore();
+});
+
 test('web version: the word check downloads with its progress, and a stopped download can be tried again', async () => {
   const os = jest.replaceProperty(Platform, 'OS', 'web' as typeof Platform.OS);
   mockReady.mandarin.sounds = false;

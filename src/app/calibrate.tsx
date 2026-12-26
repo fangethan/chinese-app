@@ -7,6 +7,7 @@ import { readRecording } from '../audio/readRecording';
 import { decodeWav } from '../audio/wav';
 import { trackPitch } from '../pitch/yin';
 import { medianHz, profileFromCalibration } from '../pitch/normalize';
+import { MIC_DID_NOT_START } from '../feedback/copy';
 import { saveProfile } from '../state/calibration';
 import { useTheme } from '../ui/theme';
 import type { Language } from '../types';
@@ -37,7 +38,9 @@ export default function Calibrate() {
   const onPress = async () => {
     if (!rec.recording) {
       setMessage(null);
-      try { await rec.start(); } catch (e) { if (!(e instanceof MicDenied)) setMessage('Could not start recording.'); }
+      setBusy(true); // the microphone can take a moment to start
+      try { await rec.start(); } catch (e) { if (!(e instanceof MicDenied)) setMessage(MIC_DID_NOT_START); }
+      setBusy(false);
       return;
     }
     setBusy(true);
@@ -76,6 +79,7 @@ export default function Calibrate() {
       <Text style={{ color: t.text, fontSize: 20 }}>{roman}</Text>
       <Text style={[styles.instr, { color: t.text }]}>Hold it for a second, {instruction}</Text>
       <Tap
+        accessibilityRole="button"
         onPress={onPress}
         disabled={busy}
         style={[styles.mic, { backgroundColor: rec.recording ? t.bad : t.accent }]}

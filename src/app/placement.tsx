@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { Link, router, Stack } from 'expo-router';
 import { getStage } from '../content/course';
 import { fastTrackFrom, placementPlan } from '../lessons/stageTest';
-import { ExerciseRun, NEEDS_INTERNET_COPY, type RunResult } from '../components/ExerciseRun';
+import { ExerciseRun, UNCHECKED_COPY, type RunResult } from '../components/ExerciseRun';
 import { useIsCalibrated } from '../state/useIsCalibrated';
 import { fastTrackUnits } from '../state/progress';
 import { useTheme } from '../ui/theme';
@@ -45,7 +45,7 @@ export default function Placement() {
       {calibrated && skipped === null && (
         <>
           <Text style={{ color: t.muted, textAlign: 'center' }}>
-            Say each word. Units you already get right are skipped.
+            Say each word. Lessons you already get right are skipped.
           </Text>
           <ExerciseRun exercises={plan.exercises} findItem={(id) => items.find((i) => i.id === id)} onFinish={onFinish} />
         </>
@@ -53,14 +53,14 @@ export default function Placement() {
       {skipped !== null && (
         <>
           <Text style={[styles.done, { color: t.good }]}>
-            Skipped {skipped.length} unit{skipped.length === 1 ? '' : 's'}
+            Skipped {skipped.length} lesson{skipped.length === 1 ? '' : 's'}
           </Text>
           {skipped.length > 0 && (
             <Text style={{ color: t.text, textAlign: 'center' }}>
               {stage.units.filter((u) => skipped.includes(u.id)).map((u) => u.title).join(' · ')}
             </Text>
           )}
-          {unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{NEEDS_INTERNET_COPY}</Text>}
+          {unchecked && <Text style={{ color: t.text, textAlign: 'center' }}>{UNCHECKED_COPY}</Text>}
           <Text style={{ color: t.muted, textAlign: 'center' }}>The rest are waiting for you in Stage 0.</Text>
           <PrimaryButton label="Back to course" onPress={() => router.back()} />
         </>

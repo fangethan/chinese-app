@@ -4,7 +4,7 @@ import { getPracticeItems } from '../../content/practice';
 import { useLanguage } from '../../state/language';
 import { LanguageSwitch } from '../../ui/LanguageSwitch';
 import { useTheme } from '../../ui/theme';
-import { romanizeWithTone } from '../../tones/describe';
+import { romanize } from '../../tones/describe';
 
 export default function FreePractice() {
   const t = useTheme();
@@ -30,9 +30,7 @@ export default function FreePractice() {
         >
           <Text style={[styles.hanzi, { color: t.text }]}>{item.text}</Text>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: t.text, fontSize: 16 }}>
-              {item.syllables.map((s) => romanizeWithTone(lang, s.base, s.tone)).join(' ')}
-            </Text>
+            <Text style={{ color: t.text, fontSize: 16 }}>{romanize(item)}</Text>
             <Text style={{ color: t.muted, marginTop: 2 }}>{item.english}</Text>
           </View>
         </Pressable>
