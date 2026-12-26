@@ -20,6 +20,11 @@ test('a word Cantonese shares with Mandarin is spoken too, when the Cantonese di
   expect(cantoneseFor(searchEnglish('porridge')[0])).toEqual({ text: '粥', jyutping: 'zuk1', spoken: true });
 });
 
+test('a word the Cantonese lessons teach is spoken, unless they teach it as written style', () => {
+  for (const word of ['茶', '朋友', '出租车', '沖涼']) expect(canto(word).spoken).toBe(true);
+  expect(canto('因此')).toMatchObject({ text: '因此', spoken: false });
+});
+
 test('otherwise the written form, labelled as written', () => {
   expect(canto('图书馆')).toMatchObject({ text: '圖書館', spoken: false });
 });

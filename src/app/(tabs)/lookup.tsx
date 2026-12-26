@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Stack, useFocusEffect } from 'expo-router';
-import { cardMeaning, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
+import { cardMeaning, exactEnglish, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { closeSecondTranslator, secondTranslation, secondTranslatorReady } from '../../lookup/secondTranslator';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
@@ -157,10 +157,12 @@ export default function Lookup() {
       await loadDictionary();
       if (id !== request.current) return;
       // Shown at once: a phrase doesn't wait for the translator.
-      setFound(findPhrases(text));
+      const phrases = findPhrases(text);
+      setFound(phrases);
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
-      if (hits.length > 0 && wordsCount <= 2) {
+      // With a phrase for it, only words that mean just that: "chicken rice" isn't "chicken in rice wine".
+      if (hits.length > 0 && wordsCount <= 2 && (!phrases.exact || exactEnglish(text))) {
         setView({ kind: 'words', results: hits });
         return;
       }
@@ -262,7 +264,7 @@ export default function Lookup() {
             {p.entry ? (
               <>
                 <Text style={{ color: t.text, fontSize: 22 }}>{c ? c.text : p.entry.simplified}</Text>
-                <Text style={{ color: t.muted, fontSize: 12 }}>{c ? c.jyutping : pinyinMarks(p.entry.pinyin)}</Text>
+                <Text style={{ color: t.muted, fontSize: 12 }}>{c ? c.jyutping : pinyinMarks(p.entry)}</Text>
               </>
             ) : <Text style={{ color: t.muted, fontSize: 12, fontStyle: 'italic' }}>not in the dictionary</Text>}
           </Tap>
@@ -285,7 +287,7 @@ export default function Lookup() {
     <View style={styles.breakdown}>
       {segment(text).filter((s) => /[\p{L}\p{N}]/u.test(s.word)).map((s, i) => {
         const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
-        const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed) : null;
+        const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed, lang) : null;
         return (
           <Tap
             key={`${s.word}-${i}`}
@@ -294,7 +296,7 @@ export default function Lookup() {
             style={[styles.piece, { borderColor: t.line, backgroundColor: t.card }]}
           >
             <Text style={{ color: t.text, fontSize: 22 }}>{s.number && s.entry ? `${s.word} ${s.entry.simplified}` : s.word}</Text>
-            {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry.pinyin)}</Text>}
+            {s.entry && lang !== 'cantonese' && <Text style={{ color: t.muted, fontSize: 12 }}>{pinyinMarks(s.entry)}</Text>}
             {!!jyutping && <Text style={{ color: t.muted, fontSize: 12 }}>{jyutping}</Text>}
             {!!meaning && <Text style={{ color: t.text, fontSize: 12, textAlign: 'center' }}>{meaning}</Text>}
           </Tap>
@@ -437,7 +439,12 @@ export default function Lookup() {
         <View style={{ gap: 12 }}>
           {breakdown(view.text)}
           {translation(view.english, 'English')}
-          {!open && segment(view.text).length === 1 && lookupChinese(view.text).map((e) => (
+          {segment(view.text).length > 1 ? (
+            <>
+              {sayRow(view.text, 'mandarin')}
+              {sayRow(view.text, 'cantonese')}
+            </>
+          ) : !open && lookupChinese(view.text).map((e) => (
             <LookupResult key={`${e.simplified}|${e.pinyin}`} entry={e} saved={isSaved(e)} onToggleSave={() => toggle(e)} />
           ))}
         </View>
@@ -469,7 +476,7 @@ export default function Lookup() {
           <Text style={[styles.h, { color: t.text }]}>My words</Text>
           {myWords.map((w) => (
             <Tap key={`${w.simplified}|${w.pinyin}`} onPress={() => { setQuery(w.simplified); void run(w.simplified); }} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
-              <Text style={{ color: t.text, fontSize: 18 }}>{w.simplified}  <Text style={{ color: t.muted, fontSize: 14 }}>{pinyinMarks(w.pinyin)} · {w.jyutping} · {w.english}</Text></Text>
+              <Text style={{ color: t.text, fontSize: 18 }}>{w.simplified}  <Text style={{ color: t.muted, fontSize: 14 }}>{pinyinMarks(w)} · {w.jyutping} · {w.english}</Text></Text>
             </Tap>
           ))}
         </View>

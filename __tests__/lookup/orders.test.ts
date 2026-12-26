@@ -30,6 +30,7 @@ describe('the same order is the same Chinese, wherever the words were in the Eng
 });
 
 test.each([
+  ['chicken rice', '我要一碗雞肉飯。', '我要一碗雞肉飯。'], // the dictionary only has "chicken in rice wine"
   ['iced milk tea', '我要一杯冰奶茶。', '我要一杯凍奶茶。'],
   ['1 Hainanese chicken rice', '我要一份海南雞飯。', '我要一碟海南雞飯。'],
   ['1 Hanaineese chicken rice', '我要一份海南雞飯。', '我要一碟海南雞飯。'],
@@ -59,7 +60,10 @@ test.each([
 ])('%s', (typed, taiwan, cantonese) => expect(order(typed)).toEqual([taiwan, cantonese]));
 
 test('says in English what it understood', () => {
-  expect(findPhrases('no coriander beef noodle soup, two pls').exact!.english).toBe('Two beef noodle soup, no coriander');
+  expect(findPhrases('no coriander beef noodle soup, two pls').exact!.english).toBe('Two beef noodle soups, no coriander');
+  expect(findPhrases('2 bowls of beef noodle soup').exact!.english).toBe('Two bowls of beef noodle soup');
+  expect(findPhrases('two beers').exact!.english).toBe('Two beers');
+  expect(findPhrases('two curry rice').exact!.english).toBe('Two curry rice');
   expect(findPhrases('two milk teas, no ice').exact!.mandarin).toBe('我要两杯奶茶，去冰。');
 });
 
