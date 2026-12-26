@@ -1,4 +1,4 @@
-/** What people say in the phrasebook's sentences where to-jyutping has another reading. Checked by hand. */
+/** What people say where to-jyutping has another reading: in the phrasebook's sentences, and everyday words. Checked by hand. */
 export const CANTONESE_READINGS: Record<string, string> = {
   一位: 'jat1 wai2',
   兩位: 'loeng5 wai2',
@@ -12,6 +12,27 @@ export const CANTONESE_READINGS: Record<string, string> = {
   睇下: 'tai2 haa5',
   用下: 'jung6 haa5',
   悠遊卡: 'jau4 jau4 kaat1',
+  坐喺: 'co5 hai2',
+  坐船: 'co5 syun4',
+  坐巴士: 'co5 baa1 si2',
+  坐的士: 'co5 dik1 si2',
+  坐火車: 'co5 fo2 ce1',
+  坐地鐵: 'co5 dei6 tit3',
+  便宜: 'pin4 ji4',
+  阿姨: 'aa3 ji1',
+  雞排: 'gai1 paai4',
+  使: 'sai2',
+  嗎: 'maa3',
+  房: 'fong2',
+  扔: 'wing1',
+  淡: 'taam5',
+  粒: 'lap1',
+  腸: 'coeng2',
+  著: 'zoek3',
+  袋: 'doi2',
+  訂: 'deng6',
+  位: 'wai2',
+  處: 'cyu3',
 };
 
 /**

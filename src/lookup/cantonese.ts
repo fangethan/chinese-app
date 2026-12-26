@@ -3,7 +3,7 @@ import type { DictEntry } from './dictionary';
 import { readDictFile } from './dictFile';
 import cccantoFile from '../../assets/dict/cccanto.dict';
 import { CANTONESE_READINGS, CANTONESE_WORDS } from './cantoneseWords';
-import { lessonWords, taught } from './taught';
+import { lessonUnits, taught } from './taught';
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
@@ -53,9 +53,10 @@ const joined = (list: Read) => (list.every(([, j]) => j) ? list.map(([, j]) => j
 let fromLessons: { readings: Map<string, string>; read: (text: string) => Read } | null = null;
 function lessons() {
   if (fromLessons) return fromLessons;
-  const readings = new Map(lessonWords('cantonese').map((w) => [w.text, w.syllables.map((s) => s.base + s.tone).join(' ')]));
+  const readings = new Map(Object.entries(CANTONESE_READINGS));
+  for (const u of lessonUnits('cantonese')) for (const x of [...u.items, ...u.phrases]) readings.set(x.text, x.syllables.map((s) => s.base + s.tone).join(' '));
   const words = [...readings].filter(([word]) => [...word].length > 1); // one character's reading depends on its word
-  const reader = ToJyutping.customize({ ...Object.fromEntries(words), ...CANTONESE_READINGS });
+  const reader = ToJyutping.customize(Object.fromEntries(words));
   return (fromLessons = { readings, read: (text) => reader.getJyutpingList(text) });
 }
 

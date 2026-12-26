@@ -31,4 +31,5 @@ Made by `scripts/build-cantonese-dict.mjs` (run it on the unzipped downloads):
 
 - `cccanto.dict`: every CC-Canto entry with a gloss, as `[traditional, simplified, pinyin, jyutping, "gloss/gloss"]`
   (pinyin lower-cased; trailing `# …` source notes removed).
-- `canto-readings.json`: only the readings that differ from what `to-jyutping` would give, as `{ traditional: jyutping }`.
+- `canto-readings.json`: only the readings of words `to-jyutping` doesn't know and would read differently, as
+  `{ traditional: jyutping }`; readings with typing mistakes were dropped.
