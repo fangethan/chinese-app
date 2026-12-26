@@ -353,6 +353,12 @@ test('a phrase in the phrasebook is shown whole in both languages, with Taiwan�
   expect(await view.findByLabelText('Remove phrase from My words')).toBeTruthy();
 });
 
+test('a phrase’s words show their Jyutping as said in that phrase', async () => {
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'less spicy');
+  expect(await view.findByText('siu2')).toBeTruthy(); // 少 alone is siu3 in the dictionary
+});
+
 test('a phrase doesn’t wait for Apple’s translation, which is shown under it', async () => {
   let finish = () => {};
   const waiting = new Promise<void>((r) => { finish = r; });

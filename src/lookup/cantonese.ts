@@ -2,8 +2,8 @@ import ToJyutpingModule from 'to-jyutping';
 import type { DictEntry } from './dictionary';
 import { readDictFile } from './dictFile';
 import cccantoFile from '../../assets/dict/cccanto.dict';
-import { CANTONESE_WORDS } from './cantoneseWords';
-import { taught } from './taught';
+import { CANTONESE_READINGS, CANTONESE_WORDS } from './cantoneseWords';
+import { lessonWords, taught } from './taught';
 
 const ToJyutping = (ToJyutpingModule as any).default ?? ToJyutpingModule;
 
@@ -46,12 +46,28 @@ export function lookupCantonese(word: string): DictEntry[] {
   return cantoByHead?.get(word) ?? [];
 }
 
+type Read = [char: string, jyutping: string | null][];
+const joined = (list: Read) => (list.every(([, j]) => j) ? list.map(([, j]) => j).join(' ') : '');
+
+/** How the lessons read their words, and to-jyutping reading any text the same way. */
+let fromLessons: { readings: Map<string, string>; read: (text: string) => Read } | null = null;
+function lessons() {
+  if (fromLessons) return fromLessons;
+  const readings = new Map(lessonWords('cantonese').map((w) => [w.text, w.syllables.map((s) => s.base + s.tone).join(' ')]));
+  const words = [...readings].filter(([word]) => [...word].length > 1); // one character's reading depends on its word
+  const reader = ToJyutping.customize({ ...Object.fromEntries(words), ...CANTONESE_READINGS });
+  return (fromLessons = { readings, read: (text) => reader.getJyutpingList(text) });
+}
+
 /** Jyutping for Chinese text, syllables separated by spaces; '' if any character is unknown. */
 export function jyutpingOf(text: string): string {
-  if (readingFixes[text]) return readingFixes[text];
-  const list = ToJyutping.getJyutpingList(text) as [string, string | null][];
-  if (list.some(([, j]) => !j)) return '';
-  return list.map(([, j]) => j).join(' ');
+  return lessons().readings.get(text) ?? readingFixes[text] ?? joined(lessons().read(text));
+}
+
+/** Jyutping for each word of a sentence, as said there (行 is haang4 in 點行, hong4 in 銀行); '' where it isn't known. */
+export function jyutpingInSentence(words: string[]): string[] {
+  const list = lessons().read(words.join(''));
+  return words.map((word) => joined(list.splice(0, [...word].length)));
 }
 
 /**

@@ -1,3 +1,19 @@
+/** What people say in the phrasebook's sentences where to-jyutping has another reading. Checked by hand. */
+export const CANTONESE_READINGS: Record<string, string> = {
+  一位: 'jat1 wai2',
+  兩位: 'loeng5 wai2',
+  三位: 'saam1 wai2',
+  四位: 'sei3 wai2',
+  訂咗位: 'deng6 zo2 wai2',
+  空房: 'hung1 fong2',
+  房卡: 'fong2 kaat1',
+  唔要袋: 'm4 jiu3 doi2',
+  人坐: 'jan4 co5',
+  睇下: 'tai2 haa5',
+  用下: 'jung6 haa5',
+  悠遊卡: 'jau4 jau4 kaat1',
+};
+
 /**
  * Everyday words where spoken Cantonese uses a different word from Mandarin (Mandarin simplified → Cantonese,
  * traditional). Checked by hand; each reading comes from CC-Canto or to-jyutping (see the tests).

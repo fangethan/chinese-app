@@ -5,7 +5,7 @@ import { cardMeaning, exactEnglish, loadDictionary, lookupChinese, searchEnglish
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
 import { closeSecondTranslator, secondTranslation, secondTranslatorReady } from '../../lookup/secondTranslator';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
-import { cantoneseFor, jyutpingOf } from '../../lookup/cantonese';
+import { cantoneseFor, jyutpingInSentence, jyutpingOf } from '../../lookup/cantonese';
 import { findPhrases, type Phrase } from '../../lookup/phrasebook';
 import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
@@ -46,6 +46,13 @@ const TRANSLATION_COPY: Record<string, string> = {
 const asWord = (e: DictEntry): MyWord => ({
   simplified: e.simplified, traditional: e.traditional, pinyin: e.pinyin, jyutping: jyutpingOf(e.traditional), english: e.english[0] ?? '',
 });
+
+/** The words of a Chinese sentence, each with its Jyutping as said there. */
+const wordsOf = (text: string) => {
+  const words = segment(text);
+  const jyutping = jyutpingInSentence(words.map((s) => s.entry?.traditional ?? s.word));
+  return words.map((s, i) => ({ ...s, jyutping: jyutping[i] })).filter((s) => /[\p{L}\p{N}]/u.test(s.word));
+};
 
 /**
  * A whole translated sentence as one saved item, without punctuation or spaces, so it can be practised in review.
@@ -285,8 +292,8 @@ export default function Lookup() {
   /** Each word of a Chinese sentence with its reading: one language's, or both when the language isn't known. */
   const breakdown = (text: string, lang?: Language, typed: string[] = []) => (
     <View style={styles.breakdown}>
-      {segment(text).filter((s) => /[\p{L}\p{N}]/u.test(s.word)).map((s, i) => {
-        const jyutping = lang === 'mandarin' ? '' : jyutpingOf(s.entry?.traditional ?? s.word);
+      {wordsOf(text).map((s, i) => {
+        const jyutping = lang === 'mandarin' ? '' : s.jyutping;
         const meaning = s.entry && !s.number ? cardMeaning(s.entry, typed, lang) : null;
         return (
           <Tap
