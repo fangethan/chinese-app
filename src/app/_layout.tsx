@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Text } from 'react-native';
 import { router, Stack } from 'expo-router';
 import { useTheme } from '../ui/theme';
+import { webHeader, WebPage } from '../ui/webLook';
 import { CrashScreen } from '../diagnostics/CrashScreen';
 import { startDiagnostics } from '../diagnostics/startup';
 import { appearanceLoaded } from '../state/appearance';
@@ -15,6 +16,7 @@ export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const t = useTheme();
+  const web = webHeader();
   // Draw nothing until the saved look is applied, so Light/Dark never flashes the other scheme at launch.
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -25,25 +27,29 @@ export default function RootLayout() {
   }, []);
   if (!ready) return null;
   return (
-    <Stack
-      screenOptions={{
-        headerStyle: { backgroundColor: t.bg },
-        headerTintColor: t.text,
-        headerShadowVisible: false,
-        contentStyle: { backgroundColor: t.bg },
-        // Look it up from inside a lesson too (design §7h); the tab bar covers the rest.
-        headerRight: () => (
-          <Tap accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10}>
-            <Text style={{ fontSize: 20 }}>🔍</Text>
-          </Tap>
-        ),
-      }}
-    >
-      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'HoneyTalk' }} />
-      <Stack.Screen name="practice/[id]" options={{ title: 'Speak' }} />
-      <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
-      <Stack.Screen name="diagnostics" options={{ title: 'Report a problem' }} />
-      <Stack.Screen name="credits" options={{ title: 'About & credits' }} />
-    </Stack>
+    <WebPage>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: t.bg, ...web.backBar },
+          ...web.options,
+          ...web.back,
+          headerTintColor: t.text,
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: t.bg },
+          // Look it up from inside a lesson too (design §7h); the tab bar covers the rest.
+          headerRight: () => (
+            <Tap accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10} style={web.button}>
+              <Text style={{ fontSize: 20 }}>🔍</Text>
+            </Tap>
+          ),
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'HoneyTalk' }} />
+        <Stack.Screen name="practice/[id]" options={{ title: 'Speak' }} />
+        <Stack.Screen name="calibrate" options={{ title: 'Calibrate your voice' }} />
+        <Stack.Screen name="diagnostics" options={{ title: 'Report a problem' }} />
+        <Stack.Screen name="credits" options={{ title: 'About & credits' }} />
+      </Stack>
+    </WebPage>
   );
 }
