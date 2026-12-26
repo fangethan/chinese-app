@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, type ReactNode } from 'react';
 import { Platform, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -6,7 +6,6 @@ import Svg, { Path } from 'react-native-svg';
 import { Tap } from './Tap';
 import { useTheme } from './theme';
 
-const WEB = Platform.OS === 'web';
 const MARGIN = 16;
 /** On screens with a back button iOS leaves this much under the bar's buttons and title. */
 const BELOW = 10;
@@ -39,33 +38,54 @@ const styles = StyleSheet.create({
  * The iPhone app's top bar, for the web version: a centred bold title, 44 points tall, with round white buttons. The web
  * default is a taller bar with the title on the left. Empty in the iPhone app, where iOS draws all of this itself.
  */
-export const webHeader = {
-  options: WEB ? {
-    headerTitleAlign: 'center',
-    headerTitleStyle: { fontSize: 17, fontWeight: '600' },
-  } as const : {},
-  back: WEB ? {
-    headerLeft: (p: BackProps) => <WebBack {...p} />,
-    // Never narrower than the button: a long one nudges the title along, as on iOS.
-    headerLeftContainerStyle: { paddingLeft: MARGIN, paddingBottom: BELOW, minWidth: 'fit-content' as ViewStyle['minWidth'] },
-    headerRightContainerStyle: { paddingRight: MARGIN, paddingBottom: BELOW },
-    headerTitleContainerStyle: { paddingBottom: BELOW },
-  } : {},
-  bar: WEB ? { height: 44 } : undefined,
-  backBar: WEB ? { height: 44 + BELOW } : undefined,
-  button: WEB ? styles.pill : undefined,
-};
+export function webHeader() {
+  if (Platform.OS !== 'web') return {};
+  return {
+    options: {
+      headerTitleAlign: 'center',
+      headerTitleStyle: { fontSize: 17, fontWeight: '600' },
+    } as const,
+    back: {
+      headerLeft: (p: BackProps) => <WebBack {...p} />,
+      // Never narrower than the button: a long one nudges the title along, as on iOS.
+      headerLeftContainerStyle: { paddingLeft: MARGIN, paddingBottom: BELOW, minWidth: 'fit-content' as ViewStyle['minWidth'] },
+      headerRightContainerStyle: { paddingRight: MARGIN, paddingBottom: BELOW },
+      headerTitleContainerStyle: { paddingBottom: BELOW },
+    },
+    bar: { height: 44 },
+    backBar: { height: 44 + BELOW },
+    button: styles.pill,
+  };
+}
 
-/** Makes the page itself match the app: the strip behind the clock, and room for the home bar. */
+/** iOS's own line height, to the nearest point: Safari would round a fraction down. */
+const LINE_HEIGHT = 'round(1.1934em, 1px)';
+
+/**
+ * Safari on iPhone makes every line of text up to 2 points taller than the app does. This gives react-native-web's base
+ * text styles LINE_HEIGHT; it changes them in place because a style's own lineHeight must still win.
+ */
+function useAppLineHeight() {
+  useLayoutEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const sheet = (document.getElementById('react-native-stylesheet') as HTMLStyleElement | null)?.sheet;
+    for (const rule of Array.from(sheet?.cssRules ?? []) as CSSStyleRule[]) {
+      if (rule.selectorText?.startsWith('.css-') && rule.style.fontSize === '14px') rule.style.lineHeight = LINE_HEIGHT;
+    }
+  }, []);
+}
+
+/** Makes the page itself match the app: text height, the strip behind the clock, and room for the home bar. */
 export function WebPage({ children }: { children: ReactNode }) {
   const { bg } = useTheme();
+  useAppLineHeight();
   useEffect(() => {
-    if (!WEB) return;
+    if (Platform.OS !== 'web') return;
     // public/index.html follows the phone; this follows Settings → Appearance.
     document.documentElement.style.backgroundColor = bg;
     document.body.style.backgroundColor = bg;
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
   }, [bg]);
   // Expo Router reports no safe area on the web, which put the tabs under the home bar.
-  return WEB ? <SafeAreaProvider>{children}</SafeAreaProvider> : children;
+  return Platform.OS === 'web' ? <SafeAreaProvider>{children}</SafeAreaProvider> : children;
 }

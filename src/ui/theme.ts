@@ -10,6 +10,6 @@ export type Theme = typeof light;
 
 export function useTheme(): Theme {
   const phone = useColorScheme();
-  const choice = useAppearance();
+  const choice = useAppearance(); // for the web: on iPhone the phone's scheme already follows the choice
   return (choice === 'system' ? phone : choice) === 'dark' ? dark : light;
 }

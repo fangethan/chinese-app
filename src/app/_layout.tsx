@@ -16,6 +16,7 @@ export { CrashScreen as ErrorBoundary };
 
 export default function RootLayout() {
   const t = useTheme();
+  const web = webHeader();
   // Draw nothing until the saved look is applied, so Light/Dark never flashes the other scheme at launch.
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -29,15 +30,15 @@ export default function RootLayout() {
     <WebPage>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: t.bg, ...webHeader.backBar },
-          ...webHeader.options,
-          ...webHeader.back,
+          headerStyle: { backgroundColor: t.bg, ...web.backBar },
+          ...web.options,
+          ...web.back,
           headerTintColor: t.text,
           headerShadowVisible: false,
           contentStyle: { backgroundColor: t.bg },
           // Look it up from inside a lesson too (design §7h); the tab bar covers the rest.
           headerRight: () => (
-            <Tap accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10} style={webHeader.button}>
+            <Tap accessibilityRole="button" accessibilityLabel="Look it up" onPress={() => router.navigate('/lookup')} hitSlop={10} style={web.button}>
               <Text style={{ fontSize: 20 }}>🔍</Text>
             </Tap>
           ),
