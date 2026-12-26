@@ -283,12 +283,12 @@ test('a number in a translated sentence shows its Chinese and its reading in eac
 
 test('a misspelled search offers "Did you mean", and tapping it searches the fixed words', async () => {
   const seen: string[] = [];
-  mockTranslate = async (t, _f, to) => { seen.push(t); return { ok: true, text: to === 'zh-Hans' ? '1个海南鸡饭' : '1份海南雞飯' }; };
+  mockTranslate = async (t, _f, to) => { seen.push(t); return { ok: true, text: to === 'zh-Hans' ? '我喜欢海南菜' : '我鍾意海南菜' }; };
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, '1 Hanaineese chicken rice');
-  await fireEvent.press(await view.findByLabelText('Did you mean 1 Hainanese chicken rice?'));
-  await waitFor(() => expect(view.getByLabelText('Search').props.value).toBe('1 Hainanese chicken rice'));
-  await waitFor(() => expect(seen).toContain('1 Hainanese chicken rice'));
+  await search(view, 'I like Hanaineese food');
+  await fireEvent.press(await view.findByLabelText('Did you mean I like Hainanese food?'));
+  await waitFor(() => expect(view.getByLabelText('Search').props.value).toBe('I like Hainanese food'));
+  await waitFor(() => expect(seen).toContain('I like Hainanese food'));
   expect(view.queryByLabelText(/Did you mean/)).toBeNull();
 });
 
