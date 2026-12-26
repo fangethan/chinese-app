@@ -58,7 +58,7 @@ test('Mandarin shape works uncalibrated on a single syllable', () => {
   }
 });
 
-test('Cantonese level tones are told apart by height when calibrated, but neighbours pass: native speech blurs 33 and 22', () => {
+test('Cantonese level tones are told apart by height when calibrated, but neighbours pass: natural speech blurs 33 and 22', () => {
   expect(classifyTone(chaoFrames([5, 5], base), seg, 'cantonese', 6, base)).toMatchObject({ status: 'wrong', detected: 1 });
   expect(classifyTone(chaoFrames([2, 2], base), seg, 'cantonese', 1, base)).toMatchObject({ status: 'wrong', detected: 6 });
   expect(classifyTone(chaoFrames([3, 3], base), seg, 'cantonese', 6, base).status).toBe('correct');
@@ -272,7 +272,7 @@ describe('one syllable on its own, for a learner who calibrated', () => {
 });
 
 describe('Cantonese phrases, for a learner who calibrated', () => {
-  // Measured from a native voice, in semitones above the middle of its own range.
+  // Measured from the Hong Kong computer voice, in semitones above the middle of its own range.
   const nei5 = [-0.92, -1.2, 0.07, -0.14, 0.01, 0.65, 1.85, 3.61, 4.41, 3.1];
   const hou2 = [2.74, 0.02, -1.21, -1.36, -0.61, 1.04, 3.15, 6.58, 8.89, 9.23];
   const mou5 = [0.03, -0.35, -0.79, -0.72, 0.69, 1.86, 3.82, 4.41, 3.63, 2.34];
@@ -289,7 +289,7 @@ describe('Cantonese phrases, for a learner who calibrated', () => {
     'cantonese', tones, profileFromCalibration(200 * 2 ** (gap / 24), 200 / 2 ** (gap / 24)),
   ).map((r) => (r.status === 'wrong' ? r.detected : 'fine'));
 
-  test('native 你好, 冇問題 and 多謝 are fine, also a bit higher or lower than when calibrating', () => {
+  test('你好, 冇問題 and 多謝 said naturally are fine, also a bit higher or lower than when calibrating', () => {
     for (const off of [-2, 0, 2]) {
       expect(say([nei5, hou2], [5, 2], off)).toEqual(['fine', 'fine']);
       expect(say([mou5, man6, tai4], [5, 6, 4], off)).toEqual(['fine', 'fine', 'fine']);

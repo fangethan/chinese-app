@@ -25,16 +25,16 @@ const MIN_CONFIDENCE = 0.15;
 /** The expected tone passes if its fit is within this fraction of the best tone's (beginners land near, not on). */
 const CLOSE_ENOUGH = 0.25;
 /**
- * Once the learner's high and low are known, a Cantonese tone's height counts too. Native tones wander in a phrase, so
- * another tone must fit better by this many Chao steps before it's wrong (else 2 in 5 native syllables were).
+ * Once the learner's high and low are known, a Cantonese tone's height counts too. Tones wander in a phrase, so
+ * another tone must fit better by this many Chao steps before it's wrong (else 2 in 5 syllables of a natural voice were).
  */
 const CANTONESE_HEIGHT = 0.75;
 const CLEARLY_OFF = 1.4;
 /** How many syllables' worth of trust the calibrated height gets against the height of the phrase itself. */
 const CALIBRATED_TRUST = 2;
-/** Native rising tones go up at least this far (semitones), and a Mandarin 4th down, 9 in 10 even mid-phrase. */
+/** Naturally said, a rising tone goes up at least this far (semitones), and a Mandarin 4th down, 9 in 10 even mid-phrase. */
 const MIN_MOVE = 1;
-/** Native Cantonese 3rd, 4th and 6th tones end at most this much higher than they start. */
+/** Naturally said, a Cantonese 3rd, 4th or 6th tone ends at most this much higher than it starts. */
 const CANTONESE_MAX_RISE = 4;
 const OCTAVE_ST = 9;
 /** Cantonese level tones: same shape, differ only in height, so they need calibration. */

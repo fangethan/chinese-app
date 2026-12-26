@@ -31,7 +31,7 @@ const SAME_WORD: Record<string, string[]> = { 記: ['計'], 喎: ['喔'], 囉: [
 /** A character, or a syllable of pinyin: the recogniser sometimes spells a word out ("wenping" for 文凭). */
 const HEARD = /(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:[iu]ang|iong|iao|uai|[iuü]an|[aeio]ng|[aeiuü]n|[aeu]i|ao|ou|i[aeu]|u[aeo]|üe|er|[aeiouü])|zh|ch|sh|./gu;
 
-/** Cantonese sounds the check mixes up: n and l, as most of Hong Kong does (a native 李 is heard as 你), and "y" for 魚 (jyu). */
+/** Cantonese sounds the check mixes up: n and l, as most of Hong Kong does (李 is heard as 你), and "y" for 魚 (jyu). */
 const alike = (read: string | null | undefined, lang: Language) =>
   (lang === 'cantonese' ? read?.replace(/^y/, 'j').replace(/^n(?!g)/, 'l') : read);
 

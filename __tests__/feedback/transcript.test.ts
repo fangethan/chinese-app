@@ -96,7 +96,7 @@ describe('sounds are matched by how they are read, not by the character (tones a
     expect(ok('字', '路', 'mandarin')).toEqual([false]);
     expect(ok('你都吗', '你会吗', 'mandarin')).toEqual([true, false, true]);
   });
-  test('Cantonese: n and l are one sound, as most of Hong Kong says them (a native 李 is heard as 你, 男 as 蓝)', () => {
+  test('Cantonese: n and l are one sound, as most of Hong Kong says them (李 is heard as 你, 男 as 蓝)', () => {
     expect(per(transcriptOutcome('你', '李', 'cantonese'))).toEqual([pass]);
     expect(per(transcriptOutcome('蓝', '男', 'cantonese'))).toEqual([pass]);
     expect(per(transcriptOutcome('兰', '男', 'cantonese'))).toEqual([{ accuracy: 80, errorType: 'None' }]);
