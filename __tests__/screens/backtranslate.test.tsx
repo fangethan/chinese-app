@@ -12,9 +12,10 @@ jest.mock('expo-file-system', () => {
 });
 let mockInstalled = true;
 let mockBad: string | null = null;
+let mockSkipped: string | null = null;
 const mockBatch = jest.fn(async ({ input }: { input: string[] }) => {
   if (mockBad && input.includes(mockBad)) throw new Error('no');
-  return { translatedTexts: input.map((t) => `EN:${t}`) };
+  return { translatedTexts: input.map((t) => (t === mockSkipped ? '' : `EN:${t}`)) };
 });
 jest.mock('expo-translate-text', () => ({ onTranslateTask: (p: any) => mockBatch(p) }));
 jest.mock('../../src/lookup/translate', () => ({
@@ -30,9 +31,10 @@ const files: Map<string, string> = jest.requireMock('expo-file-system').__files;
 const saved = (lang: string) => JSON.parse(files.get(`file:///doc/backtranslate-${lang}.json`)!);
 const open = (lang: string) => renderRouter({ 'dev/backtranslate': BackTranslate }, { initialUrl: `/dev/backtranslate?lang=${lang}` });
 const texts = [...new Set(courseLines('mandarin').map((l) => l.text))];
-beforeEach(() => { files.clear(); mockBatch.mockClear(); [mockInstalled, mockBad] = [true, null]; });
+beforeEach(() => { files.clear(); mockBatch.mockClear(); [mockInstalled, mockBad, mockSkipped] = [true, null, null]; });
 
-test('opened, it translates every different line, many at once, and saves them', async () => {
+test('opened, it translates every different line, many at once, and saves them; one left out is asked again', async () => {
+  mockSkipped = texts[5];
   const view = await open('mandarin');
   await view.findByText(/^Done/, {}, { timeout: 20000 });
   expect(saved('mandarin').apple).toEqual(Object.fromEntries(texts.map((t) => [t, `EN:${t}`])));

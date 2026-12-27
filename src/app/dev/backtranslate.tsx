@@ -45,11 +45,11 @@ async function translateAll(lang: Language, setStatus: (status: string) => void)
     for (let i = 0; i < texts.length; i += BATCH) {
       save(`${i} of ${texts.length}`);
       const batch = texts.slice(i, i + BATCH);
-      const all = await onTranslateTask({ input: batch, sourceLangCode: from, targetLangCode: 'en' }).catch(() => null);
+      // One line it can't do fails them all: then one by one, leaving out only that line.
+      const all = await onTranslateTask({ input: batch, sourceLangCode: from, targetLangCode: 'en' }).then((r) => r.translatedTexts as string[], () => []);
       for (const [j, text] of batch.entries()) {
-        // One line it can't do fails them all: then one by one, leaving out only that line.
-        const one = all ? { ok: true as const, text: (all.translatedTexts as string[])[j] } : await translate(text, from, 'en');
-        if (one.ok) apple[text] = one.text;
+        const r = all[j] ? { ok: true as const, text: all[j] } : await translate(text, from, 'en');
+        if (r.ok) apple[text] = r.text;
       }
     }
     save(`Done: ${Object.keys(apple).length} of ${texts.length} lines (${from} → en).`);

@@ -11,4 +11,4 @@ if [ -n "${2:-}" ]; then
 else
   cp "$(xcrun simctl get_app_container booted com.personal.sheng data)/Documents/$file" "content-checks/$lang-apple.json"
 fi
-echo "Saved content-checks/$lang-apple.json ($(grep -c '"apple"' "content-checks/$lang-apple.json") lines)"
+echo "Saved content-checks/$lang-apple.json. $(sed -n 's/^ "status": "\(.*\)",$/\1/p' "content-checks/$lang-apple.json")"
