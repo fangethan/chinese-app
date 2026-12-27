@@ -27,8 +27,11 @@ export async function loadCantonese(): Promise<void> {
   readingFixes = require('../../assets/dict/canto-readings.json') as Record<string, string>;
   const map = new Map<string, DictEntry[]>();
   for (const [traditional, simplified, pinyin, jyutping, gloss] of words) {
-    // Not at a / inside brackets: "(noun / adverb) yesterday" is one meaning.
-    const e: DictEntry & { jyutping: string } = { traditional, simplified, pinyin, english: gloss.split(/\/(?![^(]*\))/), jyutping };
+    const e: DictEntry & { jyutping: string } = {
+      traditional, simplified, jyutping,
+      pinyin: pinyin.replace(/(\d)-?(?=[a-z]|$)/gi, '$1 ').trim(), // some are run together: "wo3men5 de5"
+      english: gloss.split(/\/(?![^(]*\))/), // not at a / inside brackets: "(noun / adverb) yesterday" is one meaning
+    };
     for (const k of new Set([traditional, simplified])) {
       const l = map.get(k);
       if (l) l.push(e); else map.set(k, [e]);

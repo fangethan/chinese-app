@@ -77,10 +77,10 @@ describe('travel phrases', () => {
     expect(bad).toEqual([]);
   });
 
-  test('every word card has a meaning, except the little words 了 and 喇', () => {
+  test('every word card has a meaning', () => {
     const blank = TRAVEL_PHRASES.map(([ways]) => findPhrases(ways[0]).exact!).flatMap((p) => (['mandarin', 'cantonese'] as const)
       .flatMap((lang) => segment(p[lang]).filter((s) => s.entry && !s.number && !cardMeaning(s.entry, [], lang)).map((s) => s.word)));
-    expect([...new Set(blank)].sort()).toEqual(['了', '喇']);
+    expect(blank).toEqual([]);
   });
 
   test('Mandarin shown is Simplified; the Taiwan line is Traditional', () => {

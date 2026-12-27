@@ -136,6 +136,14 @@ test('a failed download keeps the answer on screen and says to connect to Wi-Fi'
   mockPrepare.mockImplementation(async () => true);
 });
 
+test('台灣, as Taiwan writes it, is translated as Traditional Chinese', async () => {
+  let from = '';
+  mockTranslate = async (_t, f) => { from = f; return { ok: true, text: 'Taiwan' }; };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '台灣');
+  await waitFor(() => expect(from).toBe('zh-Hant'));
+});
+
 test('Chinese typed in → breakdown and English', async () => {
   mockTranslate = async () => ({ ok: true, text: 'Thank you' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });

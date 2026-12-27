@@ -1,4 +1,4 @@
-import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING } from './coreWords';
+import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING, TWO_WORDS } from './coreWords';
 import { numerals } from '../feedback/transcript';
 import type { Language } from '../types';
 import { cantoneseGlosses, loadCantonese, lookupCantonese } from './cantonese';
@@ -67,6 +67,7 @@ async function build(raw: Raw[]) {
       }
       add(h, simplified, i);
       if (traditional !== simplified) add(h, traditional, i);
+      add(h, traditional.replace(/[臺檯颱]/g, '台'), i); // as Taiwan writes it: 台灣, 櫃台
       longest = Math.max(longest, [...simplified].length);
       for (const c of new Set(simplified)) cc.set(c, (cc.get(c) ?? 0) + 1);
     }
@@ -228,8 +229,10 @@ export function segment(text: string): Segment[] {
     for (let len = Math.min(maxHead, chars.length - i); len >= 1; len--) {
       const w = chars.slice(i, i + len).join('');
       const hit = lookupChinese(w);
-      if (hit.length > 0 && !cutsTaughtWord(chars, i, i + len)) {
-        out.push({ word: w, entry: hit[0] });
+      const apart = TWO_WORDS.has(w) || TWO_WORDS.has(`${w}|${chars[i + len]}`);
+      if (hit.length > 0 && !apart && !cutsTaughtWord(chars, i, i + len)) {
+        // Cantonese 晒 "all" and 吓 "a bit" look like the Simplified form of 曬 "to sun" and 嚇 "to scare": kept as written.
+        out.push({ word: w, entry: taught('cantonese').has(w) ? { ...hit[0], traditional: w } : hit[0] });
         i += len;
         matched = true;
         break;
@@ -280,8 +283,8 @@ export function capitalisedNames(): Map<string, string> {
   return names;
 }
 
-/** Meanings a word card never shows: slang, exclamations, sounds, fragments, dated or proper-name senses, notes on how it's said. */
-const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|phonetic|archaic|literary|old|obsolete|name)[^)]*\)|\bpr\. \[/i;
+/** Meanings a word card never shows: insults, slang, exclamations, sounds, fragments, dated or proper-name senses, notes on how it's said. */
+const NOT_FOR_CARDS = /\((slang|Internet|interj|onom|bound form|dialect|phonetic|archaic|literary|old|obsolete|name|derog)[^)]*\)|\ba derogatory\b|\bpr\. \[/i;
 
 /**
  * One short, plain meaning for a word card: the sense the person typed ("oolong" for 乌龙, not its first
@@ -299,7 +302,9 @@ export function cardMeaning(e: DictEntry, typed: string[] = [], lang?: Language)
 /** Each sense a card may show, plain, with its words. A label covers its whole meaning: "(slang) to be infatuated with; to adore". */
 const cardSenses = (english: string[]): { plain: string; words: string[] }[] => english.filter((g) => !NOT_FOR_CARDS.test(g))
   .flatMap((g) => (/^\(?classifier\b/i.test(g) ? ['measure word'] : withoutNotes(g).split(';')))
-  .map((plain) => ({ plain: plain.trim(), words: words(plain) }))
+  // A name without what it is ("Sydney, capital of New South Wales, Australia"), and no full stop.
+  .map((s) => s.replace(/^(\s*[A-Z][^,]*),.*$/, '$1').trim().replace(/(\w)\.$/, '$1'))
+  .map((plain) => ({ plain, words: words(plain) }))
   .filter(({ plain }) => plain && !CJK.test(plain) && !/^(noun|verb|adj|adv)$/.test(plain));
 
 const withoutNotes = (gloss: string) => gloss.replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/\s+/g, ' ');
