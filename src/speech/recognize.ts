@@ -28,6 +28,9 @@ function fromError(code: ExpoSpeechRecognitionErrorCode, ref: string, heard: str
   }
 }
 
+/** The web version's recognizer has to be loaded first (recognize.web.ts); Apple's is always there. */
+export const prepareCheck = async (_lang: Language): Promise<boolean> => true;
+
 /**
  * Strict sound check with Apple's built-in speech recognition (design §7f).
  * Runs on the WAV Sheng already recorded. Every final segment is joined (a pause mid-phrase

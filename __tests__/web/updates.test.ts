@@ -5,7 +5,7 @@ const HOME = '/chinese-app/';
 type Listeners = Record<string, () => void>;
 
 /** Runs updates.js in a pretend browser. */
-async function open({ path = HOME, installed = true } = {}) {
+async function open({ path = HOME, installed = true, homeScreen = true } = {}) {
   const on: Listeners = {};
   const page: Listeners = {};
   const found: Listeners = {};
@@ -19,19 +19,23 @@ async function open({ path = HOME, installed = true } = {}) {
   };
   const register = jest.fn(() => Promise.resolve(app));
   const location = { pathname: path, reload: jest.fn() };
-  const navigator = { serviceWorker: { controller: installed ? {} : null, register, addEventListener: (e: string, f: () => void) => { on[e] = f; } } };
+  const persist = jest.fn(() => Promise.resolve(true));
+  const navigator = { storage: { persist }, serviceWorker: { controller: installed ? {} : null, register, addEventListener: (e: string, f: () => void) => { on[e] = f; } } };
   const document = {
     currentScript: { src: `https://example.test${HOME}updates.js` },
     visibilityState: 'visible',
     addEventListener: (e: string, f: () => void) => { page[e] = f; },
   };
   const moves: Listeners = {};
-  const window = { navigation: { addEventListener: (e: string, f: () => void) => { moves[e] = f; } } };
+  const window = {
+    navigation: { addEventListener: (e: string, f: () => void) => { moves[e] = f; } },
+    matchMedia: (q: string) => ({ matches: q === '(display-mode: standalone)' && homeScreen }),
+  };
   new Function('navigator', 'location', 'document', 'window', code)(navigator, location, document, window);
   await Promise.resolve();
   const downloaded = () => { found.updatefound(); app.waiting = waiting; progress.statechange(); };
   const goTo = (to: string) => { location.pathname = to; moves.currententrychange(); };
-  return { app, waiting, location, register, downloaded, goTo, takesOver: () => on.controllerchange(), comesBack: () => page.visibilitychange() };
+  return { app, waiting, location, register, persist, downloaded, goTo, takesOver: () => on.controllerchange(), comesBack: () => page.visibilitychange() };
 }
 
 test('on the home screen a new version is used as soon as it has downloaded', async () => {
@@ -77,4 +81,9 @@ test('a lesson open in another tab is not reloaded when the home screen switches
   const t = await open({ path: '/chinese-app/unit/m0-u1' });
   t.takesOver();
   expect(t.location.reload).not.toHaveBeenCalled();
+});
+
+test('on the Home Screen it asks the phone to keep the saved progress when space is low; a browser tab does not', async () => {
+  expect((await open()).persist).toHaveBeenCalledTimes(1);
+  expect((await open({ homeScreen: false })).persist).not.toHaveBeenCalled();
 });

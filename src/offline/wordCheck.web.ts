@@ -3,10 +3,13 @@ import { webFile } from '../web/files';
 
 const urls = MODEL_FILES.map((f) => webFile(`sensevoice/${f}`));
 
-/** Whether the word check is on this phone (the same one hears both languages). */
+/**
+ * Whether the word check is on this phone (the same one hears both languages). Its files are saved in order, so the
+ * last one is there only when all are; Safari reads all of every file it looks up, and together they are 240 MB.
+ */
 export async function wordCheckOffline(): Promise<boolean> {
   const cache = await caches.open(MODEL.cache);
-  return (await Promise.all(urls.map((u) => cache.match(u)))).every(Boolean);
+  return !!(await cache.match(urls[urls.length - 1]));
 }
 
 /** Saves the word check on the phone. Files already saved are kept, so trying again carries on. */
