@@ -110,7 +110,7 @@ const WARMTH: [string, Both][] = [['hot', '熱'], ['iced|cold', ['冰', '凍']],
 const ASKING = ['a', 'an', 'please', 'to order', 'to have', 'to get', 'get', 'order', 'gimme', 'give me', 'get me', 'let me get', 'let me have', 'lemme get', 'lemme have',
   'can you give me', 'could you give me', 'i want', 'we want', 'i wanna', 'id like', 'wed like', 'i would like', 'we would like',
   ...['can i', 'can we', 'could i', 'could we', 'may i', 'may we', 'ill', 'well', 'i will', 'we will'].flatMap((who) => ['have', 'get', 'order', 'grab', 'take', 'do'].map((verb) => `${who} ${verb}`))];
-const FILLER = ['with', 'some', 'the', 'of', 'also', 'then', 'hi', 'hello', 'hey', 'thanks', 'thx', 'thank you', 'but', 'more', 'cheers', 'for me', 'um', 'uh', 'so', 'add'];
+const FILLER = ['with', 'some', 'the', 'of', 'also', 'then', 'hi', 'hello', 'hey', 'thanks', 'thx', 'thank you', 'but', 'more', 'cheers', 'for me', 'for us', 'excuse me', 'sorry', 'ok', 'okay', 'um', 'uh', 'so', 'add'];
 const WITH = ['with', 'with a', 'with an', 'add', 'extra', 'with extra', 'more'];
 const NO = ['no', 'without', 'without the', 'without any', 'hold the', 'dont want', 'i dont want', 'i dont want any'];
 
