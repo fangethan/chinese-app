@@ -11,8 +11,8 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
 - **Look it up:** English or Chinese in, both languages out, with pronunciation and voices. Each search is answered by the most accurate of these that can:
   - a dictionary, the lessons, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), all offline;
   - food and drink **orders** as whole sentences in Chinese word order, offline ("one peach oolong milk tea less sugar less ice" → 我要一杯蜜桃乌龙奶茶，少糖、少冰。); the dishes and options it knows are in `src/lookup/orders.ts`;
-  - on the iPhone, Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) for any other English sentence, run on the phone (Settings → Sentence translator, 1.35 GB);
-  - on the iPhone, Apple's translator for any other Chinese sentence (typed or in a photo), and for English when Tencent's isn't downloaded or fails.
+  - on the iPhone, Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) for any other sentence, English or Chinese (typed or in a photo), run on the phone (Settings → Sentence translator, 1.35 GB);
+  - on the iPhone, Apple's translator when Tencent's isn't downloaded or fails.
 
 ## Solution design
 

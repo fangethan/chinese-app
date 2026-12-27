@@ -181,7 +181,7 @@ export default function Settings() {
 
       {!web && section('Sentence translator', (
         <>
-          <Text style={{ color: t.muted, lineHeight: 20 }}>Tencent’s translator, for whole sentences in Look it up: Mandarin, and Cantonese the way people say it. Free, and works offline. Without it Look it up uses Apple’s, whose Cantonese is written style.</Text>
+          <Text style={{ color: t.muted, lineHeight: 20 }}>Tencent’s translator, for whole sentences in Look it up, English to Chinese and back. It knows Cantonese the way people say it. Free, and works offline. Without it Look it up uses Apple’s, which is worse at Cantonese.</Text>
           {typeof tencent === 'object'
             ? <Text style={{ color: t.text }}>Downloading: {tencent.percent}%</Text>
             : tencent === 'ready'
