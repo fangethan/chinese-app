@@ -1,8 +1,9 @@
 // Loads the 10 MB dictionary.
 jest.setTimeout(30000);
+import { mandarinReading } from '../../src/content/course/verify';
 import { cardMeaning, loadDictionary, segment } from '../../src/lookup/dictionary';
-import { jyutpingOf } from '../../src/lookup/cantonese';
-import { findChinese, findPhrases } from '../../src/lookup/phrasebook';
+import { jyutpingInSentence, jyutpingOf } from '../../src/lookup/cantonese';
+import { bare, findChinese, findPhrases } from '../../src/lookup/phrasebook';
 import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
 
 beforeAll(() => loadDictionary());
@@ -56,6 +57,8 @@ test.each([
   "it's spicy", "it's far from here", 'this seat is taken', 'there is a fork', 'the hospital is near here', // said, not asked
   'am i pregnant', 'is it too spicy', 'do i have a fever', // asked, not said
   'can you give me a lift', 'do this', 'i lost', 'be good', 'see you', 'where is the coffee', 'what does this do', 'what can i get you',
+  "I'm uninjured", // not a misspelled "injured"
+  'and so', // a lesson asks "And 尚未?"
 ])('"%s" is left to the translator', (typed) => {
   expect(findPhrases(typed).exact?.english).toBeUndefined();
 });
@@ -113,6 +116,22 @@ describe('travel phrases', () => {
       ...segment(p.cantonese).filter((s) => HAN.test(s.word) && !jyutpingOf(s.word)).map((s) => `${p.english}: no jyutping for ${s.word}`),
     ]);
     expect(bad).toEqual([]);
+  });
+
+  // A saved phrase is practised with mandarinReading and jyutpingOf. 不 and 个 may be said lightly or in full.
+  test('are practised with the tones on their cards', () => {
+    const words = (text: string) => segment(bare(text)).filter((s) => s.entry);
+    const full = (roman: string) => roman.replace(/\bbu5\b/g, 'bu4').replace(/\bge5\b/g, 'ge4');
+    const differ = TRAVEL_PHRASES.map(([ways]) => findPhrases(ways[0]).exact!).filter((p) => !/[a-z]/i.test(p.mandarin)).flatMap((p) => {
+      const card = words(p.mandarin).map((s) => s.entry!.pinyin.toLowerCase()).join(' ');
+      const practice = mandarinReading(bare(p.mandarin)).join(' ');
+      const said = jyutpingInSentence(words(p.cantonese).map((s) => s.word)).join(' ');
+      return [
+        ...(full(card) === full(practice) ? [] : [`${p.mandarin} ${card}, practised as ${practice}`]),
+        ...(said === jyutpingOf(bare(p.cantonese)) ? [] : [`${p.cantonese} ${said}, practised as ${jyutpingOf(bare(p.cantonese))}`]),
+      ];
+    });
+    expect(differ).toEqual([]);
   });
 
   test('every word card has a meaning', () => {

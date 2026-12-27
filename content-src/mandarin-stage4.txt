@@ -37,7 +37,7 @@ S|use|听音乐|ting1 yin1 yue4|listening to music
 S|use|看新闻|kan4 xin1 wen2|reading the news
 S|use|打游戏|da3 you2 xi4|playing games
 S|use|拍照|pai1 zhao4|taking photos
-S|use|买东西|mai3 dong1 xi1|shopping
+S|use|买东西|mai3 dong1 xi5|shopping
 S|use|上网|shang4 wang3|going online
 S|times|一|yi1|one
 S|times|两|liang3|two

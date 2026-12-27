@@ -3,8 +3,9 @@
 // `characters`: every other character → its syllable, and each syllable in the dictionary's readings → itself.
 // `cantonese` and `cantoneseCharacters` are the same for Cantonese, clearest characters first.
 import fs from 'node:fs';
-import { customPinyin, pinyin } from 'pinyin-pro';
+import { pinyin } from 'pinyin-pro';
 import ToJyutpingModule from 'to-jyutping';
+import '../src/content/course/verify.ts'; // corrects some of pinyin-pro's readings
 import { CANTONESE_READINGS } from '../src/lookup/cantoneseWords.ts';
 import { TRAVEL_PHRASES } from '../src/lookup/travelPhrases.ts';
 import { applyMandarinSandhi } from '../src/tones/sandhi.ts';
@@ -64,11 +65,7 @@ function lessons(lang, add) {
   collect(readJson(`src/content/practice-${lang}.json`), {}, add);
 }
 lessons('mandarin', (way) => voice.set(way.text, way.spoken ?? said(way.text, way.roman)));
-// Travel phrases and orders have no reading of their own. What pinyin-pro gets wrong in them:
-customPinyin({
-  只收: 'zhǐ shōu', 载我: 'zài wǒ', 呕吐: 'ǒu tù', 刨冰: 'bào bīng', 咖喱: 'gā lí', 咖哩: 'kā lǐ', 蚵仔: 'é zǐ', 听不懂: 'tīng bu dǒng',
-  意思: 'yì si', 地方: 'dì fang', 舒服: 'shū fu', 看看: 'kàn kan', 袋子: 'dài zi', 肚子: 'dù zi', 提子: 'tí zi',
-});
+// Travel phrases and orders have no reading of their own.
 const add = (taiwan) => {
   const text = toSimplified(taiwan);
   voice.set(text, said(text, pinyin(text, { toneType: 'num', nonZh: 'removed' })));

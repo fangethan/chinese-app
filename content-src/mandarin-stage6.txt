@@ -3,7 +3,7 @@ H|6|Advanced|m6|15
 S|symptom|咳嗽|ke2 sou5|been coughing
 S|symptom|头疼|tou2 teng2|had a headache
 S|symptom|发烧|fa1 shao1|had a fever
-S|symptom|拉肚子|la1 du4 zi3|had diarrhoea
+S|symptom|拉肚子|la1 du4 zi5|had diarrhoea
 S|symptom|失眠|shi1 mian2|had insomnia
 S|symptom|喉咙疼|hou2 long2 teng2|had a sore throat
 S|duration|一个星期|yi1 ge4 xing1 qi1|a week

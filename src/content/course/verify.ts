@@ -1,10 +1,16 @@
-import { pinyin } from 'pinyin-pro';
+import { customPinyin, pinyin } from 'pinyin-pro';
 import type { Language } from '../../types';
 
 /** One romanisation that doesn't match the dictionary. */
 export interface RomanisationProblem { id: string; text: string; expected: string; actual: string }
 
 const normMandarin = (s: string) => s.replace(/v/g, 'ü').replace(/0$/, '5');
+
+/** What pinyin-pro gets wrong in everyday sentences. */
+customPinyin({
+  只收: 'zhǐ shōu', 载我: 'zài wǒ', 呕吐: 'ǒu tù', 吐了: 'tù le', 刨冰: 'bào bīng', 咖喱: 'gā lí', 咖哩: 'kā lǐ', 蚵仔: 'é zǐ', 听不懂: 'tīng bu dǒng',
+  意思: 'yì si', 地方: 'dì fang', 舒服: 'shū fu', 看看: 'kàn kan', 谢谢: 'xiè xie', 东西: 'dōng xi', 那里: 'nà li', 袋子: 'dài zi', 肚子: 'dù zi', 提子: 'tí zi',
+});
 
 /** Dictionary pinyin for each character (tone numbers, neutral tone 5, before tone changes): 我们 → wo3 men5. */
 export function mandarinReading(text: string): string[] {

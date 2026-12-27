@@ -137,14 +137,15 @@ export const EVERYDAY_MEANINGS: Record<Language, Record<string, string>> = {
     第: 'number', 上: 'on, up', 下: 'next, down', 一直: 'straight, all the time', 一点: 'a bit', 别的: 'other', 地图: 'map', 搭: 'to ride',
     点餐: 'to order food', 内用: 'to eat in', 听不懂: "can't understand", 冷气: 'air conditioning', 看医生: 'to see a doctor',
     救命: 'help!', 报警: 'to call the police', 烦: 'to bother', 吐: 'to vomit', 抢: 'to rob, to grab', 快: 'soon, fast',
-    回: 'to go back, to reply', 饭店: 'hotel, restaurant',
+    回: 'to go back, to reply', 饭店: 'hotel, restaurant', 餐厅: 'restaurant', 房: 'room, house', 晚: 'night, late', 地方: 'place',
+    多: 'many, how', 最后: 'last, finally', 纸巾: 'tissue', 密码: 'password', 提款机: 'ATM', 安全: 'safe', 气喘: 'asthma',
     和: 'and, with', 别: "don't", 没: "not, haven't", 不会: "won't, can't", 了: 'done, now', 过: 'done before, to pass', 会: 'can, will',
     就: 'then, just', 则: 'then', 正: 'right now', 着: 'ongoing', 得: "shows how it's done", 把: 'puts the object first', 们: 'makes it plural',
     儿: 'word ending', 啊: 'softens the tone', 啦: 'softens the tone', 呗: 'softens the tone', 呢: 'how about…?, softens the tone',
     咋: 'how, why', 哪: 'which', 哪儿: 'where', 有没有: 'is there?, do you have?', 过得: 'to be doing', 让: 'to let, to make', 跟: 'with, like',
     由: 'by, from', 来自: 'from', 到: 'to, to arrive', 离: 'away from', 比: 'than, to compare', 最: 'most', 超: 'super', 挺: 'quite', 好: 'good, very',
     里: 'inside', 外面: 'outside', 前: 'before, in front', 后: 'after, behind', 左: 'left', 右: 'right', 左右: 'about, left and right',
-    处: 'place', 面: 'side, noodles', 点: "o'clock, a bit", 分: 'minute, to divide', 分钟: 'minute', 时间: 'time', 周日: 'Sunday',
+    处: 'place', 面: 'side, noodles', 点: "o'clock, a bit, to order", 分: 'minute, to divide', 分钟: 'minute', 时间: 'time', 周日: 'Sunday',
     块: 'dollars, piece', 本: 'measure word, this', 口: 'measure word, mouth', 名: 'measure word, name', 班: 'measure word, class',
     首: 'measure word, first', 间: 'measure word, between', 顿: 'measure word', 一家: 'one', 折: 'discount', 免: 'no need, free of',
     不错: 'not bad, good', 棒: 'great', 爽: 'great', 酷: 'cool', 差: 'bad, short of', 特别: 'special, especially', 严重: 'serious',
@@ -180,6 +181,8 @@ export const EVERYDAY_MEANINGS: Record<Language, Record<string, string>> = {
     遠足: 'hiking', 交通: 'transport, traffic', 迷失: 'lost', 爛: 'broken, bad', 差: 'bad, short of', 酷: 'cool', 嚴重: 'serious',
     冇事: 'fine, no worries', 餸: 'dish', 嘢食: 'food', 首: 'measure word, first', 間: 'measure word', 套: 'measure word, set',
     枝: 'measure word', 幅: 'measure word', 幾遠: 'how far', 次: 'times', 袋: 'bag', 房: 'room', 打劫: 'to rob',
+    餐廳: 'restaurant', 晚: 'night, late', 地方: 'place', 紙巾: 'tissue', 密碼: 'password', 提款機: 'ATM', 安: 'safe', 枱: 'table', 唔到: "can't",
+    折: 'discount', 素: 'vegetarian food', 升降機: 'lift', 班車: 'bus or train', 傷: 'injury',
   },
 };
 
@@ -190,5 +193,5 @@ export const EVERYDAY_MEANINGS: Record<Language, Record<string, string>> = {
 export const TWO_WORDS = new Set([
   '想开', '想開', '不想', '点水', '點水', '国人', '國人', '八九', '一二', '长时', '長時', '有无', '有無', '不成', '到了', '不行了', '好走',
   '我去', '学好', '學好', '没电', '沒電', '招人', '明天见', '明天見', '你呢', '好想', '好清', '去飲', '收得', '人嚟', '有时|间', '有時|間',
-  '那是', '有多', '对虾', '對蝦',
+  '那是', '有多', '对虾', '對蝦', '有空|房', '很好|吃',
 ]);

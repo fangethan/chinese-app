@@ -127,6 +127,7 @@ export function suggestSpelling(word: string, max = 1): string | null {
   if (vocab.has(w)) return null;
   let best: { word: string; score: number } | null = null;
   for (const [cand, uses] of vocab) {
+    if (w === `un${cand}`) continue; // "uninjured" is the opposite, not a typo
     const d = distance(w, cand, max);
     if (d > max) continue;
     // Ties go to the word made of the same letters ("hanaineese" is "hainanese", not "hunanese").

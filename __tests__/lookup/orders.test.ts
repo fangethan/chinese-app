@@ -54,6 +54,7 @@ test.each([
   ['beef noodle soup w/ an egg but not spicy', '我要一碗牛肉麵，不要辣、加蛋。', '我要一碗牛肉麵，唔要辣、加蛋。'],
   ['a matcha tea and an orange juice', '我要一杯抹茶，還有一杯柳橙汁。', '我要一杯抹茶，同埋一杯橙汁。'],
   ['two cold beers', '我要兩瓶冰啤酒。', '我要兩支凍啤酒。'],
+  ['a hotdog', '我要一個熱狗。', '我要一個熱狗。'],
   ['one juice', '我要一杯果汁。', '我要一杯果汁。'],
   ['egg fried rice with egg', '我要一份蛋炒飯，加蛋。', '我要一碟蛋炒飯，加蛋。'],
   ['one hot coffee and a no ice lemon tea takeaway', '我要一杯熱咖啡，還有一杯檸檬茶，去冰，外帶。', '我要一杯熱咖啡，同埋一杯檸檬茶，走冰，外賣。'],
@@ -86,6 +87,8 @@ test.each([
   'i dont want milk tea',
   'no lemon tea',
   'without beef noodle soup please',
+  "the coffee's cold", // a complaint, not an iced coffee
+  'the water’s warm',
 ])('no order: %s', (typed) => expect(findPhrases(typed).exact?.taiwan ?? '').not.toMatch(/^我要.*[杯碗份]|加|不要/));
 
 test('phrases that already had an answer keep it', () => {
