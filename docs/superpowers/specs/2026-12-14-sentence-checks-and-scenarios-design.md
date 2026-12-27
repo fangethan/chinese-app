@@ -56,7 +56,7 @@ to come from several independent automatic checks; a mistake must get past all o
 
 - Back-translation (changed 2026-12-27): by Tencent's Hy-MT3 on the Mac, `scripts/back-translate.mjs`. Apple's needs
   the phone, and was run there once to compare the two on the lessons' sentences, read without knowing whose was
-  whose. Wrong: Mandarin 18 of 632 (Tencent 22), Cantonese 159 of 645 (Tencent 58). So Look it up asks Tencent's first.
+  whose. Wrong: Mandarin 19 of 632 (Tencent 23), Cantonese 162 of 645 (Tencent 61). So Look it up asks Tencent's first.
 - Tatoeba matching and the result file are Mac-side scripts in `scripts/`; Tatoeba files live outside git.
 - Results and rulings: `content-checks/` (committed), one file per language, readable diff on every content PR.
 - Scenarios reuse the lesson conversation (Use it) screen and `SpeakPanel`, the course JSON pipeline
