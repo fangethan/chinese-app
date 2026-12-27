@@ -29,12 +29,12 @@ export const SOUND_UNAVAILABLE_COPY = {
   error: 'The sound check had a problem, so only your tones were checked.',
 } as const;
 
-/** Shown when the iPhone has no voice for the language. */
+/** Shown when the iPhone has no voice for the language, or the web version no clip of a character. */
 export const noVoiceCopy = (lang: 'mandarin' | 'cantonese') =>
-  lang === 'mandarin'
-    ? 'No Mandarin voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland).'
-    : Platform.OS === 'web' ? 'The web version has no Cantonese voice yet. The iPhone app does.'
-    : 'No Cantonese voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Hong Kong), e.g. Sinji.';
+  Platform.OS === 'web' ? 'The web version has no recording of this yet.'
+    : lang === 'mandarin'
+      ? 'No Mandarin voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (China mainland).'
+      : 'No Cantonese voice on this iPhone. Add one in Settings → Accessibility → Spoken Content → Voices → Chinese (Hong Kong), e.g. Sinji.';
 
 export const TONES_ONLY_LABEL = 'Tones only · sounds not checked';
 export const FALSE_PASS_SUFFIX = 'This could be a false pass.';

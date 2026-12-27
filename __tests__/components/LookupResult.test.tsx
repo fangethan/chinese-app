@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@testing-library/react-native';
+import { Platform } from 'react-native';
 import { VoiceUnavailable } from '../../src/speech/voice';
 
 const mockSpeak = jest.fn();
@@ -20,6 +21,15 @@ test('when the iPhone has no Cantonese voice, play says so (and how to add one) 
   await fireEvent.press(view.getByLabelText('Play Cantonese'));
   expect(await view.findByText(/No Cantonese voice on this iPhone/)).toBeTruthy();
   expect(mockLog).toHaveBeenCalledWith('voice', expect.objectContaining({ lang: 'cantonese' }));
+});
+
+test('the web version says when it has no recording of a rare character', async () => {
+  const os = jest.replaceProperty(Platform, 'OS', 'web' as typeof Platform.OS);
+  mockSpeak.mockRejectedValue(new VoiceUnavailable('mandarin'));
+  const view = await render(<LookupResult entry={entry} saved={false} onToggleSave={() => {}} />);
+  await fireEvent.press(view.getByLabelText('Play Mandarin'));
+  expect(await view.findByText(/no recording of this/)).toBeTruthy();
+  os.restore();
 });
 
 test('the slow button says what it does', async () => {
