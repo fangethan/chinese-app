@@ -94,6 +94,7 @@ test.each([
   ['sorry, do you speak english here', 'Do you speak English?'],
   ['excuse me wheres the toliet', "Where's the toilet?"], // misspelled too
   ['is there an atm here', 'Is there an ATM nearby?'],
+  ['turn right here', 'Turn right'], // not "turn"
 ])('"%s" finds "%s", extra words and all', (typed, english) => {
   expect(findPhrases(typed).exact?.english).toBe(english);
 });

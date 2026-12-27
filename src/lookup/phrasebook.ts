@@ -74,7 +74,7 @@ function normalise(english: string): string[] {
 }
 
 /** Small words before or after a phrase that don't change it, as normalise() leaves them. */
-const EXTRA = /^(excuse me|(i is )?sorry|ok(ay)?) | ((right|over|in|from) )?here$| ((right|for) )?(now|today|tonight)$| for (me|us)$| thank( you)?$/;
+const EXTRA = /^(excuse me|(i is )?sorry|ok(ay)?) | ((over|in|from) )?here$| ((right|for) )?(now|today|tonight)$| for (me|us)$| thank( you)?$/;
 
 const HAN = /\p{Script=Han}/u;
 const NEGATIVE = new Set(['no', 'not', 'never']);
