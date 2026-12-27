@@ -2,7 +2,7 @@
 jest.setTimeout(30000);
 import { cardMeaning, loadDictionary, segment } from '../../src/lookup/dictionary';
 import { jyutpingOf } from '../../src/lookup/cantonese';
-import { findPhrases } from '../../src/lookup/phrasebook';
+import { findChinese, findPhrases } from '../../src/lookup/phrasebook';
 import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
 
 beforeAll(() => loadDictionary());
@@ -37,6 +37,17 @@ test.each([
   ['call an ambulence', 'Please call an ambulance'],
 ])('"%s" finds "%s"', (typed, english) => {
   expect(findPhrases(typed).exact?.english).toBe(english);
+});
+
+test.each([
+  ['洗手间在哪里', "Where's the toilet?"],
+  ['洗手間在哪裡？', "Where's the toilet?"], // as Taiwan writes it
+  ['洗手間喺邊度', "Where's the toilet?"],
+  ['洗手间喺边度', "Where's the toilet?"], // Cantonese in simplified characters
+  ['可唔可以碌卡', 'Can I pay by card?'],
+  ['洗手間喺樓上', undefined], // only like a phrase
+])('Chinese "%s" finds "%s"', (typed, english) => {
+  expect(findChinese(typed)?.english).toBe(english);
 });
 
 test('lesson phrases are in the phrasebook too, in both languages', () => {

@@ -98,6 +98,23 @@ function load() {
   return (book = { ways, weight: (x) => Math.log(1 + ways.length / (uses.get(x) ?? 1)) });
 }
 
+/** Chinese without its punctuation and spaces. */
+export const bare = (chinese: string) => chinese.replace(/[\p{P}\s]/gu, '');
+
+let byChinese: Map<string, Phrase> | null = null;
+
+/** The phrase whose Mandarin or Cantonese is exactly what was typed, in either character style. Needs loadDictionary() first. */
+export function findChinese(typed: string): Phrase | undefined {
+  const key = (chinese: string) => bare(toSimplified(chinese));
+  if (!byChinese) {
+    byChinese = new Map();
+    for (const p of new Set(load().ways.map((w) => w.phrase))) {
+      for (const k of [key(p.mandarin), key(p.cantonese)]) if (!byChinese.has(k)) byChinese.set(k, p);
+    }
+  }
+  return byChinese.get(key(typed));
+}
+
 const CLOSE = 0.55;
 const MAX_CLOSE = 3;
 

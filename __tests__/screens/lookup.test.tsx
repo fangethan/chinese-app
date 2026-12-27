@@ -140,7 +140,7 @@ test('台灣, as Taiwan writes it, is translated as Traditional Chinese', async 
   let from = '';
   mockTranslate = async (_t, f) => { from = f; return { ok: true, text: 'Taiwan' }; };
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
-  await search(view, '台灣');
+  await search(view, '台灣很大');
   await waitFor(() => expect(from).toBe('zh-Hant'));
 });
 
@@ -164,13 +164,33 @@ test('a Chinese sentence typed in (a sign, a menu) can be heard whole in either 
   expect(view.queryByLabelText('Say it all in Mandarin')).toBeNull();
 });
 
+test('Chinese the dictionary, the lessons or the phrasebook know isn’t left to a translator, unless its exact words are asked for', async () => {
+  const seen: string[] = [];
+  mockTranslate = async (text) => { seen.push(text); return { ok: true, text: 'Can I log in?' }; };
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '停車！');
+  expect(await view.findByLabelText('Play Mandarin')).toBeTruthy();
+  expect(view.getAllByText('停車')).toHaveLength(1); // one card, not the word card and the dictionary's
+  await search(view, '碌卡');
+  expect(await view.findByText('to pay by card')).toBeTruthy();
+  await search(view, '便宜一點'); // the lesson has 便宜一点
+  expect(await view.findByText('a bit cheaper')).toBeTruthy();
+  await search(view, '可唔可以碌卡');
+  expect(await view.findByText('Can I pay by card?')).toBeTruthy();
+  expect(view.getByLabelText('Mandarin phrase')).toBeTruthy();
+  expect(seen).toEqual([]);
+  await fireEvent.press(view.getByText('Not what you meant? Look up my exact words ›'));
+  expect(await view.findByText('Can I log in?')).toBeTruthy();
+  expect(view.queryByLabelText('Mandarin phrase')).toBeNull();
+});
+
 test('photo: lines are listed; tapping one breaks it down', async () => {
-  mockLines = ['皮蛋瘦肉粥', '叉燒飯'];
-  mockTranslate = async () => ({ ok: true, text: 'Century egg and pork congee' });
+  mockLines = ['招牌皮蛋瘦肉粥', '叉燒飯'];
+  mockTranslate = async () => ({ ok: true, text: 'House special congee' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await fireEvent.press(await view.findByText(/Choose photo/));
-  await fireEvent.press(await view.findByText('皮蛋瘦肉粥'));
-  expect(await view.findByText('Century egg and pork congee')).toBeTruthy();
+  await fireEvent.press(await view.findByText('招牌皮蛋瘦肉粥'));
+  expect(await view.findByText('House special congee')).toBeTruthy();
 });
 
 test('photo without Chinese says so', async () => {
