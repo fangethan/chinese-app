@@ -81,6 +81,13 @@ test('walks a 2-item unit to the end, saves it as done and shows a summary', asy
   expect(view.getByText('Back to course')).toBeTruthy();
 });
 
+test('the bar says which question this is and how many there are', async () => {
+  const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen }, { initialUrl: '/unit/tu/play' });
+  expect(await view.findByText('1 / 4')).toBeTruthy();
+  for (let i = 0; i < 3; i++) await answerNext(view);
+  expect(view.getByText('4 / 4')).toBeTruthy();
+});
+
 test('the finish screen leads straight on to the next lesson', async () => {
   const Next = () => <Text>next lesson page</Text>;
   const view = await renderRouter({ index: Home, 'unit/[id]/play': UnitScreen, 'unit/[id]/index': Next }, { initialUrl: '/unit/tu/play' });
