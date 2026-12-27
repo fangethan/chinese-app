@@ -27,7 +27,7 @@ jest.mock('../../src/speech/voice', () => {
 });
 let mockSound: SoundOutcome = { ok: false, reason: 'offline' };
 let mockEvaluation: Evaluation;
-jest.mock('../../src/speech/recognize', () => ({ checkSounds: jest.fn(async () => mockSound) }));
+jest.mock('../../src/speech/recognize', () => ({ checkSounds: jest.fn(async () => mockSound), prepareCheck: jest.fn(async () => {}) }));
 jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => ({ evaluation: mockEvaluation })) }));
 
 const mockSave = jest.fn(async (..._a: unknown[]) => {});

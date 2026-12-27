@@ -34,15 +34,23 @@ function hear(samples: Float32Array, lang: Language, timeoutMs: number): Promise
   });
 }
 
+/** Loads the recognizer (a few seconds) unless it is loaded already. False if it isn't on this phone yet. */
+export async function prepareCheck(lang: Language): Promise<boolean> {
+  if (live?.lang === lang) return true;
+  if (!(await wordCheckOffline())) return false;
+  workerFor(lang);
+  return true;
+}
+
 /**
  * Same as recognize.ts, with SenseVoice running on the phone: nothing is sent anywhere. Like there, it is never told
- * the expected word. The first check after opening the app also loads the recognizer (a few seconds).
+ * the expected word.
  */
 export async function checkSounds(
   wavUri: string, referenceText: string, lang: Language, timeoutMs = 30000,
 ): Promise<SoundOutcome> {
   try {
-    if (!(await wordCheckOffline())) return { ok: false, reason: 'not-downloaded' };
+    if (!(await prepareCheck(lang))) return { ok: false, reason: 'not-downloaded' };
     const { samples } = decodeWav(await readRecording(wavUri));
     return transcriptOutcome(await hear(samples, lang, timeoutMs), referenceText, lang);
   } catch (e) {

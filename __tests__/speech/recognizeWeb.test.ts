@@ -4,7 +4,7 @@ jest.mock('../../src/audio/readRecording', () => ({
   readRecording: async () => jest.requireActual('../../src/audio/encodeWav').encodeWav(new Float32Array(160), 16000),
 }));
 
-import { checkSounds } from '../../src/speech/recognize.web';
+import { checkSounds, prepareCheck } from '../../src/speech/recognize.web';
 
 /** Stands in for public/wordCheck.js: records its setup, then answers each recording. */
 class FakeWorker {
@@ -26,7 +26,16 @@ beforeEach(() => { mockDownloaded = true; });
 test('before the word check is downloaded, says so instead of judging the sounds', async () => {
   mockDownloaded = false;
   expect(await checkSounds('blob:1', '你好', 'mandarin')).toEqual({ ok: false, reason: 'not-downloaded' });
+  await prepareCheck('mandarin');
   expect(FakeWorker.all).toHaveLength(0);
+});
+
+test('getting ready loads the recognizer, and the first check uses that one', async () => {
+  await prepareCheck('mandarin');
+  expect(FakeWorker.all.map((w) => w.setup?.language)).toEqual(['zh']);
+  FakeWorker.answer = { text: '你好' };
+  expect(await checkSounds('blob:1', '你好', 'mandarin')).toMatchObject({ ok: true, heard: '你好' });
+  expect(FakeWorker.all).toHaveLength(1);
 });
 
 test('one recognizer is kept per language, and only one is ever loaded', async () => {

@@ -3,12 +3,13 @@ import { MODEL_FILES } from '../../src/speech/wordCheckModel';
 
 const saved = new Map<string, unknown>();
 const fetched: string[] = [];
+const looked: string[] = [];
 let failAt = '';
 beforeAll(() => {
   // The test setup swaps in its own streams, which don't mix with Node's Response.
   globalThis.TransformStream = jest.requireActual('node:stream/web').TransformStream;
   (globalThis as any).caches = { open: async () => ({
-    match: async (u: string) => saved.get(u),
+    match: async (u: string) => { looked.push(u); return saved.get(u); },
     put: async (u: string, r: Response) => { await r.arrayBuffer(); saved.set(u, r); },
   }) };
   globalThis.fetch = (async (u: string) => {
@@ -29,4 +30,11 @@ test('a download that stops is not "ready", and trying again fetches only what i
   expect(await wordCheckOffline()).toBe(true);
   expect(fetched.map((u) => u.split('/').pop())).toEqual(MODEL_FILES.slice(4));
   expect(Math.max(...progress)).toBeLessThan(100); // only finishing says it's done
+});
+
+test('whether it is saved is told from the last file alone: Safari reads all of every file it looks up', async () => {
+  await downloadWordCheck(() => {});
+  looked.length = 0;
+  expect(await wordCheckOffline()).toBe(true);
+  expect(looked.map((u) => u.split('/').pop())).toEqual(MODEL_FILES.slice(-1));
 });

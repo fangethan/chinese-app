@@ -6,7 +6,7 @@ import type { Outcome } from '../lessons/session';
 import { useRecorder, MicDenied } from '../audio/useRecorder';
 import { readRecording } from '../audio/readRecording';
 import { playUriToEnd, stopPlayback } from '../audio/play';
-import { checkSounds } from '../speech/recognize';
+import { checkSounds, prepareCheck } from '../speech/recognize';
 import { speakModel, speakParts, stopSpeaking, VoiceDidNotStart, VoiceUnavailable } from '../speech/voice';
 import { analyzeAttempt } from '../feedback/analyze';
 import { buildCorrection } from '../feedback/correction';
@@ -229,6 +229,7 @@ export function SpeakPanel({ item, mode = 'say', onResult, once = false, answers
       setPhase({ kind: 'waiting' }); // the microphone can take a moment to start
       await rec.start();
       setPhase({ kind: 'recording' });
+      prepareCheck(lang).catch(() => {}); // gets ready while they speak; if it can't, the check itself says so
     } catch (e) {
       if (e instanceof MicDenied) { setPhase({ kind: 'idle' }); return; }
       logEvent('error', { where: 'record', message: e instanceof Error ? e.message : String(e) });

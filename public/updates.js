@@ -1,6 +1,10 @@
 // Saves HoneyTalk for offline use (sw.js) and switches to a new version by itself, a few seconds after it is opened.
 // Only on the home screen: a lesson in progress is never interrupted, and gets the new version the next time.
 (() => {
+  // When space is low, a phone can clear a web app's saved data, progress included, unless the app asks it not to.
+  // Asked at every opening: at the very first, iPhone says yes but has nowhere to note it yet.
+  // In a browser tab only the big download asks (src/offline/wordCheck.web.ts): some browsers put the question to the person.
+  if (window.matchMedia('(display-mode: standalone)').matches) navigator.storage?.persist?.().catch(() => {});
   const sw = navigator.serviceWorker;
   if (!sw) return;
   const home = new URL('./', document.currentScript.src).pathname;

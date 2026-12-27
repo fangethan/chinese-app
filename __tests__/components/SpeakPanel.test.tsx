@@ -31,7 +31,8 @@ jest.mock('../../src/speech/voice', () => {
 });
 let mockSound: SoundOutcome = { ok: false, reason: 'offline' };
 let mockEvaluation: Evaluation;
-jest.mock('../../src/speech/recognize', () => ({ checkSounds: jest.fn(async () => mockSound) }));
+const mockPrepare = jest.fn(async (..._a: unknown[]) => {});
+jest.mock('../../src/speech/recognize', () => ({ checkSounds: jest.fn(async () => mockSound), prepareCheck: (...a: unknown[]) => mockPrepare(...a) }));
 jest.mock('../../src/feedback/analyze', () => ({ analyzeAttempt: jest.fn(() => ({ evaluation: mockEvaluation })) }));
 
 const mockSave = jest.fn(async (..._a: unknown[]) => {});
@@ -81,6 +82,15 @@ test('say: shows the word and the native voice before speaking; a full pass repo
   expect(view.getByText('▶ Native')).toBeTruthy();
   await attempt(view);
   expect(onResult).toHaveBeenLastCalledWith(expect.objectContaining({ outcome: 'correct', tonesOnly: false }));
+});
+
+test('the sound check gets ready while the person is speaking, not by just opening the exercise', async () => {
+  mockPrepare.mockClear();
+  const view = await screen('say');
+  expect(mockPrepare).not.toHaveBeenCalled();
+  await fireEvent.press(view.getByLabelText('Record'));
+  await view.findByLabelText('Stop recording');
+  expect(mockPrepare.mock.calls).toEqual([['mandarin']]);
 });
 
 test('a failed syllable reports wrong', async () => {
