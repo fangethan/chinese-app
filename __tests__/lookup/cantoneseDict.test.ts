@@ -64,6 +64,7 @@ test('"want to", "pay", "won\'t" and "can\'t" are said the Cantonese way', () =>
 test('everyday answers are said the Cantonese way too', () => {
   expect(cantoneseFor(searchEnglish('where is')[0])).toEqual({ text: '喺邊度', jyutping: 'hai2 bin1 dou6', spoken: true });
   expect(cantoneseFor(searchEnglish('umbrella')[0])).toEqual({ text: '遮', jyutping: 'ze1', spoken: true });
+  expect(cantoneseFor(searchEnglish('hotel')[0])).toEqual({ text: '酒店', jyutping: 'zau2 dim3', spoken: true }); // 飯店 is Taiwan's
   expect(cantoneseFor(searchEnglish('can')[0])).toMatchObject({ text: '可以', jyutping: 'ho2 ji5' }); // 得 comes after a verb, not before
 });
 

@@ -10,7 +10,8 @@ export const unjoined = (text: string) => text.replace(/'(m|re|s|ve|ll|d)\b/g, '
 
 /**
  * What people say for everyday English (several: best first), put first in a search. For what assets/dict/everyday.dict,
- * made from people's translations, doesn't have or gets wrong. Not checked by a native speaker.
+ * made from people's translations, doesn't have or gets wrong. Where Taiwan has its own word it comes first, as in
+ * travelPhrases.ts, then the lessons' one. Not checked by a native speaker.
  */
 export const EVERYDAY_ANSWERS = new Map(`
 okay=行,没问题; alright=好; see you=再见; sorry=对不起; i=我; your=你的; her=她的,她; hers=她的; their=他们的; how is=怎么样; how are=怎么样; what time=几点; how long=多久
@@ -23,19 +24,19 @@ clean=干净,打扫; change=换; broke=打破; broken=坏了; lose=丢; found=�
 turn left=左转; turn right=右转; follow=跟; won=赢; threw=扔; caught=抓; drop=掉; hold=拿; hurt=疼; shower=洗澡; take a photo=拍照; get on=上车; get off=下车
 check in=入住; check out=退房; fall=摔倒; fell=摔倒; grew=长大; chose=选; measure=量; apologise=道歉; greet=打招呼; practise=练习; organise=组织; print=打印; scan=扫描
 charge=充电; record=录音; smoke=抽烟; stole=偷; stolen=偷; cheat=骗; boil=煮; fry=炸; steam=蒸; grill=烤; build=建; built=建; hire=租; swam=游泳; sing=唱歌; plane=飞机
-aeroplane=飞机; suitcase=行李箱; bathroom=洗手间; lift=电梯; stairs=楼梯; metro=地铁; bus=公共汽车,公车; station=车站; bus stop=车站; platform=月台; ferry=渡轮; transfer=转车
+aeroplane=飞机; suitcase=行李箱; bathroom=洗手间; lift=电梯; stairs=楼梯; metro=捷运,地铁; bus=公车,公共汽车; station=车站; bus stop=公车站; platform=月台; ferry=渡轮; transfer=转车
 delay=延误; delayed=延误; seatbelt=安全带; petrol=汽油; timetable=时间表; traffic light=红绿灯; immigration=移民; departure=出发; arrival=到达; boarding=登机; gate=登机口,门
 terminal=航站楼; post office=邮局; police station=警察局; way=路,方法; tour=旅游; booking=预订; deposit=押金; front desk=前台; snack=小吃; shrimp=虾; prawn=虾; crab=螃蟹
-clam=蛤蜊; lamb=羊肉; bacon=培根; hot pot=火锅; kiwi=奇异果; guava=番石榴; lychee=荔枝; durian=榴莲; passionfruit=百香果; dragonfruit=火龙果; pumpkin=南瓜; radish=萝卜
-seaweed=海带; ginger=姜; chilli=辣椒; sauce=酱; oil=油; flavour=味道; yoghurt=酸奶; cereal=麦片; burger=汉堡; fried rice=炒饭; fried noodles=炒面; beef noodles=牛肉面
+clam=蛤蜊; lamb=羊肉; bacon=培根; hot pot=火锅; kiwi=奇异果; guava=芭乐,番石榴; lychee=荔枝; durian=榴莲; passionfruit=百香果; dragonfruit=火龙果; pumpkin=南瓜; radish=萝卜
+seaweed=海带; ginger=姜; chilli=辣椒; sauce=酱; oil=油; flavour=味道; yoghurt=优格,酸奶; cereal=麦片; burger=汉堡; fried rice=炒饭; fried noodles=炒面; beef noodles=牛肉面
 spring roll=春卷; pineapple cake=凤梨酥; shaved ice=刨冰; ice cream=冰淇淋; bubble tea=珍珠奶茶; green tea=绿茶; soy milk=豆浆; orange juice=橙汁; coke=可乐
-drinking water=饮用水; mineral water=矿泉水; alcohol=酒; whisky=威士忌; vegetarian=吃素; allergy=过敏; portion=份; delivery=外卖; takeaway=打包; cafe=咖啡馆
+drinking water=饮用水; mineral water=矿泉水; alcohol=酒; whisky=威士忌; vegetarian=吃素; allergy=过敏; portion=份; delivery=外送,外卖; takeaway=外带,打包; cafe=咖啡馆
 coffee shop=咖啡馆; bill=账单; tissue=纸巾; frozen=冷冻; crispy=脆; tender=嫩; greasy=油腻; oily=油腻; drunk=喝醉; starving=饿; card=卡; discount=打折; sale=打折; bargain=讲价
 exchange=兑换; dress=连衣裙; glasses=眼镜; jewellery=首饰; jewelry=首饰; pyjamas=睡衣; grey=灰色; colour=颜色; department store=百货公司; book shop=书店; bookshop=书店
-hiking=爬山; view=风景; performance=表演; show=表演; theatre=剧院; firework=烟花; centre=中心; harbour=港口; building=大楼; air conditioner=空调; air conditioning=空调
-aircon=空调; fridge=冰箱; kettle=水壶; curtain=窗帘; couch=沙发; wardrobe=衣柜; hairdryer=吹风机; iron=熨斗,铁; rubbish=垃圾; socket=插座; power bank=充电宝; wifi=无线网络
+hiking=爬山; view=风景; performance=表演; show=表演; theatre=剧院; firework=烟花; centre=中心; harbour=港口; building=大楼; air conditioner=冷气,空调; air conditioning=冷气,空调
+aircon=冷气,空调; fridge=冰箱; kettle=水壶; curtain=窗帘; couch=沙发; wardrobe=衣柜; hairdryer=吹风机; iron=熨斗,铁; rubbish=垃圾; socket=插座; power bank=行动电源,充电宝; wifi=无线网络
 photo=照片; pic=照片; signature=签名; pen=笔; tape=胶带; sick=生病,不舒服; ill=生病; pain=疼; fever=发烧; diarrhoea=拉肚子; injured=受伤; motion sickness=晕车; carsick=晕车
-sunburn=晒伤; chemist=药店; painkiller=止痛药; band aid=创可贴; bandaid=创可贴; face mask=口罩; mask=口罩; toilet paper=卫生纸; sanitary pad=卫生巾; pad=卫生巾; baby formula=奶粉
+sunburn=晒伤; chemist=药局,药店; painkiller=止痛药; band aid=创可贴; bandaid=创可贴; face mask=口罩; mask=口罩; toilet paper=卫生纸; sanitary pad=卫生巾; pad=卫生巾; baby formula=奶粉
 conditioner=护发素; teeth=牙齿; feet=脚; later=以后,等一下; after=以后; before=以前; soon=马上; morning=早上; last night=昨晚; holiday=假期; min=分钟; cool=凉快,酷; humid=潮湿
 temperature=温度; star=星星; moon=月亮; women=女人; guy=男生; kid=孩子; mum=妈妈; mom=妈妈; grandfather=爷爷; grandmother=奶奶; uncle=叔叔; aunt=阿姨; family=家人; relative=亲戚
 granddaughter=孙女; coworker=同事; neighbour=邻居; housemate=室友; scam=骗局; news=新闻; great=太好了; nice=好; awesome=棒; fantastic=棒; amazing=了不起; fast=快; quick=快
@@ -48,11 +49,11 @@ faster=快; earlier=早; longer=长; closer=近; get to=到; get home=到家; gr
 are there=有; first time=第一次; lost my=丢; left my=忘记; weather like=天气; going to the=去; nah=不; take a pic=拍照; take a picture=拍照; take photos=拍照
 how's=怎么样; hows=怎么样; fine=好,没事; book a=预订; suck=糟糕; you guys=你们; not=不,没有; let me know=告诉; see a doctor=看医生; wrong way=走错; fan=风扇; remote=遥控器; tie=领带
 closet=衣柜; difficulty=困难; function=功能; off=关; up=上; into=进; over=超过; adapter=适配器; pizza=披萨; sweet and sour=糖醋; hungover=宿醉; host=主人; of course=当然
-excuse me=不好意思,请问; how come=为什么; like this=喜欢,这样; scooter=摩托车; swimsuit=泳衣; kidney=肾; rash=皮疹; fracture=骨折; itchy=痒; pavement=人行道; footpath=人行道
+excuse me=不好意思,请问; how come=为什么; like this=喜欢,这样; scooter=机车,摩托车; swimsuit=泳衣; kidney=肾; rash=皮疹; fracture=骨折; itchy=痒; pavement=人行道; footpath=人行道
 favour=帮忙; cosy=舒适; humour=幽默; behaviour=行为; aren't=不是; don't=不,不要; doesn't=不; didn't=没,没有; isn't=不是; can't=不能; won't=不会; there's=有; some=一些; a few=几个
 at=在; in=在; for=给; may i get=我要; can i get=我要; can i have=我要; could i get=我要; could i have=我要; may i have=我要; i would like=我要; i'd like=我要; i want=我要
 i will have=我要; i'll have=我要; less ice=少冰; little ice=少冰; light ice=少冰; no ice=去冰; without ice=去冰; less sugar=少糖; less sweet=少糖; light sugar=少糖
-half sugar=半糖; half sweet=半糖; no sugar=无糖; sugar free=无糖; without sugar=无糖; take away=打包; take out=打包; how much=多少钱; how much is it=多少钱
+half sugar=半糖; half sweet=半糖; no sugar=无糖; sugar free=无糖; without sugar=无糖; take away=外带,打包; take out=外带,打包; how much=多少钱; how much is it=多少钱
 how much is this=多少钱; do not=不,不要; does not=不; did not=没,没有; cannot=不能; can not=不能; will not=不会; pay for=付钱; where is=在哪里; where's=在哪里; where are=在哪里
 wheres=在哪里; how far=多远; how far is=多远; too expensive=太贵了; a lot=很多; a lot of=很多; lots of=很多; many=很多; favourite=最喜欢的; favorite=最喜欢的; yours=你的; his=他的
 our=我们的; ours=我们的; theirs=他们的; let's=我们; lets=我们; i don't know=不知道; don't know=不知道; idk=不知道; dunno=不知道; don't forget=别忘了; are you free=你有空吗
@@ -63,15 +64,19 @@ sister=姐姐,妹妹; brother=哥哥,弟弟; next month=下个月; feel dizzy=�
 something=东西; this one=这个; that one=那个; which one=哪个; hes=他; theyre=他们; theres=有; rap=说唱; interpret=口译,翻译; speaker=音箱; tablet=平板电脑,药片; hip=臀部; zip=拉链
 mortgage=房贷; defence=防守; honour=荣誉; humidity=湿度; bonus=奖金; spicy=辣; straw=吸管; sandals=凉鞋; perfume=香水; tampon=卫生棉条; hostel=青年旅舍; cable=电缆; drizzle=小雨
 steep=陡; outdated=过时; swollen=肿; knives=刀; wolves=狼; comedy=喜剧; gallery=画廊; expression=表情; sticky=黏; cruise=游轮; jetlag=时差; wet wipes=湿巾; loyal=忠诚
-look tired=累; father=爸爸,父亲; mother=妈妈,母亲; angry=生气; sad=难过; britain=英国; hotel=酒店,旅馆; better=更好; sometimes=有时候; feel=觉得,感觉; east=东,东边; west=西,西边
+look tired=累; father=爸爸,父亲; mother=妈妈,母亲; angry=生气; sad=难过; britain=英国; hotel=饭店,酒店,旅馆; better=更好; sometimes=有时候; feel=觉得,感觉; east=东,东边; west=西,西边
 south=南,南边; north=北,北边; all right=好; bye=再见,拜拜; porridge=粥; congee=粥; umbrella=雨伞,伞; walk=走路,走; vegetable=蔬菜,菜; my=我的; mine=我的; thing=东西,事情
 test=考试,测试; hi=你好,嗨; snow=下雪,雪; milk=牛奶; juice=果汁
+taxi=计程车,出租车; cab=计程车,出租车; subway=捷运,地铁; mrt=捷运; metro station=捷运站; subway station=捷运站; mrt station=捷运站; air con=冷气,空调; ac=冷气,空调
+pharmacy=药局,药店; drugstore=药局,药店; convenience store=便利商店,便利店; atm=提款机,取款机; plastic bag=塑胶袋,塑料袋; guesthouse=民宿; takeout=外带,打包; dine in=内用
+eat in=内用; for here=内用; bento=便当; lunch box=便当; fries=薯条; chips=薯条,薯片; instant noodles=泡面,方便面; potato=马铃薯,土豆; pineapple=凤梨,菠萝; cheese=起司,奶酪
+yogurt=优格,酸奶; insect repellent=防蚊液; mosquito repellent=防蚊液; bug spray=防蚊液
 `.trim().split(/[;\n]/).map((row): [string, string[]] => {
   const [english, chinese] = row.trim().split('=');
   return [english, chinese.split(',')];
 }));
 
-/** Answers above with an entry of their own: the dictionaries have none, or mean something else by it (坏了 "shoot!"). */
+/** Answers above with an entry of their own: the dictionaries have none, or start with something else (坏了 "shoot!"). */
 export const OWN_ENTRIES = new Map([
   ['我要', '我要', 'wo3 yao4', "I want; I'll have"],
   ['少冰', '少冰', 'shao3 bing1', 'less ice'],
@@ -105,6 +110,11 @@ export const OWN_ENTRIES = new Map([
   ['更糟', '更糟', 'geng4 zao1', 'worse'],
   ['最差', '最差', 'zui4 cha4', 'worst'],
   ['卤肉饭', '滷肉飯', 'lu3 rou4 fan4', 'braised pork on rice'],
+  ['公车站', '公車站', 'gong1 che1 zhan4', 'bus stop'],
+  ['捷运站', '捷運站', 'jie2 yun4 zhan4', 'metro station'],
+  ['饭店', '飯店', 'fan4 dian4', 'hotel'],
+  ['机车', '機車', 'ji1 che1', 'scooter'],
+  ['便当', '便當', 'bian4 dang1', 'lunch box, bento'],
 ].map(([simplified, traditional, pinyin, english]) => [simplified, { simplified, traditional, pinyin, english: [english] }]));
 
 /** The everyday reading of common characters that have several (CC-CEDICT lists the rarer one first for some). */

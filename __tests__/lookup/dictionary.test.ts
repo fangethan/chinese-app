@@ -3,6 +3,7 @@ jest.setTimeout(30000);
 import * as fs from 'fs';
 import * as path from 'path';
 import { EVERYDAY_ANSWERS, OWN_ENTRIES } from '../../src/lookup/coreWords';
+import { TRAVEL_PHRASES } from '../../src/lookup/travelPhrases';
 import { cardMeaning, loadDictionary, searchEnglish, lookupChinese, segment, toSimplified } from '../../src/lookup/dictionary';
 
 beforeAll(async () => { await loadDictionary(); });
@@ -216,6 +217,18 @@ test.each([
   ['tickets', '票'], ['notes', '笔记'], ['cherries', '樱桃'], ['asked', '问'], ['running', '跑'], ['hoping', '希望'], ['went', '去'],
 ])('"%s" finds what people say, %s, not a rarer word that can mean it', (q, want) => {
   expect(first(q)).toBe(want);
+});
+
+test.each([
+  ['metro', "Where's the metro station?"], ['bus', "Where's the bus stop?"], ['taxi', 'Where can I get a taxi?'], ['hotel', 'Please take me to the hotel'],
+  ['takeaway', 'To take away'], ['air con', "The air conditioning isn't working"], ['convenience store', 'Is there a convenience store nearby?'],
+  ['atm', 'Is there an ATM nearby?'], ['pharmacy', 'Is there a pharmacy nearby?'],
+])('"%s" on its own is Taiwan\'s word, the one the phrasebook uses in "%s"', (word, phrase) => {
+  expect(TRAVEL_PHRASES.find(([ways]) => ways[0] === phrase)![1]).toContain(searchEnglish(word)[0].traditional);
+});
+
+test('a potato is 马铃薯 first: 土豆 is a peanut in Taiwan', () => {
+  expect(searchEnglish('potatoes', 2).map((e) => e.simplified)).toEqual(['马铃薯', '土豆']);
 });
 
 test.each([['symptom', '症状'], ['cartoon', '漫画'], ['living-room', '客厅']])('without an everyday answer, "%s" finds the word people use most, %s', (q, want) => {
