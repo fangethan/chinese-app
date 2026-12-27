@@ -50,6 +50,33 @@ test.each([
   expect(findChinese(typed)?.english).toBe(english);
 });
 
+// Sentences people really wrote, which used to get a phrase that says something else.
+test.each([
+  'i want to go', 'you have to go', 'do you have to go', // not "to go" (takeaway)
+  "it's spicy", "it's far from here", 'this seat is taken', 'there is a fork', 'the hospital is near here', // said, not asked
+  'am i pregnant', 'is it too spicy', 'do i have a fever', // asked, not said
+  'can you give me a lift', 'do this', 'i lost', 'be good', 'see you', 'where is the coffee', 'what does this do', 'what can i get you',
+])('"%s" is left to the translator', (typed) => {
+  expect(findPhrases(typed).exact?.english).toBeUndefined();
+});
+
+test.each([
+  ['Excuse me.', 'Excuse me'], // not the lessons' "Waiter!"
+  ["I'd like some help, please", 'Can you help me?'], // not "Help!"
+  ['can we get some help', 'Can you help me?'],
+  ["I'd like to go there", 'I want to go there'],
+  ["I don't speak Chinese", "I don't speak Chinese"],
+  ['does anyone here speak english', 'Does anyone speak English?'],
+  ["it's too big", "It's too big"],
+  ['May I sit here?', 'Can I sit here?'], // "yes" to "Is anyone sitting here?" would mean no
+  ['my phone is dead', 'My phone is dead'],
+  ["i'm locked out of my room", "I'm locked out of my room"],
+  ['i just threw up', 'I threw up'],
+  ['i was robbed', 'I was robbed'],
+])('"%s" finds its own phrase, "%s"', (typed, english) => {
+  expect(findPhrases(typed).exact?.english).toBe(english);
+});
+
 test('lesson phrases are in the phrasebook too, in both languages', () => {
   expect(findPhrases('nice to meet you').exact).toEqual({ english: 'Nice to meet you.', mandarin: '很高兴认识你', cantonese: expect.stringMatching(/識/) });
 });

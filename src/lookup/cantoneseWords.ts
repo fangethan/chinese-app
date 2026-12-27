@@ -16,6 +16,8 @@ export const CANTONESE_READINGS: Record<string, string> = {
   用下: 'jung6 haa5',
   悠遊卡: 'jau4 jau4 kaat1',
   坐喺: 'co5 hai2',
+  坐呢度: 'co5 ni1 dou6',
+  房外面: 'fong2 ngoi6 min6',
   坐船: 'co5 syun4',
   坐巴士: 'co5 baa1 si2',
   坐的士: 'co5 dik1 si2',
