@@ -9,7 +9,7 @@ import { useTheme } from '../../ui/theme';
 
 /**
  * Dev only, opened by URL (sheng://dev/backtranslate?lang=…): Apple's translator turns every course line back into
- * English, saved to Documents for scripts/pull-backtranslations.sh (sentence checks, design 2026-12-14).
+ * English, saved to Documents for scripts/pull-backtranslations.sh, to compare it with Tencent's (content-checks/).
  */
 export default function BackTranslateScreen() {
   const t = useTheme();

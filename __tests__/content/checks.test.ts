@@ -13,7 +13,6 @@ test('course lines: every word, phrase, conversation line and story line, each o
   expect(lines.length).toBeGreaterThan(1500);
 });
 
-
 test('meaning agrees when the two Englishes share a content word', () => {
   expect(meaningAgrees('I want to buy this.', "I'd like to buy this.")).toBe(true);
   expect(meaningAgrees('Hello', 'Hello!')).toBe(true);
@@ -44,26 +43,32 @@ describe('sentenceCheckFailures', () => {
     { id: 's', text: '我想喝茶', english: "I'd like some tea" },
     { id: 'a', text: '喝茶' },
   ];
-  const apple = { w: { text: '茶', apple: 'Tea' }, s: { text: '我想喝茶', apple: 'I want to drink tea' }, a: { text: '喝茶', apple: 'Drink tea' } };
+  const tencent = { w: { text: '茶', tencent: 'Tea' }, s: { text: '我想喝茶', tencent: 'I want to drink tea' } };
   const review = { s: { text: '我想喝茶', verdict: 'ok' }, a: { text: '喝茶', verdict: 'ok' } };
 
   test('passes when every line is checked and agrees', () => {
-    expect(sentenceCheckFailures(lines, apple, {}, review, never)).toEqual([]);
+    expect(sentenceCheckFailures(lines, tencent, {}, review, never)).toEqual([]);
   });
   test('a line edited after it was checked fails (stale text)', () => {
-    expect(sentenceCheckFailures([{ ...lines[1], text: '我想喝咖啡' }], apple, {}, review, never)).toEqual([
+    expect(sentenceCheckFailures([{ ...lines[1], text: '我想喝咖啡' }], tencent, {}, review, never)).toEqual([
       expect.stringMatching(/^s: not back-translated/), expect.stringMatching(/^s: not reviewed/),
     ]);
   });
   test('a meaning mismatch fails unless a person wrote it or a ruling explains it', () => {
-    const bad = { ...apple, s: { text: '我想喝茶', apple: 'The Don River' } };
+    const bad = { ...tencent, s: { text: '我想喝茶', tencent: 'The Don River' } };
     expect(sentenceCheckFailures(lines, bad, {}, review, never)).toEqual([expect.stringMatching(/^s: meaning differs/)]);
     expect(sentenceCheckFailures(lines, bad, { s: { text: '我想喝茶', tatoeba: 1, english: [] } }, review, never)).toEqual([]);
     expect(sentenceCheckFailures(lines, bad, {}, { ...review, s: { text: '我想喝茶', verdict: 'ruling: fine' } }, never)).toEqual([]);
     expect(sentenceCheckFailures(lines, bad, {}, review, (l) => l.id === 's')).toEqual([]);
   });
+  test('an open turn is reviewed but not compared: its English says what to do, not what the line means', () => {
+    const open = courseLines('mandarin').find((l) => l.id === 'm1-u9-d2')!;
+    expect(open.english).toBe("Say what you'd like to eat.");
+    expect(sentenceCheckFailures([open], {}, {}, { [open.id]: { text: open.text, verdict: 'ok' } }, never)).toEqual([]);
+    expect(sentenceCheckFailures([open], {}, {}, {}, never)).toEqual([expect.stringMatching(/not reviewed/)]);
+  });
   test('words need no review entry; answers and sentences do', () => {
-    expect(sentenceCheckFailures(lines, apple, {}, { s: review.s }, never)).toEqual([expect.stringMatching(/^a: not reviewed/)]);
+    expect(sentenceCheckFailures(lines, tencent, {}, { s: review.s }, never)).toEqual([expect.stringMatching(/^a: not reviewed/)]);
   });
 });
 
