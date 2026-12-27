@@ -2,24 +2,23 @@ import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { File, Paths } from 'expo-file-system';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { onTranslateTask } from 'expo-translate-text';
 import { courseLines } from '../../content/checks';
-import { cantoneseCode, translate } from '../../lookup/translate';
+import { cantoneseCode, translate, translationInstalled } from '../../lookup/translate';
 import type { Language } from '../../types';
 import { useTheme } from '../../ui/theme';
 
 /**
  * Dev only, opened by URL (sheng://dev/backtranslate?lang=…); starts by itself, so the Mac can run it. Apple's
- * translator turns every course line back into English, saved to Documents for scripts/pull-backtranslations.sh, to
- * compare it with Tencent's (content-checks/).
+ * translator turns every course line back into English, to compare it with Tencent's (content-checks/). Saved to
+ * Documents as it goes, with how far it is, for scripts/pull-backtranslations.sh.
  */
 export default function BackTranslateScreen() {
   const t = useTheme();
   const lang = useLocalSearchParams<{ lang: string }>().lang === 'cantonese' ? 'cantonese' : 'mandarin';
   const [status, setStatus] = useState('Starting…');
 
-  useEffect(() => {
-    translateAll(lang, setStatus).catch((e: unknown) => setStatus(`Couldn’t finish: ${e instanceof Error ? e.message : String(e)}`));
-  }, [lang]);
+  useEffect(() => { void translateAll(lang, setStatus); }, [lang]);
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
@@ -30,25 +29,33 @@ export default function BackTranslateScreen() {
   );
 }
 
+/** Lines sent at once: one at a time is several times slower. */
+const BATCH = 50;
+
 async function translateAll(lang: Language, setStatus: (status: string) => void) {
-  const from = lang === 'mandarin' ? 'zh-Hans' : (await cantoneseCode()) ?? 'zh-Hant';
-  const lines = courseLines(lang);
-  const results: Record<string, { text: string; apple: string }> = {};
-  const failed: string[] = [];
-  for (const [i, line] of lines.entries()) {
-    const r = await translate(line.text, from, 'en');
-    if (!r.ok && r.reason !== 'error') {
-      setStatus(`Apple’s translator can’t do this yet (${r.reason}): download the language first (Look it up → Download).`);
-      return;
+  const texts = [...new Set(courseLines(lang).map((l) => l.text))];
+  const apple: Record<string, string> = {};
+  const save = (status: string) => {
+    setStatus(status);
+    new File(Paths.document, `backtranslate-${lang}.json`).write(`${JSON.stringify({ status, apple }, null, 1)}\n`);
+  };
+  try {
+    const from = lang === 'mandarin' ? 'zh-Hans' : (await cantoneseCode()) ?? 'zh-Hant';
+    if (!(await translationInstalled(from, 'en'))) { save(`Download ${from} first (Look it up → Download).`); return; }
+    for (let i = 0; i < texts.length; i += BATCH) {
+      save(`${i} of ${texts.length}`);
+      const batch = texts.slice(i, i + BATCH);
+      // One line it can't do fails them all: then one by one, leaving out only that line.
+      const all = await onTranslateTask({ input: batch, sourceLangCode: from, targetLangCode: 'en' }).then((r) => r.translatedTexts as string[], () => []);
+      for (const [j, text] of batch.entries()) {
+        const r = all[j] ? { ok: true as const, text: all[j] } : await translate(text, from, 'en');
+        if (r.ok) apple[text] = r.text;
+      }
     }
-    // A hiccup on one line skips it (left unchecked, so the gate reports it) rather than losing the whole run.
-    if (r.ok) results[line.id] = { text: line.text, apple: r.text };
-    else failed.push(line.id);
-    if (i % 25 === 0) setStatus(`${i + 1} of ${lines.length}`);
+    save(`Done: ${Object.keys(apple).length} of ${texts.length} lines (${from} → en).`);
+  } catch (e) {
+    save(`Couldn’t finish: ${e instanceof Error ? e.message : String(e)}`);
   }
-  const sorted = Object.fromEntries(Object.keys(results).sort().map((id) => [id, results[id]]));
-  new File(Paths.document, `backtranslate-${lang}.json`).write(`${JSON.stringify(sorted, null, 1)}\n`);
-  setStatus(`Done: ${Object.keys(results).length} lines (${from} → en), ${failed.length} failed${failed.length ? ` (${failed.slice(0, 5).join(', ')}…)` : ''}. Pull them with scripts/pull-backtranslations.sh ${lang}.`);
 }
 
 const styles = StyleSheet.create({ page: { padding: 20, gap: 14 } });
