@@ -25,10 +25,13 @@ async function open({ path = HOME, installed = true } = {}) {
     visibilityState: 'visible',
     addEventListener: (e: string, f: () => void) => { page[e] = f; },
   };
-  new Function('navigator', 'location', 'document', code)(navigator, location, document);
+  const moves: Listeners = {};
+  const window = { navigation: { addEventListener: (e: string, f: () => void) => { moves[e] = f; } } };
+  new Function('navigator', 'location', 'document', 'window', code)(navigator, location, document, window);
   await Promise.resolve();
   const downloaded = () => { found.updatefound(); app.waiting = waiting; progress.statechange(); };
-  return { app, waiting, location, register, downloaded, takesOver: () => on.controllerchange(), comesBack: () => page.visibilitychange() };
+  const goTo = (to: string) => { location.pathname = to; moves.currententrychange(); };
+  return { app, waiting, location, register, downloaded, goTo, takesOver: () => on.controllerchange(), comesBack: () => page.visibilitychange() };
 }
 
 test('on the home screen a new version is used as soon as it has downloaded', async () => {
@@ -46,6 +49,15 @@ test('a lesson is not interrupted; back on the home screen the new version is us
   expect(t.waiting.postMessage).not.toHaveBeenCalled();
   t.location.pathname = HOME;
   t.comesBack();
+  expect(t.waiting.postMessage).toHaveBeenCalledTimes(1);
+});
+
+test('a new version that arrives on another tab is used on going back to the home screen', async () => {
+  const t = await open();
+  t.goTo('/chinese-app/lookup');
+  t.downloaded();
+  expect(t.waiting.postMessage).not.toHaveBeenCalled();
+  t.goTo(HOME);
   expect(t.waiting.postMessage).toHaveBeenCalledTimes(1);
 });
 

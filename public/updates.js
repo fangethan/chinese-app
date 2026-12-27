@@ -13,6 +13,7 @@
   sw.register(`${home}sw.js`).then((app) => {
     const useNew = () => { if (app.waiting && onHome()) app.waiting.postMessage('use now'); };
     app.addEventListener('updatefound', () => app.installing.addEventListener('statechange', useNew));
+    window.navigation?.addEventListener('currententrychange', useNew); // back on the home screen
     // iOS can keep the app open in the background for days, so look again each time it comes back.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
