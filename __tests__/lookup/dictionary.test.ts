@@ -153,3 +153,54 @@ test('"where" stays one word: 在 + 哪里, not 在哪 + 里 ("lining")', () => 
   expect(segment('洗手间在哪里').map((s) => s.word)).toEqual(['洗手间', '在', '哪里']);
   expect(segment('捷運站在哪裡').map((s) => s.word)).toEqual(['捷運', '站', '在', '哪裡']);
 });
+
+test('word cards say what a word means in everyday sentences, not its rarest sense', () => {
+  const cards = (text: string, lang: 'mandarin' | 'cantonese') =>
+    Object.fromEntries(segment(text).filter((s) => s.entry).map((s) => [s.word, cardMeaning(s.entry!, [], lang)]));
+  expect(cards('别担心，告诉我', 'mandarin')).toMatchObject({ 别: "don't", 告诉: 'to tell' }); // "to leave", "to press charges"
+  expect(cards('我和朋友去店里', 'mandarin')).toMatchObject({ 和: 'and, with', 店: 'shop', 里: 'inside' }); // "sum", "inn", "lining"
+  expect(cards('让我跟你们老板说', 'mandarin')).toMatchObject({ 让: 'to let, to make', 跟: 'with, like' }); // "to yield", "heel"
+  expect(cards('我同朋友仲喺度', 'cantonese')).toMatchObject({ 同: 'and, with', 仲: 'still, also' }); // "like", "second month of a season"
+  expect(cards('佢話食晒㗎', 'cantonese')).toMatchObject({ 話: 'to say', 晒: 'all', 㗎: 'adds emphasis' }); // "dialect", "to shine on", an insult
+  expect(cards('等吓', 'cantonese')).toMatchObject({ 吓: 'a bit' }); // "to scare"
+  expect(cards('曬，嚇', 'cantonese')).toEqual({ 曬: 'to shine on', 嚇: 'to scare' }); // still their own words
+});
+
+test('Taiwan and its cities stay whole after 去, 来 and 在', () => {
+  const words = (text: string) => segment(text).map((s) => s.word);
+  expect(words('我第一次来台湾')).toEqual(['我', '第一次', '来', '台湾']); // not 来台 "to come to Taiwan" + 湾 "bay"
+  expect(words('怎么去台中')).toEqual(['怎么', '去', '台中']);
+  expect(words('我喺台北')).toEqual(['我', '喺', '台北']);
+  expect(words('去台灣')).toEqual(['去', '台灣']); // how it's written there; the dictionary only has 臺灣
+  expect(words('在櫃台')).toEqual(['在', '櫃台']);
+  expect(words('十分钟')).toEqual(['十', '分钟']); // not 十分 "very"
+  expect(words('这里在哪儿')).toEqual(['这里', '在', '哪儿']); // not 儿 "child"
+});
+
+test('two words that only look like a dictionary word stay two', () => {
+  const words = (text: string) => segment(text).map((s) => s.word);
+  expect(words('我想开一个账户')).toEqual(['我', '想', '开', '一个', '账户']); // not 想开 "to get over it"
+  expect(words('喝點水')).toEqual(['喝', '點', '水']); // not 點水 "to skim"
+  expect(words('明天见')).toEqual(['明天', '见']); // not a joke about undigested mushrooms
+  expect(words('你有时间吗')).toEqual(['你', '有', '时间', '吗']); // not 有时 "sometimes" + 间 "between"
+});
+
+test('a name’s card is the name, without who or what it is', () => {
+  expect(cardMeaning(lookupChinese('悉尼')[0])).toBe('Sydney'); // "Sydney, capital of New South Wales, Australia"
+  expect(cardMeaning(lookupChinese('王明')[0])).toBe('Wang Ming');
+  expect(cardMeaning(lookupChinese('廟街')[0])).toBe('Temple Street'); // "noun; Temple Street, a street in Kowloon"
+});
+
+test('a card has no full stop', () => {
+  expect(cardMeaning(lookupChinese('銀包')[0])).toBe('a purse or wallet');
+});
+
+test('everyday characters show their everyday reading, one syllable at a time', () => {
+  expect(['雨', '卡', '处'].map((c) => lookupChinese(c)[0].pinyin)).toEqual(['yu3', 'ka3', 'chu4']); // not yù "to rain", qiǎ "to block", chǔ
+  expect(lookupChinese('我們的')[0].pinyin).toBe('wo3 men5 de5'); // CC-Canto has "wo3men5 de5"
+});
+
+test('an insult is never a card’s meaning', () => {
+  expect(cardMeaning(lookupChinese('戲子')[0])).toBe('actor'); // first "(derog.) opera singer"
+  expect(cardMeaning(lookupChinese('㗎')[0], [], 'mandarin')).toBeNull(); // "a derogatory way to address someone who is Japanese"
+});

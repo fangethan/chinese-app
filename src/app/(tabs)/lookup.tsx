@@ -135,7 +135,7 @@ export default function Lookup() {
     setBusy(true);
     try {
       await loadDictionary();
-      const hasTrad = segment(text).some((x) => x.entry && x.entry.traditional === x.word && x.entry.simplified !== x.word);
+      const hasTrad = segment(text).some((x) => x.entry && !x.number && x.entry.simplified !== x.word);
       const from = hasTrad ? 'zh-Hant' : 'zh-Hans';
       const english = await translate(text, from, 'en');
       if (id !== request.current) return;

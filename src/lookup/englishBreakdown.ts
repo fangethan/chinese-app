@@ -38,9 +38,12 @@ const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to'
 
 const MAX_PHRASE = 4;
 
-/** The meaningful words typed (3+ letters, no filler), lowercase: what a word card's meaning may match. */
+/**
+ * The meaningful words typed (3+ letters, no filler), lowercase: what a word card's meaning may match. Not "like" and
+ * "your", which 同 "and" and 高 "tall" can also mean.
+ */
 export function meaningWords(english: string): string[] {
-  return (english.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !SKIP.has(w));
+  return (english.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter((w) => !SKIP.has(w) && w !== 'like' && w !== 'your');
 }
 
 export function breakDownEnglish(text: string): EnglishPiece[] {

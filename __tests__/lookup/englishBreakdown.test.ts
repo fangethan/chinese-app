@@ -73,4 +73,5 @@ test('"Did you mean" suggests a name with its capital, even when typed in lowerc
 test('the words a card may match are the meaningful ones typed: no filler like "the", "with", "please"', () => {
   expect(meaningWords('1 chicken with the rice please')).toEqual(['chicken', 'rice']);
   expect(meaningWords('1 Peach Oolong Milk Tea')).toEqual(['peach', 'oolong', 'milk', 'tea']);
+  expect(meaningWords("I'd like your best tea")).toEqual(['best', 'tea']); // 同 "and" isn't "like", nor 高 "tall" "your"
 });
