@@ -35,6 +35,7 @@ const REWRITE: [RegExp, string][] = [
   [/\bi'?ve\b/g, 'i have'],
   [/\bi have lost\b/g, 'i lost'],
   [/\b(this|that) one\b/g, '$1'],
+  [/\b(there|any|some|enough|me) room\b/g, '$1 space'], // not "a room"
   [/\b1\b/g, 'one'],
   [/\b2\b/g, 'two'],
   [/\b3\b/g, 'three'],
@@ -61,6 +62,7 @@ const REWRITE: [RegExp, string][] = [
   [/^(can (i|we) (have|get)|can you give me|(i|we) will have|give me) (?!to\b)/, 'i want '],
   [/^i want (?!to\b|help\b)/, ''],
   [/^(is there|(have )?you got)\b/, 'you have'],
+  [/^(you have .+) nearby$/, '$1'],
   [/\b(bathroom|restroom|washroom|loo|wc)s?\b/g, 'toilet'],
   [/\b(mrt|subway|underground)\b/g, 'metro'],
   [/\bcab\b/g, 'taxi'],
@@ -70,6 +72,9 @@ function normalise(english: string): string[] {
   const text = REWRITE.reduce((s, [from, to]) => s.replace(from, to), english.toLowerCase());
   return text.split(' ').filter(Boolean).map((w) => (w.length > 3 ? w.replace(/([^s])s$/, '$1') : w));
 }
+
+/** Small words before or after a phrase that don't change it, as normalise() leaves them. */
+const EXTRA = /^(excuse me|(i is )?sorry|ok(ay)?) | ((right|over|in|from) )?here$| ((right|for) )?(now|today|tonight)$| for (me|us)$| thank( you)?$/;
 
 const HAN = /\p{Script=Han}/u;
 const NEGATIVE = new Set(['no', 'not', 'never']);
@@ -153,6 +158,12 @@ export function findPhrases(typed: string): { exact?: Phrase; close: Phrase[] } 
   }
   const order = !exact && !single && findOrder(typed);
   if (order) exact = { ...order, mandarin: toSimplified(order.taiwan) };
+  // One at a time, only while nothing matches: "Can I leave my luggage here today?" needs its "here".
+  for (let said = words.join(' '); !exact && EXTRA.test(said);) {
+    said = said.replace(EXTRA, '');
+    // "Why now?" isn't "Why?", and "good, thanks" isn't "so good" (delicious)
+    if (!/^(why|good)$/.test(said)) exact = exactly(normalise(said).join(' '));
+  }
   if (exact || !words.length) return { exact, close: [] };
 
   const total = (list: string[]) => list.reduce((n, w) => n + weight(w), 0);
