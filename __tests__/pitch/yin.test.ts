@@ -25,6 +25,17 @@ test('a voice that goes rough at the top of a rise is still read as rising, not 
   expect(median(v.slice(-8))).toBeGreaterThan(240);
 });
 
+test('a bright, breathy vowel does not hide the pitch under it', () => {
+  // A loud 叫 (jiào): half of its loudness is a hiss high above the voice, and the app said "I didn't hear you".
+  const word = synth(0.3, (t) => 180 - 250 * t);
+  let seed = 1;
+  const noise = word.map(() => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5);
+  const v = voiced(trackPitch(word.map((x, i) => x + noise[i] - (noise[i - 1] ?? 0)), 16000));
+  expect(v.length).toBeGreaterThan(20);
+  expect(median(v.slice(0, 5))).toBeCloseTo(170, -1);
+  expect(median(v.slice(-5))).toBeCloseTo(115, -1);
+});
+
 test('a moment that is read far too low does not pull the rest of the rise down with it', () => {
   // A native 麻: 231 Hz, a crackle read as 87, then 265 rising to 302.
   const v = voiced(trackPitch(synth(0.6, (t) => (t < 0.25 ? 231 : t < 0.3 ? 87 : 265 + 100 * (t - 0.3))), 16000));

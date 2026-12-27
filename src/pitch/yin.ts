@@ -33,6 +33,18 @@ function joinOctaves(frames: PitchFrame[]): PitchFrame[] {
   return frames.map((f, i) => (f.hz === null ? f : { ...f, hz: f.hz * 2 ** shift[i] }));
 }
 
+/** The pitch is in the low part of a voice. The bright part of a vowel (the "ee" in 叫) can be too rough to show it. */
+const SMOOTH_S = 0.00125;
+
+function lowPart(samples: Float32Array, sampleRate: number): Float32Array {
+  const width = Math.round(SMOOTH_S * sampleRate);
+  let sum = 0;
+  return samples.map((x, i) => {
+    sum += x - (samples[i - width] ?? 0);
+    return sum / width;
+  });
+}
+
 /** YIN pitch tracker (de Cheveigné & Kawahara 2002). Returns one frame per hop. */
 export function trackPitch(samples: Float32Array, sampleRate: number, opts: PitchOptions = {}): PitchFrame[] {
   const { frameMs = 40, hopMs = 10, minHz = 70, maxHz = 500, threshold = 0.15 } = opts;
@@ -48,6 +60,7 @@ export function trackPitch(samples: Float32Array, sampleRate: number, opts: Pitc
   const loudness = starts.map((s) => Math.sqrt(samples.subarray(s, s + frame).reduce((sum, x) => sum + x * x, 0) / frame));
   // The faint sound left after a word isn't voice. A soft voice is: what counts is how loud this recording gets.
   const quiet = Math.max(0.003, 0.1 * Math.max(...loudness));
+  const low = lowPart(samples, sampleRate);
 
   for (const [n, start] of starts.entries()) {
     const t = (start + frame / 2) / sampleRate;
@@ -57,7 +70,7 @@ export function trackPitch(samples: Float32Array, sampleRate: number, opts: Pitc
     for (let tau = 1; tau <= tauMax; tau++) {
       let sum = 0;
       for (let i = 0; i < W; i++) {
-        const diff = samples[start + i] - samples[start + i + tau];
+        const diff = low[start + i] - low[start + i + tau];
         sum += diff * diff;
       }
       d[tau] = sum;
