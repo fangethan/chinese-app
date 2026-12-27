@@ -5,15 +5,16 @@
   python3 -I scripts/build-voice.py texts.json WORK pack mandarin en
   python3 -I scripts/build-voice.py texts.json WORK pack cantonese    # its clips come from scripts/speak-cantonese.py
 
-A person's recording is used wherever there is one. The rest is made by Kokoro. Each clip is listened to by SenseVoice
-and the pitch of its last syllable is measured: one that's misheard or ends on the wrong tone is made again another way,
-and the best is kept (heard-*.json in WORK lists the leftovers).
+A person's recording is used wherever there is one. The rest is made by Kokoro. Each clip is listened to by SenseVoice, also
+as the app will play it, and the pitch of its last syllable is measured: one that's misheard or ends on the wrong tone is
+made again another way, and the best is kept (heard-*.json in WORK lists the leftovers).
 
 WORK holds the free sources: kokoro-multi-lang-v1_1 (sherpa-onnx's tts-models release), sense-voice (model.onnx and
 tokens.txt, from its asr-models release) and audio-cmn (github.com/hugolpz/audio-cmn).
 Needs: pip install sherpa-onnx numpy soundfile lameenc pypinyin pyworld
 """
 import hashlib
+import io
 import json
 import os
 import re
@@ -23,6 +24,7 @@ from collections import Counter
 import numpy as np
 
 RATE = 24000
+KBPS = 24  # Cantonese loses its soft consonants at that, so it gets 32
 MANDARIN, ENGLISH = 45, 0  # Kokoro's voices
 # At the end of a phrase this voice drops so low that the tone is lost (三 comes out low, not high and level). So it says
 # one of these after the phrase, which is cut off again at the silence before the k or t.
@@ -100,6 +102,7 @@ def mistakes(said, heard):
 
 def speak():
     import sherpa_onnx
+    import soundfile
     part, parts = (int(n) for n in (sys.argv[4] if len(sys.argv) > 4 else '0/1').split('/'))
     d = f'{work}/kokoro-multi-lang-v1_1'
     own = readings(f'{d}/lexicon-zh.txt', f'{work}/readings-{part}.txt')
@@ -166,7 +169,8 @@ def speak():
                     continue
                 sound = tidy(sound)
             said, times = hear(sound)
-            score = mistakes(text, ''.join(said)) + (not times or not RIGHT[tone](*pitch(sound[int(max(0, times[-1]) * RATE):]))) / 2
+            packed = soundfile.read(io.BytesIO(mp3(sound, KBPS)), dtype='float32')[0]  # 我 can become 不 here
+            score = mistakes(text, ''.join(said)) + mistakes(text, ''.join(hear(packed)[0])) + (not times or not RIGHT[tone](*pitch(sound[int(max(0, times[-1]) * RATE):]))) / 2
             if best is None or score < best[0]:
                 best = (score, sound, ''.join(said))
             if score == 0:
@@ -230,8 +234,7 @@ def pack():
         index, out = {}, bytearray()
         for sound, says in clips:
             start = len(out)
-            # Cantonese loses its soft consonants at 24.
-            out += sound if isinstance(sound, bytes) else mp3(sound, 32 if name == 'cantonese' else 24)
+            out += sound if isinstance(sound, bytes) else mp3(sound, 32 if name == 'cantonese' else KBPS)
             index.update({t: [start, len(out)] for t in says})
         with open(f'assets/voice/{name}.voice', 'wb') as f:
             f.write(out)
