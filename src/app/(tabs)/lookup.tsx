@@ -174,8 +174,8 @@ export default function Lookup() {
       setFound(phrases);
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
-      // With a phrase for it, only words that mean just that: "chicken rice" isn't "chicken in rice wine".
-      if (hits.length > 0 && wordsCount <= 2 && (!phrases.exact || exactEnglish(text))) {
+      // Two words, or one with a phrase for it: only if a meaning is just that. "It's spicy" isn't 加辣, "to make it spicy".
+      if (hits.length > 0 && wordsCount <= 2 && (exactEnglish(text) || (wordsCount === 1 && !phrases.exact))) {
         setView({ kind: 'words', results: hits });
         return;
       }

@@ -453,6 +453,17 @@ test('once Tencent’s translator is downloaded, its answer is the only one', as
   expect(apple).not.toHaveBeenCalled();
 });
 
+test('two words are a dictionary search only if a meaning is just that', async () => {
+  mockTencent = async (_text, lang) => (lang === 'mandarin' ? '很辣。' : '好辣。');
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, "It's spicy");
+  expect(await view.findByText('很辣。')).toBeTruthy();
+  expect(view.queryAllByText('加辣')).toEqual([]); // "to make it spicy"
+  await search(view, 'green tea');
+  expect((await view.findAllByText('绿茶')).length).toBeGreaterThan(0);
+  expect(view.queryAllByText('很辣。')).toEqual([]);
+});
+
 test('the Mandarin is shown while the Cantonese is still being translated', async () => {
   let finish = (_: string) => {};
   mockTencent = (_t, lang) => (lang === 'mandarin' ? Promise.resolve('你们在招人吗？') : new Promise((r) => { finish = r; }));

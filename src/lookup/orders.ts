@@ -72,7 +72,7 @@ const COUNTED: [Both, [string, Both][], Both?][] = [
   ]],
   [PIECE, [
     ['burger|hamburger', ['漢堡', '漢堡包']], ['egg tart', ['蛋塔', '蛋撻']], ['pineapple cake', '鳳梨酥'], ['pork bun|steamed bun', ['包子', '包']],
-    ['gua bao|taiwanese burger', '刈包'], ['pizza', ['披薩', '薄餅']], ['ice cream', ['冰淇淋', '雪糕']],
+    ['gua bao|taiwanese burger', '刈包'], ['pizza', ['披薩', '薄餅']], ['hot dog|hotdog', '熱狗'], ['ice cream', ['冰淇淋', '雪糕']],
   ]],
   [EGG, [['tea egg', '茶葉蛋'], ['egg', '蛋'], ['fried egg', ['荷包蛋', '煎蛋']]]],
 ];
@@ -168,7 +168,7 @@ function cutsADish(words: string[], from: number, length: number): boolean {
 
 /** What was typed as things it knows, longest wording first; null if any word isn't one. */
 function read(typed: string): Token[] | null {
-  let text = typed.toLowerCase().replace(/[,;&+]/g, ` ${BREAK} `).replace(/['’]/g, '').replace(/\bw\//g, 'with ').replace(/\bsug[eu]r\b/g, 'sugar')
+  let text = typed.toLowerCase().replace(/[,;&+]/g, ` ${BREAK} `).replace(/['’]s\b/g, ' is').replace(/['’]/g, '').replace(/\bw\//g, 'with ').replace(/\bsug[eu]r\b/g, 'sugar')
     .replace(/(\d)\s*x\b/g, '$1 ').replace(/\bx\s*(\d)/g, '$1 ').replace(/[^a-z0-9 ]+/g, ' ');
   // "can i please just get": these can be anywhere, so they're taken out first.
   const polite = /\b(please|pls|plz)\b/.test(text);

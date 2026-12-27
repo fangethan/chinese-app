@@ -45,12 +45,22 @@ const REWRITE: [RegExp, string][] = [
   [/\bu\b/g, 'you'],
   [/\b(could|may)\b/g, 'can'],
   [/[^a-z0-9 ]+/g, ' '],
-  [/\b(a|an|the|is|are|am|be|please|pls|plz|some|any|hi|hello|hey|um|uh|so|just|do|does|at|there)\b/g, ' '],
+  [/\b(a|an|the|please|pls|plz|some|any|(hi|hello|hey)( there)?|um|uh|so|just|at)\b/g, ' '],
   [/\s+/g, ' '],
+  [/^ | $/g, ''],
+  // "Is it spicy?" and "It's spicy" say different things, so "is" and "do" only go where people leave them out:
+  // "where the toilet", "you take card".
+  [/\b(are|am)\b/g, 'is'],
+  [/\bdoes\b/g, 'do'],
+  [/^((wh\w+|how)( (time|much|many|long|far))?) (is|do)\b/, '$1'],
+  [/^do (?=you\b)/, ''],
   [/\b(near (here|me)|around here|close by|nearest|closest)\b/g, 'nearby'],
-  [/\bi not want\b|\bwithout\b/g, 'no'],
-  // "Can I have", "I want", "do you have": asking for a thing is the same however it's put.
-  [/\b(can (i|we) (have|get)|can you give me|(i|we) (want|would like|will have)|give me|you (have|got))\b/g, ' '],
+  [/\bi do not want\b|\bwithout\b/g, 'no'],
+  // Asking for a thing is the same however it's put: "can I have", "I'd like", "give me" or only its name.
+  [/^(i|we) (want|would like)\b/, 'i want'],
+  [/^(can (i|we) (have|get)|can you give me|(i|we) will have|give me) (?!to\b)/, 'i want '],
+  [/^i want (?!to\b|help\b)/, ''],
+  [/^(is there|(have )?you got)\b/, 'you have'],
   [/\b(bathroom|restroom|washroom|loo|wc)s?\b/g, 'toilet'],
   [/\b(mrt|subway|underground)\b/g, 'metro'],
   [/\bcab\b/g, 'taxi'],
@@ -61,17 +71,21 @@ function normalise(english: string): string[] {
   return text.split(' ').filter(Boolean).map((w) => (w.length > 3 ? w.replace(/([^s])s$/, '$1') : w));
 }
 
+const HAN = /\p{Script=Han}/u;
 const NEGATIVE = new Set(['no', 'not', 'never']);
 const isNegative = (words: string[]) => words.some((w) => NEGATIVE.has(w));
 
-/** The lessons' phrases and conversation lines that exist in both languages. Open answers are the learner's own. */
+/**
+ * The lessons' phrases and conversation lines that exist in both languages. Open answers are the learner's own, and
+ * a line about a Chinese word ("And 尚未?") isn't one to say.
+ */
 function lessonPhrases(): [ways: string[], phrase: Phrase][] {
   const lines = (lang: Language) => [...getStages(lang).flatMap((s) => s.units), ...getScenarios(lang)]
     .flatMap((u) => [...u.phrases, ...u.dialogue.filter((l) => !l.answers).map((l) => l.item)]);
   const cantonese = new Map(lines('cantonese').map((i) => [i.english, i.text]));
   return lines('mandarin').flatMap((i): [string[], Phrase][] => {
     const c = cantonese.get(i.english);
-    return c ? [[i.english.split(';'), { english: i.english[0].toUpperCase() + i.english.slice(1), mandarin: i.text, cantonese: c }]] : [];
+    return c && !HAN.test(i.english) ? [[i.english.split(';'), { english: i.english[0].toUpperCase() + i.english.slice(1), mandarin: i.text, cantonese: c }]] : [];
   });
 }
 
