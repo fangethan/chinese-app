@@ -8,11 +8,11 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
 
 - **Learn:** about 100 lessons in seven stages, from Sounds (0) and Survival (1) to Advanced (6). They have short spoken conversations (some you answer your own way), Storytime, stage tests, test-out, and a Cantonese placement check. Lessons resume where you left off.
 - **Practice:** daily review, weak-spot drills, shadowing, free practice, and scenarios (Restaurant, Taxi, Family dinner).
-- **Look it up:** English or Chinese in, both languages out, with pronunciation and voices:
+- **Look it up:** English or Chinese in, both languages out, with pronunciation and voices. On the iPhone it also reads Chinese from photos, and Apple's translator puts Chinese into English. English is answered by the most accurate of these that can:
   - a dictionary, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), both offline;
   - food and drink **orders** as whole sentences in Chinese word order, offline ("one peach oolong milk tea less sugar less ice" → 我要一杯蜜桃乌龙奶茶，少糖、少冰。); the dishes and options it knows are in `src/lookup/orders.ts`;
-  - on the iPhone, any other sentence translated on the phone by Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (Settings → Sentence translator, 1.35 GB), or by Apple's translator until that is downloaded;
-  - on the iPhone, Chinese from photos read and translated by Apple.
+  - on the iPhone, Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) for any other sentence, run on the phone (Settings → Sentence translator, 1.35 GB);
+  - on the iPhone, Apple's translator, when Tencent's isn't downloaded or fails.
 
 ## Solution design
 

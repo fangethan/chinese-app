@@ -1,0 +1,6574 @@
+{
+ "m0-u1-1": {
+  "text": "妈",
+  "tencent": "Mom"
+ },
+ "m0-u1-2": {
+  "text": "麻",
+  "tencent": "Mao"
+ },
+ "m0-u1-3": {
+  "text": "马",
+  "tencent": "horse"
+ },
+ "m0-u1-4": {
+  "text": "骂",
+  "tencent": "Scold"
+ },
+ "m0-u10-1": {
+  "text": "你好",
+  "tencent": "Hello"
+ },
+ "m0-u10-2": {
+  "text": "很好",
+  "tencent": "Very good"
+ },
+ "m0-u10-3": {
+  "text": "一个",
+  "tencent": "One"
+ },
+ "m0-u10-4": {
+  "text": "一起",
+  "tencent": "Together"
+ },
+ "m0-u10-5": {
+  "text": "一天",
+  "tencent": "One day"
+ },
+ "m0-u10-6": {
+  "text": "不是",
+  "tencent": "Not"
+ },
+ "m0-u10-7": {
+  "text": "不要",
+  "tencent": "Don't"
+ },
+ "m0-u10-8": {
+  "text": "不好",
+  "tencent": "Not good"
+ },
+ "m0-u10-p1": {
+  "text": "你好吗",
+  "tencent": "How are you?"
+ },
+ "m0-u2-1": {
+  "text": "八",
+  "tencent": "Eight"
+ },
+ "m0-u2-2": {
+  "text": "爸",
+  "tencent": "Dad"
+ },
+ "m0-u2-3": {
+  "text": "书",
+  "tencent": "Book"
+ },
+ "m0-u2-4": {
+  "text": "树",
+  "tencent": "tree"
+ },
+ "m0-u2-5": {
+  "text": "天",
+  "tencent": "Heaven"
+ },
+ "m0-u2-6": {
+  "text": "电",
+  "tencent": "Electricity"
+ },
+ "m0-u2-7": {
+  "text": "他",
+  "tencent": "He"
+ },
+ "m0-u2-8": {
+  "text": "大",
+  "tencent": "Big"
+ },
+ "m0-u3-1": {
+  "text": "茶",
+  "tencent": "Tea"
+ },
+ "m0-u3-2": {
+  "text": "好",
+  "tencent": "Okay"
+ },
+ "m0-u3-3": {
+  "text": "鱼",
+  "tencent": "Fish"
+ },
+ "m0-u3-4": {
+  "text": "雨",
+  "tencent": "Rain"
+ },
+ "m0-u3-5": {
+  "text": "来",
+  "tencent": "Come"
+ },
+ "m0-u3-6": {
+  "text": "买",
+  "tencent": "Buy"
+ },
+ "m0-u3-7": {
+  "text": "人",
+  "tencent": "Person"
+ },
+ "m0-u3-8": {
+  "text": "九",
+  "tencent": "Nine"
+ },
+ "m0-u4-1": {
+  "text": "妈妈",
+  "tencent": "Mom"
+ },
+ "m0-u4-2": {
+  "text": "爸爸",
+  "tencent": "Dad"
+ },
+ "m0-u4-3": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m0-u4-4": {
+  "text": "我们",
+  "tencent": "We"
+ },
+ "m0-u4-5": {
+  "text": "哥哥",
+  "tencent": "Brother"
+ },
+ "m0-u4-6": {
+  "text": "朋友",
+  "tencent": "Friend"
+ },
+ "m0-u4-p1": {
+  "text": "谢谢妈妈",
+  "tencent": "Thank you, Mom"
+ },
+ "m0-u5-1": {
+  "text": "不",
+  "tencent": "No"
+ },
+ "m0-u5-2": {
+  "text": "跑",
+  "tencent": "Run"
+ },
+ "m0-u5-3": {
+  "text": "米",
+  "tencent": "rice"
+ },
+ "m0-u5-4": {
+  "text": "飞",
+  "tencent": "Fly"
+ },
+ "m0-u5-5": {
+  "text": "对",
+  "tencent": "for"
+ },
+ "m0-u5-6": {
+  "text": "土",
+  "tencent": "Soil"
+ },
+ "m0-u5-7": {
+  "text": "牛",
+  "tencent": "Cow"
+ },
+ "m0-u5-8": {
+  "text": "六",
+  "tencent": "Six"
+ },
+ "m0-u6-1": {
+  "text": "狗",
+  "tencent": "dog"
+ },
+ "m0-u6-2": {
+  "text": "口",
+  "tencent": "Mouth"
+ },
+ "m0-u6-3": {
+  "text": "喝",
+  "tencent": "Drink"
+ },
+ "m0-u6-4": {
+  "text": "家",
+  "tencent": "Home"
+ },
+ "m0-u6-5": {
+  "text": "七",
+  "tencent": "Seven"
+ },
+ "m0-u6-6": {
+  "text": "小",
+  "tencent": "Small"
+ },
+ "m0-u6-7": {
+  "text": "去",
+  "tencent": "Go"
+ },
+ "m0-u6-8": {
+  "text": "学",
+  "tencent": "Study"
+ },
+ "m0-u7-1": {
+  "text": "是",
+  "tencent": "Yes"
+ },
+ "m0-u7-2": {
+  "text": "四",
+  "tencent": "Four"
+ },
+ "m0-u7-3": {
+  "text": "纸",
+  "tencent": "Paper"
+ },
+ "m0-u7-4": {
+  "text": "字",
+  "tencent": "Character"
+ },
+ "m0-u7-5": {
+  "text": "吃",
+  "tencent": "Eat"
+ },
+ "m0-u7-6": {
+  "text": "次",
+  "tencent": "Next"
+ },
+ "m0-u7-7": {
+  "text": "热",
+  "tencent": "Heat"
+ },
+ "m0-u7-8": {
+  "text": "三",
+  "tencent": "Three"
+ },
+ "m0-u8-1": {
+  "text": "女",
+  "tencent": "woman"
+ },
+ "m0-u8-2": {
+  "text": "绿",
+  "tencent": "Green"
+ },
+ "m0-u8-3": {
+  "text": "很",
+  "tencent": "Very"
+ },
+ "m0-u8-4": {
+  "text": "冷",
+  "tencent": "Cold"
+ },
+ "m0-u8-5": {
+  "text": "门",
+  "tencent": "Door"
+ },
+ "m0-u8-6": {
+  "text": "忙",
+  "tencent": "Busy"
+ },
+ "m0-u8-7": {
+  "text": "新",
+  "tencent": "New"
+ },
+ "m0-u8-8": {
+  "text": "星",
+  "tencent": "Star"
+ },
+ "m0-u9-1": {
+  "text": "中国",
+  "tencent": "China"
+ },
+ "m0-u9-2": {
+  "text": "飞机",
+  "tencent": "airplane"
+ },
+ "m0-u9-3": {
+  "text": "电话",
+  "tencent": "Phone"
+ },
+ "m0-u9-4": {
+  "text": "老师",
+  "tencent": "Teacher"
+ },
+ "m0-u9-5": {
+  "text": "明天",
+  "tencent": "Tomorrow"
+ },
+ "m0-u9-6": {
+  "text": "米饭",
+  "tencent": "Rice"
+ },
+ "m0-u9-7": {
+  "text": "喝水",
+  "tencent": "Drink water"
+ },
+ "m0-u9-8": {
+  "text": "汉语",
+  "tencent": "Chinese"
+ },
+ "m1-s1-1": {
+  "text": "王明是美国人",
+  "tencent": "Wang Ming is an American."
+ },
+ "m1-s1-2": {
+  "text": "他住在北京",
+  "tencent": "He lives in Beijing."
+ },
+ "m1-s1-3": {
+  "text": "他是学生",
+  "tencent": "He is a student."
+ },
+ "m1-s1-4": {
+  "text": "他会说中文",
+  "tencent": "He can speak Chinese"
+ },
+ "m1-s1-5": {
+  "text": "他也会说一点广东话",
+  "tencent": "He will also speak a little Cantonese."
+ },
+ "m1-s1-6": {
+  "text": "他喜欢喝茶",
+  "tencent": "He likes to drink tea."
+ },
+ "m1-s1-7": {
+  "text": "他不喜欢咖啡",
+  "tencent": "He doesn't like coffee."
+ },
+ "m1-s1-q1": {
+  "text": "王明是哪国人",
+  "tencent": "What nationality is Wang Ming?"
+ },
+ "m1-s1-q2": {
+  "text": "他住在哪里",
+  "tencent": "Where does he live?"
+ },
+ "m1-s1-q3": {
+  "text": "他喜欢喝什么",
+  "tencent": "What does he like to drink?"
+ },
+ "m1-s1-q4": {
+  "text": "他是老师吗",
+  "tencent": "Is he a teacher?"
+ },
+ "m1-s2-1": {
+  "text": "今天是星期六",
+  "tencent": "Today is Saturday"
+ },
+ "m1-s2-2": {
+  "text": "王明和朋友在咖啡店",
+  "tencent": "Wang Ming and his friends in a coffee shop"
+ },
+ "m1-s2-3": {
+  "text": "王明要一杯茶",
+  "tencent": "Wang Ming wants a cup of tea."
+ },
+ "m1-s2-4": {
+  "text": "他的朋友要一杯咖啡",
+  "tencent": "His friend wants a cup of coffee."
+ },
+ "m1-s2-5": {
+  "text": "一共三十块",
+  "tencent": "Thirty yuan in total"
+ },
+ "m1-s2-6": {
+  "text": "太贵了",
+  "tencent": "It's too expensive"
+ },
+ "m1-s2-q1": {
+  "text": "今天星期几",
+  "tencent": "What day is it today?"
+ },
+ "m1-s2-q2": {
+  "text": "王明要什么",
+  "tencent": "What does Wang Ming want?"
+ },
+ "m1-s2-q3": {
+  "text": "一共多少钱",
+  "tencent": "How much in total?"
+ },
+ "m1-s2-q4": {
+  "text": "贵不贵",
+  "tencent": "Are you not?"
+ },
+ "m1-u1-1": {
+  "text": "你好",
+  "tencent": "Hello"
+ },
+ "m1-u1-2": {
+  "text": "您好",
+  "tencent": "Hello"
+ },
+ "m1-u1-3": {
+  "text": "早上好",
+  "tencent": "Good morning"
+ },
+ "m1-u1-4": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m1-u1-5": {
+  "text": "不客气",
+  "tencent": "You're welcome"
+ },
+ "m1-u1-6": {
+  "text": "对不起",
+  "tencent": "I'm sorry"
+ },
+ "m1-u1-7": {
+  "text": "没关系",
+  "tencent": "It's okay"
+ },
+ "m1-u1-8": {
+  "text": "再见",
+  "tencent": "Goodbye"
+ },
+ "m1-u1-d1": {
+  "text": "早上好",
+  "tencent": "Good morning"
+ },
+ "m1-u1-d2": {
+  "text": "早上好",
+  "tencent": "Good morning"
+ },
+ "m1-u1-d3": {
+  "text": "你好吗",
+  "tencent": "How are you?"
+ },
+ "m1-u1-d4": {
+  "text": "我很好谢谢",
+  "tencent": "I'm fine, thank you"
+ },
+ "m1-u1-p1": {
+  "text": "你好吗",
+  "tencent": "How are you?"
+ },
+ "m1-u1-p2": {
+  "text": "我很好",
+  "tencent": "I'm fine"
+ },
+ "m1-u10-1": {
+  "text": "现在",
+  "tencent": "Now"
+ },
+ "m1-u10-2": {
+  "text": "点",
+  "tencent": "Point"
+ },
+ "m1-u10-3": {
+  "text": "半",
+  "tencent": "Half"
+ },
+ "m1-u10-4": {
+  "text": "今天",
+  "tencent": "Today"
+ },
+ "m1-u10-5": {
+  "text": "明天",
+  "tencent": "Tomorrow"
+ },
+ "m1-u10-6": {
+  "text": "昨天",
+  "tencent": "Yesterday"
+ },
+ "m1-u10-7": {
+  "text": "早上",
+  "tencent": "Morning"
+ },
+ "m1-u10-8": {
+  "text": "晚上",
+  "tencent": "Evening"
+ },
+ "m1-u10-d1": {
+  "text": "现在几点",
+  "tencent": "What time is it now?"
+ },
+ "m1-u10-d2": {
+  "text": "三点半",
+  "tencent": "3:30"
+ },
+ "m1-u10-d3": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m1-u10-p1": {
+  "text": "现在几点",
+  "tencent": "What time is it now?"
+ },
+ "m1-u10-p2": {
+  "text": "三点半",
+  "tencent": "3:30"
+ },
+ "m1-u11-1": {
+  "text": "星期一",
+  "tencent": "Monday"
+ },
+ "m1-u11-2": {
+  "text": "星期五",
+  "tencent": "Friday"
+ },
+ "m1-u11-3": {
+  "text": "星期天",
+  "tencent": "Sunday"
+ },
+ "m1-u11-4": {
+  "text": "月",
+  "tencent": "Moon"
+ },
+ "m1-u11-5": {
+  "text": "几号",
+  "tencent": "What day?"
+ },
+ "m1-u11-6": {
+  "text": "年",
+  "tencent": "Year"
+ },
+ "m1-u11-7": {
+  "text": "生日",
+  "tencent": "Birthday"
+ },
+ "m1-u11-8": {
+  "text": "周末",
+  "tencent": "Weekend"
+ },
+ "m1-u11-d1": {
+  "text": "今天星期几",
+  "tencent": "What day is it today?"
+ },
+ "m1-u11-d2": {
+  "text": "今天星期五",
+  "tencent": "Friday today"
+ },
+ "m1-u11-d3": {
+  "text": "你的生日是几月几号",
+  "tencent": "What date is your birthday?"
+ },
+ "m1-u11-d4": {
+  "text": "十月一号",
+  "tencent": "October 1"
+ },
+ "m1-u11-p1": {
+  "text": "今天星期几",
+  "tencent": "What day is it today?"
+ },
+ "m1-u11-p2": {
+  "text": "今天几号",
+  "tencent": "What day is it today?"
+ },
+ "m1-u12-1": {
+  "text": "在家",
+  "tencent": "At home"
+ },
+ "m1-u12-2": {
+  "text": "哪里",
+  "tencent": "Where"
+ },
+ "m1-u12-3": {
+  "text": "这里",
+  "tencent": "Here"
+ },
+ "m1-u12-4": {
+  "text": "那里",
+  "tencent": "There"
+ },
+ "m1-u12-5": {
+  "text": "洗手间",
+  "tencent": "Restroom"
+ },
+ "m1-u12-6": {
+  "text": "地铁站",
+  "tencent": "Metro Station"
+ },
+ "m1-u12-7": {
+  "text": "酒店",
+  "tencent": "Hotel"
+ },
+ "m1-u12-8": {
+  "text": "请问",
+  "tencent": "Excuse me"
+ },
+ "m1-u12-d1": {
+  "text": "请问地铁站在哪里",
+  "tencent": "Where is the subway station?"
+ },
+ "m1-u12-d2": {
+  "text": "在那里",
+  "tencent": "there"
+ },
+ "m1-u12-d3": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m1-u12-p1": {
+  "text": "洗手间在哪里",
+  "tencent": "Where is the restroom?"
+ },
+ "m1-u12-p2": {
+  "text": "就在那里",
+  "tencent": "Right there"
+ },
+ "m1-u13-1": {
+  "text": "喜欢",
+  "tencent": "Like"
+ },
+ "m1-u13-2": {
+  "text": "爱",
+  "tencent": "Love"
+ },
+ "m1-u13-3": {
+  "text": "看",
+  "tencent": "Look"
+ },
+ "m1-u13-4": {
+  "text": "看书",
+  "tencent": "Reading books"
+ },
+ "m1-u13-5": {
+  "text": "电影",
+  "tencent": "Movie"
+ },
+ "m1-u13-6": {
+  "text": "音乐",
+  "tencent": "Music"
+ },
+ "m1-u13-7": {
+  "text": "听",
+  "tencent": "Listen"
+ },
+ "m1-u13-8": {
+  "text": "做饭",
+  "tencent": "Cooking"
+ },
+ "m1-u13-d1": {
+  "text": "你喜欢什么",
+  "tencent": "What do you like?"
+ },
+ "m1-u13-d2": {
+  "text": "我喜欢听音乐",
+  "tencent": "I like listening to music"
+ },
+ "m1-u13-d3": {
+  "text": "你喜欢看电影吗",
+  "tencent": "Do you like watching movies?"
+ },
+ "m1-u13-d4": {
+  "text": "很喜欢",
+  "tencent": "Very like"
+ },
+ "m1-u13-p1": {
+  "text": "我喜欢看书",
+  "tencent": "I like reading books"
+ },
+ "m1-u13-p2": {
+  "text": "你喜欢什么",
+  "tencent": "What do you like?"
+ },
+ "m1-u14-1": {
+  "text": "认识",
+  "tencent": "Get to know"
+ },
+ "m1-u14-2": {
+  "text": "高兴",
+  "tencent": "Happy"
+ },
+ "m1-u14-3": {
+  "text": "工作",
+  "tencent": "Work"
+ },
+ "m1-u14-4": {
+  "text": "住在",
+  "tencent": "Living"
+ },
+ "m1-u14-5": {
+  "text": "北京",
+  "tencent": "Beijing"
+ },
+ "m1-u14-6": {
+  "text": "很高兴认识你",
+  "tencent": "Great to meet you"
+ },
+ "m1-u14-d1": {
+  "text": "你好你叫什么名字",
+  "tencent": "Hello, what's your name?"
+ },
+ "m1-u14-d2": {
+  "text": "你好我叫王明",
+  "tencent": "Hello, my name is Wang Ming."
+ },
+ "m1-u14-d3": {
+  "text": "你是哪国人",
+  "tencent": "What nationality are you?"
+ },
+ "m1-u14-d4": {
+  "text": "我是美国人",
+  "tencent": "I am an American"
+ },
+ "m1-u14-d5": {
+  "text": "你住在哪里",
+  "tencent": "Where do you live?"
+ },
+ "m1-u14-d6": {
+  "text": "我住在北京",
+  "tencent": "I live in Beijing."
+ },
+ "m1-u14-d7": {
+  "text": "很高兴认识你",
+  "tencent": "Great to meet you"
+ },
+ "m1-u14-d8": {
+  "text": "我也很高兴认识你",
+  "tencent": "I'm also very happy to get to know you."
+ },
+ "m1-u14-p1": {
+  "text": "我也很高兴",
+  "tencent": "I'm also very happy"
+ },
+ "m1-u15-1": {
+  "text": "服务员",
+  "tencent": "Waiter"
+ },
+ "m1-u15-2": {
+  "text": "菜单",
+  "tencent": "Menu"
+ },
+ "m1-u15-3": {
+  "text": "一杯",
+  "tencent": "A cup"
+ },
+ "m1-u15-4": {
+  "text": "一瓶",
+  "tencent": "A bottle"
+ },
+ "m1-u15-5": {
+  "text": "买单",
+  "tencent": "Pay"
+ },
+ "m1-u15-6": {
+  "text": "一共",
+  "tencent": "Total"
+ },
+ "m1-u15-7": {
+  "text": "请给我",
+  "tencent": "Please give me"
+ },
+ "m1-u15-d1": {
+  "text": "服务员",
+  "tencent": "Waiter"
+ },
+ "m1-u15-d2": {
+  "text": "你好你要什么",
+  "tencent": "Hello, what do you want?"
+ },
+ "m1-u15-d3": {
+  "text": "我要一杯咖啡",
+  "tencent": "I want a cup of coffee"
+ },
+ "m1-u15-d4": {
+  "text": "还要别的吗",
+  "tencent": "Do you need anything else?"
+ },
+ "m1-u15-d5": {
+  "text": "不要了谢谢",
+  "tencent": "No, thanks."
+ },
+ "m1-u15-d6": {
+  "text": "一共二十八块",
+  "tencent": "A total of twenty-eight pieces"
+ },
+ "m1-u15-d7": {
+  "text": "好的给你",
+  "tencent": "Okay, here you go."
+ },
+ "m1-u15-p1": {
+  "text": "一杯咖啡",
+  "tencent": "A cup of coffee"
+ },
+ "m1-u15-p2": {
+  "text": "一共多少钱",
+  "tencent": "How much in total?"
+ },
+ "m1-u2-1": {
+  "text": "我",
+  "tencent": "I"
+ },
+ "m1-u2-2": {
+  "text": "你",
+  "tencent": "You"
+ },
+ "m1-u2-3": {
+  "text": "是",
+  "tencent": "Yes"
+ },
+ "m1-u2-4": {
+  "text": "叫",
+  "tencent": "Call"
+ },
+ "m1-u2-5": {
+  "text": "名字",
+  "tencent": "Name"
+ },
+ "m1-u2-6": {
+  "text": "老师",
+  "tencent": "Teacher"
+ },
+ "m1-u2-7": {
+  "text": "学生",
+  "tencent": "Student"
+ },
+ "m1-u2-8": {
+  "text": "我们",
+  "tencent": "We"
+ },
+ "m1-u2-d1": {
+  "text": "你叫什么名字",
+  "tencent": "What's your name?"
+ },
+ "m1-u2-d2": {
+  "text": "我叫王明",
+  "tencent": "My name is Wang Ming"
+ },
+ "m1-u2-d3": {
+  "text": "你是老师吗",
+  "tencent": "Are you a teacher?"
+ },
+ "m1-u2-d4": {
+  "text": "不是我是学生",
+  "tencent": "It's not that I'm a student."
+ },
+ "m1-u2-p1": {
+  "text": "我是学生",
+  "tencent": "I am a student"
+ },
+ "m1-u2-p2": {
+  "text": "你叫什么名字",
+  "tencent": "What's your name?"
+ },
+ "m1-u3-1": {
+  "text": "二",
+  "tencent": "Two"
+ },
+ "m1-u3-2": {
+  "text": "三",
+  "tencent": "Three"
+ },
+ "m1-u3-3": {
+  "text": "四",
+  "tencent": "Four"
+ },
+ "m1-u3-4": {
+  "text": "六",
+  "tencent": "Six"
+ },
+ "m1-u3-5": {
+  "text": "七",
+  "tencent": "Seven"
+ },
+ "m1-u3-6": {
+  "text": "九",
+  "tencent": "Nine"
+ },
+ "m1-u3-7": {
+  "text": "十个",
+  "tencent": "Ten"
+ },
+ "m1-u3-8": {
+  "text": "两个",
+  "tencent": "Two"
+ },
+ "m1-u3-d1": {
+  "text": "一二三四五",
+  "tencent": "One Two Three Four Five"
+ },
+ "m1-u3-d2": {
+  "text": "六七八九",
+  "tencent": "Six Seven Eight Nine"
+ },
+ "m1-u3-d3": {
+  "text": "十",
+  "tencent": "Ten"
+ },
+ "m1-u3-p1": {
+  "text": "一二三四五",
+  "tencent": "One Two Three Four Five"
+ },
+ "m1-u3-p2": {
+  "text": "六七八九",
+  "tencent": "Six Seven Eight Nine"
+ },
+ "m1-u4-1": {
+  "text": "十一",
+  "tencent": "Eleven"
+ },
+ "m1-u4-2": {
+  "text": "二十",
+  "tencent": "Twenty"
+ },
+ "m1-u4-3": {
+  "text": "三十五",
+  "tencent": "Thirty-five"
+ },
+ "m1-u4-4": {
+  "text": "九十九",
+  "tencent": "99"
+ },
+ "m1-u4-5": {
+  "text": "一块",
+  "tencent": "A piece"
+ },
+ "m1-u4-6": {
+  "text": "零钱",
+  "tencent": "Change"
+ },
+ "m1-u4-7": {
+  "text": "多少",
+  "tencent": "How much"
+ },
+ "m1-u4-8": {
+  "text": "贵",
+  "tencent": "Your"
+ },
+ "m1-u4-d1": {
+  "text": "多少钱",
+  "tencent": "How much?"
+ },
+ "m1-u4-d2": {
+  "text": "二十五块",
+  "tencent": "Twenty-five yuan"
+ },
+ "m1-u4-d3": {
+  "text": "太贵了",
+  "tencent": "It's too expensive"
+ },
+ "m1-u4-d4": {
+  "text": "二十块",
+  "tencent": "Twenty yuan"
+ },
+ "m1-u4-d5": {
+  "text": "好的",
+  "tencent": "Okay"
+ },
+ "m1-u4-p1": {
+  "text": "多少钱",
+  "tencent": "How much?"
+ },
+ "m1-u4-p2": {
+  "text": "太贵了",
+  "tencent": "It's too expensive"
+ },
+ "m1-u5-1": {
+  "text": "什么",
+  "tencent": "What"
+ },
+ "m1-u5-2": {
+  "text": "谁",
+  "tencent": "Who"
+ },
+ "m1-u5-3": {
+  "text": "为什么",
+  "tencent": "Why"
+ },
+ "m1-u5-4": {
+  "text": "怎么",
+  "tencent": "How"
+ },
+ "m1-u5-5": {
+  "text": "几个",
+  "tencent": "Several"
+ },
+ "m1-u5-6": {
+  "text": "是吗",
+  "tencent": "Is that so?"
+ },
+ "m1-u5-7": {
+  "text": "对",
+  "tencent": "for"
+ },
+ "m1-u5-d1": {
+  "text": "这是什么",
+  "tencent": "What is this?"
+ },
+ "m1-u5-d2": {
+  "text": "这是茶",
+  "tencent": "This is tea"
+ },
+ "m1-u5-d3": {
+  "text": "是吗",
+  "tencent": "Is that so?"
+ },
+ "m1-u5-d4": {
+  "text": "对",
+  "tencent": "for"
+ },
+ "m1-u5-p1": {
+  "text": "这是什么",
+  "tencent": "What is this?"
+ },
+ "m1-u5-p2": {
+  "text": "他是谁",
+  "tencent": "Who is he?"
+ },
+ "m1-u6-1": {
+  "text": "爸爸",
+  "tencent": "Dad"
+ },
+ "m1-u6-2": {
+  "text": "妈妈",
+  "tencent": "Mom"
+ },
+ "m1-u6-3": {
+  "text": "哥哥",
+  "tencent": "Brother"
+ },
+ "m1-u6-4": {
+  "text": "姐姐",
+  "tencent": "Sister"
+ },
+ "m1-u6-5": {
+  "text": "弟弟",
+  "tencent": "Younger brother"
+ },
+ "m1-u6-6": {
+  "text": "妹妹",
+  "tencent": "Sister"
+ },
+ "m1-u6-7": {
+  "text": "家",
+  "tencent": "Home"
+ },
+ "m1-u6-8": {
+  "text": "朋友",
+  "tencent": "Friend"
+ },
+ "m1-u6-d1": {
+  "text": "你有哥哥吗",
+  "tencent": "Do you have a brother?"
+ },
+ "m1-u6-d2": {
+  "text": "我有一个哥哥",
+  "tencent": "I have an older brother."
+ },
+ "m1-u6-d3": {
+  "text": "你有姐姐吗",
+  "tencent": "Do you have a sister?"
+ },
+ "m1-u6-d4": {
+  "text": "没有",
+  "tencent": "None"
+ },
+ "m1-u6-p1": {
+  "text": "我家有四口人",
+  "tencent": "My family has four people."
+ },
+ "m1-u6-p2": {
+  "text": "这是我妈妈",
+  "tencent": "This is my mom"
+ },
+ "m1-u7-1": {
+  "text": "中国",
+  "tencent": "China"
+ },
+ "m1-u7-2": {
+  "text": "美国",
+  "tencent": "United States"
+ },
+ "m1-u7-3": {
+  "text": "英国",
+  "tencent": "UK"
+ },
+ "m1-u7-4": {
+  "text": "中文",
+  "tencent": "Chinese"
+ },
+ "m1-u7-5": {
+  "text": "英文",
+  "tencent": "English"
+ },
+ "m1-u7-6": {
+  "text": "说",
+  "tencent": "Say"
+ },
+ "m1-u7-7": {
+  "text": "我会",
+  "tencent": "I will"
+ },
+ "m1-u7-8": {
+  "text": "广东话",
+  "tencent": "Cantonese"
+ },
+ "m1-u7-d1": {
+  "text": "你是哪国人",
+  "tencent": "What nationality are you?"
+ },
+ "m1-u7-d2": {
+  "text": "我是美国人",
+  "tencent": "I am an American"
+ },
+ "m1-u7-d3": {
+  "text": "你会说中文吗",
+  "tencent": "Can you speak Chinese?"
+ },
+ "m1-u7-d4": {
+  "text": "我会说一点",
+  "tencent": "I can speak a little."
+ },
+ "m1-u7-p1": {
+  "text": "你是哪国人",
+  "tencent": "What nationality are you?"
+ },
+ "m1-u7-p2": {
+  "text": "我会说广东话",
+  "tencent": "I can speak Cantonese."
+ },
+ "m1-u7-p3": {
+  "text": "一点",
+  "tencent": "A little"
+ },
+ "m1-u8-1": {
+  "text": "要",
+  "tencent": "To"
+ },
+ "m1-u8-2": {
+  "text": "有",
+  "tencent": "There"
+ },
+ "m1-u8-3": {
+  "text": "没有",
+  "tencent": "None"
+ },
+ "m1-u8-4": {
+  "text": "想",
+  "tencent": "Want"
+ },
+ "m1-u8-5": {
+  "text": "这个",
+  "tencent": "This"
+ },
+ "m1-u8-6": {
+  "text": "那个",
+  "tencent": "That"
+ },
+ "m1-u8-7": {
+  "text": "买",
+  "tencent": "Buy"
+ },
+ "m1-u8-8": {
+  "text": "不要",
+  "tencent": "Don't"
+ },
+ "m1-u8-d1": {
+  "text": "你有没有水",
+  "tencent": "Do you have water?"
+ },
+ "m1-u8-d2": {
+  "text": "有",
+  "tencent": "There"
+ },
+ "m1-u8-d3": {
+  "text": "我要两个",
+  "tencent": "I want two"
+ },
+ "m1-u8-d4": {
+  "text": "好的",
+  "tencent": "Okay"
+ },
+ "m1-u8-p1": {
+  "text": "我要这个",
+  "tencent": "I want this"
+ },
+ "m1-u8-p2": {
+  "text": "你有没有水",
+  "tencent": "Do you have water?"
+ },
+ "m1-u9-1": {
+  "text": "水",
+  "tencent": "Water"
+ },
+ "m1-u9-2": {
+  "text": "茶",
+  "tencent": "Tea"
+ },
+ "m1-u9-3": {
+  "text": "咖啡",
+  "tencent": "Coffee"
+ },
+ "m1-u9-4": {
+  "text": "米饭",
+  "tencent": "Rice"
+ },
+ "m1-u9-5": {
+  "text": "面条",
+  "tencent": "Noodles"
+ },
+ "m1-u9-6": {
+  "text": "包子",
+  "tencent": "Baozi"
+ },
+ "m1-u9-7": {
+  "text": "吃",
+  "tencent": "Eat"
+ },
+ "m1-u9-8": {
+  "text": "喝",
+  "tencent": "Drink"
+ },
+ "m1-u9-d1": {
+  "text": "你想吃什么",
+  "tencent": "What do you want to eat?"
+ },
+ "m1-u9-d2": {
+  "text": "我想吃面条",
+  "tencent": "I want to eat noodles"
+ },
+ "m1-u9-d3": {
+  "text": "喝什么",
+  "tencent": "What to drink"
+ },
+ "m1-u9-d4": {
+  "text": "我想喝茶",
+  "tencent": "I want to drink tea."
+ },
+ "m1-u9-p1": {
+  "text": "我想喝茶",
+  "tencent": "I want to drink tea."
+ },
+ "m1-u9-p2": {
+  "text": "很好吃",
+  "tencent": "Very delicious"
+ },
+ "m2-s1-1": {
+  "text": "王明今天七点起床",
+  "tencent": "Wang Ming got up at seven today."
+ },
+ "m2-s1-2": {
+  "text": "他吃了早饭",
+  "tencent": "He had breakfast."
+ },
+ "m2-s1-3": {
+  "text": "然后坐地铁去公园",
+  "tencent": "Then take the subway to the park."
+ },
+ "m2-s1-4": {
+  "text": "今天天气很好",
+  "tencent": "The weather is very nice today"
+ },
+ "m2-s1-5": {
+  "text": "中午他吃了炒饭",
+  "tencent": "At noon he ate fried rice."
+ },
+ "m2-s1-6": {
+  "text": "晚上他头疼",
+  "tencent": "In the evening, he has a headache."
+ },
+ "m2-s1-7": {
+  "text": "他十点睡觉了",
+  "tencent": "He went to bed at ten."
+ },
+ "m2-s1-q1": {
+  "text": "王明几点起床",
+  "tencent": "What time does Wang Ming get up?"
+ },
+ "m2-s1-q2": {
+  "text": "他怎么去公园",
+  "tencent": "How does he go to the park?"
+ },
+ "m2-s1-q3": {
+  "text": "他中午吃了什么",
+  "tencent": "What did he eat at noon?"
+ },
+ "m2-s1-q4": {
+  "text": "他晚上怎么了",
+  "tencent": "What happened to him at night?"
+ },
+ "m2-s2-1": {
+  "text": "小美想买鞋子",
+  "tencent": "Xiaomei wants to buy shoes"
+ },
+ "m2-s2-2": {
+  "text": "她喜欢白色的",
+  "tencent": "She likes white."
+ },
+ "m2-s2-3": {
+  "text": "白色的八十块",
+  "tencent": "White eighty pieces"
+ },
+ "m2-s2-4": {
+  "text": "黑色的五十块",
+  "tencent": "Black fifty pieces"
+ },
+ "m2-s2-5": {
+  "text": "黑色的比较便宜",
+  "tencent": "Black is cheaper."
+ },
+ "m2-s2-6": {
+  "text": "可是她买了白色的",
+  "tencent": "But she bought white."
+ },
+ "m2-s2-7": {
+  "text": "她用手机付钱",
+  "tencent": "She paid with her phone."
+ },
+ "m2-s2-q1": {
+  "text": "小美想买什么",
+  "tencent": "What does Xiaomei want to buy?"
+ },
+ "m2-s2-q2": {
+  "text": "白色的多少钱",
+  "tencent": "How much is white?"
+ },
+ "m2-s2-q3": {
+  "text": "哪个比较便宜",
+  "tencent": "Which is cheaper?"
+ },
+ "m2-s2-q4": {
+  "text": "她买了哪个",
+  "tencent": "Which one did she buy?"
+ },
+ "m2-u1-1": {
+  "text": "买东西",
+  "tencent": "Buying things"
+ },
+ "m2-u1-2": {
+  "text": "便宜",
+  "tencent": "Affordable"
+ },
+ "m2-u1-3": {
+  "text": "便宜一点",
+  "tencent": "A little cheaper"
+ },
+ "m2-u1-4": {
+  "text": "付钱",
+  "tencent": "Pay"
+ },
+ "m2-u1-5": {
+  "text": "刷卡",
+  "tencent": "Card payment"
+ },
+ "m2-u1-6": {
+  "text": "现金",
+  "tencent": "Cash"
+ },
+ "m2-u1-7": {
+  "text": "可以",
+  "tencent": "Can"
+ },
+ "m2-u1-8": {
+  "text": "找钱",
+  "tencent": "Find money"
+ },
+ "m2-u1-d1": {
+  "text": "你要买什么",
+  "tencent": "What are you going to buy?"
+ },
+ "m2-u1-d2": {
+  "text": "我想买这个",
+  "tencent": "I want to buy this."
+ },
+ "m2-u1-d3": {
+  "text": "三十块",
+  "tencent": "Thirty yuan"
+ },
+ "m2-u1-d4": {
+  "text": "可以刷卡吗",
+  "tencent": "Can I use a card?"
+ },
+ "m2-u1-d5": {
+  "text": "可以",
+  "tencent": "Can"
+ },
+ "m2-u1-p1": {
+  "text": "可以刷卡吗",
+  "tencent": "Can I use a card?"
+ },
+ "m2-u1-p2": {
+  "text": "能便宜一点吗",
+  "tencent": "Can it be a bit cheaper?"
+ },
+ "m2-u10-1": {
+  "text": "手机",
+  "tencent": "Mobile phone"
+ },
+ "m2-u10-2": {
+  "text": "打电话",
+  "tencent": "Call"
+ },
+ "m2-u10-3": {
+  "text": "号码",
+  "tencent": "Number"
+ },
+ "m2-u10-4": {
+  "text": "发信息",
+  "tencent": "Send message"
+ },
+ "m2-u10-5": {
+  "text": "等一下",
+  "tencent": "Wait a moment"
+ },
+ "m2-u10-6": {
+  "text": "没有电了",
+  "tencent": "No electricity."
+ },
+ "m2-u10-7": {
+  "text": "再说一遍",
+  "tencent": "Say it again"
+ },
+ "m2-u10-d1": {
+  "text": "你的电话号码是多少",
+  "tencent": "What is your phone number?"
+ },
+ "m2-u10-d2": {
+  "text": "等一下",
+  "tencent": "Wait a moment"
+ },
+ "m2-u10-d3": {
+  "text": "我给你发信息",
+  "tencent": "I'm texting you"
+ },
+ "m2-u10-d4": {
+  "text": "好的谢谢",
+  "tencent": "Okay, thank you"
+ },
+ "m2-u10-p1": {
+  "text": "你的电话号码是多少",
+  "tencent": "What is your phone number?"
+ },
+ "m2-u10-p2": {
+  "text": "我给你发信息",
+  "tencent": "I'm texting you"
+ },
+ "m2-u11-1": {
+  "text": "房间",
+  "tencent": "Room"
+ },
+ "m2-u11-2": {
+  "text": "预订",
+  "tencent": "Reservation"
+ },
+ "m2-u11-3": {
+  "text": "住几晚",
+  "tencent": "How many nights?"
+ },
+ "m2-u11-4": {
+  "text": "一晚",
+  "tencent": "One night"
+ },
+ "m2-u11-5": {
+  "text": "钥匙",
+  "tencent": "Key"
+ },
+ "m2-u11-6": {
+  "text": "退房",
+  "tencent": "Check-out"
+ },
+ "m2-u11-7": {
+  "text": "早餐",
+  "tencent": "Breakfast"
+ },
+ "m2-u11-8": {
+  "text": "免费",
+  "tencent": "Free"
+ },
+ "m2-u11-d1": {
+  "text": "你好有预订吗",
+  "tencent": "Hi, are you booking?"
+ },
+ "m2-u11-d2": {
+  "text": "我预订了房间",
+  "tencent": "I booked a room"
+ },
+ "m2-u11-d3": {
+  "text": "住几晚",
+  "tencent": "How many nights?"
+ },
+ "m2-u11-d4": {
+  "text": "两晚",
+  "tencent": "Two nights"
+ },
+ "m2-u11-d5": {
+  "text": "早餐免费",
+  "tencent": "Breakfast is free"
+ },
+ "m2-u11-d6": {
+  "text": "太好了",
+  "tencent": "Great"
+ },
+ "m2-u11-p1": {
+  "text": "我预订了房间",
+  "tencent": "I booked a room"
+ },
+ "m2-u11-p2": {
+  "text": "早餐免费吗",
+  "tencent": "Is breakfast free?"
+ },
+ "m2-u12-1": {
+  "text": "一本书",
+  "tencent": "A book"
+ },
+ "m2-u12-2": {
+  "text": "一张票",
+  "tencent": "One ticket"
+ },
+ "m2-u12-3": {
+  "text": "一件衣服",
+  "tencent": "A piece of clothing"
+ },
+ "m2-u12-4": {
+  "text": "一双鞋",
+  "tencent": "A pair of shoes"
+ },
+ "m2-u12-5": {
+  "text": "一条鱼",
+  "tencent": "A fish"
+ },
+ "m2-u12-6": {
+  "text": "一只猫",
+  "tencent": "A cat"
+ },
+ "m2-u12-7": {
+  "text": "一瓶水",
+  "tencent": "A bottle of water"
+ },
+ "m2-u12-8": {
+  "text": "两杯咖啡",
+  "tencent": "Two cups of coffee"
+ },
+ "m2-u12-d1": {
+  "text": "你要几张票",
+  "tencent": "How many tickets do you need?"
+ },
+ "m2-u12-d2": {
+  "text": "我要两张票",
+  "tencent": "I want two tickets."
+ },
+ "m2-u12-d3": {
+  "text": "要一瓶水吗",
+  "tencent": "Do you want a bottle of water?"
+ },
+ "m2-u12-d4": {
+  "text": "不要谢谢",
+  "tencent": "Don't thank me"
+ },
+ "m2-u12-p1": {
+  "text": "我要两张票",
+  "tencent": "I want two tickets."
+ },
+ "m2-u12-p2": {
+  "text": "你有几本书",
+  "tencent": "How many books do you have?"
+ },
+ "m2-u13-1": {
+  "text": "比较",
+  "tencent": "Compare"
+ },
+ "m2-u13-2": {
+  "text": "更好",
+  "tencent": "Better"
+ },
+ "m2-u13-3": {
+  "text": "最好",
+  "tencent": "Best"
+ },
+ "m2-u13-4": {
+  "text": "一样",
+  "tencent": "Same"
+ },
+ "m2-u13-5": {
+  "text": "好看",
+  "tencent": "Good-looking"
+ },
+ "m2-u13-6": {
+  "text": "贵一点",
+  "tencent": "A bit more expensive"
+ },
+ "m2-u13-7": {
+  "text": "最喜欢",
+  "tencent": "Favorite"
+ },
+ "m2-u13-8": {
+  "text": "比较便宜",
+  "tencent": "Relatively inexpensive"
+ },
+ "m2-u13-d1": {
+  "text": "你最喜欢什么颜色",
+  "tencent": "What color do you like best?"
+ },
+ "m2-u13-d2": {
+  "text": "我最喜欢红色",
+  "tencent": "My favorite is red."
+ },
+ "m2-u13-d3": {
+  "text": "哪个好看",
+  "tencent": "Which one looks good?"
+ },
+ "m2-u13-d4": {
+  "text": "这个比较好看",
+  "tencent": "This looks pretty good."
+ },
+ "m2-u13-p1": {
+  "text": "这个比那个便宜",
+  "tencent": "This is cheaper than that one."
+ },
+ "m2-u13-p2": {
+  "text": "你最喜欢什么",
+  "tencent": "What do you like best?"
+ },
+ "m2-u14-1": {
+  "text": "去过",
+  "tencent": "Been there"
+ },
+ "m2-u14-2": {
+  "text": "吃过",
+  "tencent": "Eaten"
+ },
+ "m2-u14-3": {
+  "text": "已经",
+  "tencent": "Already"
+ },
+ "m2-u14-4": {
+  "text": "还没",
+  "tencent": "Not yet"
+ },
+ "m2-u14-5": {
+  "text": "以前",
+  "tencent": "Before"
+ },
+ "m2-u14-6": {
+  "text": "第一次",
+  "tencent": "First time"
+ },
+ "m2-u14-7": {
+  "text": "昨天去了",
+  "tencent": "I went yesterday"
+ },
+ "m2-u14-8": {
+  "text": "吃了吗",
+  "tencent": "Have eaten?"
+ },
+ "m2-u14-d1": {
+  "text": "你去过中国吗",
+  "tencent": "Have you been to China?"
+ },
+ "m2-u14-d2": {
+  "text": "我去过",
+  "tencent": "I have been there"
+ },
+ "m2-u14-d3": {
+  "text": "你吃了吗",
+  "tencent": "Have you eaten?"
+ },
+ "m2-u14-d4": {
+  "text": "吃了",
+  "tencent": "Eaten"
+ },
+ "m2-u14-p1": {
+  "text": "我去过北京",
+  "tencent": "I have been to Beijing."
+ },
+ "m2-u14-p2": {
+  "text": "这是我第一次来",
+  "tencent": "This is my first time here."
+ },
+ "m2-u15-1": {
+  "text": "有空",
+  "tencent": "Have time"
+ },
+ "m2-u15-2": {
+  "text": "一起",
+  "tencent": "Together"
+ },
+ "m2-u15-3": {
+  "text": "公园",
+  "tencent": "Park"
+ },
+ "m2-u15-4": {
+  "text": "见面",
+  "tencent": "Meet"
+ },
+ "m2-u15-5": {
+  "text": "门口",
+  "tencent": "Entrance"
+ },
+ "m2-u15-6": {
+  "text": "好主意",
+  "tencent": "Great idea"
+ },
+ "m2-u15-7": {
+  "text": "不见不散",
+  "tencent": "If you don't see me, I won't disperse."
+ },
+ "m2-u15-d1": {
+  "text": "周末你有空吗",
+  "tencent": "Do you have time over the weekend?"
+ },
+ "m2-u15-d2": {
+  "text": "有空",
+  "tencent": "Have time"
+ },
+ "m2-u15-d3": {
+  "text": "我们一起去公园吧",
+  "tencent": "Let's go to the park together"
+ },
+ "m2-u15-d4": {
+  "text": "好主意",
+  "tencent": "Great idea"
+ },
+ "m2-u15-d5": {
+  "text": "几点见面",
+  "tencent": "What time to meet?"
+ },
+ "m2-u15-d6": {
+  "text": "十点在门口见面",
+  "tencent": "Meet at the door at ten o’clock"
+ },
+ "m2-u15-d7": {
+  "text": "好的不见不散",
+  "tencent": "Okay, I won’t miss it."
+ },
+ "m2-u15-d8": {
+  "text": "不见不散",
+  "tencent": "If you don't see me, I won't disperse."
+ },
+ "m2-u15-p1": {
+  "text": "周末你有空吗",
+  "tencent": "Do you have time over the weekend?"
+ },
+ "m2-u2-1": {
+  "text": "衣服",
+  "tencent": "Clothes"
+ },
+ "m2-u2-2": {
+  "text": "裤子",
+  "tencent": "Pants"
+ },
+ "m2-u2-3": {
+  "text": "鞋子",
+  "tencent": "Shoes"
+ },
+ "m2-u2-4": {
+  "text": "红色",
+  "tencent": "Red"
+ },
+ "m2-u2-5": {
+  "text": "白色",
+  "tencent": "White"
+ },
+ "m2-u2-6": {
+  "text": "黑色",
+  "tencent": "Black"
+ },
+ "m2-u2-7": {
+  "text": "大号",
+  "tencent": "Large size"
+ },
+ "m2-u2-8": {
+  "text": "小号",
+  "tencent": "Small size"
+ },
+ "m2-u2-d1": {
+  "text": "你喜欢什么颜色",
+  "tencent": "What color do you like?"
+ },
+ "m2-u2-d2": {
+  "text": "我喜欢红色",
+  "tencent": "I like red"
+ },
+ "m2-u2-d3": {
+  "text": "这件怎么样",
+  "tencent": "How about this one?"
+ },
+ "m2-u2-d4": {
+  "text": "有没有大号",
+  "tencent": "Any large ones?"
+ },
+ "m2-u2-p1": {
+  "text": "有没有大号",
+  "tencent": "Any large ones?"
+ },
+ "m2-u2-p2": {
+  "text": "我喜欢红色",
+  "tencent": "I like red"
+ },
+ "m2-u3-1": {
+  "text": "点菜",
+  "tencent": "Ordering"
+ },
+ "m2-u3-2": {
+  "text": "很辣",
+  "tencent": "Very spicy"
+ },
+ "m2-u3-3": {
+  "text": "不要辣",
+  "tencent": "Don't be spicy"
+ },
+ "m2-u3-4": {
+  "text": "筷子",
+  "tencent": "Chopsticks"
+ },
+ "m2-u3-5": {
+  "text": "打包",
+  "tencent": "Packaging"
+ },
+ "m2-u3-6": {
+  "text": "我饿了",
+  "tencent": "I'm hungry"
+ },
+ "m2-u3-7": {
+  "text": "吃饱了",
+  "tencent": "Finished eating"
+ },
+ "m2-u3-d1": {
+  "text": "你们几位",
+  "tencent": "You guys"
+ },
+ "m2-u3-d2": {
+  "text": "两个人",
+  "tencent": "Two people"
+ },
+ "m2-u3-d3": {
+  "text": "要辣的吗",
+  "tencent": "Want spicy?"
+ },
+ "m2-u3-d4": {
+  "text": "不要辣",
+  "tencent": "Don't be spicy"
+ },
+ "m2-u3-d5": {
+  "text": "还要别的吗",
+  "tencent": "Do you need anything else?"
+ },
+ "m2-u3-d6": {
+  "text": "打包",
+  "tencent": "Packaging"
+ },
+ "m2-u3-p1": {
+  "text": "我们要点菜",
+  "tencent": "We need to order dishes."
+ },
+ "m2-u3-p2": {
+  "text": "请给我菜单",
+  "tencent": "Please give me the menu"
+ },
+ "m2-u4-1": {
+  "text": "鸡蛋",
+  "tencent": "Egg"
+ },
+ "m2-u4-2": {
+  "text": "牛肉",
+  "tencent": "Beef"
+ },
+ "m2-u4-3": {
+  "text": "猪肉",
+  "tencent": "Pork"
+ },
+ "m2-u4-4": {
+  "text": "鸡肉",
+  "tencent": "Chicken"
+ },
+ "m2-u4-5": {
+  "text": "蔬菜",
+  "tencent": "Vegetables"
+ },
+ "m2-u4-6": {
+  "text": "炒饭",
+  "tencent": "Fried rice"
+ },
+ "m2-u4-7": {
+  "text": "好香",
+  "tencent": "So fragrant"
+ },
+ "m2-u4-8": {
+  "text": "放盐",
+  "tencent": "Add salt"
+ },
+ "m2-u4-d1": {
+  "text": "你吃牛肉吗",
+  "tencent": "Do you eat beef?"
+ },
+ "m2-u4-d2": {
+  "text": "我吃牛肉",
+  "tencent": "I eat beef"
+ },
+ "m2-u4-d3": {
+  "text": "你会做饭吗",
+  "tencent": "Can you cook?"
+ },
+ "m2-u4-d4": {
+  "text": "我会做炒饭",
+  "tencent": "I can make fried rice."
+ },
+ "m2-u4-p1": {
+  "text": "我会做炒饭",
+  "tencent": "I can make fried rice."
+ },
+ "m2-u4-p2": {
+  "text": "你吃猪肉吗",
+  "tencent": "Do you eat pork?"
+ },
+ "m2-u5-1": {
+  "text": "左边",
+  "tencent": "Left side"
+ },
+ "m2-u5-2": {
+  "text": "右边",
+  "tencent": "Right side"
+ },
+ "m2-u5-3": {
+  "text": "前面",
+  "tencent": "Front"
+ },
+ "m2-u5-4": {
+  "text": "后面",
+  "tencent": "Behind"
+ },
+ "m2-u5-5": {
+  "text": "一直走",
+  "tencent": "Keep walking"
+ },
+ "m2-u5-6": {
+  "text": "往左拐",
+  "tencent": "Turn left"
+ },
+ "m2-u5-7": {
+  "text": "往右拐",
+  "tencent": "Turn right"
+ },
+ "m2-u5-8": {
+  "text": "附近",
+  "tencent": "Nearby"
+ },
+ "m2-u5-d1": {
+  "text": "请问酒店在哪里",
+  "tencent": "Where is the hotel?"
+ },
+ "m2-u5-d2": {
+  "text": "一直走然后往右拐",
+  "tencent": "Keep walking and then turn right"
+ },
+ "m2-u5-d3": {
+  "text": "远吗",
+  "tencent": "How far?"
+ },
+ "m2-u5-d4": {
+  "text": "不远就在附近",
+  "tencent": "Not far, just nearby"
+ },
+ "m2-u5-p1": {
+  "text": "一直走然后往右拐",
+  "tencent": "Keep walking and then turn right"
+ },
+ "m2-u5-p2": {
+  "text": "就在左边",
+  "tencent": "Just on the left"
+ },
+ "m2-u6-1": {
+  "text": "坐车",
+  "tencent": "Taking a ride"
+ },
+ "m2-u6-2": {
+  "text": "公交车",
+  "tencent": "Bus"
+ },
+ "m2-u6-3": {
+  "text": "出租车",
+  "tencent": "Taxi"
+ },
+ "m2-u6-4": {
+  "text": "地铁",
+  "tencent": "Metro"
+ },
+ "m2-u6-5": {
+  "text": "火车",
+  "tencent": "train"
+ },
+ "m2-u6-6": {
+  "text": "飞机",
+  "tencent": "airplane"
+ },
+ "m2-u6-7": {
+  "text": "机场",
+  "tencent": "Airport"
+ },
+ "m2-u6-8": {
+  "text": "走路",
+  "tencent": "Walking"
+ },
+ "m2-u6-d1": {
+  "text": "你怎么去",
+  "tencent": "How do you go?"
+ },
+ "m2-u6-d2": {
+  "text": "我坐地铁去",
+  "tencent": "I took the subway to go."
+ },
+ "m2-u6-d3": {
+  "text": "去哪里",
+  "tencent": "Where to go"
+ },
+ "m2-u6-d4": {
+  "text": "去机场多少钱",
+  "tencent": "How much is it to get to the airport?"
+ },
+ "m2-u6-d5": {
+  "text": "八十块",
+  "tencent": "Eighty yuan"
+ },
+ "m2-u6-d6": {
+  "text": "好的",
+  "tencent": "Okay"
+ },
+ "m2-u6-p1": {
+  "text": "我坐地铁去",
+  "tencent": "I took the subway to go."
+ },
+ "m2-u6-p2": {
+  "text": "去机场多少钱",
+  "tencent": "How much is it to get to the airport?"
+ },
+ "m2-u7-1": {
+  "text": "天气",
+  "tencent": "Weather"
+ },
+ "m2-u7-2": {
+  "text": "很热",
+  "tencent": "Very hot"
+ },
+ "m2-u7-3": {
+  "text": "很冷",
+  "tencent": "It's very cold"
+ },
+ "m2-u7-4": {
+  "text": "下雨",
+  "tencent": "It's raining"
+ },
+ "m2-u7-5": {
+  "text": "下雪",
+  "tencent": "Snow"
+ },
+ "m2-u7-6": {
+  "text": "晴天",
+  "tencent": "Sunny"
+ },
+ "m2-u7-7": {
+  "text": "刮风",
+  "tencent": "Wind blowing"
+ },
+ "m2-u7-8": {
+  "text": "雨伞",
+  "tencent": "Umbrella"
+ },
+ "m2-u7-d1": {
+  "text": "今天天气怎么样",
+  "tencent": "How is the weather today?"
+ },
+ "m2-u7-d2": {
+  "text": "今天很热",
+  "tencent": "It's very hot today"
+ },
+ "m2-u7-d3": {
+  "text": "明天会下雨",
+  "tencent": "It will rain tomorrow."
+ },
+ "m2-u7-d4": {
+  "text": "好的谢谢",
+  "tencent": "Okay, thank you"
+ },
+ "m2-u7-p1": {
+  "text": "今天天气怎么样",
+  "tencent": "How is the weather today?"
+ },
+ "m2-u7-p2": {
+  "text": "明天会下雨",
+  "tencent": "It will rain tomorrow."
+ },
+ "m2-u8-1": {
+  "text": "医生",
+  "tencent": "Doctor"
+ },
+ "m2-u8-2": {
+  "text": "医院",
+  "tencent": "Hospital"
+ },
+ "m2-u8-3": {
+  "text": "生病",
+  "tencent": "Sick"
+ },
+ "m2-u8-4": {
+  "text": "头疼",
+  "tencent": "Headache"
+ },
+ "m2-u8-5": {
+  "text": "发烧",
+  "tencent": "Fever"
+ },
+ "m2-u8-6": {
+  "text": "感冒",
+  "tencent": "Cold"
+ },
+ "m2-u8-7": {
+  "text": "吃药",
+  "tencent": "Take medicine"
+ },
+ "m2-u8-8": {
+  "text": "不舒服",
+  "tencent": "Uncomfortable"
+ },
+ "m2-u8-d1": {
+  "text": "你哪里不舒服",
+  "tencent": "Are you feeling unwell anywhere?"
+ },
+ "m2-u8-d2": {
+  "text": "我头疼",
+  "tencent": "I have a headache"
+ },
+ "m2-u8-d3": {
+  "text": "要吃药",
+  "tencent": "Need to take medicine"
+ },
+ "m2-u8-d4": {
+  "text": "谢谢医生",
+  "tencent": "Thank you, doctor."
+ },
+ "m2-u8-p1": {
+  "text": "我不舒服",
+  "tencent": "I'm not feeling well"
+ },
+ "m2-u8-p2": {
+  "text": "我头疼",
+  "tencent": "I have a headache"
+ },
+ "m2-u9-1": {
+  "text": "起床",
+  "tencent": "Get up"
+ },
+ "m2-u9-2": {
+  "text": "睡觉",
+  "tencent": "Sleep"
+ },
+ "m2-u9-3": {
+  "text": "上班",
+  "tencent": "Going to work"
+ },
+ "m2-u9-4": {
+  "text": "下班",
+  "tencent": "Workout"
+ },
+ "m2-u9-5": {
+  "text": "早饭",
+  "tencent": "Breakfast"
+ },
+ "m2-u9-6": {
+  "text": "洗澡",
+  "tencent": "Take a bath"
+ },
+ "m2-u9-7": {
+  "text": "每天",
+  "tencent": "Every day"
+ },
+ "m2-u9-8": {
+  "text": "上课",
+  "tencent": "Class"
+ },
+ "m2-u9-d1": {
+  "text": "你几点起床",
+  "tencent": "What time do you get up?"
+ },
+ "m2-u9-d2": {
+  "text": "七点起床",
+  "tencent": "Wake up at seven"
+ },
+ "m2-u9-d3": {
+  "text": "你每天上班吗",
+  "tencent": "Do you go to work every day?"
+ },
+ "m2-u9-d4": {
+  "text": "我每天上班",
+  "tencent": "I go to work every day"
+ },
+ "m2-u9-p1": {
+  "text": "我每天七点起床",
+  "tencent": "I get up at seven every day."
+ },
+ "m2-u9-p2": {
+  "text": "你几点睡觉",
+  "tencent": "What time do you go to bed?"
+ },
+ "m3-s1-1": {
+  "text": "上个周末王明去了上海",
+  "tencent": "Last weekend, Wang Ming went to Shanghai."
+ },
+ "m3-s1-2": {
+  "text": "他坐火车去的",
+  "tencent": "He went by train."
+ },
+ "m3-s1-3": {
+  "text": "他的大学同学住在上海",
+  "tencent": "His college classmates live in Shanghai."
+ },
+ "m3-s1-4": {
+  "text": "他们先去吃了小笼包",
+  "tencent": "They went first to eat Xiao Long Bao."
+ },
+ "m3-s1-5": {
+  "text": "然后在外滩拍照",
+  "tencent": "Then take photos at The Bund."
+ },
+ "m3-s1-6": {
+  "text": "虽然下雨了但是很好玩",
+  "tencent": "It's raining, but it's really fun."
+ },
+ "m3-s1-7": {
+  "text": "他们玩得很开心",
+  "tencent": "They had a great time."
+ },
+ "m3-s1-q1": {
+  "text": "王明去了哪里",
+  "tencent": "Where did Wang Ming go?"
+ },
+ "m3-s1-q2": {
+  "text": "他怎么去的",
+  "tencent": "How did he go?"
+ },
+ "m3-s1-q3": {
+  "text": "他们先吃了什么",
+  "tencent": "What did they eat first?"
+ },
+ "m3-s1-q4": {
+  "text": "天气怎么样",
+  "tencent": "How's the weather?"
+ },
+ "m3-s2-1": {
+  "text": "林娜最近搬家了",
+  "tencent": "Lin Na recently moved."
+ },
+ "m3-s2-2": {
+  "text": "她的新房子有两个卧室",
+  "tencent": "Her new house has two bedrooms."
+ },
+ "m3-s2-3": {
+  "text": "房子离地铁很近",
+  "tencent": "The house is very close to the subway."
+ },
+ "m3-s2-4": {
+  "text": "附近也很安静",
+  "tencent": "It's also very quiet nearby."
+ },
+ "m3-s2-5": {
+  "text": "可是厨房有点小",
+  "tencent": "But the kitchen is a bit small."
+ },
+ "m3-s2-6": {
+  "text": "周末她请朋友来吃饭",
+  "tencent": "On the weekend she invited friends to dinner."
+ },
+ "m3-s2-7": {
+  "text": "大家都很喜欢她的新家",
+  "tencent": "Everyone really likes her new home."
+ },
+ "m3-s2-q1": {
+  "text": "她的房子有几个卧室",
+  "tencent": "Her house has several bedrooms."
+ },
+ "m3-s2-q2": {
+  "text": "房子离地铁远吗",
+  "tencent": "Is the house far from the subway?"
+ },
+ "m3-s2-q3": {
+  "text": "厨房怎么样",
+  "tencent": "How's the kitchen?"
+ },
+ "m3-s2-q4": {
+  "text": "周末她做了什么",
+  "tencent": "What did she do over the weekend?"
+ },
+ "m3-u1-1": {
+  "text": "爱好",
+  "tencent": "Hobbies"
+ },
+ "m3-u1-2": {
+  "text": "有时候",
+  "tencent": "Sometimes"
+ },
+ "m3-u1-3": {
+  "text": "运动",
+  "tencent": "Exercise"
+ },
+ "m3-u1-4": {
+  "text": "跑步",
+  "tencent": "Running"
+ },
+ "m3-u1-5": {
+  "text": "游泳",
+  "tencent": "Swimming"
+ },
+ "m3-u1-6": {
+  "text": "打篮球",
+  "tencent": "Play basketball"
+ },
+ "m3-u1-7": {
+  "text": "看电影",
+  "tencent": "Watch a movie"
+ },
+ "m3-u1-8": {
+  "text": "听音乐",
+  "tencent": "Listen to music"
+ },
+ "m3-u1-d1": {
+  "text": "你有什么爱好",
+  "tencent": "What are your hobbies?"
+ },
+ "m3-u1-d2": {
+  "text": "我喜欢听音乐",
+  "tencent": "I like listening to music"
+ },
+ "m3-u1-d3": {
+  "text": "你常常运动吗",
+  "tencent": "Do you exercise often?"
+ },
+ "m3-u1-d4": {
+  "text": "有时候跑步",
+  "tencent": "Sometimes running"
+ },
+ "m3-u1-d5": {
+  "text": "周末一起去游泳吧",
+  "tencent": "Let's go swimming together over the weekend."
+ },
+ "m3-u1-d6": {
+  "text": "好啊",
+  "tencent": "Okay"
+ },
+ "m3-u1-p1": {
+  "text": "你有什么爱好",
+  "tencent": "What are your hobbies?"
+ },
+ "m3-u1-p2": {
+  "text": "我喜欢跑步",
+  "tencent": "I like running"
+ },
+ "m3-u10-1": {
+  "text": "不好意思",
+  "tencent": "Sorry"
+ },
+ "m3-u10-2": {
+  "text": "对不起",
+  "tencent": "I'm sorry"
+ },
+ "m3-u10-3": {
+  "text": "没关系",
+  "tencent": "It's okay"
+ },
+ "m3-u10-4": {
+  "text": "坏了",
+  "tencent": "Broken"
+ },
+ "m3-u10-5": {
+  "text": "换一个",
+  "tencent": "Switch to another"
+ },
+ "m3-u10-6": {
+  "text": "退款",
+  "tencent": "Refund"
+ },
+ "m3-u10-7": {
+  "text": "等了很久",
+  "tencent": "Waited for a long time"
+ },
+ "m3-u10-8": {
+  "text": "太慢了",
+  "tencent": "It's too slow"
+ },
+ "m3-u10-d1": {
+  "text": "有什么问题吗",
+  "tencent": "Is there a problem?"
+ },
+ "m3-u10-d2": {
+  "text": "不好意思这个坏了",
+  "tencent": "Sorry, this one's broken."
+ },
+ "m3-u10-d3": {
+  "text": "你要换一个还是退款",
+  "tencent": "Do you want to exchange it or get a refund?"
+ },
+ "m3-u10-d4": {
+  "text": "换一个",
+  "tencent": "Switch to another"
+ },
+ "m3-u10-d5": {
+  "text": "好的真对不起",
+  "tencent": "Okay, I'm really sorry"
+ },
+ "m3-u10-d6": {
+  "text": "没关系谢谢",
+  "tencent": "It's okay, thank you."
+ },
+ "m3-u10-p1": {
+  "text": "不好意思这个坏了",
+  "tencent": "Sorry, this one's broken."
+ },
+ "m3-u10-p2": {
+  "text": "可以换一个吗",
+  "tencent": "Can I switch to another one?"
+ },
+ "m3-u11-1": {
+  "text": "因为",
+  "tencent": "Because"
+ },
+ "m3-u11-2": {
+  "text": "所以",
+  "tencent": "So"
+ },
+ "m3-u11-3": {
+  "text": "但是",
+  "tencent": "But"
+ },
+ "m3-u11-4": {
+  "text": "虽然",
+  "tencent": "Although"
+ },
+ "m3-u11-5": {
+  "text": "如果",
+  "tencent": "If"
+ },
+ "m3-u11-6": {
+  "text": "而且",
+  "tencent": "Moreover"
+ },
+ "m3-u11-7": {
+  "text": "还是",
+  "tencent": "Still"
+ },
+ "m3-u11-8": {
+  "text": "或者",
+  "tencent": "Or"
+ },
+ "m3-u11-d1": {
+  "text": "你明天去公园吗",
+  "tencent": "Are you going to the park tomorrow?"
+ },
+ "m3-u11-d2": {
+  "text": "如果不下雨就去",
+  "tencent": "If it doesn't rain, go"
+ },
+ "m3-u11-d3": {
+  "text": "这家饭馆怎么样",
+  "tencent": "How's this restaurant?"
+ },
+ "m3-u11-d4": {
+  "text": "虽然很贵但是很好吃",
+  "tencent": "It's very expensive but very delicious."
+ },
+ "m3-u11-d5": {
+  "text": "你喝茶还是咖啡",
+  "tencent": "Do you drink tea or coffee?"
+ },
+ "m3-u11-d6": {
+  "text": "喝茶",
+  "tencent": "Drinking tea"
+ },
+ "m3-u11-p1": {
+  "text": "因为下雨所以我不去",
+  "tencent": "Because it's raining, I'm not going."
+ },
+ "m3-u11-p2": {
+  "text": "虽然很贵但是很好",
+  "tencent": "It's very expensive but great"
+ },
+ "m3-u12-1": {
+  "text": "先",
+  "tencent": "First"
+ },
+ "m3-u12-2": {
+  "text": "然后",
+  "tencent": "Then"
+ },
+ "m3-u12-3": {
+  "text": "后来",
+  "tencent": "Later"
+ },
+ "m3-u12-4": {
+  "text": "最后",
+  "tencent": "Finally"
+ },
+ "m3-u12-5": {
+  "text": "那天",
+  "tencent": "That day"
+ },
+ "m3-u12-6": {
+  "text": "突然",
+  "tencent": "Suddenly"
+ },
+ "m3-u12-7": {
+  "text": "丢了",
+  "tencent": "Lost"
+ },
+ "m3-u12-8": {
+  "text": "找到了",
+  "tencent": "Found"
+ },
+ "m3-u12-d1": {
+  "text": "昨天发生了什么事",
+  "tencent": "What happened yesterday?"
+ },
+ "m3-u12-d2": {
+  "text": "我的手机丢了",
+  "tencent": "I lost my phone."
+ },
+ "m3-u12-d3": {
+  "text": "然后呢",
+  "tencent": "Then what?"
+ },
+ "m3-u12-d4": {
+  "text": "后来找到了",
+  "tencent": "Later, I found it."
+ },
+ "m3-u12-d5": {
+  "text": "在哪里找到的",
+  "tencent": "Where found"
+ },
+ "m3-u12-d6": {
+  "text": "就在饭馆里",
+  "tencent": "Right in the restaurant"
+ },
+ "m3-u12-d7": {
+  "text": "太好了",
+  "tencent": "Great"
+ },
+ "m3-u12-d8": {
+  "text": "最后我请朋友吃饭",
+  "tencent": "Finally, I invited a friend to dinner."
+ },
+ "m3-u12-p1": {
+  "text": "先吃饭然后看电影",
+  "tencent": "Eat first, then watch a movie"
+ },
+ "m3-u12-p2": {
+  "text": "发生了什么事",
+  "tencent": "What happened?"
+ },
+ "m3-u13-1": {
+  "text": "麻烦你",
+  "tencent": "Please"
+ },
+ "m3-u13-2": {
+  "text": "帮忙",
+  "tencent": "Help"
+ },
+ "m3-u13-3": {
+  "text": "帮我",
+  "tencent": "Help me"
+ },
+ "m3-u13-4": {
+  "text": "能不能",
+  "tencent": "Can you"
+ },
+ "m3-u13-5": {
+  "text": "请稍等",
+  "tencent": "Please wait a moment"
+ },
+ "m3-u13-6": {
+  "text": "慢一点",
+  "tencent": "Slow down"
+ },
+ "m3-u13-7": {
+  "text": "开门",
+  "tencent": "Open the door"
+ },
+ "m3-u13-8": {
+  "text": "不用",
+  "tencent": "No need"
+ },
+ "m3-u13-d1": {
+  "text": "你好有什么事吗",
+  "tencent": "Hello, what's up?"
+ },
+ "m3-u13-d2": {
+  "text": "麻烦你帮我拍张照",
+  "tencent": "Please take a photo for me."
+ },
+ "m3-u13-d3": {
+  "text": "没问题",
+  "tencent": "No problem"
+ },
+ "m3-u13-d4": {
+  "text": "谢谢你的帮忙",
+  "tencent": "Thank you for your help"
+ },
+ "m3-u13-d5": {
+  "text": "要我帮忙吗",
+  "tencent": "Do you need my help?"
+ },
+ "m3-u13-d6": {
+  "text": "不用谢谢",
+  "tencent": "No need to thank me"
+ },
+ "m3-u13-p1": {
+  "text": "麻烦你帮我拍张照",
+  "tencent": "Please take a photo for me."
+ },
+ "m3-u13-p2": {
+  "text": "能不能说慢一点",
+  "tencent": "Can you speak a little slower?"
+ },
+ "m3-u14-1": {
+  "text": "喂",
+  "tencent": "Hey"
+ },
+ "m3-u14-2": {
+  "text": "哪位",
+  "tencent": "Which one?"
+ },
+ "m3-u14-3": {
+  "text": "打错了",
+  "tencent": "Hit wrong"
+ },
+ "m3-u14-4": {
+  "text": "听不清楚",
+  "tencent": "Can't hear clearly"
+ },
+ "m3-u14-5": {
+  "text": "信号不好",
+  "tencent": "Signal is poor"
+ },
+ "m3-u14-6": {
+  "text": "回电话",
+  "tencent": "Call back"
+ },
+ "m3-u14-7": {
+  "text": "晚点",
+  "tencent": "Later"
+ },
+ "m3-u14-8": {
+  "text": "留言",
+  "tencent": "Message"
+ },
+ "m3-u14-d1": {
+  "text": "喂请问是哪位",
+  "tencent": "Hello, who is it?"
+ },
+ "m3-u14-d2": {
+  "text": "我是王明",
+  "tencent": "I am Wang Ming."
+ },
+ "m3-u14-d3": {
+  "text": "信号不好听不清楚",
+  "tencent": "The signal is poor and unclear."
+ },
+ "m3-u14-d4": {
+  "text": "我晚点给你回电话",
+  "tencent": "I'll call you later."
+ },
+ "m3-u14-d5": {
+  "text": "你打错了",
+  "tencent": "You made a mistake"
+ },
+ "m3-u14-d6": {
+  "text": "对不起",
+  "tencent": "I'm sorry"
+ },
+ "m3-u14-p1": {
+  "text": "请问是哪位",
+  "tencent": "Who is it?"
+ },
+ "m3-u14-p2": {
+  "text": "我晚点给你回电话",
+  "tencent": "I'll call you later."
+ },
+ "m3-u15-1": {
+  "text": "好久不见",
+  "tencent": "It's been a long time."
+ },
+ "m3-u15-2": {
+  "text": "最近怎么样",
+  "tencent": "How have you been lately?"
+ },
+ "m3-u15-3": {
+  "text": "还不错",
+  "tencent": "Not bad"
+ },
+ "m3-u15-4": {
+  "text": "有点忙",
+  "tencent": "A bit busy"
+ },
+ "m3-u15-5": {
+  "text": "爬山",
+  "tencent": "Climbing mountains"
+ },
+ "m3-u15-6": {
+  "text": "早上",
+  "tencent": "Morning"
+ },
+ "m3-u15-7": {
+  "text": "地铁站",
+  "tencent": "Metro Station"
+ },
+ "m3-u15-8": {
+  "text": "到时候见",
+  "tencent": "See you then"
+ },
+ "m3-u15-d1": {
+  "text": "好久不见",
+  "tencent": "It's been a long time."
+ },
+ "m3-u15-d10": {
+  "text": "早上八点在地铁站见",
+  "tencent": "See you at the subway station at eight in the morning."
+ },
+ "m3-u15-d11": {
+  "text": "好的到时候见",
+  "tencent": "Okay, I'll see you then."
+ },
+ "m3-u15-d2": {
+  "text": "好久不见最近怎么样",
+  "tencent": "Long time no see, how have you been recently?"
+ },
+ "m3-u15-d3": {
+  "text": "还不错你呢",
+  "tencent": "Not bad, and you?"
+ },
+ "m3-u15-d4": {
+  "text": "最近有点忙",
+  "tencent": "I've been a bit busy lately."
+ },
+ "m3-u15-d5": {
+  "text": "周末有什么打算",
+  "tencent": "What are you planning for the weekend?"
+ },
+ "m3-u15-d6": {
+  "text": "我打算去爬山",
+  "tencent": "I plan to go mountain climbing."
+ },
+ "m3-u15-d7": {
+  "text": "我也想去",
+  "tencent": "I also want to go."
+ },
+ "m3-u15-d8": {
+  "text": "好啊我们一起去吧",
+  "tencent": "Sure, let's go together."
+ },
+ "m3-u15-d9": {
+  "text": "几点见",
+  "tencent": "What time to meet?"
+ },
+ "m3-u2-1": {
+  "text": "打算",
+  "tencent": "Planned"
+ },
+ "m3-u2-2": {
+  "text": "休息",
+  "tencent": "Rest"
+ },
+ "m3-u2-3": {
+  "text": "聚会",
+  "tencent": "Party"
+ },
+ "m3-u2-4": {
+  "text": "一定来",
+  "tencent": "I'll definitely come."
+ },
+ "m3-u2-5": {
+  "text": "没问题",
+  "tencent": "No problem"
+ },
+ "m3-u2-6": {
+  "text": "恐怕",
+  "tencent": "I'm afraid"
+ },
+ "m3-u2-7": {
+  "text": "下次吧",
+  "tencent": "Next time"
+ },
+ "m3-u2-8": {
+  "text": "改天",
+  "tencent": "Another time"
+ },
+ "m3-u2-d1": {
+  "text": "你周末打算做什么",
+  "tencent": "What do you plan to do on the weekend?"
+ },
+ "m3-u2-d2": {
+  "text": "我打算在家休息",
+  "tencent": "I plan to rest at home."
+ },
+ "m3-u2-d3": {
+  "text": "明天有个聚会你来吗",
+  "tencent": "Are you coming to a party tomorrow?"
+ },
+ "m3-u2-d4": {
+  "text": "一定来",
+  "tencent": "I'll definitely come."
+ },
+ "m3-u2-d5": {
+  "text": "太好了明天见",
+  "tencent": "Great, see you tomorrow."
+ },
+ "m3-u2-d6": {
+  "text": "明天见",
+  "tencent": "See you tomorrow"
+ },
+ "m3-u2-p1": {
+  "text": "你周末打算做什么",
+  "tencent": "What do you plan to do on the weekend?"
+ },
+ "m3-u2-p2": {
+  "text": "恐怕不行下次吧",
+  "tencent": "I'm afraid it won't work; let's try next time."
+ },
+ "m3-u3-1": {
+  "text": "旅游",
+  "tencent": "Tourism"
+ },
+ "m3-u3-2": {
+  "text": "护照",
+  "tencent": "Passport"
+ },
+ "m3-u3-3": {
+  "text": "行李",
+  "tencent": "Baggage"
+ },
+ "m3-u3-4": {
+  "text": "风景",
+  "tencent": "Scenery"
+ },
+ "m3-u3-5": {
+  "text": "拍照",
+  "tencent": "Take a photo"
+ },
+ "m3-u3-6": {
+  "text": "好玩",
+  "tencent": "Fun"
+ },
+ "m3-u3-7": {
+  "text": "玩得很开心",
+  "tencent": "Had a great time"
+ },
+ "m3-u3-8": {
+  "text": "多久",
+  "tencent": "How long"
+ },
+ "m3-u3-d1": {
+  "text": "你去哪里旅游了",
+  "tencent": "Where did you go on a trip?"
+ },
+ "m3-u3-d2": {
+  "text": "我去了日本",
+  "tencent": "I went to Japan"
+ },
+ "m3-u3-d3": {
+  "text": "去了多久",
+  "tencent": "How long have you been there?"
+ },
+ "m3-u3-d4": {
+  "text": "一个星期",
+  "tencent": "A week"
+ },
+ "m3-u3-d5": {
+  "text": "好玩吗",
+  "tencent": "Is it fun?"
+ },
+ "m3-u3-d6": {
+  "text": "玩得很开心",
+  "tencent": "Had a great time"
+ },
+ "m3-u3-p1": {
+  "text": "你去哪里旅游了",
+  "tencent": "Where did you go on a trip?"
+ },
+ "m3-u3-p2": {
+  "text": "风景特别漂亮",
+  "tencent": "The scenery is especially beautiful."
+ },
+ "m3-u4-1": {
+  "text": "工作",
+  "tencent": "Work"
+ },
+ "m3-u4-2": {
+  "text": "公司",
+  "tencent": "Company"
+ },
+ "m3-u4-3": {
+  "text": "工程师",
+  "tencent": "Engineer"
+ },
+ "m3-u4-4": {
+  "text": "同事",
+  "tencent": "Colleague"
+ },
+ "m3-u4-5": {
+  "text": "大学",
+  "tencent": "University"
+ },
+ "m3-u4-6": {
+  "text": "专业",
+  "tencent": "Professional"
+ },
+ "m3-u4-7": {
+  "text": "加班",
+  "tencent": "Overtime"
+ },
+ "m3-u4-8": {
+  "text": "最近",
+  "tencent": "Recently"
+ },
+ "m3-u4-d1": {
+  "text": "你做什么工作",
+  "tencent": "What job do you have?"
+ },
+ "m3-u4-d2": {
+  "text": "我是工程师",
+  "tencent": "I am an engineer"
+ },
+ "m3-u4-d3": {
+  "text": "工作忙吗",
+  "tencent": "Are you busy with work?"
+ },
+ "m3-u4-d4": {
+  "text": "最近很忙常常加班",
+  "tencent": "I've been very busy lately and often work overtime."
+ },
+ "m3-u4-d5": {
+  "text": "辛苦了",
+  "tencent": "Thank you for your hard work."
+ },
+ "m3-u4-d6": {
+  "text": "还好谢谢",
+  "tencent": "Good thing, thank you"
+ },
+ "m3-u4-p1": {
+  "text": "你做什么工作",
+  "tencent": "What job do you have?"
+ },
+ "m3-u4-p2": {
+  "text": "我在公司上班",
+  "tencent": "I work at a company."
+ },
+ "m3-u5-1": {
+  "text": "朋友",
+  "tencent": "Friend"
+ },
+ "m3-u5-2": {
+  "text": "好朋友",
+  "tencent": "Good friend"
+ },
+ "m3-u5-3": {
+  "text": "男朋友",
+  "tencent": "boyfriend"
+ },
+ "m3-u5-4": {
+  "text": "女朋友",
+  "tencent": "Girlfriend"
+ },
+ "m3-u5-5": {
+  "text": "认识",
+  "tencent": "Get to know"
+ },
+ "m3-u5-6": {
+  "text": "约会",
+  "tencent": "Date"
+ },
+ "m3-u5-7": {
+  "text": "结婚",
+  "tencent": "Marriage"
+ },
+ "m3-u5-8": {
+  "text": "单身",
+  "tencent": "Single"
+ },
+ "m3-u5-d1": {
+  "text": "你结婚了吗",
+  "tencent": "Have you gotten married?"
+ },
+ "m3-u5-d2": {
+  "text": "还没结婚",
+  "tencent": "Not yet married"
+ },
+ "m3-u5-d3": {
+  "text": "你们怎么认识的",
+  "tencent": "How did you get to know each other?"
+ },
+ "m3-u5-d4": {
+  "text": "我们是大学同学",
+  "tencent": "We are university classmates."
+ },
+ "m3-u5-d5": {
+  "text": "真好",
+  "tencent": "That's great"
+ },
+ "m3-u5-d6": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m3-u5-p1": {
+  "text": "你们怎么认识的",
+  "tencent": "How did you get to know each other?"
+ },
+ "m3-u5-p2": {
+  "text": "我们是大学同学",
+  "tencent": "We are university classmates."
+ },
+ "m3-u6-1": {
+  "text": "开心",
+  "tencent": "Happy"
+ },
+ "m3-u6-2": {
+  "text": "累",
+  "tencent": "Accumulation"
+ },
+ "m3-u6-3": {
+  "text": "担心",
+  "tencent": "Worried"
+ },
+ "m3-u6-4": {
+  "text": "生气",
+  "tencent": "Angry"
+ },
+ "m3-u6-5": {
+  "text": "紧张",
+  "tencent": "Tension"
+ },
+ "m3-u6-6": {
+  "text": "难过",
+  "tencent": "Sad"
+ },
+ "m3-u6-7": {
+  "text": "无聊",
+  "tencent": "Bored"
+ },
+ "m3-u6-8": {
+  "text": "有点",
+  "tencent": "A bit"
+ },
+ "m3-u6-d1": {
+  "text": "你今天怎么样",
+  "tencent": "How are you today?"
+ },
+ "m3-u6-d2": {
+  "text": "我很开心",
+  "tencent": "I'm very happy"
+ },
+ "m3-u6-d3": {
+  "text": "你怎么了",
+  "tencent": "What's wrong with you?"
+ },
+ "m3-u6-d4": {
+  "text": "我有点紧张",
+  "tencent": "I'm a little nervous"
+ },
+ "m3-u6-d5": {
+  "text": "别担心",
+  "tencent": "Don't worry"
+ },
+ "m3-u6-d6": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "m3-u6-p1": {
+  "text": "你怎么了",
+  "tencent": "What's wrong with you?"
+ },
+ "m3-u6-p2": {
+  "text": "我有点紧张",
+  "tencent": "I'm a little nervous"
+ },
+ "m3-u7-1": {
+  "text": "租房子",
+  "tencent": "Renting a house"
+ },
+ "m3-u7-2": {
+  "text": "房租",
+  "tencent": "Rent"
+ },
+ "m3-u7-3": {
+  "text": "客厅",
+  "tencent": "Living Room"
+ },
+ "m3-u7-4": {
+  "text": "卧室",
+  "tencent": "Bedroom"
+ },
+ "m3-u7-5": {
+  "text": "厨房",
+  "tencent": "Kitchen"
+ },
+ "m3-u7-6": {
+  "text": "搬家",
+  "tencent": "Moving"
+ },
+ "m3-u7-7": {
+  "text": "安静",
+  "tencent": "Quiet"
+ },
+ "m3-u7-8": {
+  "text": "离地铁很近",
+  "tencent": "Very close to the subway"
+ },
+ "m3-u7-d1": {
+  "text": "你住在哪里",
+  "tencent": "Where do you live?"
+ },
+ "m3-u7-d2": {
+  "text": "我住在北京",
+  "tencent": "I live in Beijing."
+ },
+ "m3-u7-d3": {
+  "text": "你家有几个卧室",
+  "tencent": "How many bedrooms do you have?"
+ },
+ "m3-u7-d4": {
+  "text": "两个卧室",
+  "tencent": "Two bedrooms"
+ },
+ "m3-u7-d5": {
+  "text": "离地铁近吗",
+  "tencent": "Is it close to the subway?"
+ },
+ "m3-u7-d6": {
+  "text": "离地铁很近",
+  "tencent": "Very close to the subway"
+ },
+ "m3-u7-p1": {
+  "text": "房租一个月多少钱",
+  "tencent": "How much is rent per month?"
+ },
+ "m3-u7-p2": {
+  "text": "有几个卧室",
+  "tencent": "There are several bedrooms"
+ },
+ "m3-u8-1": {
+  "text": "春节",
+  "tencent": "Spring Festival"
+ },
+ "m3-u8-2": {
+  "text": "中秋节",
+  "tencent": "Mid-Autumn Festival"
+ },
+ "m3-u8-3": {
+  "text": "过年",
+  "tencent": "New Year"
+ },
+ "m3-u8-4": {
+  "text": "放假",
+  "tencent": "Vacation"
+ },
+ "m3-u8-5": {
+  "text": "红包",
+  "tencent": "Red Envelope"
+ },
+ "m3-u8-6": {
+  "text": "月饼",
+  "tencent": "Mooncake"
+ },
+ "m3-u8-7": {
+  "text": "回家",
+  "tencent": "Go home"
+ },
+ "m3-u8-8": {
+  "text": "新年快乐",
+  "tencent": "Happy New Year"
+ },
+ "m3-u8-d1": {
+  "text": "新年快乐",
+  "tencent": "Happy New Year"
+ },
+ "m3-u8-d2": {
+  "text": "新年快乐",
+  "tencent": "Happy New Year"
+ },
+ "m3-u8-d3": {
+  "text": "春节你回家吗",
+  "tencent": "Do you go home for the Spring Festival?"
+ },
+ "m3-u8-d4": {
+  "text": "我回家过年",
+  "tencent": "I went home for the New Year."
+ },
+ "m3-u8-d5": {
+  "text": "你吃过月饼吗",
+  "tencent": "Have you eaten mooncakes?"
+ },
+ "m3-u8-d6": {
+  "text": "吃过",
+  "tencent": "Eaten"
+ },
+ "m3-u8-p1": {
+  "text": "春节你回家吗",
+  "tencent": "Do you go home for the Spring Festival?"
+ },
+ "m3-u8-p2": {
+  "text": "祝你新年快乐",
+  "tencent": "Happy New Year"
+ },
+ "m3-u9-1": {
+  "text": "味道",
+  "tencent": "Taste"
+ },
+ "m3-u9-2": {
+  "text": "甜",
+  "tencent": "Sweet"
+ },
+ "m3-u9-3": {
+  "text": "咸",
+  "tencent": "Salty"
+ },
+ "m3-u9-4": {
+  "text": "酸",
+  "tencent": "Acid"
+ },
+ "m3-u9-5": {
+  "text": "清淡",
+  "tencent": "Light"
+ },
+ "m3-u9-6": {
+  "text": "油腻",
+  "tencent": "Greasy"
+ },
+ "m3-u9-7": {
+  "text": "尝尝",
+  "tencent": "Try it"
+ },
+ "m3-u9-8": {
+  "text": "特色菜",
+  "tencent": "Special Dishes"
+ },
+ "m3-u9-d1": {
+  "text": "这是特色菜你尝尝",
+  "tencent": "This is a specialty dish—give it a try."
+ },
+ "m3-u9-d2": {
+  "text": "好香啊",
+  "tencent": "So fragrant!"
+ },
+ "m3-u9-d3": {
+  "text": "味道怎么样",
+  "tencent": "How does it taste?"
+ },
+ "m3-u9-d4": {
+  "text": "有点甜",
+  "tencent": "A little sweet"
+ },
+ "m3-u9-d5": {
+  "text": "你喜欢吃辣的吗",
+  "tencent": "Do you like spicy food?"
+ },
+ "m3-u9-d6": {
+  "text": "我喜欢吃辣的",
+  "tencent": "I like spicy food."
+ },
+ "m3-u9-p1": {
+  "text": "这个菜味道怎么样",
+  "tencent": "How does this dish taste?"
+ },
+ "m3-u9-p2": {
+  "text": "你尝尝",
+  "tencent": "Try it"
+ },
+ "m4-s1-1": {
+  "text": "昨天李华坐地铁上班",
+  "tencent": "Yesterday, Li Hua took the subway to work."
+ },
+ "m4-s1-2": {
+  "text": "地铁上人山人海",
+  "tencent": "The subway is packed with people"
+ },
+ "m4-s1-3": {
+  "text": "下车的时候他发现",
+  "tencent": "When he got out of the car, he noticed"
+ },
+ "m4-s1-4": {
+  "text": "他的钱包被偷了",
+  "tencent": "His wallet was stolen."
+ },
+ "m4-s1-5": {
+  "text": "他马上去报警",
+  "tencent": "He immediately went to call the police."
+ },
+ "m4-s1-6": {
+  "text": "第二天警察给他打电话",
+  "tencent": "The next day, the police called him."
+ },
+ "m4-s1-7": {
+  "text": "钱包找到了",
+  "tencent": "Wallet found"
+ },
+ "m4-s1-q1": {
+  "text": "李华怎么去上班",
+  "tencent": "How does Li Hua go to work?"
+ },
+ "m4-s1-q2": {
+  "text": "他的什么被偷了",
+  "tencent": "What did he have stolen?"
+ },
+ "m4-s1-q3": {
+  "text": "他马上做了什么",
+  "tencent": "What did he do immediately?"
+ },
+ "m4-s1-q4": {
+  "text": "钱包找到了吗",
+  "tencent": "Have you found the wallet?"
+ },
+ "m4-s2-1": {
+  "text": "王明的奶奶今年七十岁",
+  "tencent": "Wang Ming's grandmother is seventy years old this year."
+ },
+ "m4-s2-2": {
+  "text": "她刚买了一个新手机",
+  "tencent": "She just bought a new phone."
+ },
+ "m4-s2-3": {
+  "text": "可是她不会用",
+  "tencent": "But she won't use it."
+ },
+ "m4-s2-4": {
+  "text": "王明教她怎么上网",
+  "tencent": "Wang Ming taught her how to surf the Internet."
+ },
+ "m4-s2-5": {
+  "text": "还帮她下载了几个软件",
+  "tencent": "Also helped her download a few software programs."
+ },
+ "m4-s2-6": {
+  "text": "现在奶奶天天视频聊天",
+  "tencent": "Now Grandma talks on video every day."
+ },
+ "m4-s2-7": {
+  "text": "她说熟能生巧",
+  "tencent": "She said practice makes perfect."
+ },
+ "m4-s2-q1": {
+  "text": "奶奶今年多大",
+  "tencent": "How old is Grandma this year?"
+ },
+ "m4-s2-q2": {
+  "text": "她买了什么",
+  "tencent": "What did she buy?"
+ },
+ "m4-s2-q3": {
+  "text": "谁教她上网",
+  "tencent": "Who taught her to surf the internet?"
+ },
+ "m4-s2-q4": {
+  "text": "奶奶现在天天做什么",
+  "tencent": "What does Grandma do every day now?"
+ },
+ "m4-u1-1": {
+  "text": "觉得",
+  "tencent": "feel"
+ },
+ "m4-u1-2": {
+  "text": "认为",
+  "tencent": "Believe"
+ },
+ "m4-u1-3": {
+  "text": "看法",
+  "tencent": "Opinions"
+ },
+ "m4-u1-4": {
+  "text": "同意",
+  "tencent": "Agree"
+ },
+ "m4-u1-5": {
+  "text": "不同意",
+  "tencent": "Disagree"
+ },
+ "m4-u1-6": {
+  "text": "有道理",
+  "tencent": "Has sense"
+ },
+ "m4-u1-7": {
+  "text": "我的意思是",
+  "tencent": "What I mean is"
+ },
+ "m4-u1-8": {
+  "text": "说实话",
+  "tencent": "To be honest"
+ },
+ "m4-u1-d1": {
+  "text": "你觉得这个电影怎么样",
+  "tencent": "What do you think of this movie?"
+ },
+ "m4-u1-d2": {
+  "text": "我觉得很好看",
+  "tencent": "I think it looks great."
+ },
+ "m4-u1-d3": {
+  "text": "很多人说太长了",
+  "tencent": "Many people say it's too long."
+ },
+ "m4-u1-d4": {
+  "text": "我不同意",
+  "tencent": "I don't agree"
+ },
+ "m4-u1-d5": {
+  "text": "为什么",
+  "tencent": "Why"
+ },
+ "m4-u1-d6": {
+  "text": "因为故事很有意思",
+  "tencent": "Because the story is very interesting"
+ },
+ "m4-u1-p1": {
+  "text": "你觉得怎么样",
+  "tencent": "What do you think?"
+ },
+ "m4-u1-p2": {
+  "text": "因为故事很有意思",
+  "tencent": "Because the story is very interesting"
+ },
+ "m4-u10-1": {
+  "text": "马马虎虎",
+  "tencent": "Moderately"
+ },
+ "m4-u10-2": {
+  "text": "一路平安",
+  "tencent": "Safe travels"
+ },
+ "m4-u10-3": {
+  "text": "入乡随俗",
+  "tencent": "Follow local customs when in a new place"
+ },
+ "m4-u10-4": {
+  "text": "一举两得",
+  "tencent": "Get two benefits from one action"
+ },
+ "m4-u10-5": {
+  "text": "半途而废",
+  "tencent": "Give up halfway"
+ },
+ "m4-u10-6": {
+  "text": "熟能生巧",
+  "tencent": "Practice makes perfect"
+ },
+ "m4-u10-7": {
+  "text": "人山人海",
+  "tencent": "A sea of people"
+ },
+ "m4-u10-8": {
+  "text": "一见钟情",
+  "tencent": "Instantly in love"
+ },
+ "m4-u10-d1": {
+  "text": "你的中文说得真好",
+  "tencent": "You speak Chinese very well."
+ },
+ "m4-u10-d2": {
+  "text": "马马虎虎",
+  "tencent": "Moderately"
+ },
+ "m4-u10-d3": {
+  "text": "学中文难不难",
+  "tencent": "Is learning Chinese difficult?"
+ },
+ "m4-u10-d4": {
+  "text": "有点难但是熟能生巧",
+  "tencent": "It's a bit difficult, but practice makes perfect."
+ },
+ "m4-u10-d5": {
+  "text": "明天我去北京",
+  "tencent": "Tomorrow I'll go to Beijing."
+ },
+ "m4-u10-d6": {
+  "text": "一路平安",
+  "tencent": "Safe travels"
+ },
+ "m4-u10-p1": {
+  "text": "我的中文马马虎虎",
+  "tencent": "My Chinese is pretty average."
+ },
+ "m4-u10-p2": {
+  "text": "别半途而废",
+  "tencent": "Don't give up halfway."
+ },
+ "m4-u11-1": {
+  "text": "被",
+  "tencent": "beaten"
+ },
+ "m4-u11-2": {
+  "text": "偷",
+  "tencent": "Steal"
+ },
+ "m4-u11-3": {
+  "text": "吃光",
+  "tencent": "Finish eating"
+ },
+ "m4-u11-4": {
+  "text": "撞",
+  "tencent": "Hit"
+ },
+ "m4-u11-5": {
+  "text": "批评",
+  "tencent": "Criticism"
+ },
+ "m4-u11-6": {
+  "text": "弄坏",
+  "tencent": "Break"
+ },
+ "m4-u11-7": {
+  "text": "拿走",
+  "tencent": "Take away"
+ },
+ "m4-u11-8": {
+  "text": "淋湿",
+  "tencent": "Get Wet"
+ },
+ "m4-u11-d1": {
+  "text": "你怎么了",
+  "tencent": "What's wrong with you?"
+ },
+ "m4-u11-d2": {
+  "text": "我的钱包被偷了",
+  "tencent": "My wallet was stolen."
+ },
+ "m4-u11-d3": {
+  "text": "报警了吗",
+  "tencent": "Did you call the police?"
+ },
+ "m4-u11-d4": {
+  "text": "还没有",
+  "tencent": "Not yet"
+ },
+ "m4-u11-d5": {
+  "text": "快去报警吧",
+  "tencent": "Go call the police quickly"
+ },
+ "m4-u11-d6": {
+  "text": "好的我现在就去",
+  "tencent": "Okay, I'll go now."
+ },
+ "m4-u11-p1": {
+  "text": "我的钱包被偷了",
+  "tencent": "My wallet was stolen."
+ },
+ "m4-u11-p2": {
+  "text": "蛋糕被弟弟吃光了",
+  "tencent": "The cake was eaten up by my younger brother."
+ },
+ "m4-u12-1": {
+  "text": "父母",
+  "tencent": "Parents"
+ },
+ "m4-u12-2": {
+  "text": "爷爷",
+  "tencent": "Grandpa"
+ },
+ "m4-u12-3": {
+  "text": "奶奶",
+  "tencent": "Grandma"
+ },
+ "m4-u12-4": {
+  "text": "孙子",
+  "tencent": "Sun Tzu"
+ },
+ "m4-u12-5": {
+  "text": "一代人",
+  "tencent": "Generation"
+ },
+ "m4-u12-6": {
+  "text": "退休",
+  "tencent": "Retirement"
+ },
+ "m4-u12-7": {
+  "text": "照顾",
+  "tencent": "Take care of"
+ },
+ "m4-u12-8": {
+  "text": "代沟",
+  "tencent": "Generational gap"
+ },
+ "m4-u12-d1": {
+  "text": "你和父母住在一起吗",
+  "tencent": "Do you live with your parents?"
+ },
+ "m4-u12-d2": {
+  "text": "不住在一起",
+  "tencent": "Not living together"
+ },
+ "m4-u12-d3": {
+  "text": "你爷爷奶奶身体好吗",
+  "tencent": "Are your grandparents in good health?"
+ },
+ "m4-u12-d4": {
+  "text": "他们身体很好",
+  "tencent": "They are in good health."
+ },
+ "m4-u12-d5": {
+  "text": "他们退休了吗",
+  "tencent": "Have they retired?"
+ },
+ "m4-u12-d6": {
+  "text": "早就退休了",
+  "tencent": "I retired long ago."
+ },
+ "m4-u12-p1": {
+  "text": "我和父母住在一起",
+  "tencent": "I live with my parents."
+ },
+ "m4-u12-p2": {
+  "text": "我们有代沟",
+  "tencent": "We have generational gaps."
+ },
+ "m4-u13-1": {
+  "text": "新闻",
+  "tencent": "News"
+ },
+ "m4-u13-2": {
+  "text": "消息",
+  "tencent": "Message"
+ },
+ "m4-u13-3": {
+  "text": "报道",
+  "tencent": "Report"
+ },
+ "m4-u13-4": {
+  "text": "政府",
+  "tencent": "Government"
+ },
+ "m4-u13-5": {
+  "text": "经济",
+  "tencent": "Economy"
+ },
+ "m4-u13-6": {
+  "text": "涨价",
+  "tencent": "Price Increase"
+ },
+ "m4-u13-7": {
+  "text": "听说",
+  "tencent": "Heard"
+ },
+ "m4-u13-8": {
+  "text": "地震",
+  "tencent": "Earthquake"
+ },
+ "m4-u13-d1": {
+  "text": "你看今天的新闻了吗",
+  "tencent": "Have you watched today's news?"
+ },
+ "m4-u13-d2": {
+  "text": "看了",
+  "tencent": "Viewed"
+ },
+ "m4-u13-d3": {
+  "text": "有什么新消息",
+  "tencent": "Any new news?"
+ },
+ "m4-u13-d4": {
+  "text": "听说地铁又涨价了",
+  "tencent": "I heard the subway prices have gone up again."
+ },
+ "m4-u13-d5": {
+  "text": "真的吗",
+  "tencent": "Really?"
+ },
+ "m4-u13-d6": {
+  "text": "真的新闻报道了",
+  "tencent": "The real news reported"
+ },
+ "m4-u13-p1": {
+  "text": "你看新闻了吗",
+  "tencent": "Have you watched the news?"
+ },
+ "m4-u13-p2": {
+  "text": "听说又涨价了",
+  "tencent": "I heard the price has gone up again."
+ },
+ "m4-u14-1": {
+  "text": "支持",
+  "tencent": "Support"
+ },
+ "m4-u14-2": {
+  "text": "反对",
+  "tencent": "Oppose"
+ },
+ "m4-u14-3": {
+  "text": "一方面",
+  "tencent": "On the one hand"
+ },
+ "m4-u14-4": {
+  "text": "另一方面",
+  "tencent": "On the other hand"
+ },
+ "m4-u14-5": {
+  "text": "好处",
+  "tencent": "Benefits"
+ },
+ "m4-u14-6": {
+  "text": "坏处",
+  "tencent": "Disadvantages"
+ },
+ "m4-u14-7": {
+  "text": "比如",
+  "tencent": "For example"
+ },
+ "m4-u14-8": {
+  "text": "总之",
+  "tencent": "In short"
+ },
+ "m4-u14-d1": {
+  "text": "小孩子应该用手机吗",
+  "tencent": "Should children use mobile phones?"
+ },
+ "m4-u14-d2": {
+  "text": "我反对",
+  "tencent": "I oppose"
+ },
+ "m4-u14-d3": {
+  "text": "为什么",
+  "tencent": "Why"
+ },
+ "m4-u14-d4": {
+  "text": "因为坏处比好处多",
+  "tencent": "Because there are more disadvantages than benefits."
+ },
+ "m4-u14-d5": {
+  "text": "可是也有好处",
+  "tencent": "But there are also benefits"
+ },
+ "m4-u14-d6": {
+  "text": "总之我还是反对",
+  "tencent": "Anyway, I'm still against it."
+ },
+ "m4-u14-p1": {
+  "text": "你支持还是反对",
+  "tencent": "Do you support or oppose?"
+ },
+ "m4-u14-p2": {
+  "text": "我觉得好处比坏处多",
+  "tencent": "I think there are more benefits than drawbacks."
+ },
+ "m4-u15-1": {
+  "text": "图片",
+  "tencent": "Image"
+ },
+ "m4-u15-2": {
+  "text": "中间",
+  "tencent": "Middle"
+ },
+ "m4-u15-3": {
+  "text": "旁边",
+  "tencent": "Next to"
+ },
+ "m4-u15-4": {
+  "text": "上面",
+  "tencent": "Above"
+ },
+ "m4-u15-5": {
+  "text": "下面",
+  "tencent": "Below"
+ },
+ "m4-u15-6": {
+  "text": "正在",
+  "tencent": "Currently"
+ },
+ "m4-u15-7": {
+  "text": "看起来",
+  "tencent": "Looks like"
+ },
+ "m4-u15-8": {
+  "text": "一家人",
+  "tencent": "Family"
+ },
+ "m4-u15-d1": {
+  "text": "这张图片上有什么",
+  "tencent": "What is in this picture?"
+ },
+ "m4-u15-d10": {
+  "text": "他们看起来很开心",
+  "tencent": "They seem very happy."
+ },
+ "m4-u15-d2": {
+  "text": "有一家人在公园里",
+  "tencent": "There is a family in the park"
+ },
+ "m4-u15-d3": {
+  "text": "他们在做什么",
+  "tencent": "What are they doing?"
+ },
+ "m4-u15-d4": {
+  "text": "爸爸妈妈坐在中间",
+  "tencent": "Mom and Dad sit in the middle."
+ },
+ "m4-u15-d5": {
+  "text": "孩子呢",
+  "tencent": "What about the child?"
+ },
+ "m4-u15-d6": {
+  "text": "孩子正在旁边玩",
+  "tencent": "The child is playing nearby."
+ },
+ "m4-u15-d7": {
+  "text": "天气怎么样",
+  "tencent": "How's the weather?"
+ },
+ "m4-u15-d8": {
+  "text": "看起来天气很好",
+  "tencent": "It looks like the weather is great."
+ },
+ "m4-u15-d9": {
+  "text": "他们看起来怎么样",
+  "tencent": "How do they look?"
+ },
+ "m4-u2-1": {
+  "text": "建议",
+  "tencent": "Suggestion"
+ },
+ "m4-u2-2": {
+  "text": "应该",
+  "tencent": "Should"
+ },
+ "m4-u2-3": {
+  "text": "最好",
+  "tencent": "Best"
+ },
+ "m4-u2-4": {
+  "text": "不如",
+  "tencent": "Better not"
+ },
+ "m4-u2-5": {
+  "text": "试试",
+  "tencent": "Try"
+ },
+ "m4-u2-6": {
+  "text": "办法",
+  "tencent": "Method"
+ },
+ "m4-u2-7": {
+  "text": "别着急",
+  "tencent": "Don't worry"
+ },
+ "m4-u2-8": {
+  "text": "多休息",
+  "tencent": "Get more rest"
+ },
+ "m4-u2-d1": {
+  "text": "我最近睡不好怎么办",
+  "tencent": "What if I haven't been sleeping well recently?"
+ },
+ "m4-u2-d2": {
+  "text": "你应该多运动",
+  "tencent": "You should exercise more."
+ },
+ "m4-u2-d3": {
+  "text": "好我试试",
+  "tencent": "Okay, I'll try."
+ },
+ "m4-u2-d4": {
+  "text": "别着急慢慢来",
+  "tencent": "Don't rush, take your time."
+ },
+ "m4-u2-p1": {
+  "text": "你有什么建议",
+  "tencent": "Do you have any suggestions?"
+ },
+ "m4-u2-p2": {
+  "text": "你应该多休息",
+  "tencent": "You should get more rest."
+ },
+ "m4-u3-1": {
+  "text": "面试",
+  "tencent": "Interview"
+ },
+ "m4-u3-2": {
+  "text": "经验",
+  "tencent": "Experience"
+ },
+ "m4-u3-3": {
+  "text": "简历",
+  "tencent": "Resume"
+ },
+ "m4-u3-4": {
+  "text": "优点",
+  "tencent": "Advantages"
+ },
+ "m4-u3-5": {
+  "text": "缺点",
+  "tencent": "Disadvantages"
+ },
+ "m4-u3-6": {
+  "text": "负责",
+  "tencent": "Responsible for"
+ },
+ "m4-u3-7": {
+  "text": "认真",
+  "tencent": "Serious"
+ },
+ "m4-u3-8": {
+  "text": "自我介绍",
+  "tencent": "Self-introduction"
+ },
+ "m4-u3-d1": {
+  "text": "请你自我介绍一下",
+  "tencent": "Please introduce yourself."
+ },
+ "m4-u3-d2": {
+  "text": "我叫王明是工程师",
+  "tencent": "My name is Wang Ming, and I'm an engineer."
+ },
+ "m4-u3-d3": {
+  "text": "你有工作经验吗",
+  "tencent": "Do you have work experience?"
+ },
+ "m4-u3-d4": {
+  "text": "我有三年工作经验",
+  "tencent": "I have three years of work experience."
+ },
+ "m4-u3-d5": {
+  "text": "你的优点是什么",
+  "tencent": "What are your strengths?"
+ },
+ "m4-u3-d6": {
+  "text": "我很认真",
+  "tencent": "I'm very serious"
+ },
+ "m4-u3-p1": {
+  "text": "请你自我介绍一下",
+  "tencent": "Please introduce yourself."
+ },
+ "m4-u3-p2": {
+  "text": "我有三年工作经验",
+  "tencent": "I have three years of work experience."
+ },
+ "m4-u4-1": {
+  "text": "银行",
+  "tencent": "Bank"
+ },
+ "m4-u4-2": {
+  "text": "开户",
+  "tencent": "Open account"
+ },
+ "m4-u4-3": {
+  "text": "存钱",
+  "tencent": "Save money"
+ },
+ "m4-u4-4": {
+  "text": "取钱",
+  "tencent": "Take money"
+ },
+ "m4-u4-5": {
+  "text": "转账",
+  "tencent": "Transfer"
+ },
+ "m4-u4-6": {
+  "text": "换钱",
+  "tencent": "Exchange money"
+ },
+ "m4-u4-7": {
+  "text": "汇率",
+  "tencent": "Exchange rate"
+ },
+ "m4-u4-8": {
+  "text": "密码",
+  "tencent": "Password"
+ },
+ "m4-u4-d1": {
+  "text": "你好你要办什么业务",
+  "tencent": "Hello, what kind of business are you going to do?"
+ },
+ "m4-u4-d2": {
+  "text": "我想开一个账户",
+  "tencent": "I want to open an account"
+ },
+ "m4-u4-d3": {
+  "text": "请输入密码",
+  "tencent": "Please enter the password"
+ },
+ "m4-u4-d4": {
+  "text": "好的",
+  "tencent": "Okay"
+ },
+ "m4-u4-d5": {
+  "text": "还需要别的吗",
+  "tencent": "Do you need anything else?"
+ },
+ "m4-u4-d6": {
+  "text": "我想换钱",
+  "tencent": "I want to exchange money"
+ },
+ "m4-u4-p1": {
+  "text": "我想开一个账户",
+  "tencent": "I want to open an account"
+ },
+ "m4-u4-p2": {
+  "text": "今天的汇率是多少",
+  "tencent": "What is today's exchange rate?"
+ },
+ "m4-u5-1": {
+  "text": "上网",
+  "tencent": "Go online"
+ },
+ "m4-u5-2": {
+  "text": "无线网",
+  "tencent": "Wireless network"
+ },
+ "m4-u5-3": {
+  "text": "网速",
+  "tencent": "Internet speed"
+ },
+ "m4-u5-4": {
+  "text": "软件",
+  "tencent": "Software"
+ },
+ "m4-u5-5": {
+  "text": "下载",
+  "tencent": "Download"
+ },
+ "m4-u5-6": {
+  "text": "充电",
+  "tencent": "Charge"
+ },
+ "m4-u5-7": {
+  "text": "电脑",
+  "tencent": "Computer"
+ },
+ "m4-u5-8": {
+  "text": "死机",
+  "tencent": "Freeze"
+ },
+ "m4-u5-d1": {
+  "text": "你平时用手机做什么",
+  "tencent": "What do you usually do with your phone?"
+ },
+ "m4-u5-d2": {
+  "text": "我用手机拍照",
+  "tencent": "I took a photo with my phone."
+ },
+ "m4-u5-d3": {
+  "text": "还有别的吗",
+  "tencent": "Is there anything else?"
+ },
+ "m4-u5-d4": {
+  "text": "这里有无线网吗",
+  "tencent": "Is there a wireless network here?"
+ },
+ "m4-u5-d5": {
+  "text": "有密码在这里",
+  "tencent": "There is a password here"
+ },
+ "m4-u5-d6": {
+  "text": "网速怎么这么慢",
+  "tencent": "Why is the internet so slow?"
+ },
+ "m4-u5-p1": {
+  "text": "这里有无线网吗",
+  "tencent": "Is there a wireless network here?"
+ },
+ "m4-u5-p2": {
+  "text": "无线网密码是多少",
+  "tencent": "What is the wireless network password?"
+ },
+ "m4-u6-1": {
+  "text": "健康",
+  "tencent": "Health"
+ },
+ "m4-u6-2": {
+  "text": "习惯",
+  "tencent": "Habit"
+ },
+ "m4-u6-3": {
+  "text": "锻炼",
+  "tencent": "Exercise"
+ },
+ "m4-u6-4": {
+  "text": "减肥",
+  "tencent": "Weight loss"
+ },
+ "m4-u6-5": {
+  "text": "熬夜",
+  "tencent": "Staying up late"
+ },
+ "m4-u6-6": {
+  "text": "抽烟",
+  "tencent": "Smoking"
+ },
+ "m4-u6-7": {
+  "text": "喝酒",
+  "tencent": "Drinking alcohol"
+ },
+ "m4-u6-8": {
+  "text": "压力",
+  "tencent": "Pressure"
+ },
+ "m4-u6-d1": {
+  "text": "你多久锻炼一次",
+  "tencent": "How often do you exercise?"
+ },
+ "m4-u6-d2": {
+  "text": "一个星期两次",
+  "tencent": "Twice a week"
+ },
+ "m4-u6-d3": {
+  "text": "你抽烟吗",
+  "tencent": "Do you smoke?"
+ },
+ "m4-u6-d4": {
+  "text": "我不抽烟",
+  "tencent": "I don't smoke"
+ },
+ "m4-u6-d5": {
+  "text": "那很健康",
+  "tencent": "That's very healthy"
+ },
+ "m4-u6-d6": {
+  "text": "但是我常常熬夜",
+  "tencent": "But I often stay up late."
+ },
+ "m4-u6-p1": {
+  "text": "你多久锻炼一次",
+  "tencent": "How often do you exercise?"
+ },
+ "m4-u6-p2": {
+  "text": "我压力很大",
+  "tencent": "I'm under a lot of pressure."
+ },
+ "m4-u7-1": {
+  "text": "环境",
+  "tencent": "Environment"
+ },
+ "m4-u7-2": {
+  "text": "污染",
+  "tencent": "Pollution"
+ },
+ "m4-u7-3": {
+  "text": "垃圾",
+  "tencent": "Garbage"
+ },
+ "m4-u7-4": {
+  "text": "分类",
+  "tencent": "Classification"
+ },
+ "m4-u7-5": {
+  "text": "保护",
+  "tencent": "Protection"
+ },
+ "m4-u7-6": {
+  "text": "空气",
+  "tencent": "Air"
+ },
+ "m4-u7-7": {
+  "text": "节约",
+  "tencent": "Save"
+ },
+ "m4-u7-8": {
+  "text": "塑料袋",
+  "tencent": "Plastic bag"
+ },
+ "m4-u7-d1": {
+  "text": "你们那里空气怎么样",
+  "tencent": "How's the air there?"
+ },
+ "m4-u7-d2": {
+  "text": "空气还不错",
+  "tencent": "The air is pretty good."
+ },
+ "m4-u7-d3": {
+  "text": "你要塑料袋吗",
+  "tencent": "Do you want a plastic bag?"
+ },
+ "m4-u7-d4": {
+  "text": "不用谢谢",
+  "tencent": "No need to thank me"
+ },
+ "m4-u7-d5": {
+  "text": "你真环保",
+  "tencent": "You're really eco-friendly"
+ },
+ "m4-u7-d6": {
+  "text": "我们应该保护环境",
+  "tencent": "We should protect the environment"
+ },
+ "m4-u7-p1": {
+  "text": "我们应该保护环境",
+  "tencent": "We should protect the environment"
+ },
+ "m4-u7-p2": {
+  "text": "垃圾要分类",
+  "tencent": "Garbage needs to be sorted"
+ },
+ "m4-u8-1": {
+  "text": "个子",
+  "tencent": "height"
+ },
+ "m4-u8-2": {
+  "text": "高",
+  "tencent": "High"
+ },
+ "m4-u8-3": {
+  "text": "矮",
+  "tencent": "Short"
+ },
+ "m4-u8-4": {
+  "text": "胖",
+  "tencent": "Fat"
+ },
+ "m4-u8-5": {
+  "text": "瘦",
+  "tencent": "Thin"
+ },
+ "m4-u8-6": {
+  "text": "长头发",
+  "tencent": "Long hair"
+ },
+ "m4-u8-7": {
+  "text": "戴眼镜",
+  "tencent": "Wear glasses"
+ },
+ "m4-u8-8": {
+  "text": "性格",
+  "tencent": "Personality"
+ },
+ "m4-u8-d1": {
+  "text": "你朋友看起来怎么样",
+  "tencent": "How does your friend look?"
+ },
+ "m4-u8-d2": {
+  "text": "他个子很高",
+  "tencent": "He is very tall."
+ },
+ "m4-u8-d3": {
+  "text": "性格怎么样",
+  "tencent": "What's your personality like?"
+ },
+ "m4-u8-d4": {
+  "text": "他性格很好",
+  "tencent": "He has a very good personality."
+ },
+ "m4-u8-p1": {
+  "text": "他看起来怎么样",
+  "tencent": "How does he look?"
+ },
+ "m4-u8-p2": {
+  "text": "她性格很好",
+  "tencent": "She has a very good personality."
+ },
+ "m4-u9-1": {
+  "text": "故事",
+  "tencent": "Story"
+ },
+ "m4-u9-2": {
+  "text": "主角",
+  "tencent": "Protagonist"
+ },
+ "m4-u9-3": {
+  "text": "讲的是",
+  "tencent": "It's about"
+ },
+ "m4-u9-4": {
+  "text": "结局",
+  "tencent": "Ending"
+ },
+ "m4-u9-5": {
+  "text": "感动",
+  "tencent": "Touching"
+ },
+ "m4-u9-6": {
+  "text": "小说",
+  "tencent": "Novel"
+ },
+ "m4-u9-7": {
+  "text": "推荐",
+  "tencent": "Recommended"
+ },
+ "m4-u9-8": {
+  "text": "爱情",
+  "tencent": "Love"
+ },
+ "m4-u9-d1": {
+  "text": "你最近看了什么电影",
+  "tencent": "What movies have you watched recently?"
+ },
+ "m4-u9-d2": {
+  "text": "我看了一个爱情电影",
+  "tencent": "I watched a romance movie."
+ },
+ "m4-u9-d3": {
+  "text": "讲的是什么",
+  "tencent": "What is being talked about?"
+ },
+ "m4-u9-d4": {
+  "text": "讲的是一个爱情故事",
+  "tencent": "It tells a love story."
+ },
+ "m4-u9-d5": {
+  "text": "结局怎么样",
+  "tencent": "What was the ending like?"
+ },
+ "m4-u9-d6": {
+  "text": "很感动我推荐你看",
+  "tencent": "I'm really moved—I recommend you check it out."
+ },
+ "m4-u9-p1": {
+  "text": "这个电影讲的是什么",
+  "tencent": "What is this movie about?"
+ },
+ "m4-u9-p2": {
+  "text": "我推荐你看",
+  "tencent": "I recommend you watch"
+ },
+ "m5-s1-1": {
+  "text": "张丽是一个上班族",
+  "tencent": "Zhang Li is a working professional."
+ },
+ "m5-s1-2": {
+  "text": "去年她开始做播客",
+  "tencent": "Last year she started doing podcasts."
+ },
+ "m5-s1-3": {
+  "text": "她每周聊一个热门话题",
+  "tencent": "She discusses a hot topic every week."
+ },
+ "m5-s1-4": {
+  "text": "一开始只有几个听众",
+  "tencent": "At first, there were only a few listeners."
+ },
+ "m5-s1-5": {
+  "text": "后来她的节目上了热搜",
+  "tencent": "Later, her program went viral on search engines."
+ },
+ "m5-s1-6": {
+  "text": "现在听众越来越多",
+  "tencent": "There are now more and more listeners."
+ },
+ "m5-s1-7": {
+  "text": "她说坚持就是胜利",
+  "tencent": "She said persistence is victory."
+ },
+ "m5-s1-q1": {
+  "text": "张丽去年开始做什么",
+  "tencent": "What did Zhang Li start doing last year?"
+ },
+ "m5-s1-q2": {
+  "text": "她每周聊什么",
+  "tencent": "What does she talk about every week?"
+ },
+ "m5-s1-q3": {
+  "text": "一开始有几个听众",
+  "tencent": "At first, there were a few listeners."
+ },
+ "m5-s1-q4": {
+  "text": "现在怎么样",
+  "tencent": "How's it going now?"
+ },
+ "m5-s2-1": {
+  "text": "刘经理今天要见客户",
+  "tencent": "Manager Liu is meeting with clients today."
+ },
+ "m5-s2-2": {
+  "text": "客户觉得价格太高",
+  "tencent": "Customers find the price too high"
+ },
+ "m5-s2-3": {
+  "text": "他们讨论了两个小时",
+  "tencent": "They discussed for two hours."
+ },
+ "m5-s2-4": {
+  "text": "刘经理说最多打九折",
+  "tencent": "Manager Liu said they offer up to 10% discount."
+ },
+ "m5-s2-5": {
+  "text": "客户还是想再考虑一下",
+  "tencent": "The customer still wants to think it over again."
+ },
+ "m5-s2-6": {
+  "text": "最后八五折成交了",
+  "tencent": "Final deal was struck at 85% off."
+ },
+ "m5-s2-7": {
+  "text": "大家都很满意",
+  "tencent": "Everyone is very satisfied"
+ },
+ "m5-s2-q1": {
+  "text": "客户觉得什么太高",
+  "tencent": "Customers think something is too expensive"
+ },
+ "m5-s2-q2": {
+  "text": "他们讨论了多久",
+  "tencent": "How long did they discuss?"
+ },
+ "m5-s2-q3": {
+  "text": "最后打几折",
+  "tencent": "Finally, a few discounts"
+ },
+ "m5-s2-q4": {
+  "text": "大家满意吗",
+  "tencent": "Are everyone satisfied?"
+ },
+ "m5-u1-1": {
+  "text": "头条",
+  "tencent": "Headline"
+ },
+ "m5-u1-2": {
+  "text": "热搜",
+  "tencent": "Trending Search"
+ },
+ "m5-u1-3": {
+  "text": "据报道",
+  "tencent": "Reportedly"
+ },
+ "m5-u1-4": {
+  "text": "引起",
+  "tencent": "Cause"
+ },
+ "m5-u1-5": {
+  "text": "关注",
+  "tencent": "Follow"
+ },
+ "m5-u1-6": {
+  "text": "争议",
+  "tencent": "Dispute"
+ },
+ "m5-u1-7": {
+  "text": "官方",
+  "tencent": "Official"
+ },
+ "m5-u1-8": {
+  "text": "网友",
+  "tencent": "Netizens"
+ },
+ "m5-u1-d1": {
+  "text": "你看到今天的热搜了吗",
+  "tencent": "Have you seen today's trending search?"
+ },
+ "m5-u1-d2": {
+  "text": "看到了",
+  "tencent": "Seen"
+ },
+ "m5-u1-d3": {
+  "text": "网友怎么说",
+  "tencent": "What do netizens say?"
+ },
+ "m5-u1-d4": {
+  "text": "网友的看法不一样",
+  "tencent": "Netizens have different opinions."
+ },
+ "m5-u1-d5": {
+  "text": "官方回应了吗",
+  "tencent": "Has there been an official response?"
+ },
+ "m5-u1-d6": {
+  "text": "据报道还没有",
+  "tencent": "It is reported that it has not yet..."
+ },
+ "m5-u1-p1": {
+  "text": "今天的头条是什么",
+  "tencent": "What is today's headline?"
+ },
+ "m5-u1-p2": {
+  "text": "这件事引起了很多关注",
+  "tencent": "This incident has attracted a lot of attention."
+ },
+ "m5-u10-1": {
+  "text": "房价",
+  "tencent": "House prices"
+ },
+ "m5-u10-2": {
+  "text": "年轻人",
+  "tencent": "Young people"
+ },
+ "m5-u10-3": {
+  "text": "老龄化",
+  "tencent": "Aging"
+ },
+ "m5-u10-4": {
+  "text": "竞争",
+  "tencent": "Competition"
+ },
+ "m5-u10-5": {
+  "text": "买房",
+  "tencent": "Buying a house"
+ },
+ "m5-u10-6": {
+  "text": "平衡",
+  "tencent": "Balance"
+ },
+ "m5-u10-7": {
+  "text": "生活",
+  "tencent": "Life"
+ },
+ "m5-u10-8": {
+  "text": "现象",
+  "tencent": "phenomenon"
+ },
+ "m5-u10-d1": {
+  "text": "年轻人为什么压力大",
+  "tencent": "Why do young people have high stress?"
+ },
+ "m5-u10-d2": {
+  "text": "因为房价太高了",
+  "tencent": "Because housing prices are too high."
+ },
+ "m5-u10-d3": {
+  "text": "你怎么看加班",
+  "tencent": "What do you think about overtime?"
+ },
+ "m5-u10-d4": {
+  "text": "我觉得要找到平衡",
+  "tencent": "I feel that finding balance is necessary."
+ },
+ "m5-u10-p1": {
+  "text": "现在的年轻人压力很大",
+  "tencent": "Young people today are under great pressure."
+ },
+ "m5-u10-p2": {
+  "text": "工作和生活要平衡",
+  "tencent": "Balance between work and life"
+ },
+ "m5-u11-1": {
+  "text": "航班",
+  "tencent": "Flight"
+ },
+ "m5-u11-2": {
+  "text": "延误",
+  "tencent": "Delay"
+ },
+ "m5-u11-3": {
+  "text": "取消",
+  "tencent": "Cancel"
+ },
+ "m5-u11-4": {
+  "text": "改签",
+  "tencent": "Change ticket"
+ },
+ "m5-u11-5": {
+  "text": "赔偿",
+  "tencent": "Compensation"
+ },
+ "m5-u11-6": {
+  "text": "保险",
+  "tencent": "Insurance"
+ },
+ "m5-u11-7": {
+  "text": "投诉",
+  "tencent": "Complaint"
+ },
+ "m5-u11-8": {
+  "text": "登机口",
+  "tencent": "Boarding Gate"
+ },
+ "m5-u11-d1": {
+  "text": "您的航班取消了",
+  "tencent": "Your flight has been cancelled"
+ },
+ "m5-u11-d2": {
+  "text": "能改签吗",
+  "tencent": "Can I change the date?"
+ },
+ "m5-u11-d3": {
+  "text": "可以改签到明天",
+  "tencent": "It can be changed to tomorrow."
+ },
+ "m5-u11-d4": {
+  "text": "有赔偿吗",
+  "tencent": "Is there compensation?"
+ },
+ "m5-u11-d5": {
+  "text": "有请填这张表",
+  "tencent": "Please fill out this form"
+ },
+ "m5-u11-d6": {
+  "text": "好的谢谢",
+  "tencent": "Okay, thank you"
+ },
+ "m5-u11-p1": {
+  "text": "我的航班延误了",
+  "tencent": "My flight was delayed."
+ },
+ "m5-u11-p2": {
+  "text": "我要投诉",
+  "tencent": "I want to file a complaint"
+ },
+ "m5-u12-1": {
+  "text": "历史",
+  "tencent": "History"
+ },
+ "m5-u12-2": {
+  "text": "文化",
+  "tencent": "Culture"
+ },
+ "m5-u12-3": {
+  "text": "传统",
+  "tencent": "Tradition"
+ },
+ "m5-u12-4": {
+  "text": "朝代",
+  "tencent": "Dynasty"
+ },
+ "m5-u12-5": {
+  "text": "古代",
+  "tencent": "Ancient"
+ },
+ "m5-u12-6": {
+  "text": "博物馆",
+  "tencent": "Museum"
+ },
+ "m5-u12-7": {
+  "text": "故宫",
+  "tencent": "Forbidden City"
+ },
+ "m5-u12-8": {
+  "text": "长城",
+  "tencent": "Great Wall"
+ },
+ "m5-u12-d1": {
+  "text": "你对什么感兴趣",
+  "tencent": "What interests you?"
+ },
+ "m5-u12-d2": {
+  "text": "我对历史很感兴趣",
+  "tencent": "I am very interested in history"
+ },
+ "m5-u12-d3": {
+  "text": "你去过故宫吗",
+  "tencent": "Have you been to the Forbidden City?"
+ },
+ "m5-u12-d4": {
+  "text": "去过很有意思",
+  "tencent": "It was really interesting to go."
+ },
+ "m5-u12-d5": {
+  "text": "下次去长城吧",
+  "tencent": "Go to the Great Wall next time"
+ },
+ "m5-u12-d6": {
+  "text": "好主意",
+  "tencent": "Great idea"
+ },
+ "m5-u12-p1": {
+  "text": "中国有很长的历史",
+  "tencent": "China has a very long history."
+ },
+ "m5-u12-p2": {
+  "text": "我对传统文化很感兴趣",
+  "tencent": "I am very interested in traditional culture"
+ },
+ "m5-u13-1": {
+  "text": "要是",
+  "tencent": "If"
+ },
+ "m5-u13-2": {
+  "text": "假如",
+  "tencent": "If"
+ },
+ "m5-u13-3": {
+  "text": "即使",
+  "tencent": "Even if"
+ },
+ "m5-u13-4": {
+  "text": "不管",
+  "tencent": "Regardless"
+ },
+ "m5-u13-5": {
+  "text": "只要",
+  "tencent": "As long as"
+ },
+ "m5-u13-6": {
+  "text": "除非",
+  "tencent": "Unless"
+ },
+ "m5-u13-7": {
+  "text": "否则",
+  "tencent": "Otherwise"
+ },
+ "m5-u13-8": {
+  "text": "难怪",
+  "tencent": "No wonder"
+ },
+ "m5-u13-d1": {
+  "text": "要是明天下雨怎么办",
+  "tencent": "What if it rains tomorrow?"
+ },
+ "m5-u13-d2": {
+  "text": "即使下雨也要去",
+  "tencent": "Even if it rains, I still have to go."
+ },
+ "m5-u13-d3": {
+  "text": "他昨天加班到很晚",
+  "tencent": "He worked overtime until very late yesterday."
+ },
+ "m5-u13-d4": {
+  "text": "难怪他今天这么累",
+  "tencent": "No wonder he's so tired today."
+ },
+ "m5-u13-p1": {
+  "text": "只要努力就会成功",
+  "tencent": "As long as you work hard, you will succeed."
+ },
+ "m5-u13-p2": {
+  "text": "不管多忙都要吃饭",
+  "tencent": "No matter how busy you are, you have to eat."
+ },
+ "m5-u14-1": {
+  "text": "人工智能",
+  "tencent": "Artificial Intelligence"
+ },
+ "m5-u14-2": {
+  "text": "机器人",
+  "tencent": "Robot"
+ },
+ "m5-u14-3": {
+  "text": "科技",
+  "tencent": "Technology"
+ },
+ "m5-u14-4": {
+  "text": "发展",
+  "tencent": "Development"
+ },
+ "m5-u14-5": {
+  "text": "未来",
+  "tencent": "Future"
+ },
+ "m5-u14-6": {
+  "text": "取代",
+  "tencent": "Substitute"
+ },
+ "m5-u14-7": {
+  "text": "影响",
+  "tencent": "Impact"
+ },
+ "m5-u14-8": {
+  "text": "方便",
+  "tencent": "Convenient"
+ },
+ "m5-u14-d1": {
+  "text": "人工智能会取代人吗",
+  "tencent": "Will artificial intelligence replace humans?"
+ },
+ "m5-u14-d2": {
+  "text": "我觉得不会",
+  "tencent": "I don't think it will happen."
+ },
+ "m5-u14-d3": {
+  "text": "那它有什么影响",
+  "tencent": "So what impact does it have?"
+ },
+ "m5-u14-d4": {
+  "text": "生活会越来越方便",
+  "tencent": "Life will become increasingly convenient."
+ },
+ "m5-u14-d5": {
+  "text": "有道理",
+  "tencent": "Has sense"
+ },
+ "m5-u14-d6": {
+  "text": "但是也要小心",
+  "tencent": "But also be careful"
+ },
+ "m5-u14-p1": {
+  "text": "科技发展得很快",
+  "tencent": "Technology is developing very rapidly"
+ },
+ "m5-u14-p2": {
+  "text": "人工智能会取代人吗",
+  "tencent": "Will artificial intelligence replace humans?"
+ },
+ "m5-u15-1": {
+  "text": "在家办公",
+  "tencent": "Working from home"
+ },
+ "m5-u15-2": {
+  "text": "理由",
+  "tencent": "Reason"
+ },
+ "m5-u15-3": {
+  "text": "效率",
+  "tencent": "Efficiency"
+ },
+ "m5-u15-4": {
+  "text": "通勤",
+  "tencent": "Commuting"
+ },
+ "m5-u15-5": {
+  "text": "灵活",
+  "tencent": "Flexible"
+ },
+ "m5-u15-6": {
+  "text": "沟通",
+  "tencent": "Communication"
+ },
+ "m5-u15-7": {
+  "text": "观点",
+  "tencent": "Opinion"
+ },
+ "m5-u15-8": {
+  "text": "不可否认",
+  "tencent": "Undeniable"
+ },
+ "m5-u15-d1": {
+  "text": "你支持在家办公吗",
+  "tencent": "Do you support working from home?"
+ },
+ "m5-u15-d10": {
+  "text": "总之在家办公更灵活",
+  "tencent": "In short, working from home is more flexible."
+ },
+ "m5-u15-d2": {
+  "text": "我支持在家办公",
+  "tencent": "I support working from home"
+ },
+ "m5-u15-d3": {
+  "text": "你的理由是什么",
+  "tencent": "What is your reason?"
+ },
+ "m5-u15-d4": {
+  "text": "首先可以节约通勤时间",
+  "tencent": "First, commuting time can be saved."
+ },
+ "m5-u15-d5": {
+  "text": "可是沟通不方便",
+  "tencent": "But communication is inconvenient."
+ },
+ "m5-u15-d6": {
+  "text": "不可否认但是效率更高",
+  "tencent": "It cannot be denied, but it is more efficient."
+ },
+ "m5-u15-d7": {
+  "text": "那团队合作呢",
+  "tencent": "What about teamwork?"
+ },
+ "m5-u15-d8": {
+  "text": "可以每周开一次会",
+  "tencent": "You can hold a meeting once a week."
+ },
+ "m5-u15-d9": {
+  "text": "你说得有道理",
+  "tencent": "You make sense."
+ },
+ "m5-u2-1": {
+  "text": "节目",
+  "tencent": "Program"
+ },
+ "m5-u2-2": {
+  "text": "电视剧",
+  "tencent": "TV series"
+ },
+ "m5-u2-3": {
+  "text": "纪录片",
+  "tencent": "Documentary"
+ },
+ "m5-u2-4": {
+  "text": "播客",
+  "tencent": "Podcast"
+ },
+ "m5-u2-5": {
+  "text": "字幕",
+  "tencent": "Subtitles"
+ },
+ "m5-u2-6": {
+  "text": "追剧",
+  "tencent": "Watching a series"
+ },
+ "m5-u2-7": {
+  "text": "语速",
+  "tencent": "Speech rate"
+ },
+ "m5-u2-8": {
+  "text": "听懂",
+  "tencent": "Understood"
+ },
+ "m5-u2-d1": {
+  "text": "你平时看什么节目",
+  "tencent": "What shows do you usually watch?"
+ },
+ "m5-u2-d2": {
+  "text": "我喜欢看纪录片",
+  "tencent": "I like watching documentaries"
+ },
+ "m5-u2-d3": {
+  "text": "你能听懂吗",
+  "tencent": "Can you understand?"
+ },
+ "m5-u2-d4": {
+  "text": "有字幕就能听懂",
+  "tencent": "You can understand it with subtitles."
+ },
+ "m5-u2-d5": {
+  "text": "多听听就习惯了",
+  "tencent": "Just listen more and you'll get used to it."
+ },
+ "m5-u2-d6": {
+  "text": "你说得对",
+  "tencent": "You're right"
+ },
+ "m5-u2-p1": {
+  "text": "你最近在追什么剧",
+  "tencent": "What drama are you watching lately?"
+ },
+ "m5-u2-p2": {
+  "text": "没有字幕我听不懂",
+  "tencent": "I can't understand it without subtitles."
+ },
+ "m5-u3-1": {
+  "text": "开会",
+  "tencent": "Meeting"
+ },
+ "m5-u3-2": {
+  "text": "会议",
+  "tencent": "Meeting"
+ },
+ "m5-u3-3": {
+  "text": "议程",
+  "tencent": "Agenda"
+ },
+ "m5-u3-4": {
+  "text": "讨论",
+  "tencent": "Discussion"
+ },
+ "m5-u3-5": {
+  "text": "决定",
+  "tencent": "Decision"
+ },
+ "m5-u3-6": {
+  "text": "方案",
+  "tencent": "Plan"
+ },
+ "m5-u3-7": {
+  "text": "客户",
+  "tencent": "Customer"
+ },
+ "m5-u3-8": {
+  "text": "截止日期",
+  "tencent": "Deadline"
+ },
+ "m5-u3-d1": {
+  "text": "大家对方案有什么看法",
+  "tencent": "What are your thoughts on the plan?"
+ },
+ "m5-u3-d2": {
+  "text": "我有几点意见",
+  "tencent": "I have a few points of opinion"
+ },
+ "m5-u3-d3": {
+  "text": "请说",
+  "tencent": "Please say"
+ },
+ "m5-u3-d4": {
+  "text": "客户不一定同意",
+  "tencent": "The customer may not agree"
+ },
+ "m5-u3-d5": {
+  "text": "那我们下次再决定",
+  "tencent": "Then we'll decide next time."
+ },
+ "m5-u3-d6": {
+  "text": "截止日期是什么时候",
+  "tencent": "When is the deadline?"
+ },
+ "m5-u3-p1": {
+  "text": "我们开始开会吧",
+  "tencent": "Let's start the meeting."
+ },
+ "m5-u3-p2": {
+  "text": "这个方案我有几点意见",
+  "tencent": "I have a few comments on this proposal."
+ },
+ "m5-u4-1": {
+  "text": "您",
+  "tencent": "You"
+ },
+ "m5-u4-2": {
+  "text": "请问您贵姓",
+  "tencent": "May I ask what your surname is?"
+ },
+ "m5-u4-3": {
+  "text": "贵公司",
+  "tencent": "Your Company"
+ },
+ "m5-u4-4": {
+  "text": "劳驾",
+  "tencent": "Excuse me"
+ },
+ "m5-u4-5": {
+  "text": "打扰了",
+  "tencent": "Excuse me"
+ },
+ "m5-u4-6": {
+  "text": "哥们",
+  "tencent": "Bro"
+ },
+ "m5-u4-7": {
+  "text": "搞定",
+  "tencent": "Done"
+ },
+ "m5-u4-8": {
+  "text": "没事",
+  "tencent": "It's okay"
+ },
+ "m5-u4-d1": {
+  "text": "您好请问您贵姓",
+  "tencent": "Hello, may I ask what your last name is?"
+ },
+ "m5-u4-d2": {
+  "text": "免贵姓王",
+  "tencent": "Free noble surname Wang"
+ },
+ "m5-u4-d3": {
+  "text": "打扰了谢谢您",
+  "tencent": "Excuse me, thank you."
+ },
+ "m5-u4-d4": {
+  "text": "不客气",
+  "tencent": "You're welcome"
+ },
+ "m5-u4-d5": {
+  "text": "哥们那事搞定了吗",
+  "tencent": "Dude, did you get that sorted?"
+ },
+ "m5-u4-d6": {
+  "text": "放心吧搞定了",
+  "tencent": "Don't worry, I've got it done."
+ },
+ "m5-u4-p1": {
+  "text": "您好请问您贵姓",
+  "tencent": "Hello, may I ask what your last name is?"
+ },
+ "m5-u4-p2": {
+  "text": "放心吧搞定了",
+  "tencent": "Don't worry, I've got it done."
+ },
+ "m5-u5-1": {
+  "text": "名不虚传",
+  "tencent": "Well-deserved reputation"
+ },
+ "m5-u5-2": {
+  "text": "胸有成竹",
+  "tencent": "Confident and well-prepared"
+ },
+ "m5-u5-3": {
+  "text": "一模一样",
+  "tencent": "Exactly the same"
+ },
+ "m5-u5-4": {
+  "text": "乱七八糟",
+  "tencent": "Chaotic"
+ },
+ "m5-u5-5": {
+  "text": "莫名其妙",
+  "tencent": "For no reason at all"
+ },
+ "m5-u5-6": {
+  "text": "半信半疑",
+  "tencent": "Half-believe, half-doubt"
+ },
+ "m5-u5-7": {
+  "text": "恍然大悟",
+  "tencent": "Suddenly realized"
+ },
+ "m5-u5-8": {
+  "text": "不知不觉",
+  "tencent": "Without realizing it"
+ },
+ "m5-u5-d1": {
+  "text": "明天的面试准备好了吗",
+  "tencent": "Are you ready for tomorrow's interview?"
+ },
+ "m5-u5-d2": {
+  "text": "胸有成竹",
+  "tencent": "Confident and well-prepared"
+ },
+ "m5-u5-d3": {
+  "text": "这两个看起来一模一样",
+  "tencent": "These two look exactly the same."
+ },
+ "m5-u5-d4": {
+  "text": "真的一模一样",
+  "tencent": "It's exactly the same."
+ },
+ "m5-u5-d5": {
+  "text": "他突然生气了",
+  "tencent": "He suddenly got angry."
+ },
+ "m5-u5-d6": {
+  "text": "真是莫名其妙",
+  "tencent": "It's really baffling."
+ },
+ "m5-u5-p1": {
+  "text": "这家店名不虚传",
+  "tencent": "This store lives up to its reputation."
+ },
+ "m5-u5-p2": {
+  "text": "我的房间乱七八糟",
+  "tencent": "My room is in a complete mess."
+ },
+ "m5-u6-1": {
+  "text": "开玩笑",
+  "tencent": "Joking"
+ },
+ "m5-u6-2": {
+  "text": "好笑",
+  "tencent": "Laughable"
+ },
+ "m5-u6-3": {
+  "text": "幽默",
+  "tencent": "Humor"
+ },
+ "m5-u6-4": {
+  "text": "吐槽",
+  "tencent": "Complaint"
+ },
+ "m5-u6-5": {
+  "text": "厉害",
+  "tencent": "Awesome"
+ },
+ "m5-u6-6": {
+  "text": "佛系",
+  "tencent": "Buddhistly"
+ },
+ "m5-u6-7": {
+  "text": "躺平",
+  "tencent": "Lying flat"
+ },
+ "m5-u6-8": {
+  "text": "社恐",
+  "tencent": "Social anxiety"
+ },
+ "m5-u6-d1": {
+  "text": "你周末干什么了",
+  "tencent": "What did you do over the weekend?"
+ },
+ "m5-u6-d2": {
+  "text": "在家躺平",
+  "tencent": "Lying flat at home"
+ },
+ "m5-u6-d3": {
+  "text": "哈哈你真幽默",
+  "tencent": "Haha, you're really funny."
+ },
+ "m5-u6-d4": {
+  "text": "我是开玩笑的",
+  "tencent": "I'm just kidding."
+ },
+ "m5-u6-d5": {
+  "text": "你怎么不去聚会",
+  "tencent": "Why don't you go to the party?"
+ },
+ "m5-u6-d6": {
+  "text": "我是社恐",
+  "tencent": "I'm socially anxious."
+ },
+ "m5-u6-p1": {
+  "text": "你别开玩笑了",
+  "tencent": "Don't be kidding."
+ },
+ "m5-u6-p2": {
+  "text": "我是社恐",
+  "tencent": "I'm socially anxious."
+ },
+ "m5-u7-1": {
+  "text": "口音",
+  "tencent": "Accent"
+ },
+ "m5-u7-2": {
+  "text": "方言",
+  "tencent": "Dialect"
+ },
+ "m5-u7-3": {
+  "text": "普通话",
+  "tencent": "Mandarin"
+ },
+ "m5-u7-4": {
+  "text": "标准",
+  "tencent": "Standard"
+ },
+ "m5-u7-5": {
+  "text": "南方",
+  "tencent": "Southern"
+ },
+ "m5-u7-6": {
+  "text": "北方",
+  "tencent": "North"
+ },
+ "m5-u7-7": {
+  "text": "东北",
+  "tencent": "Northeast"
+ },
+ "m5-u7-8": {
+  "text": "四川话",
+  "tencent": "Sichuan dialect"
+ },
+ "m5-u7-d1": {
+  "text": "听你的口音你是哪里人",
+  "tencent": "Based on your accent, where are you from?"
+ },
+ "m5-u7-d2": {
+  "text": "我是北方人",
+  "tencent": "I'm from the north."
+ },
+ "m5-u7-d3": {
+  "text": "你会说方言吗",
+  "tencent": "Do you speak dialects?"
+ },
+ "m5-u7-d4": {
+  "text": "我只能说普通话",
+  "tencent": "I can only speak Mandarin."
+ },
+ "m5-u7-d5": {
+  "text": "你的普通话很标准",
+  "tencent": "Your Mandarin is very standard."
+ },
+ "m5-u7-d6": {
+  "text": "哪里哪里",
+  "tencent": "Where? Where?"
+ },
+ "m5-u7-p1": {
+  "text": "你有口音吗",
+  "tencent": "Do you have an accent?"
+ },
+ "m5-u7-p2": {
+  "text": "你的普通话很标准",
+  "tencent": "Your Mandarin is very standard."
+ },
+ "m5-u8-1": {
+  "text": "打折",
+  "tencent": "Discount"
+ },
+ "m5-u8-2": {
+  "text": "优惠",
+  "tencent": "Discount"
+ },
+ "m5-u8-3": {
+  "text": "价格",
+  "tencent": "Price"
+ },
+ "m5-u8-4": {
+  "text": "合同",
+  "tencent": "Contract"
+ },
+ "m5-u8-5": {
+  "text": "让步",
+  "tencent": "Concession"
+ },
+ "m5-u8-6": {
+  "text": "成交",
+  "tencent": "Deal"
+ },
+ "m5-u8-7": {
+  "text": "考虑",
+  "tencent": "Consider"
+ },
+ "m5-u8-8": {
+  "text": "批量",
+  "tencent": "Batch"
+ },
+ "m5-u8-d1": {
+  "text": "这个价格已经很低了",
+  "tencent": "This price is already very low."
+ },
+ "m5-u8-d2": {
+  "text": "能不能再优惠一点",
+  "tencent": "Could it be a bit more discounted?"
+ },
+ "m5-u8-d3": {
+  "text": "最多打九折",
+  "tencent": "Up to 10% discount"
+ },
+ "m5-u8-d4": {
+  "text": "八折吧",
+  "tencent": "80% off, right?"
+ },
+ "m5-u8-d5": {
+  "text": "好吧成交",
+  "tencent": "Alright, deal."
+ },
+ "m5-u8-d6": {
+  "text": "太好了成交",
+  "tencent": "Great, deal."
+ },
+ "m5-u8-p1": {
+  "text": "能不能再优惠一点",
+  "tencent": "Could it be a bit more discounted?"
+ },
+ "m5-u8-p2": {
+  "text": "我们考虑一下",
+  "tencent": "Let's take a look"
+ },
+ "m5-u9-1": {
+  "text": "报告",
+  "tencent": "Report"
+ },
+ "m5-u9-2": {
+  "text": "首先",
+  "tencent": "First"
+ },
+ "m5-u9-3": {
+  "text": "其次",
+  "tencent": "Secondly"
+ },
+ "m5-u9-4": {
+  "text": "越来越",
+  "tencent": "Increasingly"
+ },
+ "m5-u9-5": {
+  "text": "数据",
+  "tencent": "Data"
+ },
+ "m5-u9-6": {
+  "text": "显示",
+  "tencent": "Display"
+ },
+ "m5-u9-7": {
+  "text": "总结",
+  "tencent": "Summary"
+ },
+ "m5-u9-8": {
+  "text": "提问",
+  "tencent": "Ask question"
+ },
+ "m5-u9-d1": {
+  "text": "你可以开始了",
+  "tencent": "You can start now"
+ },
+ "m5-u9-d2": {
+  "text": "首先我介绍一下背景",
+  "tencent": "First, let me introduce the background."
+ },
+ "m5-u9-d3": {
+  "text": "数据显示什么",
+  "tencent": "What do the data show?"
+ },
+ "m5-u9-d4": {
+  "text": "数据显示客户越来越多",
+  "tencent": "Data shows that there are more and more customers."
+ },
+ "m5-u9-d5": {
+  "text": "最后呢",
+  "tencent": "Finally, then"
+ },
+ "m5-u9-d6": {
+  "text": "大家有什么问题吗",
+  "tencent": "Does anyone have any questions?"
+ },
+ "m5-u9-p1": {
+  "text": "首先我介绍一下背景",
+  "tencent": "First, let me introduce the background."
+ },
+ "m5-u9-p2": {
+  "text": "大家有什么问题吗",
+  "tencent": "Does anyone have any questions?"
+ },
+ "m6-s1-1": {
+  "text": "陈静咳嗽了两个星期",
+  "tencent": "Chen Jing coughed for two weeks."
+ },
+ "m6-s1-2": {
+  "text": "她去医院挂号看病",
+  "tencent": "She went to the hospital to register and get a medical checkup."
+ },
+ "m6-s1-3": {
+  "text": "医生让她先验血",
+  "tencent": "The doctor asked her to get a blood test first."
+ },
+ "m6-s1-4": {
+  "text": "检查结果没什么问题",
+  "tencent": "The examination results show no problems."
+ },
+ "m6-s1-5": {
+  "text": "医生说是过敏",
+  "tencent": "The doctor said it was an allergy."
+ },
+ "m6-s1-6": {
+  "text": "给她开了一些药",
+  "tencent": "I prescribed some medicine for her."
+ },
+ "m6-s1-7": {
+  "text": "一个星期以后她好了",
+  "tencent": "A week later she was fine."
+ },
+ "m6-s1-q1": {
+  "text": "陈静咳嗽了多久",
+  "tencent": "How long has Chen Jing been coughing?"
+ },
+ "m6-s1-q2": {
+  "text": "医生让她先做什么",
+  "tencent": "The doctor asked her to do what first?"
+ },
+ "m6-s1-q3": {
+  "text": "医生说是什么问题",
+  "tencent": "The doctor said what problem it is."
+ },
+ "m6-s1-q4": {
+  "text": "她什么时候好了",
+  "tencent": "When did she get better?"
+ },
+ "m6-s2-1": {
+  "text": "中秋节晚上月亮很圆",
+  "tencent": "On Mid-Autumn Festival night, the moon is very round."
+ },
+ "m6-s2-2": {
+  "text": "爷爷带小明去赏月",
+  "tencent": "Grandpa took Xiaoming to enjoy the moonlight."
+ },
+ "m6-s2-3": {
+  "text": "爷爷教他背静夜思",
+  "tencent": "Grandpa taught him to recite \"Thoughts on a Quiet Night\"."
+ },
+ "m6-s2-4": {
+  "text": "小明很快就会背了",
+  "tencent": "Xiaoming will soon be able to memorize it."
+ },
+ "m6-s2-5": {
+  "text": "他问爷爷故乡在哪里",
+  "tencent": "He asked where his grandfather’s hometown was."
+ },
+ "m6-s2-6": {
+  "text": "爷爷说在很远的南方",
+  "tencent": "Grandpa said it was in very far southern China."
+ },
+ "m6-s2-7": {
+  "text": "小明说以后陪爷爷回去",
+  "tencent": "Xiaoming said he would accompany Grandpa back later."
+ },
+ "m6-s2-q1": {
+  "text": "那天是什么节",
+  "tencent": "What festival was it that day?"
+ },
+ "m6-s2-q2": {
+  "text": "爷爷教他背什么",
+  "tencent": "What did Grandpa teach him to recite?"
+ },
+ "m6-s2-q3": {
+  "text": "爷爷的故乡在哪里",
+  "tencent": "Where is Grandpa's hometown?"
+ },
+ "m6-s2-q4": {
+  "text": "小明以后想做什么",
+  "tencent": "What does Xiaoming want to do in the future?"
+ },
+ "m6-u1-1": {
+  "text": "症状",
+  "tencent": "Symptoms"
+ },
+ "m6-u1-2": {
+  "text": "咳嗽",
+  "tencent": "Cough"
+ },
+ "m6-u1-3": {
+  "text": "过敏",
+  "tencent": "Allergy"
+ },
+ "m6-u1-4": {
+  "text": "检查",
+  "tencent": "Check"
+ },
+ "m6-u1-5": {
+  "text": "验血",
+  "tencent": "Blood test"
+ },
+ "m6-u1-6": {
+  "text": "处方",
+  "tencent": "Prescription"
+ },
+ "m6-u1-7": {
+  "text": "副作用",
+  "tencent": "Side effects"
+ },
+ "m6-u1-8": {
+  "text": "手术",
+  "tencent": "Surgery"
+ },
+ "m6-u1-d1": {
+  "text": "你有什么症状",
+  "tencent": "Do you have any symptoms?"
+ },
+ "m6-u1-d2": {
+  "text": "我咳嗽了一个星期",
+  "tencent": "I coughed for a week"
+ },
+ "m6-u1-d3": {
+  "text": "你对什么药过敏吗",
+  "tencent": "Are you allergic to any medication?"
+ },
+ "m6-u1-d4": {
+  "text": "我对青霉素过敏",
+  "tencent": "I am allergic to penicillin"
+ },
+ "m6-u1-d5": {
+  "text": "先去验血吧",
+  "tencent": "Let's go get a blood test first."
+ },
+ "m6-u1-d6": {
+  "text": "要等多久",
+  "tencent": "How long do I have to wait?"
+ },
+ "m6-u1-p1": {
+  "text": "我对青霉素过敏",
+  "tencent": "I am allergic to penicillin"
+ },
+ "m6-u1-p2": {
+  "text": "这个药有副作用吗",
+  "tencent": "Does this medicine have side effects?"
+ },
+ "m6-u10-1": {
+  "text": "堵车",
+  "tencent": "Traffic congestion"
+ },
+ "m6-u10-2": {
+  "text": "高峰期",
+  "tencent": "Peak Period"
+ },
+ "m6-u10-3": {
+  "text": "公共交通",
+  "tencent": "Public transportation"
+ },
+ "m6-u10-4": {
+  "text": "绿化",
+  "tencent": "Greening"
+ },
+ "m6-u10-5": {
+  "text": "规划",
+  "tencent": "Planning"
+ },
+ "m6-u10-6": {
+  "text": "市民",
+  "tencent": "Citizens"
+ },
+ "m6-u10-7": {
+  "text": "设施",
+  "tencent": "Facilities"
+ },
+ "m6-u10-8": {
+  "text": "改善",
+  "tencent": "Improve"
+ },
+ "m6-u10-d1": {
+  "text": "你们城市交通怎么样",
+  "tencent": "How is urban transportation in your city?"
+ },
+ "m6-u10-d2": {
+  "text": "高峰期堵车很严重",
+  "tencent": "Congestion is very severe during peak hours."
+ },
+ "m6-u10-d3": {
+  "text": "政府应该怎么改善",
+  "tencent": "How should the government improve?"
+ },
+ "m6-u10-d4": {
+  "text": "多发展公共交通",
+  "tencent": "Develop public transportation extensively"
+ },
+ "m6-u10-p1": {
+  "text": "高峰期堵车很严重",
+  "tencent": "Congestion is very severe during peak hours."
+ },
+ "m6-u10-p2": {
+  "text": "公共交通越来越方便",
+  "tencent": "Public transportation is becoming increasingly convenient."
+ },
+ "m6-u11-1": {
+  "text": "作者",
+  "tencent": "Author"
+ },
+ "m6-u11-2": {
+  "text": "人物",
+  "tencent": "Characters"
+ },
+ "m6-u11-3": {
+  "text": "主题",
+  "tencent": "Theme"
+ },
+ "m6-u11-4": {
+  "text": "象征",
+  "tencent": "Symbol"
+ },
+ "m6-u11-5": {
+  "text": "描写",
+  "tencent": "Description"
+ },
+ "m6-u11-6": {
+  "text": "深刻",
+  "tencent": "Profound"
+ },
+ "m6-u11-7": {
+  "text": "情节",
+  "tencent": "Plot"
+ },
+ "m6-u11-8": {
+  "text": "反映",
+  "tencent": "Reflect"
+ },
+ "m6-u11-d1": {
+  "text": "这本小说的主题是什么",
+  "tencent": "What is the theme of this novel?"
+ },
+ "m6-u11-d2": {
+  "text": "主题是爱情",
+  "tencent": "The theme is love"
+ },
+ "m6-u11-d3": {
+  "text": "你喜欢哪个人物",
+  "tencent": "Which character do you like?"
+ },
+ "m6-u11-d4": {
+  "text": "我喜欢主角",
+  "tencent": "I like the protagonist."
+ },
+ "m6-u11-d5": {
+  "text": "结局象征什么",
+  "tencent": "What does the ending symbolize?"
+ },
+ "m6-u11-d6": {
+  "text": "象征新的开始",
+  "tencent": "Symbolize a new beginning"
+ },
+ "m6-u11-p1": {
+  "text": "这本书反映了社会问题",
+  "tencent": "This book reflects social issues."
+ },
+ "m6-u11-p2": {
+  "text": "这个人物写得很深刻",
+  "tencent": "This character is written very deeply."
+ },
+ "m6-u12-1": {
+  "text": "教育",
+  "tencent": "Education"
+ },
+ "m6-u12-2": {
+  "text": "考试",
+  "tencent": "Exam"
+ },
+ "m6-u12-3": {
+  "text": "补习班",
+  "tencent": "After-school tutoring class"
+ },
+ "m6-u12-4": {
+  "text": "成绩",
+  "tencent": "Grade"
+ },
+ "m6-u12-5": {
+  "text": "兴趣",
+  "tencent": "Interest"
+ },
+ "m6-u12-6": {
+  "text": "能力",
+  "tencent": "Ability"
+ },
+ "m6-u12-7": {
+  "text": "创造力",
+  "tencent": "Creativity"
+ },
+ "m6-u12-8": {
+  "text": "负担",
+  "tencent": "burden"
+ },
+ "m6-u12-d1": {
+  "text": "你觉得补习班有用吗",
+  "tencent": "Do you think tutoring classes are useful?"
+ },
+ "m6-u12-d2": {
+  "text": "我觉得没什么用",
+  "tencent": "I don't think it's very useful."
+ },
+ "m6-u12-d3": {
+  "text": "那什么最重要",
+  "tencent": "So what's the most important?"
+ },
+ "m6-u12-d4": {
+  "text": "兴趣和能力最重要",
+  "tencent": "Interest and ability are the most important."
+ },
+ "m6-u12-p1": {
+  "text": "孩子的学习负担太重",
+  "tencent": "The child's learning burden is too heavy."
+ },
+ "m6-u12-p2": {
+  "text": "成绩不是最重要的",
+  "tencent": "Achievements are not the most important thing."
+ },
+ "m6-u13-1": {
+  "text": "辞职",
+  "tencent": "Resignation"
+ },
+ "m6-u13-2": {
+  "text": "跳槽",
+  "tencent": "Job hopping"
+ },
+ "m6-u13-3": {
+  "text": "创业",
+  "tencent": "Entrepreneurship"
+ },
+ "m6-u13-4": {
+  "text": "老板",
+  "tencent": "boss"
+ },
+ "m6-u13-5": {
+  "text": "机会",
+  "tencent": "Opportunity"
+ },
+ "m6-u13-6": {
+  "text": "梦想",
+  "tencent": "Dream"
+ },
+ "m6-u13-7": {
+  "text": "稳定",
+  "tencent": "Stable"
+ },
+ "m6-u13-8": {
+  "text": "冒险",
+  "tencent": "Adventure"
+ },
+ "m6-u13-d1": {
+  "text": "听说你辞职了",
+  "tencent": "I heard you resigned."
+ },
+ "m6-u13-d2": {
+  "text": "对我打算创业",
+  "tencent": "I plan to start a business."
+ },
+ "m6-u13-d3": {
+  "text": "你不怕冒险吗",
+  "tencent": "Aren't you afraid of taking risks?"
+ },
+ "m6-u13-d4": {
+  "text": "不怕这是我的梦想",
+  "tencent": "I'm not afraid—this is my dream."
+ },
+ "m6-u13-d5": {
+  "text": "祝你成功",
+  "tencent": "Wishing you success"
+ },
+ "m6-u13-d6": {
+  "text": "谢谢你的支持",
+  "tencent": "Thank you for your support"
+ },
+ "m6-u13-p1": {
+  "text": "我打算辞职创业",
+  "tencent": "I plan to resign and start a business."
+ },
+ "m6-u13-p2": {
+  "text": "这是一个好机会",
+  "tencent": "This is a good opportunity"
+ },
+ "m6-u14-1": {
+  "text": "委婉",
+  "tencent": "euphemism"
+ },
+ "m6-u14-2": {
+  "text": "不太方便",
+  "tencent": "Not very convenient"
+ },
+ "m6-u14-3": {
+  "text": "再看看",
+  "tencent": "Let's take another look"
+ },
+ "m6-u14-4": {
+  "text": "心领了",
+  "tencent": "Got it."
+ },
+ "m6-u14-5": {
+  "text": "有机会再说",
+  "tencent": "Let's talk about it later if there's a chance."
+ },
+ "m6-u14-6": {
+  "text": "考虑考虑",
+  "tencent": "Consider consider"
+ },
+ "m6-u14-7": {
+  "text": "好意",
+  "tencent": "Good will"
+ },
+ "m6-u14-8": {
+  "text": "实在",
+  "tencent": "Really"
+ },
+ "m6-u14-d1": {
+  "text": "周末来我家吃饭吧",
+  "tencent": "Come to my house for dinner on the weekend."
+ },
+ "m6-u14-d2": {
+  "text": "你的好意我心领了",
+  "tencent": "I appreciate your kindness."
+ },
+ "m6-u14-d3": {
+  "text": "那下次吧",
+  "tencent": "Then next time"
+ },
+ "m6-u14-d4": {
+  "text": "好有机会再说",
+  "tencent": "There’s a good chance to talk about it later."
+ },
+ "m6-u14-p1": {
+  "text": "你的好意我心领了",
+  "tencent": "I appreciate your kindness."
+ },
+ "m6-u14-p2": {
+  "text": "实在不好意思",
+  "tencent": "I'm really sorry."
+ },
+ "m6-u15-1": {
+  "text": "人生",
+  "tencent": "Life"
+ },
+ "m6-u15-2": {
+  "text": "选择",
+  "tencent": "Select"
+ },
+ "m6-u15-3": {
+  "text": "经历",
+  "tencent": "Experience"
+ },
+ "m6-u15-4": {
+  "text": "目标",
+  "tencent": "Target"
+ },
+ "m6-u15-5": {
+  "text": "改变",
+  "tencent": "Change"
+ },
+ "m6-u15-6": {
+  "text": "珍惜",
+  "tencent": "Cherish"
+ },
+ "m6-u15-7": {
+  "text": "顺其自然",
+  "tencent": "Let nature take its course"
+ },
+ "m6-u15-8": {
+  "text": "回头看",
+  "tencent": "Looking back"
+ },
+ "m6-u15-d1": {
+  "text": "你学中文多久了",
+  "tencent": "How long have you been learning Chinese?"
+ },
+ "m6-u15-d10": {
+  "text": "回头看都是好的经历",
+  "tencent": "Looking back, they were all good experiences."
+ },
+ "m6-u15-d2": {
+  "text": "快两年了",
+  "tencent": "It's been almost two years."
+ },
+ "m6-u15-d3": {
+  "text": "学中文改变了你什么",
+  "tencent": "What does learning Chinese change in you?"
+ },
+ "m6-u15-d4": {
+  "text": "让我认识了很多朋友",
+  "tencent": "I got to know a lot of friends"
+ },
+ "m6-u15-d5": {
+  "text": "你以后有什么目标",
+  "tencent": "What goals do you have in the future?"
+ },
+ "m6-u15-d6": {
+  "text": "我想去中国工作",
+  "tencent": "I want to work in China."
+ },
+ "m6-u15-d7": {
+  "text": "如果不成功呢",
+  "tencent": "What if it doesn't work?"
+ },
+ "m6-u15-d8": {
+  "text": "那就顺其自然吧",
+  "tencent": "Then just let things take their natural course."
+ },
+ "m6-u15-d9": {
+  "text": "你说得真好",
+  "tencent": "You said really well"
+ },
+ "m6-u2-1": {
+  "text": "法律",
+  "tencent": "Law"
+ },
+ "m6-u2-2": {
+  "text": "律师",
+  "tencent": "Lawyer"
+ },
+ "m6-u2-3": {
+  "text": "权利",
+  "tencent": "Rights"
+ },
+ "m6-u2-4": {
+  "text": "押金",
+  "tencent": "Deposit"
+ },
+ "m6-u2-5": {
+  "text": "违约",
+  "tencent": "Breach of contract"
+ },
+ "m6-u2-6": {
+  "text": "签字",
+  "tencent": "Sign"
+ },
+ "m6-u2-7": {
+  "text": "条款",
+  "tencent": "Terms"
+ },
+ "m6-u2-8": {
+  "text": "起诉",
+  "tencent": "Prosecution"
+ },
+ "m6-u2-d1": {
+  "text": "你遇到什么问题了",
+  "tencent": "What problem have you encountered?"
+ },
+ "m6-u2-d2": {
+  "text": "房东不退押金",
+  "tencent": "The landlord does not refund the deposit."
+ },
+ "m6-u2-d3": {
+  "text": "你签合同了吗",
+  "tencent": "Have you signed the contract?"
+ },
+ "m6-u2-d4": {
+  "text": "签了",
+  "tencent": "Signed"
+ },
+ "m6-u2-d5": {
+  "text": "那你可以找律师",
+  "tencent": "Then you can get a lawyer"
+ },
+ "m6-u2-d6": {
+  "text": "合同上写得很清楚",
+  "tencent": "It is clearly stated in the contract."
+ },
+ "m6-u2-p1": {
+  "text": "房东不退押金",
+  "tencent": "The landlord does not refund the deposit."
+ },
+ "m6-u2-p2": {
+  "text": "合同上写得很清楚",
+  "tencent": "It is clearly stated in the contract."
+ },
+ "m6-u3-1": {
+  "text": "程序",
+  "tencent": "Program"
+ },
+ "m6-u3-2": {
+  "text": "代码",
+  "tencent": "Code"
+ },
+ "m6-u3-3": {
+  "text": "漏洞",
+  "tencent": "Vulnerability"
+ },
+ "m6-u3-4": {
+  "text": "更新",
+  "tencent": "Update"
+ },
+ "m6-u3-5": {
+  "text": "上线",
+  "tencent": "Go live"
+ },
+ "m6-u3-6": {
+  "text": "测试",
+  "tencent": "Test"
+ },
+ "m6-u3-7": {
+  "text": "服务器",
+  "tencent": "Server"
+ },
+ "m6-u3-8": {
+  "text": "安全",
+  "tencent": "Safety"
+ },
+ "m6-u3-d1": {
+  "text": "新版本什么时候上线",
+  "tencent": "When will the new version go live?"
+ },
+ "m6-u3-d2": {
+  "text": "测试以后就上线",
+  "tencent": "After testing, go live."
+ },
+ "m6-u3-d3": {
+  "text": "服务器又出问题了",
+  "tencent": "The server has had another issue."
+ },
+ "m6-u3-d4": {
+  "text": "可能有漏洞",
+  "tencent": "There may be vulnerabilities"
+ },
+ "m6-u3-d5": {
+  "text": "那赶快更新吧",
+  "tencent": "Then update it quickly"
+ },
+ "m6-u3-d6": {
+  "text": "好我马上处理",
+  "tencent": "Okay, I'll handle it right away."
+ },
+ "m6-u3-p1": {
+  "text": "系统出问题了",
+  "tencent": "Something is wrong with the system."
+ },
+ "m6-u3-p2": {
+  "text": "今晚能上线吗",
+  "tencent": "Can it go online tonight?"
+ },
+ "m6-u4-1": {
+  "text": "物价",
+  "tencent": "Prices"
+ },
+ "m6-u4-2": {
+  "text": "通货膨胀",
+  "tencent": "Inflation"
+ },
+ "m6-u4-3": {
+  "text": "利息",
+  "tencent": "Interest"
+ },
+ "m6-u4-4": {
+  "text": "投资",
+  "tencent": "Investment"
+ },
+ "m6-u4-5": {
+  "text": "股票",
+  "tencent": "Stocks"
+ },
+ "m6-u4-6": {
+  "text": "风险",
+  "tencent": "Risk"
+ },
+ "m6-u4-7": {
+  "text": "贷款",
+  "tencent": "Loan"
+ },
+ "m6-u4-8": {
+  "text": "理财",
+  "tencent": "Financial Management"
+ },
+ "m6-u4-d1": {
+  "text": "最近物价怎么样",
+  "tencent": "How have prices been recently?"
+ },
+ "m6-u4-d2": {
+  "text": "物价越来越贵",
+  "tencent": "Prices are getting more and more expensive"
+ },
+ "m6-u4-d3": {
+  "text": "你平时怎么理财",
+  "tencent": "How do you manage your finances usually?"
+ },
+ "m6-u4-d4": {
+  "text": "我就存钱",
+  "tencent": "I'm saving money."
+ },
+ "m6-u4-d5": {
+  "text": "股票风险太大了",
+  "tencent": "The stock risk is too high."
+ },
+ "m6-u4-d6": {
+  "text": "是啊投资有风险",
+  "tencent": "Yes, investing involves risks."
+ },
+ "m6-u4-p1": {
+  "text": "物价越来越贵",
+  "tencent": "Prices are getting more and more expensive"
+ },
+ "m6-u4-p2": {
+  "text": "投资有风险",
+  "tencent": "Investment involves risk"
+ },
+ "m6-u5-1": {
+  "text": "因此",
+  "tencent": "Therefore"
+ },
+ "m6-u5-2": {
+  "text": "是否",
+  "tencent": "Whether"
+ },
+ "m6-u5-3": {
+  "text": "尚未",
+  "tencent": "Not yet"
+ },
+ "m6-u5-4": {
+  "text": "即将",
+  "tencent": "About to"
+ },
+ "m6-u5-5": {
+  "text": "此外",
+  "tencent": "In addition"
+ },
+ "m6-u5-6": {
+  "text": "进行",
+  "tencent": "Perform"
+ },
+ "m6-u5-7": {
+  "text": "目前",
+  "tencent": "Currently"
+ },
+ "m6-u5-8": {
+  "text": "口语",
+  "tencent": "Spoken language"
+ },
+ "m6-u5-d1": {
+  "text": "即将开始口语怎么说",
+  "tencent": "How to say it will soon start speaking?"
+ },
+ "m6-u5-d2": {
+  "text": "会议马上开始",
+  "tencent": "The meeting will start soon."
+ },
+ "m6-u5-d3": {
+  "text": "尚未呢",
+  "tencent": "Not yet?"
+ },
+ "m6-u5-d4": {
+  "text": "就是还没",
+  "tencent": "It's just that it hasn't happened yet."
+ },
+ "m6-u5-d5": {
+  "text": "是否呢",
+  "tencent": "Is it?"
+ },
+ "m6-u5-d6": {
+  "text": "就是是不是",
+  "tencent": "Just whether or not"
+ },
+ "m6-u5-p1": {
+  "text": "会议即将开始",
+  "tencent": "The meeting is about to begin"
+ },
+ "m6-u5-p2": {
+  "text": "目前尚未确定",
+  "tencent": "It has not yet been determined."
+ },
+ "m6-u6-1": {
+  "text": "活到老学到老",
+  "tencent": "Live to learn as long as you live."
+ },
+ "m6-u6-2": {
+  "text": "塞翁失马",
+  "tencent": "The loss of a horse by Seong"
+ },
+ "m6-u6-3": {
+  "text": "有志者事竟成",
+  "tencent": "Where there is a will, there is a way."
+ },
+ "m6-u6-4": {
+  "text": "三人行必有我师",
+  "tencent": "In a group of three, there must be someone I can learn from."
+ },
+ "m6-u6-5": {
+  "text": "一分耕耘一分收获",
+  "tencent": "No pains, no gains"
+ },
+ "m6-u6-6": {
+  "text": "知足常乐",
+  "tencent": "Contentment brings lasting joy"
+ },
+ "m6-u6-7": {
+  "text": "欲速则不达",
+  "tencent": "Haste makes waste."
+ },
+ "m6-u6-8": {
+  "text": "天下没有免费的午餐",
+  "tencent": "There is no free lunch in the world."
+ },
+ "m6-u6-d1": {
+  "text": "我丢了工作很难过",
+  "tencent": "I'm very sad that I lost my job."
+ },
+ "m6-u6-d2": {
+  "text": "塞翁失马",
+  "tencent": "The loss of a horse by Seong"
+ },
+ "m6-u6-d3": {
+  "text": "我想快点学好中文",
+  "tencent": "I want to learn Chinese quickly."
+ },
+ "m6-u6-d4": {
+  "text": "别急欲速则不达",
+  "tencent": "Don’t rush—haste makes waste."
+ },
+ "m6-u6-d5": {
+  "text": "你怎么还在学习",
+  "tencent": "Why are you still studying?"
+ },
+ "m6-u6-d6": {
+  "text": "活到老学到老",
+  "tencent": "Live to learn as long as you live."
+ },
+ "m6-u6-p1": {
+  "text": "我常说活到老学到老",
+  "tencent": "I always say, keep learning as you get older."
+ },
+ "m6-u6-p2": {
+  "text": "别急欲速则不达",
+  "tencent": "Don’t rush—haste makes waste."
+ },
+ "m6-u7-1": {
+  "text": "唐诗",
+  "tencent": "Tang Poems"
+ },
+ "m6-u7-2": {
+  "text": "诗人",
+  "tencent": "Poet"
+ },
+ "m6-u7-3": {
+  "text": "李白",
+  "tencent": "Li Bai"
+ },
+ "m6-u7-4": {
+  "text": "床前明月光",
+  "tencent": "Before the bed, bright moonlight"
+ },
+ "m6-u7-5": {
+  "text": "疑是地上霜",
+  "tencent": "It seems to be frost on the ground."
+ },
+ "m6-u7-6": {
+  "text": "举头望明月",
+  "tencent": "Look up and see the bright moon"
+ },
+ "m6-u7-7": {
+  "text": "低头思故乡",
+  "tencent": "Bowing, I think of my hometown"
+ },
+ "m6-u7-8": {
+  "text": "静夜思",
+  "tencent": "Thoughts on a Quiet Night"
+ },
+ "m6-u7-d1": {
+  "text": "你会背唐诗吗",
+  "tencent": "Can you recite Tang poems?"
+ },
+ "m6-u7-d2": {
+  "text": "会背几首",
+  "tencent": "Can recite a few poems"
+ },
+ "m6-u7-d3": {
+  "text": "床前明月光",
+  "tencent": "Before the bed, bright moonlight"
+ },
+ "m6-u7-d4": {
+  "text": "疑是地上霜",
+  "tencent": "It seems to be frost on the ground."
+ },
+ "m6-u7-d5": {
+  "text": "举头望明月",
+  "tencent": "Look up and see the bright moon"
+ },
+ "m6-u7-d6": {
+  "text": "低头思故乡",
+  "tencent": "Bowing, I think of my hometown"
+ },
+ "m6-u7-p1": {
+  "text": "这首诗是李白写的",
+  "tencent": "This poem was written by Li Bai."
+ },
+ "m6-u7-p2": {
+  "text": "我会背这首诗",
+  "tencent": "I can recite this poem."
+ },
+ "m6-u8-1": {
+  "text": "谐音",
+  "tencent": "homophony"
+ },
+ "m6-u8-2": {
+  "text": "双关",
+  "tencent": "Pun"
+ },
+ "m6-u8-3": {
+  "text": "笑话",
+  "tencent": "Joke"
+ },
+ "m6-u8-4": {
+  "text": "吉利",
+  "tencent": "Jili"
+ },
+ "m6-u8-5": {
+  "text": "不吉利",
+  "tencent": "Unfavorable"
+ },
+ "m6-u8-6": {
+  "text": "年年有余",
+  "tencent": "Year after year, surplus."
+ },
+ "m6-u8-7": {
+  "text": "分梨",
+  "tencent": "Split pear"
+ },
+ "m6-u8-8": {
+  "text": "送钟",
+  "tencent": "Sending Bell"
+ },
+ "m6-u8-d1": {
+  "text": "为什么不能分梨吃",
+  "tencent": "Why can't we split the pear and eat it?"
+ },
+ "m6-u8-d2": {
+  "text": "因为分梨和分离是谐音",
+  "tencent": "Because \"fen Li\" and \"li se\" are homophones."
+ },
+ "m6-u8-d3": {
+  "text": "过年为什么吃鱼",
+  "tencent": "Why do we eat fish during the New Year?"
+ },
+ "m6-u8-d4": {
+  "text": "年年有余",
+  "tencent": "Year after year, surplus."
+ },
+ "m6-u8-d5": {
+  "text": "可以送朋友钟吗",
+  "tencent": "Can I give a friend a clock?"
+ },
+ "m6-u8-d6": {
+  "text": "不行不吉利",
+  "tencent": "No, it's unlucky."
+ },
+ "m6-u8-p1": {
+  "text": "为什么不能分梨吃",
+  "tencent": "Why can't we split the pear and eat it?"
+ },
+ "m6-u8-p2": {
+  "text": "因为分梨和分离是谐音",
+  "tencent": "Because \"fen Li\" and \"li se\" are homophones."
+ },
+ "m6-u9-1": {
+  "text": "尴尬",
+  "tencent": "Embarrassed"
+ },
+ "m6-u9-2": {
+  "text": "纠结",
+  "tencent": "Troubled"
+ },
+ "m6-u9-3": {
+  "text": "委屈",
+  "tencent": "Suffering"
+ },
+ "m6-u9-4": {
+  "text": "想家",
+  "tencent": "Long for home"
+ },
+ "m6-u9-5": {
+  "text": "感慨",
+  "tencent": "Reflection"
+ },
+ "m6-u9-6": {
+  "text": "佩服",
+  "tencent": "admire"
+ },
+ "m6-u9-7": {
+  "text": "后悔",
+  "tencent": "Regret"
+ },
+ "m6-u9-8": {
+  "text": "怀念",
+  "tencent": "Missing"
+ },
+ "m6-u9-d1": {
+  "text": "你要离开北京了吗",
+  "tencent": "Are you leaving Beijing?"
+ },
+ "m6-u9-d2": {
+  "text": "是啊真不想离开",
+  "tencent": "Yeah, I really don't want to leave."
+ },
+ "m6-u9-d3": {
+  "text": "你在纠结什么",
+  "tencent": "What are you struggling over?"
+ },
+ "m6-u9-d4": {
+  "text": "不知道该不该换工作",
+  "tencent": "I don't know whether I should change jobs."
+ },
+ "m6-u9-d5": {
+  "text": "你后悔来北京吗",
+  "tencent": "Do you regret coming to Beijing?"
+ },
+ "m6-u9-d6": {
+  "text": "不后悔",
+  "tencent": "No regrets"
+ },
+ "m6-u9-p1": {
+  "text": "我真不想离开",
+  "tencent": "I really don't want to leave"
+ },
+ "m6-u9-p2": {
+  "text": "我有点纠结",
+  "tencent": "I'm a bit torn."
+ },
+ "ms-u1-d1": {
+  "text": "欢迎光临几位",
+  "tencent": "Welcome, several of you"
+ },
+ "ms-u1-d10": {
+  "text": "一杯茶",
+  "tencent": "A cup of tea"
+ },
+ "ms-u1-d11": {
+  "text": "还要别的吗",
+  "tencent": "Do you need anything else?"
+ },
+ "ms-u1-d12": {
+  "text": "不要了谢谢",
+  "tencent": "No, thanks."
+ },
+ "ms-u1-d13": {
+  "text": "服务员买单",
+  "tencent": "The waiter takes charge of payment."
+ },
+ "ms-u1-d14": {
+  "text": "一共八十五块",
+  "tencent": "A total of eighty-five pieces"
+ },
+ "ms-u1-d15": {
+  "text": "可以刷卡吗",
+  "tencent": "Can I use a card?"
+ },
+ "ms-u1-d16": {
+  "text": "可以",
+  "tencent": "Can"
+ },
+ "ms-u1-d17": {
+  "text": "谢谢很好吃",
+  "tencent": "Thank you, it's really delicious"
+ },
+ "ms-u1-d2": {
+  "text": "两位",
+  "tencent": "Two"
+ },
+ "ms-u1-d3": {
+  "text": "这边请这是菜单",
+  "tencent": "Please, this is the menu"
+ },
+ "ms-u1-d4": {
+  "text": "谢谢",
+  "tencent": "Thank you"
+ },
+ "ms-u1-d5": {
+  "text": "你们想吃什么",
+  "tencent": "What do you want to eat?"
+ },
+ "ms-u1-d6": {
+  "text": "我要一碗牛肉面",
+  "tencent": "I want a bowl of beef noodles."
+ },
+ "ms-u1-d7": {
+  "text": "要辣的吗",
+  "tencent": "Want spicy?"
+ },
+ "ms-u1-d8": {
+  "text": "不要辣",
+  "tencent": "Don't be spicy"
+ },
+ "ms-u1-d9": {
+  "text": "喝什么",
+  "tencent": "What to drink"
+ },
+ "ms-u2-d1": {
+  "text": "你好去哪里",
+  "tencent": "Hello, where are you going?"
+ },
+ "ms-u2-d10": {
+  "text": "你会说中文啊",
+  "tencent": "You can speak Chinese, right?"
+ },
+ "ms-u2-d11": {
+  "text": "会说一点",
+  "tencent": "Can speak a little"
+ },
+ "ms-u2-d12": {
+  "text": "到了",
+  "tencent": "Arrived"
+ },
+ "ms-u2-d13": {
+  "text": "多少钱",
+  "tencent": "How much?"
+ },
+ "ms-u2-d14": {
+  "text": "一百零五块",
+  "tencent": "105 pieces"
+ },
+ "ms-u2-d15": {
+  "text": "可以用手机付吗",
+  "tencent": "Can I pay with my phone?"
+ },
+ "ms-u2-d16": {
+  "text": "可以扫这里",
+  "tencent": "You can scan here"
+ },
+ "ms-u2-d17": {
+  "text": "谢谢再见",
+  "tencent": "Thank you, goodbye"
+ },
+ "ms-u2-d2": {
+  "text": "请去机场",
+  "tencent": "Please go to the airport"
+ },
+ "ms-u2-d3": {
+  "text": "好的",
+  "tencent": "Okay"
+ },
+ "ms-u2-d4": {
+  "text": "大概多少钱",
+  "tencent": "How much is it approximately?"
+ },
+ "ms-u2-d5": {
+  "text": "一百块左右",
+  "tencent": "About 100 yuan"
+ },
+ "ms-u2-d6": {
+  "text": "要多长时间",
+  "tencent": "How long will it take?"
+ },
+ "ms-u2-d7": {
+  "text": "四十分钟",
+  "tencent": "Forty minutes"
+ },
+ "ms-u2-d8": {
+  "text": "你是来旅游的吗",
+  "tencent": "Are you here for tourism?"
+ },
+ "ms-u2-d9": {
+  "text": "是的我来旅游",
+  "tencent": "Yes, I'm traveling."
+ },
+ "ms-u3-d1": {
+  "text": "欢迎欢迎快请进",
+  "tencent": "Welcome, welcome—please come in."
+ },
+ "ms-u3-d10": {
+  "text": "你家有几口人",
+  "tencent": "How many people are in your family?"
+ },
+ "ms-u3-d11": {
+  "text": "我家有四口人",
+  "tencent": "My family has four people."
+ },
+ "ms-u3-d12": {
+  "text": "你父母身体好吗",
+  "tencent": "Are your parents in good health?"
+ },
+ "ms-u3-d13": {
+  "text": "他们身体很好",
+  "tencent": "They are in good health."
+ },
+ "ms-u3-d14": {
+  "text": "再喝点汤吧",
+  "tencent": "Have some more soup, please."
+ },
+ "ms-u3-d15": {
+  "text": "我吃饱了谢谢",
+  "tencent": "I'm full, thank you."
+ },
+ "ms-u3-d16": {
+  "text": "谢谢你们的招待",
+  "tencent": "Thank you for your hospitality."
+ },
+ "ms-u3-d17": {
+  "text": "以后常来玩",
+  "tencent": "Come play here often from now on."
+ },
+ "ms-u3-d2": {
+  "text": "叔叔阿姨好",
+  "tencent": "Uncle and aunt, hello"
+ },
+ "ms-u3-d3": {
+  "text": "这是给你们的",
+  "tencent": "This is for you guys."
+ },
+ "ms-u3-d4": {
+  "text": "你太客气了",
+  "tencent": "You're too polite."
+ },
+ "ms-u3-d5": {
+  "text": "坐吧饭好了",
+  "tencent": "Sit down, the meal is ready."
+ },
+ "ms-u3-d6": {
+  "text": "你吃辣吗",
+  "tencent": "Do you eat spicy food?"
+ },
+ "ms-u3-d7": {
+  "text": "我吃一点",
+  "tencent": "I eat a little bit"
+ },
+ "ms-u3-d8": {
+  "text": "多吃点别客气",
+  "tencent": "Eat more—don’t be shy."
+ },
+ "ms-u3-d9": {
+  "text": "谢谢很好吃",
+  "tencent": "Thank you, it's really delicious"
+ }
+}

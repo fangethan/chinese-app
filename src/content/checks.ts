@@ -5,20 +5,21 @@ import { lookupChinese, segment, toSimplified as simplified } from '../lookup/di
 /**
  * One course line as the sentence checks see it (design 2026-12-14). Accepted answers have no English;
  * `word`: a vocabulary item, checked by the dictionaries and back-translation but not the sentence review.
+ * `open`: an open turn, whose English says what to do ("Say where you're from."), not what the line means.
  */
-export type CheckLine = { id: string; text: string; english?: string; word?: boolean };
+export type CheckLine = { id: string; text: string; english?: string; word?: boolean; open?: boolean };
 
 /** Every line the course teaches: words, phrases, conversation lines and their accepted answers, story lines, scenarios. */
 export function courseLines(lang: Language): CheckLine[] {
   const out = new Map<string, CheckLine>();
-  const add = (id: string, text: string, english?: string, word?: boolean) => {
-    if (!out.has(id)) out.set(id, { id, text, ...(english === undefined ? {} : { english }), ...(word ? { word } : {}) });
+  const add = (id: string, text: string, english?: string, kind?: { word?: boolean; open?: boolean }) => {
+    if (!out.has(id)) out.set(id, { id, text, ...(english === undefined ? {} : { english }), ...kind });
   };
   const addUnit = (u: CourseUnit) => {
-    for (const it of u.items) add(it.id, it.text, it.english, true);
+    for (const it of u.items) add(it.id, it.text, it.english, { word: true });
     for (const it of u.phrases) add(it.id, it.text, it.english);
     for (const l of u.dialogue) {
-      add(l.item.id, l.item.text, l.item.english);
+      add(l.item.id, l.item.text, l.item.english, l.answers && { open: true });
       l.answers?.forEach((a, i) => add(`${l.item.id}-a${i + 1}`, a.text));
     }
   };
@@ -50,12 +51,12 @@ const contentWords = (english: string) => new Set(english.toLowerCase().replace(
 const NEGATION = /\b(not|no|never|none|nothing|nobody)\b|n[’']t\b/i;
 
 /**
- * Whether Apple's back-translation and the lesson's English agree: both or neither say "not", and they share a
+ * Whether the back-translation and the lesson's English agree: both or neither say "not", and they share a
  * content word (or either has none). A dropped or added "not" is the most harmful slip, so it always disagrees.
  */
-export function meaningAgrees(apple: string, ours: string): boolean {
-  if (NEGATION.test(apple) !== NEGATION.test(ours)) return false;
-  const a = contentWords(apple);
+export function meaningAgrees(back: string, ours: string): boolean {
+  if (NEGATION.test(back) !== NEGATION.test(ours)) return false;
+  const a = contentWords(back);
   const b = contentWords(ours);
   if (a.size === 0 || b.size === 0) return true;
   return [...b].some((w) => a.has(w));
@@ -64,24 +65,24 @@ export function meaningAgrees(apple: string, ours: string): boolean {
 type Results<T> = Record<string, { text: string } & T>;
 
 /**
- * The sentence-check gate: why each line fails, as "<id>: <reason>". A line passes when Apple's back-translation
+ * The sentence-check gate: why each line fails, as "<id>: <reason>". A line passes when Tencent's back-translation
  * of its current text agrees with its English (or a person wrote it on Tatoeba, or `confirms` — the dictionary
  * meaning — agrees, or a ruling explains the difference), and every non-word line has a review verdict
  * ("ok" or "ruling: …") for its current text.
  */
 export function sentenceCheckFailures(
-  lines: CheckLine[], apple: Results<{ apple: string }>, human: Results<{ tatoeba: number; english?: string[] }>, review: Results<{ verdict: string }>,
+  lines: CheckLine[], tencent: Results<{ tencent: string }>, human: Results<{ tatoeba: number; english?: string[] }>, review: Results<{ verdict: string }>,
   confirms: (l: CheckLine) => boolean,
 ): string[] {
   const out: string[] = [];
   for (const l of lines) {
-    const a = apple[l.id]?.text === l.text ? apple[l.id] : undefined;
+    const back = tencent[l.id]?.text === l.text ? tencent[l.id].tencent : undefined;
     const r = review[l.id]?.text === l.text ? review[l.id] : undefined;
     const ruled = !!r?.verdict.startsWith('ruling: ');
-    if (l.english !== undefined) {
-      if (!a) out.push(`${l.id}: not back-translated (${l.text})`);
-      else if (!meaningAgrees(a.apple, l.english) && human[l.id]?.text !== l.text && !ruled && !confirms(l)) {
-        out.push(`${l.id}: meaning differs: ${l.text} = "${l.english}", Apple says "${a.apple}"`);
+    if (l.english !== undefined && !l.open) {
+      if (back === undefined) out.push(`${l.id}: not back-translated (${l.text})`);
+      else if (!meaningAgrees(back, l.english) && human[l.id]?.text !== l.text && !ruled && !confirms(l)) {
+        out.push(`${l.id}: meaning differs: ${l.text} = "${l.english}", Tencent says "${back}"`);
       }
     }
     if (!l.word && !(r && (r.verdict === 'ok' || ruled))) out.push(`${l.id}: not reviewed (${l.text})`);
@@ -102,7 +103,7 @@ export function notDictionaryWords(lines: CheckLine[]): string[] {
   });
 }
 
-/** Whether a dictionary meaning of the word agrees with its English (a second opinion beside Apple's). */
+/** Whether a dictionary meaning of the word agrees with its English (a second opinion beside Tencent's). */
 export function dictionaryAgrees(l: CheckLine): boolean {
   return !!l.english && lookupChinese(l.text).some((e) => e.english.some((g) => meaningAgrees(g, l.english!)));
 }

@@ -44,15 +44,18 @@ const TRANSLATION_COPY: Record<string, string> = {
 };
 const failed = (r?: TranslateResult) => !!r && !r.ok && r.reason === 'error';
 
-/** English into Chinese, by one translator: Tencent's once it's downloaded (its Cantonese is how people talk), until then Apple's. */
-async function toChinese(text: string, lang: Language, appleCode: string): Promise<TranslateResult> {
-  if (!tencentReady()) return translate(text, 'en', appleCode);
-  try {
-    return { ok: true, text: await tencentTranslation(text, lang) };
-  } catch (e) {
-    logEvent('error', { where: 'tencent', message: e instanceof Error ? e.message : String(e) });
-    return { ok: false, reason: 'error' };
+/** English into Chinese, by the most accurate translator that works: Tencent's (its Cantonese is how people talk), else Apple's. */
+async function toChinese(text: string, lang: Language, appleCode: string, tencent: boolean): Promise<TranslateResult & { tencent?: boolean }> {
+  if (tencent) {
+    try {
+      return { ok: true, text: await tencentTranslation(text, lang), tencent };
+    } catch (e) {
+      const message = e instanceof Error ? e.message : String(e);
+      logEvent('error', { where: 'tencent', message });
+      if (message === 'closed') return { ok: false, reason: 'error' }; // the page was left: it works, so search again
+    }
   }
+  return translate(text, 'en', appleCode);
 }
 
 const asWord = (e: DictEntry): MyWord => ({
@@ -174,7 +177,7 @@ export default function Lookup() {
       const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
       const sentence = { kind: 'sentence' as const, pieces, fix, typed: meaningWords(text) };
       const asked = properCase(text); // names capitalised, or the translator spells them out by sound
-      const raw = await toChinese(asked, 'mandarin', 'zh-Hans');
+      const raw = await toChinese(asked, 'mandarin', 'zh-Hans', tencentReady());
       // Translators sometimes mix character styles (烏龙): the Mandarin box is all simplified, so its words are found.
       const mandarin = raw.ok ? { ...raw, text: toSimplified(raw.text) } : raw;
       if (id !== request.current) return;
@@ -182,11 +185,11 @@ export default function Lookup() {
       const yue = await cantoneseCode();
       const cantoTo = yue ?? 'zh-Hant';
       // Not after a failure: leaving the page stops the translator, and asking again would start it back up.
-      const cantonese = failed(raw) ? raw : await toChinese(asked, 'cantonese', cantoTo);
+      const cantonese = failed(raw) ? raw : await toChinese(asked, 'cantonese', cantoTo, !!raw.tencent);
       if (id !== request.current) return;
       setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
       const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
-      setView({ ...sentence, mandarin, cantonese: { ...cantonese, written: !yue && !tencentReady() }, phrase });
+      setView({ ...sentence, mandarin, cantonese: { ...cantonese, written: !yue && !cantonese.tencent }, phrase });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });

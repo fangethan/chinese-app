@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
+import { courseLines } from './course-lines.mjs';
 
 const [lang, dataDir = path.join(os.homedir(), '.honeytalk-data/tatoeba'), out = `content-checks/${lang}-human.json`] = process.argv.slice(2);
 const code = { mandarin: 'cmn', cantonese: 'yue' }[lang];
@@ -19,16 +20,7 @@ for (const [simplified, traditional] of JSON.parse(fs.readFileSync('assets/dict/
 }
 const norm = (text) => [...text.replace(/[^\p{Script=Han}\p{L}\p{N}]/gu, '')].map((c) => toSimple.get(c) ?? c).join('');
 
-// Course lines with their Chinese, from the built lesson JSON (plain Node can't import the app's courseLines).
-// Accepted answers are left out on purpose: their ids come from the app filling in slots ({food} …), and they
-// have no English to compare; the native-editor review covers them.
-const lines = new Map();
-for (const f of fs.readdirSync('src/content/course').filter((n) => n.startsWith(`${lang}-`) && n.endsWith('.json'))) {
-  const stage = JSON.parse(fs.readFileSync(path.join('src/content/course', f), 'utf8'));
-  const add = (x) => { if (x?.id && x.text && !lines.has(x.id)) lines.set(x.id, x.text); };
-  for (const u of stage.units) [...u.items, ...(u.phrases ?? []), ...(u.dialogue ?? [])].forEach(add);
-  for (const st of stage.stories ?? []) [...st.sentences, ...st.questions].forEach(add);
-}
+const lines = courseLines(lang);
 const byNorm = new Map();
 for (const [id, text] of lines) {
   const k = norm(text);
