@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Sentence checks (design 2026-12-14): Tencent's translator, the most accurate one we have, turns every course line back
-// into English, for the tests to compare with the lesson's own. It runs on the Mac: nothing is sent anywhere.
+// Sentence checks (design 2026-12-14): Tencent's translator turns every course line back into English, for the tests to
+// compare with the lesson's own. It runs on the Mac: nothing is sent anywhere.
 // Usage: llama-server -m hy-mt3.gguf --port 3314 -c 4096 --parallel 4   (the model in src/lookup/tencent.ts), then
 //        node scripts/back-translate.mjs <mandarin|cantonese>
 // Only new and changed lines are translated. Writes content-checks/<lang>-tencent.json.

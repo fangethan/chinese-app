@@ -446,9 +446,22 @@ test('the Mandarin is shown while the Cantonese is still being translated', asyn
   expect(view.queryByText('Translating…')).toBeNull();
 });
 
-test('Tencent’s translator failing (or stopped by leaving the page) isn’t started again: search again, and the word meanings', async () => {
+test('Tencent’s translator failing: Apple’s, the next most accurate, answers in both languages', async () => {
+  const asked: string[] = [];
+  mockTencent = async (_t, lang) => { asked.push(lang); throw new Error('no memory'); };
+  mockTranslate = async (_t, _f, to) => ({ ok: true, text: to === 'zh-Hans' ? '你们在招聘吗？' : '你們在招聘嗎？' });
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, 'are you guys hiring');
+  expect(within(await view.findByLabelText('Mandarin sentence')).getByText('你们在招聘吗？')).toBeTruthy();
+  expect(await view.findByText('你們在招聘嗎？')).toBeTruthy();
+  expect(view.getByText('Cantonese · written')).toBeTruthy(); // Apple's isn't how people talk
+  expect(asked).toEqual(['mandarin']);
+});
+
+test('Tencent’s translator stopped by leaving the page isn’t started again: search again, and the word meanings', async () => {
   const asked: string[] = [];
   mockTencent = async (_t, lang) => { asked.push(lang); throw new Error('closed'); };
+  mockTranslate = async () => ({ ok: true, text: '你们在招聘吗？' });
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, 'are you guys hiring');
   expect(await view.findByText('The translation didn’t work this time. Search again.')).toBeTruthy();
