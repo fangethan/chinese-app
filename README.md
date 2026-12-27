@@ -11,8 +11,8 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
 - **Look it up:** English or Chinese in, both languages out, with pronunciation and voices:
   - a dictionary, and a **phrasebook** of travel and lesson phrases that understands casual typing ("wheres the loo"), both offline;
   - food and drink **orders** as whole sentences in Chinese word order, offline ("one peach oolong milk tea less sugar less ice" → 我要一杯蜜桃乌龙奶茶，少糖、少冰。); the dishes and options it knows are in `src/lookup/orders.ts`;
-  - on the iPhone, Apple's translation of any other sentence, and reading Chinese from photos.
-  - on the iPhone, an optional second translation to compare with Apple's: Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF), run on the phone (Settings → Second translator, 1.35 GB).
+  - on the iPhone, any other sentence translated on the phone by Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF) (Settings → Sentence translator, 1.35 GB), or by Apple's translator until that is downloaded;
+  - on the iPhone, Chinese from photos read and translated by Apple.
 
 ## Solution design
 
@@ -39,7 +39,7 @@ flowchart TD
 | Sound check | Apple speech recognition (iPhone), SenseVoice in WebAssembly (web) |
 | Tone check | HoneyTalk's own pitch tracking (`src/pitch`, `src/tones`) |
 | Voices | Apple's (iPhone), built-in sound clips (web) |
-| Look it up | Built-in dictionaries; on the iPhone also Apple's translation and photo text |
+| Look it up | Built-in dictionaries and phrasebook; on the iPhone also Tencent's Hy-MT3 (llama.cpp), and Apple's photo text and translation |
 | Daily review | Spaced repetition (ts-fsrs) |
 
 - **Infrastructure:** GitHub Pages hosts the web version. A small server on the Mac updates the iPhone app over
@@ -115,7 +115,7 @@ After that it works offline, and it switches to a new version by itself a few se
   silent on an iPhone). After changing lessons or travel phrases, rebuild them: see `scripts/build-voice.py`.
 - **Look it up on the web** has the dictionary (English or Chinese: "milk tea" → 奶茶) and the phrasebook, in both languages.
   It also writes out food and drink orders. For any other sentence it shows similar phrases and what each word means, not a translated sentence.
-- Only in the iPhone app: translating any sentence, and reading Chinese from photos (both use Apple features that websites can't).
+- Only in the iPhone app: translating any sentence, and reading Chinese from photos (they need Apple features, or more memory than a web page gets).
 - Where the web needs different code, a `.web.ts` file sits next to the iPhone one. `npm run web:build` builds it into `dist/`;
   every merge to `master` publishes it (`.github/workflows/web.yml`).
 

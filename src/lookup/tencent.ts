@@ -9,34 +9,34 @@ const MODEL_BYTES = 1_348_432_160;
 const model = () => new File(Paths.document, 'hy-mt3.gguf');
 
 /** Whether it's downloaded. */
-export const secondTranslatorReady = (): boolean => model().size === MODEL_BYTES;
+export const tencentReady = (): boolean => model().size === MODEL_BYTES;
 
 /** Downloads it (carries on while the phone is locked). Rejects with 'no-space' when it wouldn't fit. */
-export async function downloadSecondTranslator(onProgress: (percent: number) => void): Promise<void> {
+export async function downloadTencent(onProgress: (percent: number) => void): Promise<void> {
   if (Paths.availableDiskSpace < MODEL_BYTES * 1.5) throw new Error('no-space');
-  deleteSecondTranslator(); // a file that isn't the whole model
+  deleteTencent(); // a file that isn't the whole model
   await File.createDownloadTask(MODEL_URL, model(), {
     onProgress: ({ bytesWritten }) => onProgress(Math.min(99, Math.floor((bytesWritten / MODEL_BYTES) * 100))),
   }).downloadAsync();
-  if (!secondTranslatorReady()) {
-    deleteSecondTranslator();
+  if (!tencentReady()) {
+    deleteTencent();
     throw new Error('incomplete');
   }
   keepOutOfBackup(model().uri);
 }
 
-export function deleteSecondTranslator(): void {
+export function deleteTencent(): void {
   const file = model();
   if (file.exists) file.delete();
 }
 
-/** The model in memory (over 1 GB), from the first translation until closeSecondTranslator. */
+/** The model in memory (over 1 GB), from the first translation until closeTencent. */
 let loaded: Promise<LlamaContext> | null = null;
 /** It does one thing at a time. */
 let queue: Promise<unknown> = Promise.resolve();
 
 /** English into spoken Mandarin or Cantonese. */
-export function secondTranslation(text: string, lang: Language): Promise<string> {
+export function tencentTranslation(text: string, lang: Language): Promise<string> {
   const result = queue.then(async () => {
     // Working space for a sentence, not a document.
     const mine = (loaded ??= initLlama({ model: model().uri, n_ctx: 512, n_batch: 64, n_ubatch: 64, n_gpu_layers: 99, use_mlock: false }));
@@ -56,7 +56,7 @@ export function secondTranslation(text: string, lang: Language): Promise<string>
 }
 
 /** Frees its memory: recording and the rest of the app need it, and iOS doesn't let it run in the background. */
-export async function closeSecondTranslator(): Promise<void> {
+export async function closeTencent(): Promise<void> {
   const context = loaded;
   loaded = null;
   queue = Promise.resolve(); // whatever was waiting may never finish

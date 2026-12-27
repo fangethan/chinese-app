@@ -14,12 +14,12 @@ jest.mock('../../src/offline/readiness', () => ({
 }));
 let mockDownload: (onProgress: (p: number) => void) => Promise<void>;
 jest.mock('../../src/offline/wordCheck', () => ({ downloadWordCheck: (f: (p: number) => void) => mockDownload(f) }));
-let mockSecondReady = false;
-let mockGetSecond: (onProgress: (p: number) => void) => Promise<void> = async () => {};
-jest.mock('../../src/lookup/secondTranslator', () => ({
-  secondTranslatorReady: () => mockSecondReady,
-  downloadSecondTranslator: (f: (p: number) => void) => mockGetSecond(f),
-  deleteSecondTranslator: () => { mockSecondReady = false; },
+let mockTencentReady = false;
+let mockGetTencent: (onProgress: (p: number) => void) => Promise<void> = async () => {};
+jest.mock('../../src/lookup/tencent', () => ({
+  tencentReady: () => mockTencentReady,
+  downloadTencent: (f: (p: number) => void) => mockGetTencent(f),
+  deleteTencent: () => { mockTencentReady = false; },
 }));
 const mockPrepare = jest.fn(async (..._a: unknown[]) => true);
 jest.mock('../../src/lookup/translate', () => ({
@@ -38,6 +38,7 @@ beforeEach(() => {
     mandarin: { voice: 'Tingting', sounds: true, translation: true },
     cantonese: { voice: null, sounds: false, translation: false },
   };
+  mockTencentReady = false;
 });
 
 test('shows which languages are calibrated, with a way to (re)do each', async () => {
@@ -63,6 +64,13 @@ test('Ready for offline: what works on a plane, per language, with how to fix wh
   expect(view.getByText(/Dictation/)).toBeTruthy();
   await fireEvent.press(view.getByLabelText('Download Cantonese translation'));
   expect(mockPrepare).toHaveBeenCalledWith('en', 'zh-Hant');
+});
+
+test('Tencent’s translator covers sentences in both languages, whatever Apple has downloaded', async () => {
+  mockTencentReady = true;
+  const view = await renderRouter(routes, { initialUrl: '/settings' });
+  expect(await view.findAllByText('✓ Sentence translation')).toHaveLength(2);
+  expect(view.queryByText('✗ Sentence translation')).toBeNull();
 });
 
 test('sound checking that this build can’t confirm asks for a reinstall instead of guessing', async () => {
@@ -140,18 +148,18 @@ test('progress pasted from another copy replaces this one; anything else is refu
   expect(await AsyncStorage.getItem('mywords')).toBe('[]');
 });
 
-test('the second translator: says when there’s no room, then downloads, and can be deleted', async () => {
+test('the sentence translator: says when there’s no room, then downloads, and can be deleted', async () => {
   const label = 'Download (1.35 GB, use Wi-Fi)';
-  mockGetSecond = async () => { throw new Error('no-space'); };
+  mockGetTencent = async () => { throw new Error('no-space'); };
   const view = await renderRouter(routes, { initialUrl: '/settings' });
   await fireEvent.press(await view.findByText(label));
   expect(await view.findByText(/Not enough space/)).toBeTruthy();
   let finish = () => {};
-  mockGetSecond = (onProgress) => { onProgress(42); return new Promise((r) => { finish = r; }); };
+  mockGetTencent = (onProgress) => { onProgress(42); return new Promise((r) => { finish = r; }); };
   await fireEvent.press(view.getByText(label));
   expect(await view.findByText('Downloading: 42%')).toBeTruthy();
   await act(async () => finish());
   expect(await view.findByText('✓ Downloaded')).toBeTruthy();
-  await fireEvent.press(view.getByLabelText('Delete the second translator'));
+  await fireEvent.press(view.getByLabelText('Delete the sentence translator'));
   expect(view.getByText(label)).toBeTruthy();
 });
