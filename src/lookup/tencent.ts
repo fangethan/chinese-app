@@ -1,7 +1,6 @@
 import { File, Paths } from 'expo-file-system';
 import { initLlama, type LlamaContext } from 'llama.rn';
 import { keepOutOfBackup } from '../../modules/sheng-ocr';
-import type { Language } from '../types';
 
 /** Tencent's Hy-MT3 1.8B translator (Apache-2.0), run on the phone. The address names one exact version of the file. */
 const MODEL_URL = 'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf';
@@ -35,19 +34,22 @@ let loaded: Promise<LlamaContext> | null = null;
 /** It does one thing at a time. */
 let queue: Promise<unknown> = Promise.resolve();
 
-/** English into spoken Mandarin or Cantonese. */
-export function tencentTranslation(text: string, lang: Language): Promise<string> {
+/** What each language is called in Tencent's own wording for this model. */
+const INTO = { mandarin: 'Chinese', cantonese: 'Cantonese', english: 'English' };
+
+/** Into spoken Mandarin or Cantonese, or into English. */
+export function tencentTranslation(text: string, into: keyof typeof INTO): Promise<string> {
   const result = queue.then(async () => {
     // Working space for a sentence, not a document.
     const mine = (loaded ??= initLlama({ model: model().uri, n_ctx: 512, n_batch: 64, n_ubatch: 64, n_gpu_layers: 99, use_mlock: false }));
     const context = await mine.catch((e: unknown) => { loaded = null; throw e; });
-    const { text: out } = await context.completion({
-      // Tencent's own wording for this model.
-      messages: [{ role: 'user', content: `Translate the following text into ${lang === 'mandarin' ? 'Chinese' : 'Cantonese'}. Note that you should **only output the translated result without any additional explanation**:\n\n${text}` }],
+    const { text: out, truncated, stopped_limit } = await context.completion({
+      messages: [{ role: 'user', content: `Translate the following text into ${INTO[into]}. Note that you should **only output the translated result without any additional explanation**:\n\n${text}` }],
       temperature: 0,
       n_predict: 200,
     });
     if (loaded !== mine) throw new Error('closed'); // stopped halfway
+    if (truncated || stopped_limit) throw new Error('too long'); // the end is missing
     if (!out.trim()) throw new Error('empty');
     return out.trim();
   });

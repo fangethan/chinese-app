@@ -464,6 +464,19 @@ test('two words are a dictionary search only if a meaning is just that', async (
   expect(view.queryAllByText('很辣。')).toEqual([]);
 });
 
+test('Chinese goes to Tencent’s translator too; Apple’s answers if that fails', async () => {
+  const apple = jest.fn(async () => ({ ok: true, text: 'Parking is not allowed' }));
+  mockTranslate = apple;
+  mockTencent = async (_t, into) => (into === 'english' ? 'You can’t park here.' : '');
+  const view = await renderRouter(routes, { initialUrl: '/lookup' });
+  await search(view, '這裡不能停車');
+  expect(await view.findByText('You can’t park here.')).toBeTruthy();
+  expect(apple).not.toHaveBeenCalled();
+  mockTencent = async () => { throw new Error('no memory'); };
+  await search(view, '這裡不能停車');
+  expect(await view.findByText('Parking is not allowed')).toBeTruthy();
+});
+
 test('the Mandarin is shown while the Cantonese is still being translated', async () => {
   let finish = (_: string) => {};
   mockTencent = (_t, lang) => (lang === 'mandarin' ? Promise.resolve('你们在招人吗？') : new Promise((r) => { finish = r; }));
