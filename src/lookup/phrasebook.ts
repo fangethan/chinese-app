@@ -63,6 +63,8 @@ const REWRITE: [RegExp, string][] = [
   [/^i want (?!to\b|help\b)/, ''],
   [/^(is there|(have )?you got)\b/, 'you have'],
   [/^(you have .+) nearby$/, '$1'],
+  [/^do (this|it) (have|contain)\b/, 'this have'],
+  [/^(this|you) have (.+) in (it|this)$/, 'this have $2'],
   [/\b(bathroom|restroom|washroom|loo|wc)s?\b/g, 'toilet'],
   [/\b(mrt|subway|underground)\b/g, 'metro'],
   [/\bcab\b/g, 'taxi'],

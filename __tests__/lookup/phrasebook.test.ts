@@ -95,6 +95,9 @@ test.each([
   ['excuse me wheres the toliet', "Where's the toilet?"], // misspelled too
   ['is there an atm here', 'Is there an ATM nearby?'],
   ['turn right here', 'Turn right'], // not "turn"
+  ['does this have nuts', 'Does this have nuts in it?'],
+  ['does it contain any peanuts', 'Does this have peanuts in it?'],
+  ['is there pork in it', 'Does this have pork in it?'],
 ])('"%s" finds "%s", extra words and all', (typed, english) => {
   expect(findPhrases(typed).exact?.english).toBe(english);
 });
