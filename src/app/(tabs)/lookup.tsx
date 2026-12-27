@@ -3,7 +3,7 @@ import { ActivityIndicator, AppState, Linking, Platform, ScrollView, StyleSheet,
 import { Stack, useFocusEffect } from 'expo-router';
 import { cardMeaning, exactEnglish, loadDictionary, lookupChinese, searchEnglish, segment, toSimplified, type DictEntry } from '../../lookup/dictionary';
 import { cantoneseCode, prepareTranslations, translate, type TranslateResult } from '../../lookup/translate';
-import { closeSecondTranslator, secondTranslation, secondTranslatorReady } from '../../lookup/secondTranslator';
+import { closeTencent, tencentTranslation, tencentReady } from '../../lookup/tencent';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingInSentence, jyutpingOf } from '../../lookup/cantonese';
 import { findPhrases, type Phrase } from '../../lookup/phrasebook';
@@ -26,7 +26,7 @@ const HAN = /\p{Script=Han}/u;
 type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
-  | { kind: 'sentence'; source: string; mandarin: TranslateResult; cantonese: TranslateResult & { written?: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
+  | { kind: 'sentence'; mandarin: TranslateResult; cantonese?: TranslateResult & { written: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
   | { kind: 'chinese'; text: string; english: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
@@ -40,8 +40,20 @@ const TRANSLATION_COPY: Record<string, string> = {
   'unsupported-ios': `Sentence translation needs ${Platform.OS === 'web' ? 'the iPhone app' : 'iOS 18 or later'}. Word lookup still works.`,
   'needs-download': 'To translate sentences offline, download this language once (free, from Apple).',
   unavailable: 'Translation isn’t available for this language on this iPhone.',
-  error: 'Translation didn’t work this time. The word-by-word breakdown is below.',
+  error: 'The translation didn’t work this time. Search again.',
 };
+const failed = (r?: TranslateResult) => !!r && !r.ok && r.reason === 'error';
+
+/** English into Chinese, by one translator: Tencent's once it's downloaded (its Cantonese is how people talk), until then Apple's. */
+async function toChinese(text: string, lang: Language, appleCode: string): Promise<TranslateResult> {
+  if (!tencentReady()) return translate(text, 'en', appleCode);
+  try {
+    return { ok: true, text: await tencentTranslation(text, lang) };
+  } catch (e) {
+    logEvent('error', { where: 'tencent', message: e instanceof Error ? e.message : String(e) });
+    return { ok: false, reason: 'error' };
+  }
+}
 
 const asWord = (e: DictEntry): MyWord => ({
   simplified: e.simplified, traditional: e.traditional, pinyin: e.pinyin, jyutping: jyutpingOf(e.traditional), english: e.english[0] ?? '',
@@ -73,8 +85,6 @@ export default function Lookup() {
   const [view, setView] = useState<View_>({ kind: 'idle' });
   /** What the phrasebook has for this search. */
   const [found, setFound] = useState<ReturnType<typeof findPhrases> | null>(null);
-  /** The second translator's answers, as they come. */
-  const [second, setSecond] = useState<{ mandarin?: string; cantonese?: string; failed?: boolean } | null>(null);
   const [open, setOpen] = useState<DictEntry | null>(null);
   const [myWords, setMyWords] = useState<MyWord[]>([]);
   const [downloads, setDownloads] = useState<Download[]>([]);
@@ -90,10 +100,10 @@ export default function Lookup() {
     loadDictionary().then(() => setDictReady(true)).catch(() => setDictReady(true));
   }, []);
 
-  // The second translator only holds its memory while this page is on screen.
+  // Tencent's translator only holds its memory while this page is on screen.
   useFocusEffect(useCallback(() => {
-    const sub = AppState.addEventListener('change', (state) => { if (state === 'background') void closeSecondTranslator(); });
-    return () => { sub.remove(); void closeSecondTranslator(); };
+    const sub = AppState.addEventListener('change', (state) => { if (state === 'background') void closeTencent(); });
+    return () => { sub.remove(); void closeTencent(); };
   }, []));
 
   /** An empty page, and the number of the search that may now fill it. */
@@ -103,7 +113,6 @@ export default function Lookup() {
     setDownloadError(false);
     setSayError(null);
     setFound(null);
-    setSecond(null);
     setOpen(null);
     setView({ kind: 'idle' });
     return ++request.current;
@@ -140,21 +149,8 @@ export default function Lookup() {
     }
   };
 
-  const translateAgain = async (text: string, id: number) => {
-    setSecond({});
-    try {
-      const mandarin = toSimplified(await secondTranslation(text, 'mandarin'));
-      if (id !== request.current) return;
-      setSecond({ mandarin });
-      const cantonese = await secondTranslation(text, 'cantonese');
-      if (id === request.current) setSecond({ mandarin, cantonese });
-    } catch (e) {
-      logEvent('error', { where: 'second-translator', message: e instanceof Error ? e.message : String(e) });
-      if (id === request.current) setSecond((s) => ({ ...s, failed: true }));
-    }
-  };
-
-  const run = async (q: string) => {
+  /** `exactWords`: skip the phrasebook, whose phrase wasn't what was meant. */
+  const run = async (q: string, exactWords = false) => {
     const text = q.trim();
     const id = clear();
     if (!text) return;
@@ -163,8 +159,7 @@ export default function Lookup() {
     try {
       await loadDictionary();
       if (id !== request.current) return;
-      // Shown at once: a phrase doesn't wait for the translator.
-      const phrases = findPhrases(text);
+      const phrases = exactWords ? { close: [] } : findPhrases(text);
       setFound(phrases);
       const hits = searchEnglish(text, 5);
       const wordsCount = text.split(/\s+/).length;
@@ -173,21 +168,25 @@ export default function Lookup() {
         setView({ kind: 'words', results: hits });
         return;
       }
-      const asked = properCase(text); // names capitalised, or the translator spells them out by sound
-      const raw = await translate(asked, 'en', 'zh-Hans');
-      // Apple sometimes mixes character styles (烏龙): the Mandarin box is all simplified, so its words are found.
-      const mandarin = raw.ok ? { ...raw, text: toSimplified(raw.text) } : raw;
-      const yue = await cantoneseCode();
-      const cantoTo = yue ?? 'zh-Hant';
-      const cantonese = { ...(await translate(asked, 'en', cantoTo)), written: !yue };
-      if (id !== request.current) return;
-      setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
-      const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
+      if (phrases.exact) return; // the whole answer
       const pieces = breakDownEnglish(text);
       // The wider spelling scan only when the breakdown already found an unknown or misspelled word.
       const fix = pieces.some((p) => !p.entry || p.suggested) ? didYouMean(text) : null;
-      setView({ kind: 'sentence', source: text, mandarin, cantonese, pieces, phrase, fix, typed: meaningWords(text) });
-      if (secondTranslatorReady()) void translateAgain(asked, id);
+      const sentence = { kind: 'sentence' as const, pieces, fix, typed: meaningWords(text) };
+      const asked = properCase(text); // names capitalised, or the translator spells them out by sound
+      const raw = await toChinese(asked, 'mandarin', 'zh-Hans');
+      // Translators sometimes mix character styles (烏龙): the Mandarin box is all simplified, so its words are found.
+      const mandarin = raw.ok ? { ...raw, text: toSimplified(raw.text) } : raw;
+      if (id !== request.current) return;
+      setView({ ...sentence, mandarin }); // the Cantonese is still on its way
+      const yue = await cantoneseCode();
+      const cantoTo = yue ?? 'zh-Hant';
+      // Not after a failure: leaving the page stops the translator, and asking again would start it back up.
+      const cantonese = failed(raw) ? raw : await toChinese(asked, 'cantonese', cantoTo);
+      if (id !== request.current) return;
+      setDownloads([...needs(mandarin, 'en', 'zh-Hans'), ...needs(cantonese, 'en', cantoTo)]);
+      const phrase = mandarin.ok && cantonese.ok ? asPhrase(text, mandarin.text, cantonese.text) : undefined;
+      setView({ ...sentence, mandarin, cantonese: { ...cantonese, written: !yue && !tencentReady() }, phrase });
     } catch (e) {
       logEvent('error', { where: 'lookup', message: e instanceof Error ? e.message : String(e) });
       if (id === request.current) setView({ kind: 'message', text: 'Something went wrong. Try again.' });
@@ -348,7 +347,17 @@ export default function Lookup() {
     );
   };
 
-  const secondPhrase = view.kind === 'sentence' && second?.mandarin && second.cantonese && asPhrase(view.source, second.mandarin, second.cantonese);
+  // Once the translation is in, so nothing moves under a tap.
+  const similar = !busy && !!found?.close.length && (
+    <View style={{ gap: 8 }}>
+      <Text style={[styles.label, { color: t.muted }]}>Similar phrases in the phrasebook</Text>
+      {found.close.map((p) => (
+        <Tap key={p.english} accessibilityRole="button" onPress={() => showPhrase(p)} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
+          <Text style={{ color: t.text, fontSize: 16 }}>{p.english}</Text>
+        </Tap>
+      ))}
+    </View>
+  );
 
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
@@ -384,16 +393,12 @@ export default function Lookup() {
       {busy && <ActivityIndicator />}
 
       {found?.exact && phraseCard(found.exact)}
-      {!!found?.close.length && (
-        <View style={{ gap: 8 }}>
-          <Text style={[styles.label, { color: t.muted }]}>Similar phrases</Text>
-          {found.close.map((p) => (
-            <Tap key={p.english} accessibilityRole="button" onPress={() => showPhrase(p)} style={[styles.line, { borderColor: t.line, backgroundColor: t.card }]}>
-              <Text style={{ color: t.text, fontSize: 16 }}>{p.english}</Text>
-            </Tap>
-          ))}
-        </View>
+      {found?.exact && view.kind === 'idle' && (
+        <Tap accessibilityRole="button" onPress={() => { void run(query, true); }}>
+          <Text style={{ color: t.accent, fontSize: 16, fontWeight: '600' }}>Not what you meant? Look up my exact words ›</Text>
+        </Tap>
       )}
+      {view.kind !== 'sentence' && similar}
 
       {open && <LookupResult entry={open} saved={isSaved(open)} onToggleSave={() => toggle(open)} />}
 
@@ -403,32 +408,26 @@ export default function Lookup() {
 
       {view.kind === 'sentence' && (
         <View style={{ gap: 12 }}>
-          {view.fix && !found?.exact && (
+          {view.fix && (
             <Tap accessibilityRole="button" accessibilityLabel={`Did you mean ${view.fix}?`} onPress={() => { setQuery(view.fix!); void run(view.fix!); }}>
               <Text style={{ color: t.muted, fontSize: 16 }}>Did you mean: <Text style={{ color: t.accent, fontWeight: '600' }}>{view.fix}</Text></Text>
             </Tap>
           )}
-          {(found?.exact || second) && view.mandarin.ok && <Text style={[styles.label, { color: t.muted }]}>Apple’s translation</Text>}
           {/* Only translations that worked; when the translator can't help, the word-by-word answer stands alone. */}
+          {view.mandarin.ok && <Text style={[styles.label, { color: t.muted }]}>Computer translation · can be wrong</Text>}
           {view.mandarin.ok && section('Mandarin', 'Mandarin sentence', sentence(view.mandarin.text, 'mandarin', view.typed))}
-          {view.cantonese.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', sentence(view.cantonese.text, 'cantonese', view.typed))}
+          {view.mandarin.ok && !view.cantonese && section('Cantonese', 'Cantonese sentence', <Text style={{ color: t.muted }}>Translating…</Text>)}
+          {view.cantonese?.ok && section(view.cantonese.written ? 'Cantonese · written' : 'Cantonese', 'Cantonese sentence', sentence(view.cantonese.text, 'cantonese', view.typed))}
+          {(failed(view.mandarin) || failed(view.cantonese)) && <Text style={{ color: t.muted }}>{TRANSLATION_COPY.error}</Text>}
           {view.phrase && savePhrase(view.phrase)}
-          {second && (
-            <>
-              <Text style={[styles.label, { color: t.muted }]}>Tencent’s translation</Text>
-              {second.mandarin && section('Mandarin', 'Tencent’s Mandarin', sentence(second.mandarin, 'mandarin', view.typed))}
-              {second.cantonese && section('Cantonese', 'Tencent’s Cantonese', sentence(second.cantonese, 'cantonese', view.typed))}
-              {!second.cantonese && <Text style={{ color: t.muted }}>{second.failed ? 'It didn’t work this time. Search again.' : 'Translating…'}</Text>}
-              {secondPhrase && savePhrase(secondPhrase)}
-            </>
-          )}
-          {!view.mandarin.ok && !found?.exact && wordByWord(view.pieces)}
+          {similar}
+          {!view.mandarin.ok && wordByWord(view.pieces)}
         </View>
       )}
       {/* Once, below both languages: the message names the language whose voice is missing. */}
       {sayError && <Text style={{ color: t.bad }}>{sayError}</Text>}
 
-      {downloads.length > 0 && !found?.exact && (
+      {downloads.length > 0 && (
         <View style={[styles.download, { borderColor: t.accent, gap: 8 }]}>
           <Text style={{ color: t.text, lineHeight: 20 }}>
             Want it as a whole sentence? Apple’s {downloads.map((d) => d.label).join(' and ')} translation download does that: free, once, then offline.

@@ -7,7 +7,7 @@ import { loadProfile } from '../../state/calibration';
 import { offlineReadiness, translationTarget, type LangReadiness } from '../../offline/readiness';
 import { downloadWordCheck } from '../../offline/wordCheck';
 import { DOWNLOAD_MB } from '../../speech/wordCheckModel';
-import { deleteSecondTranslator, downloadSecondTranslator, secondTranslatorReady } from '../../lookup/secondTranslator';
+import { deleteTencent, downloadTencent, tencentReady } from '../../lookup/tencent';
 import { MoveProgress } from '../../components/MoveProgress';
 import { prepareTranslation } from '../../lookup/translate';
 import { noVoiceCopy } from '../../feedback/copy';
@@ -34,7 +34,7 @@ export default function Settings() {
   const [downloadFailed, setDownloadFailed] = useState<Language | null>(null);
   /** The web version's word check: percent done while it downloads. */
   const [wordCheck, setWordCheck] = useState<{ percent: number } | 'failed' | null>(null);
-  const [second, setSecond] = useState<'none' | 'ready' | 'failed' | 'no-space' | { percent: number }>(() => (secondTranslatorReady() ? 'ready' : 'none'));
+  const [tencent, setTencent] = useState<'none' | 'ready' | 'failed' | 'no-space' | { percent: number }>(() => (tencentReady() ? 'ready' : 'none'));
   useFocusEffect(useCallback(() => {
     let alive = true;
     loadInstallInfo().then((i) => { if (alive) setInstall(i); }).catch(() => {});
@@ -62,13 +62,13 @@ export default function Settings() {
     setReady(await offlineReadiness().catch(() => ready));
   };
 
-  const getSecondTranslator = async () => {
-    setSecond({ percent: 0 });
+  const getTencent = async () => {
+    setTencent({ percent: 0 });
     try {
-      await downloadSecondTranslator((percent) => setSecond({ percent }));
-      setSecond('ready');
+      await downloadTencent((percent) => setTencent({ percent }));
+      setTencent('ready');
     } catch (e) {
-      setSecond(e instanceof Error && e.message === 'no-space' ? 'no-space' : 'failed');
+      setTencent(e instanceof Error && e.message === 'no-space' ? 'no-space' : 'failed');
     }
   };
 
@@ -157,10 +157,10 @@ export default function Settings() {
                       ? line(false, '✗ Sound checking (tones still checked)')
                     : line(false, '✗ Sound checking (tones still checked)', `${lang}:sounds`, `How to get ${name} sound checking offline`,
                       `Turn on Settings → General → Keyboard → Enable Dictation, and add the Chinese (${lang === 'mandarin' ? 'Simplified' : 'Cantonese'}) keyboard. On Wi-Fi, iPhone then downloads offline dictation. Some iPhones can’t do this for every language; your tones are always checked.`)}
-                {r.translation === null
-                  ? line(null, web ? '– Sentence translation is only in the iPhone app' : '– Sentence translation needs iOS 18 or newer')
-                  : r.translation
-                    ? line(true, '✓ Sentence translation')
+                {r.translation || tencent === 'ready'
+                  ? line(true, '✓ Sentence translation')
+                  : r.translation === null
+                    ? line(null, web ? '– Sentence translation is only in the iPhone app' : '– Sentence translation needs iOS 18 or newer')
                     : line(false, '✗ Sentence translation', undefined, undefined, undefined,
                       link('Download ›', () => { void downloadTranslation(lang); }, `Download ${name} translation`))}
                 {downloadFailed === lang && <Text style={{ color: t.bad }}>Couldn’t download. Connect to Wi-Fi and try again.</Text>}
@@ -179,21 +179,21 @@ export default function Settings() {
       )}
       <Text style={[styles.note, { color: t.muted }]}>Lessons, review, your progress and the dictionary always work offline.</Text>
 
-      {!web && section('Second translator (optional)', (
+      {!web && section('Sentence translator', (
         <>
-          <Text style={{ color: t.muted, lineHeight: 20 }}>Shows Tencent’s translation next to Apple’s in Look it up, so you can compare. Free, and works offline. Neither is always right.</Text>
-          {typeof second === 'object'
-            ? <Text style={{ color: t.text }}>Downloading: {second.percent}%</Text>
-            : second === 'ready'
+          <Text style={{ color: t.muted, lineHeight: 20 }}>Tencent’s translator, for whole sentences in Look it up: Mandarin, and Cantonese the way people say it. Free, and works offline. Without it Look it up uses Apple’s, whose Cantonese is written style.</Text>
+          {typeof tencent === 'object'
+            ? <Text style={{ color: t.text }}>Downloading: {tencent.percent}%</Text>
+            : tencent === 'ready'
               ? (
                 <View style={styles.split}>
                   <Text style={{ color: t.good, fontSize: 15 }}>✓ Downloaded</Text>
-                  {link('Delete', () => { deleteSecondTranslator(); setSecond('none'); }, 'Delete the second translator')}
+                  {link('Delete', () => { deleteTencent(); setTencent('none'); }, 'Delete the sentence translator')}
                 </View>
               )
-              : <SecondaryButton label="Download (1.35 GB, use Wi-Fi)" onPress={() => { void getSecondTranslator(); }} />}
-          {second === 'failed' && <Text style={{ color: t.bad }}>Couldn’t download. Connect to Wi-Fi and try again.</Text>}
-          {second === 'no-space' && <Text style={{ color: t.bad }}>Not enough space on this iPhone: it needs about 2 GB free.</Text>}
+              : <SecondaryButton label="Download (1.35 GB, use Wi-Fi)" onPress={() => { void getTencent(); }} />}
+          {tencent === 'failed' && <Text style={{ color: t.bad }}>Couldn’t download. Connect to Wi-Fi and try again.</Text>}
+          {tencent === 'no-space' && <Text style={{ color: t.bad }}>Not enough space on this iPhone: it needs about 2 GB free.</Text>}
         </>
       ))}
 
