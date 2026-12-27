@@ -6,8 +6,9 @@ import { cantoneseCode, prepareTranslations, translate, type TranslateResult } f
 import { closeTencent, tencentTranslation, tencentReady } from '../../lookup/tencent';
 import { canReadPhotos, pickPhoto, readChineseLines } from '../../lookup/ocr';
 import { cantoneseFor, jyutpingInSentence, jyutpingOf } from '../../lookup/cantonese';
-import { findPhrases, type Phrase } from '../../lookup/phrasebook';
+import { bare, findChinese, findPhrases, type Phrase } from '../../lookup/phrasebook';
 import { breakDownEnglish, didYouMean, meaningWords, properCase, type EnglishPiece } from '../../lookup/englishBreakdown';
+import { taught } from '../../lookup/taught';
 import { speakModel, VoiceUnavailable } from '../../speech/voice';
 import { noVoiceCopy } from '../../feedback/copy';
 import { AudioButton } from '../../ui/AudioButton';
@@ -27,7 +28,7 @@ type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
   | { kind: 'sentence'; mandarin: TranslateResult; cantonese?: TranslateResult & { written: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
-  | { kind: 'chinese'; text: string; english: TranslateResult }
+  | { kind: 'chinese'; text: string; english?: TranslateResult }
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
   | { kind: 'message'; text: string };
@@ -74,8 +75,7 @@ const wordsOf = (text: string) => {
  * Undefined when review couldn't use it in either language (too long, Latin letters, digits).
  */
 const asPhrase = (english: string, mandarin: string, cantonese: string): MyWord | undefined => {
-  const clean = (text: string) => text.replace(/[\p{P}\s]/gu, '');
-  const [m, c] = [clean(mandarin), clean(cantonese)];
+  const [m, c] = [bare(mandarin), bare(cantonese)];
   const phrase = { simplified: m, traditional: c, pinyin: mandarinReading(m).join(' '), jyutping: jyutpingOf(c), english };
   return (['mandarin', 'cantonese'] as const).some((lang) => myWordItems(lang, [phrase]).length > 0) ? phrase : undefined;
 };
@@ -134,10 +134,18 @@ export default function Lookup() {
     />
   );
 
-  const showChinese = async (text: string, id = clear()) => {
+  /** The most accurate answer there is: the dictionary's for a word, the phrasebook's or a lesson's if they have it, else a translation. */
+  const showChinese = async (text: string, id = clear(), exactWords = false) => {
     setBusy(true);
     try {
       await loadDictionary();
+      if (id !== request.current) return;
+      const word = bare(text);
+      if (lookupChinese(word).length) { setView({ kind: 'chinese', text: word }); return; }
+      const phrase = exactWords ? undefined : findChinese(text);
+      if (phrase) { setFound({ exact: phrase, close: [] }); return; }
+      const lesson = taught('mandarin').get(toSimplified(word)) ?? taught('cantonese').get(word);
+      if (lesson) { setView({ kind: 'chinese', text, english: { ok: true, text: lesson } }); return; }
       const hasTrad = segment(text).some((x) => x.entry && !x.number && x.entry.simplified !== x.word);
       const from = hasTrad ? 'zh-Hant' : 'zh-Hans';
       const english = await translate(text, from, 'en');
@@ -157,7 +165,7 @@ export default function Lookup() {
     const text = q.trim();
     const id = clear();
     if (!text) return;
-    if (HAN.test(text)) { await showChinese(text, id); return; }
+    if (HAN.test(text)) { await showChinese(text, id, exactWords); return; }
     setBusy(true);
     try {
       await loadDictionary();
@@ -447,7 +455,7 @@ export default function Lookup() {
       {view.kind === 'chinese' && (
         <View style={{ gap: 12 }}>
           {breakdown(view.text)}
-          {translation(view.english, 'English')}
+          {view.english && translation(view.english, 'English')}
           {segment(view.text).length > 1 ? (
             <>
               {sayRow(view.text, 'mandarin')}
