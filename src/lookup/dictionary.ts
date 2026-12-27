@@ -1,10 +1,11 @@
-import { CORE_WORDS, EVERYDAY_ANSWERS, PREFERRED_READING, TWO_WORDS } from './coreWords';
+import { EVERYDAY_ANSWERS, OWN_ENTRIES, plainForms, PREFERRED_READING, TWO_WORDS, unjoined } from './coreWords';
 import { numerals } from '../feedback/transcript';
 import type { Language } from '../types';
 import { cantoneseGlosses, loadCantonese, lookupCantonese } from './cantonese';
 import { readDictFile } from './dictFile';
 import { taught } from './taught';
 import cedictFile from '../../assets/dict/cedict.dict';
+import everydayFile from '../../assets/dict/everyday.dict';
 
 /**
  * Offline Mandarin dictionary (CC-CEDICT, CC BY-SA 4.0) for Look it up (design §7h).
@@ -20,15 +21,19 @@ export interface DictEntry {
 }
 
 type Raw = [string, string, string, string];
+/** scripts/build-everyday-words.mjs */
+type Everyday = { answers: Record<string, string>; uses: Record<string, number> };
 
 let entries: DictEntry[] | null = null;
 /** English word → entry indexes. */
 let byWord = new Map<string, number[]>();
 /** Simplified or Traditional headword → entry indexes. */
 let byHead = new Map<string, number[]>();
-/** How many headwords contain each character (a cheap "how common" signal). */
-let charCount = new Map<string, number>();
 let maxHead = 1;
+/** Everyday English → what people say for it, best first: people's translations, and EVERYDAY_ANSWERS over them. */
+let everydayWords = new Map<string, string[]>();
+/** How many sentences use each word (Simplified), up to 30. */
+let uses: Record<string, number> = {};
 let loading: Promise<void> | null = null;
 
 /** Labels that mark a word as rare, old or regional: pushed down the results. */
@@ -50,7 +55,6 @@ async function build(raw: Raw[]) {
   const list: DictEntry[] = [];
   const w = new Map<string, number[]>();
   const h = new Map<string, number[]>();
-  const cc = new Map<string, number>();
   let longest = 1;
   const add = <K>(m: Map<K, number[]>, k: K, i: number) => {
     const l = m.get(k);
@@ -69,11 +73,10 @@ async function build(raw: Raw[]) {
       if (traditional !== simplified) add(h, traditional, i);
       add(h, traditional.replace(/[臺檯颱]/g, '台'), i); // as Taiwan writes it: 台灣, 櫃台
       longest = Math.max(longest, [...simplified].length);
-      for (const c of new Set(simplified)) cc.set(c, (cc.get(c) ?? 0) + 1);
     }
     await yieldToScreen();
   }
-  byWord = w; byHead = h; charCount = cc; maxHead = longest;
+  byWord = w; byHead = h; maxHead = longest;
   entries = list; // only now is the dictionary "loaded"
 }
 
@@ -83,7 +86,9 @@ export function loadDictionary(): Promise<void> {
   loading ??= (async () => {
     await yieldToScreen(); // let the screen show "Loading…" first
     // Lazy: the dictionary data is only read when Look it up is first used.
-    const raw = await readDictFile<Raw[]>(cedictFile);
+    const [raw, said] = await Promise.all([readDictFile<Raw[]>(cedictFile), readDictFile<Everyday>(everydayFile)]);
+    everydayWords = new Map([...Object.entries(said.answers).map(([w, chinese]): [string, string[]] => [w, chinese.split(',')]), ...EVERYDAY_ANSWERS]);
+    uses = said.uses;
     await build(raw);
     await loadCantonese();
   })().catch((e: unknown) => {
@@ -95,15 +100,8 @@ export function loadDictionary(): Promise<void> {
 
 export const isDictionaryLoaded = () => entries !== null;
 
-/** Higher for words whose characters appear in many other words (common characters). */
-function commonness(e: DictEntry): number {
-  const cs = [...e.simplified];
-  return cs.reduce((n, c) => n + Math.log1p(charCount.get(c) ?? 0), 0) / cs.length;
-}
-
 function score(e: DictEntry, q: string, qWords: string[]): number {
   let best = -Infinity;
-  let bestSense = Infinity;
   // "I; me; my" is three meanings: match each on its own. Position = how central the meaning is.
   const senses = e.english.flatMap((g, i) => g.split(/;\s*/).map((part, j) => ({ g: part, pos: i + j * 0.5 })));
   senses.forEach(({ g, pos }) => {
@@ -118,7 +116,7 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
     if (s === -Infinity) return;
     s -= pos * 4;
     if (RARE.test(g)) s -= 40;
-    if (s > best) { best = s; bestSense = pos; }
+    best = Math.max(best, s);
   });
   if (best === -Infinity) return best;
   // A word that is a slur or insult in any of its meanings is never offered for plain English: "Taiwanese"
@@ -126,31 +124,27 @@ function score(e: DictEntry, q: string, qWords: string[]): number {
   if (e.english.some((g) => DEROGATORY.test(g))) return -Infinity;
   // An entry marked rare/honorific/literary anywhere is a specialist word: push it down as a whole.
   if (e.english.some((g) => RARE.test(g))) best -= 25;
-  // Everyday words win only when the query is one of their main meanings ("house" isn't the point of 门).
-  const core = CORE_WORDS.has(e.simplified) ? (bestSense < 1 ? 60 : bestSense < 3 ? 40 : 0) : 0;
-  return best + commonness(e) * 8 + core;
+  return best + Math.log1p(uses[e.simplified] ?? 0) * 8;
 }
 
-/** "apples" → ["apple"], "dishes" → ["dish", "dishe"]: tried when the plural finds nothing. */
-function singulars(q: string): string[] {
-  const out: string[] = [];
-  if (/[^s]es$/.test(q)) out.push(q.slice(0, -2));
-  if (/[^s]s$/.test(q)) out.push(q.slice(0, -1));
-  return out;
-}
+/** What was asked, plain: "I’m" → i, but "let's" stays, as it has an answer of its own. */
+const asked = (text: string) => {
+  const q = clean(text.replace(/[‘’]/g, "'"));
+  return everydayWords.has(q) ? q : unjoined(q);
+};
 
-/** English → Chinese, best first. A plural also tries its singular ("eggs" → "egg"). */
+/** What people say for `q` or its plain form, best first; [] when it isn't an everyday word. */
+const everyday = (q: string): DictEntry[] =>
+  [q, ...plainForms(q)].map((form) => everydayWords.get(form)).find(Boolean)
+    ?.map((word) => OWN_ENTRIES.get(word) ?? lookupChinese(word)[0]) ?? [];
+
+/** English → Chinese, best first: what people say, then the dictionary's own matches. */
 export function searchEnglish(query: string, limit = 10): DictEntry[] {
   if (!entries) return [];
-  const q = clean(query);
+  const q = asked(query);
   if (!q) return [];
-  const pool = [...rank(q)];
-  // Conversational words the dictionary glosses poorly ("yes", "okay"): everyday answers first.
-  (EVERYDAY_ANSWERS[q] ?? []).forEach((a, k) => {
-    const e = lookupChinese(a.word).find((x) => x.pinyin === a.pinyin);
-    if (e) pool.push({ e, s: 10_000 - k });
-  });
-  if (!q.includes(' ')) for (const one of singulars(q)) pool.push(...rank(one));
+  const pool = [...rank(q), ...everyday(q).map((e, k) => ({ e, s: 10_000 - k }))];
+  if (!q.includes(' ')) pool.push(...(plainForms(q).map(rank).find((found) => found.length > 0) ?? []));
   pool.sort((a, b) => b.s - a.s);
   const seen = new Set<string>();
   const out: DictEntry[] = [];
@@ -243,14 +237,15 @@ export function segment(text: string): Segment[] {
   return out;
 }
 
-/** The best entry that has `phrase` as one of its meanings word for word ("milk tea" → 奶茶), or null. */
+/** What people say for `phrase`, else the best entry that has it as one of its meanings word for word ("milk tea" → 奶茶), or null. */
 export function exactEnglish(phrase: string): DictEntry | null {
   if (!entries) return null;
-  const q = clean(phrase);
+  const q = asked(phrase);
   if (!q) return null;
-  const isExact = (e: DictEntry) => e.english.some((g) => g.split(/;\s*/).some((p) => clean(p) === q || bracketed(p).includes(q)));
-  const hits = rank(q).filter(({ e }) => isExact(e)).sort((a, b) => b.s - a.s);
-  return hits[0]?.e ?? null;
+  const exact = (form: string) => rank(form)
+    .filter(({ e }) => e.english.some((g) => g.split(/;\s*/).some((p) => clean(p) === form || bracketed(p).includes(form))))
+    .sort((a, b) => b.s - a.s)[0]?.e;
+  return everyday(q)[0] ?? [q, ...plainForms(q)].map(exact).find(Boolean) ?? null;
 }
 
 /** Every English word the dictionary knows, with how many entries use it (for spelling suggestions). */
@@ -258,6 +253,8 @@ export function englishVocabulary(): Map<string, number> {
   const v = new Map([...byWord].map(([w, l]) => [w, l.length]));
   // Words only CC-Canto uses ("Hainanese" in 海南雞飯) are real words too.
   for (const g of cantoneseGlosses()) for (const w of words(g)) v.set(w, (v.get(w) ?? 0) + 1);
+  // So are "forgot" and "favourite", which no dictionary meaning uses.
+  for (const w of everydayWords.keys()) v.set(w, (v.get(w) ?? 0) + 1);
   return v;
 }
 

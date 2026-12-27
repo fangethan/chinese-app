@@ -1,7 +1,9 @@
 // Loads the Mandarin and Cantonese dictionaries.
 jest.setTimeout(60000);
+import * as fs from 'fs';
 import { loadDictionary, lookupChinese, searchEnglish, segment } from '../../src/lookup/dictionary';
 import { cantoneseFor, jyutpingInSentence, jyutpingOf } from '../../src/lookup/cantonese';
+import { CANTONESE_WORDS } from '../../src/lookup/cantoneseWords';
 import { lessonUnits } from '../../src/lookup/taught';
 
 beforeAll(async () => { await loadDictionary(); });
@@ -57,6 +59,24 @@ test('"want to", "pay", "won\'t" and "can\'t" are said the Cantonese way', () =>
   expect(canto('付钱')).toEqual({ text: '畀錢', jyutping: 'bei2 cin2', spoken: true });
   expect(canto('不会')).toEqual({ text: '唔會', jyutping: 'm4 wui5', spoken: true });
   expect(canto('不能')).toEqual({ text: '唔可以', jyutping: 'm4 ho2 ji5', spoken: true });
+});
+
+test('everyday answers are said the Cantonese way too', () => {
+  expect(cantoneseFor(searchEnglish('where is')[0])).toEqual({ text: '喺邊度', jyutping: 'hai2 bin1 dou6', spoken: true });
+  expect(cantoneseFor(searchEnglish('umbrella')[0])).toEqual({ text: '遮', jyutping: 'ze1', spoken: true });
+  expect(cantoneseFor(searchEnglish('hotel')[0])).toEqual({ text: '酒店', jyutping: 'zau2 dim3', spoken: true }); // 飯店 is Taiwan's
+  expect(cantoneseFor(searchEnglish('can')[0])).toMatchObject({ text: '可以', jyutping: 'ho2 ji5' }); // 得 comes after a verb, not before
+});
+
+test('every word said the Cantonese way has a reading for each character, and the web version has its sounds', () => {
+  const clips = JSON.parse(fs.readFileSync('assets/voice/cantonese.dict', 'utf8')) as Record<string, unknown>;
+  const words = Object.values(CANTONESE_WORDS);
+  expect(words.length).toBeGreaterThan(200);
+  expect(words.filter((word) => {
+    const chars = [...word];
+    const read = jyutpingOf(word).split(' ');
+    return read.length !== chars.length || read.some((syllable, i) => !clips[syllable] && !clips[chars[i]]);
+  })).toEqual([]);
 });
 
 test('every word and phrase in the lessons is read as they teach it', () => {

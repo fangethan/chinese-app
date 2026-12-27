@@ -181,6 +181,8 @@ Recordings stay in `strictness-fixtures/`, which is gitignored.
 - **CC-Canto** and the **CC-CEDICT Cantonese readings** (Pleco Software), spoken Cantonese words and readings in Look
   it up: CC BY-SA 3.0. The adapted copies in `assets/dict/` stay under CC BY-SA 3.0; see `assets/dict/LICENSE.md`.
   Rebuild with `node scripts/build-cantonese-dict.mjs <folder with the unzipped downloads>`.
+- **Tatoeba** sentences and translations (CC BY 2.0 FR) decide which word Look it up shows first for everyday English
+  (`assets/dict/everyday.dict`). Rebuild with `node scripts/build-everyday-words.mjs`.
 - **Audio-CMN** (Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez), recorded Mandarin words and syllables for the web
   version: CC BY-SA 4.0, and so is `assets/voice/mandarin.voice`. The rest of that voice is made with **Kokoro-82M v1.1-zh**
   (hexgrad, Apache-2.0), and the Cantonese voice with **hk-cantonese-cc0** for Qwen3-TTS (Apache-2.0). See `assets/voice/LICENSE.md`.

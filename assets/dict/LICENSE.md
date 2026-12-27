@@ -33,3 +33,16 @@ Made by `scripts/build-cantonese-dict.mjs` (run it on the unzipped downloads):
   (pinyin lower-cased; trailing `# …` source notes removed).
 - `canto-readings.json`: only the readings of words `to-jyutping` doesn't know and would read differently, as
   `{ traditional: jyutping }`; readings with typing mistakes were dropped.
+
+# Everyday words data licence
+
+`everyday.dict` (JSON) is made from sentences written and translated by people on **Tatoeba** (https://tatoeba.org,
+CC BY 2.0 FR: https://creativecommons.org/licenses/by/2.0/fr/) and the words in `cedict.dict`, and is shared under
+CC BY-SA 4.0 like that file.
+
+## Changes
+
+Made by `scripts/build-everyday-words.mjs`. No sentence is included, only:
+
+- `answers`: for an English word, the one or two Chinese words its sentences are translated with most.
+- `uses`: how many Chinese sentences use a word, up to 30.
