@@ -2,7 +2,8 @@
 
   node --experimental-strip-types scripts/voice-texts.mjs > texts.json
   python3 -I scripts/build-voice.py texts.json WORK speak    # slow; what's already made is kept
-  python3 -I scripts/build-voice.py texts.json WORK pack
+  python3 -I scripts/build-voice.py texts.json WORK pack mandarin en
+  python3 -I scripts/build-voice.py texts.json WORK pack cantonese    # its clips come from scripts/speak-cantonese.py
 
 A person's recording is used wherever there is one. The rest is made by Kokoro. Each clip is listened to by SenseVoice
 and the pitch of its last syllable is measured: one that's misheard or ends on the wrong tone is made again another way,
@@ -42,18 +43,20 @@ PAUSE = np.zeros(RATE // 3), ['。']  # between sentences, and at a comma
 CORRECTION = ['Not quite.', 'Listen to', 'again.',
               *[f'should be {o} tone, {d}.' for o in ORDINALS for d in TONES],
               *[f'You said it with a {o} tone. Listen.' for o in ORDINALS]]
+ENGLISH_TEXTS = CORRECTION + [*'ABCDEFGHIJKLMNOPQRSTUVWXYZ']  # letters for words like T恤
 
 texts = json.load(open(sys.argv[1], encoding='utf8'))
 work, step = sys.argv[2:4]
 human = f'{work}/audio-cmn/64k'
 words = {f[4:-4]: f'{human}/hsk/{f}' for f in os.listdir(f'{human}/hsk') if '_' not in f}
 made = [t for t in texts['voice'] if t not in words]
-jobs = [(t, MANDARIN) for t in made] + [(t, ENGLISH) for t in CORRECTION]
+jobs = [(t, MANDARIN) for t in made] + [(t, ENGLISH) for t in ENGLISH_TEXTS]
 
 
 def clip_file(text, speaker):
     """Named after the text and how it's read, so a corrected reading makes a new clip."""
-    return f"{work}/clips/{speaker}-{hashlib.sha256((text + texts['voice'].get(text, '')).encode()).hexdigest()[:24]}.npy"
+    said = texts['cantonese' if speaker == 'cantonese' else 'voice'].get(text, '')
+    return f'{work}/clips/{speaker}-{hashlib.sha256((text + said).encode()).hexdigest()[:24]}.npy'
 
 
 def readings(lexicon, name):
@@ -121,16 +124,26 @@ def speak():
         ear.decode_stream(stream)
         return stream.result.tokens, [t - 0.25 for t in stream.result.timestamps]
 
+    def quietest(x, start, end):
+        """The quietest moment between two times, in hundredths of a second."""
+        step = RATE // 100
+        loud = [np.sqrt(np.mean(x[i:i + 3 * step] ** 2)) for i in range(0, len(x) - 3 * step, step)]
+        return (start + int(np.argmin(loud[start:end])) + 1) * step
+
     def without(extra, x):
         """The sound up to the silence before `extra`; None if that can't be found."""
         said, times = hear(x)
         at = next((i for i in range(len(said) - 1, 0, -1) if said[i] == extra[0]), None)
         if at is None:
             return None
-        step = RATE // 100
-        loud = [np.sqrt(np.mean(x[i:i + 3 * step] ** 2)) for i in range(0, len(x) - 3 * step, step)]
         start, end = round(times[at - 1] * 100) + 15, round(times[at] * 100) + 8  # past the last syllable's own f or s
-        return x[:(start + int(np.argmin(loud[start:end])) + 1) * step] if end > start else None
+        return x[:quietest(x, start, end)] if end > start else None
+
+    def letter(name):
+        """Said alone, B comes out as "bay". So it's cut from a sentence, at the silence before the ear notices it."""
+        x = say(f'This is the letter, {name}.', ENGLISH, 0.9)
+        at = round(hear(x)[1][-1] * 100)
+        return tidy(x[quietest(x, at - 16, at):])
 
     os.makedirs(f'{work}/clips', exist_ok=True)
     misheard = {}
@@ -140,7 +153,7 @@ def speak():
         if os.path.exists(clip_file(text, speaker)):
             continue
         if speaker == ENGLISH:
-            np.save(clip_file(text, speaker), say(text, speaker, 0.9))
+            np.save(clip_file(text, speaker), letter(text) if text in 'BCDEGPTVZ' else say(text, speaker, 0.9))
             continue
         best = None
         tone = texts['voice'][text][-1]
@@ -183,22 +196,23 @@ def recording(name):
     return tidy(np.fft.irfft(spectrum, size) * size / len(x))
 
 
-def tidy(x):
-    """Trims the silence before a clip and the breath after it (heard as an extra "a"), and evens the loudness."""
+def tidy(x, soft=False):
+    """Trims the silence before a clip and the breath after it (heard as an extra "a"), and evens the loudness.
+    `soft` keeps the quiet starts and ends of the Cantonese voice, such as the m of 甜."""
     step = RATE // 50
     loud = np.sqrt([np.mean(x[i:i + step] ** 2) for i in range(0, len(x), step)])
-    start = np.flatnonzero(loud > 0.05 * loud.max())[0] * step - 3 * step
-    end = np.flatnonzero(loud > 0.12 * loud.max())[-1] * step + 4 * step
+    start = (np.flatnonzero(loud > (0.02 if soft else 0.05) * loud.max())[0] - (4 if soft else 3)) * step
+    end = (np.flatnonzero(loud > (0.015 if soft else 0.12) * loud.max())[-1] + (8 if soft else 4)) * step
     x = x[max(0, start):end].copy()
     x[-4 * step:] *= np.linspace(1, 0, 4 * step)
     level = np.sqrt(np.mean(x[np.abs(x) > 0.1 * np.abs(x).max()] ** 2))
     return x * min(0.18 / level, 0.97 / np.abs(x).max())
 
 
-def mp3(x):
+def mp3(x, kbps):
     import lameenc
     e = lameenc.Encoder()
-    e.set_bit_rate(24)
+    e.set_bit_rate(kbps)
     e.set_in_sample_rate(RATE)
     e.set_out_sample_rate(RATE)
     e.set_channels(1)
@@ -216,7 +230,7 @@ def pack():
         index, at = {}, 0
         with open(f'assets/voice/{name}.voice', 'wb') as f:
             for sound, says in clips:
-                data = mp3(sound)
+                data = mp3(sound, 32 if name == 'cantonese' else 24)  # at 24 its soft consonants get lost
                 f.write(data)
                 index.update({t: [at, at + len(data)] for t in says})
                 at += len(data)
@@ -243,8 +257,25 @@ def pack():
                 sound = recording(syllables[f'{syllable[:-1]}3'])
                 yield tidy(sound[:len(sound) // 2]) * 0.7, chars
 
-    write('mandarin', mandarin())
-    write('en', [PAUSE, *((np.load(clip_file(t, ENGLISH)), [t]) for t in CORRECTION)])
+    def cantonese():
+        yield PAUSE
+        for text in texts['cantonese']:
+            yield tidy(np.load(clip_file(text, 'cantonese')), soft=True), [text]
+        same = {}
+        for c, syllable in texts['cantoneseCharacters'].items():
+            same.setdefault(syllable, []).append(c)
+        for syllable, chars in same.items():
+            if os.path.exists(clip := f'{work}/clips/cantonese-{syllable}.npy'):
+                yield tidy(np.load(clip), soft=True), chars
+
+    def en():
+        yield PAUSE
+        for text in ENGLISH_TEXTS:
+            yield np.load(clip_file(text, ENGLISH)), [text]
+
+    for make in (mandarin, cantonese, en):
+        if make.__name__ in sys.argv[4:]:
+            write(make.__name__, make())
 
 
 {'speak': speak, 'pack': pack}[step]()
