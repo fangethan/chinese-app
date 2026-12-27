@@ -227,16 +227,17 @@ def pack():
 
     def write(name, clips):
         """clips: (sound, every text it is for)."""
-        index, at = {}, 0
+        index, out = {}, bytearray()
+        for sound, says in clips:
+            start = len(out)
+            # Cantonese loses its soft consonants at 24.
+            out += sound if isinstance(sound, bytes) else mp3(sound, 32 if name == 'cantonese' else 24)
+            index.update({t: [start, len(out)] for t in says})
         with open(f'assets/voice/{name}.voice', 'wb') as f:
-            for sound, says in clips:
-                data = mp3(sound, 32 if name == 'cantonese' else 24)  # at 24 its soft consonants get lost
-                f.write(data)
-                index.update({t: [at, at + len(data)] for t in says})
-                at += len(data)
+            f.write(out)
         with open(f'assets/voice/{name}.dict', 'w', encoding='utf8') as f:
             json.dump(index, f, ensure_ascii=False, separators=(',', ':'))
-        print(name, len(index), 'texts', round(at / 1e6, 1), 'MB')
+        print(name, len(index), 'texts', round(len(out) / 1e6, 1), 'MB')
 
     def mandarin():
         yield PAUSE
@@ -258,15 +259,25 @@ def pack():
                 yield tidy(sound[:len(sound) // 2]) * 0.7, chars
 
     def cantonese():
+        with open('assets/voice/cantonese.dict', encoding='utf8') as f:
+            index = json.load(f)
+        with open('assets/voice/cantonese.voice', 'rb') as f:
+            before = f.read()
+
+        def clip(text, file):
+            """The clip in WORK, or else the one the app already has."""
+            return tidy(np.load(file), soft=True) if os.path.exists(file) else before[slice(*index[text])]
+
         yield PAUSE
         for text in texts['cantonese']:
-            yield tidy(np.load(clip_file(text, 'cantonese')), soft=True), [text]
+            yield clip(text, clip_file(text, 'cantonese')), [text]
         same = {}
         for c, syllable in texts['cantoneseCharacters'].items():
             same.setdefault(syllable, []).append(c)
         for syllable, chars in same.items():
-            if os.path.exists(clip := f'{work}/clips/cantonese-{syllable}.npy'):
-                yield tidy(np.load(clip), soft=True), chars
+            file = f'{work}/clips/cantonese-{syllable}.npy'
+            if syllable in index or os.path.exists(file):
+                yield clip(syllable, file), chars
 
     def en():
         yield PAUSE

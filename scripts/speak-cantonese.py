@@ -3,8 +3,11 @@
   node --experimental-strip-types scripts/voice-texts.mjs > texts.json
   python3 -I scripts/speak-cantonese.py texts.json WORK    # chooses the clips; writes what's left to record to WORK/takes.tsv
   qwen3-tts-cli -m MODEL --codec-model CODEC --speaker hk_voice_343 -l chinese --serve < WORK/takes.tsv    # slow
-  (run both again until nothing is left, then)
+  (run both again until only the 60 or so sounds this voice never says right are left, then)
   python3 -I scripts/build-voice.py texts.json WORK pack cantonese
+
+Only what's missing from assets/voice/cantonese.dict is made: all of it took 10 hours. If a text's reading changes, take the
+text out of that file first.
 
 The voice is jmtl/hk-cantonese-cc0-qwen3-tts-GGUF. It sometimes says a wrong sound or tone, so every take is checked:
 SenseVoice must hear the right sounds, and each syllable's pitch must clearly fit its tone and not the other five, compared
@@ -277,10 +280,12 @@ def main():
     os.makedirs(f'{work}/cantonese', exist_ok=True)
     os.makedirs(f'{work}/clips', exist_ok=True)
     phrases, characters = texts['cantonese'], texts['cantoneseCharacters']
+    with open('assets/voice/cantonese.dict', encoding='utf8') as f:
+        there = json.load(f)
     left, said_with = [], {}
     for text, reading in phrases.items():
         clip = f'{work}/clips/cantonese-{named(text, reading)}.npy'
-        if not os.path.exists(clip):
+        if text not in there and not os.path.exists(clip):
             x = sentence(text, reading)
             if x is None:
                 left.append((named(text, reading), text if text[-1] in '。？！' else f'{text}。'))
@@ -289,7 +294,7 @@ def main():
     for char, syllable in characters.items():
         said_with.setdefault(syllable[:-1], {}).setdefault(syllable[-1], []).append(char)
     for name, by_tone in said_with.items():
-        if all(os.path.exists(f'{work}/clips/cantonese-{name}{tone}.npy') for tone in by_tone):
+        if all(name + tone in there or os.path.exists(f'{work}/clips/cantonese-{name}{tone}.npy') for tone in by_tone):
             continue
         found = sound(name)
         chars = [c for cs in by_tone.values() for c in cs if HAN.match(c)]
