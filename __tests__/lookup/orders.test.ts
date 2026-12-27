@@ -18,6 +18,8 @@ describe('the same order is the same Chinese, wherever the words were in the Eng
     'can i please get a peach oolong milk tea with less ice and less sugar',
     "i'd like a less sugar, less ice peach oolong milk tea",
     'peach oolong milk tea, less sugar, less ice, one please',
+    'excuse me, can i have a peach oolong milk tea less sugar less ice',
+    'ok sorry, one peach oolong milk tea less sugar less ice for us thanks',
   ])('%s', (typed) => expect(order(typed)).toEqual(PEACH));
 
   test.each([

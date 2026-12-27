@@ -80,6 +80,36 @@ test.each([
   expect(findPhrases(typed).exact?.english).toBe(english);
 });
 
+// Small extra words around a phrase don't change what's asked.
+test.each([
+  ['is there wifi here', 'Do you have free Wi-Fi?'],
+  ['what time do you close today?', 'What time do you close?'],
+  ['do you have a room for tonight', 'Do you have a room?'],
+  ['i need a doctor right now', 'I need to see a doctor'],
+  ['how do i get to the airport from here', 'How do I get to the airport?'],
+  ['can you call a taxi for me', 'Can you call me a taxi?'],
+  ['can you take a photo for us', 'Can you take a photo of us?'],
+  ['can i have the bill thanks', 'The bill, please'],
+  ['Excuse me, where’s the toilet?', "Where's the toilet?"],
+  ['sorry, do you speak english here', 'Do you speak English?'],
+  ['excuse me wheres the toliet', "Where's the toilet?"], // misspelled too
+  ['is there an atm here', 'Is there an ATM nearby?'],
+  ['turn right here', 'Turn right'], // not "turn"
+  ['does this have nuts', 'Does this have nuts in it?'],
+  ['does it contain any peanuts', 'Does this have peanuts in it?'],
+  ['is there pork in it', 'Does this have pork in it?'],
+])('"%s" finds "%s", extra words and all', (typed, english) => {
+  expect(findPhrases(typed).exact?.english).toBe(english);
+});
+
+test.each([
+  ['can i sit here', 'Can I sit here?'], ['can i leave my luggage here today', 'Can I leave my luggage here?'], ['how are you today', 'How are you today?'],
+  ['excuse me', 'Excuse me'], ['ok thanks', 'OK, thanks.'],
+  ['why now', undefined], ['good thanks', undefined], ['ok good', undefined], ['is there room for us', undefined], ['me too', undefined], ['what time do you open tomorrow', undefined], ['is there a bathroom in the room', undefined],
+])('extra words that say something are kept: "%s" finds "%s"', (typed, english) => {
+  expect(findPhrases(typed).exact?.english).toBe(english);
+});
+
 test('lesson phrases are in the phrasebook too, in both languages', () => {
   expect(findPhrases('nice to meet you').exact).toEqual({ english: 'Nice to meet you.', mandarin: '很高兴认识你', cantonese: expect.stringMatching(/識/) });
 });
