@@ -14,7 +14,68 @@ A personal app for speaking Mandarin and Cantonese: record yourself, get tone an
   - on the iPhone, Apple's translation of any other sentence, and reading Chinese from photos.
   - on the iPhone, an optional second translation to compare with Apple's: Tencent's [Hy-MT3](https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF), run on the phone (Settings → Second translator, 1.35 GB).
 
-Design: [docs/2026-12-05-chinese-speaking-app-design.md](docs/2026-12-05-chinese-speaking-app-design.md)
+## Solution design
+
+HoneyTalk has no backend: servers only deliver the app, and it runs on the phone. The one exception is the iPhone app,
+which can use Apple's servers to recognize speech.
+
+```mermaid
+flowchart TD
+  pages["GitHub Pages"] -->|web version| phone
+  mac["Update server on the Mac"] -->|signed iPhone updates| phone
+  subgraph phone["On the phone"]
+    rec["Record your voice"] --> sound["Sound check: which words?"]
+    rec --> tone["Tone check: how did the pitch move?"]
+    sound --> result["Result for each syllable"]
+    tone --> result
+    result --> saved[("Progress and weak spots")]
+  end
+  sound -.->|iPhone app, when online| apple["Apple speech recognition"]
+```
+
+| Part | Built with |
+|---|---|
+| App | TypeScript, React Native, Expo; one codebase for iPhone and web |
+| Sound check | Apple speech recognition (iPhone), SenseVoice in WebAssembly (web) |
+| Tone check | HoneyTalk's own pitch tracking (`src/pitch`, `src/tones`) |
+| Voices | Apple's (iPhone), built-in sound clips (web) |
+| Look it up | Built-in dictionaries; on the iPhone also Apple's translation and photo text |
+| Daily review | Spaced repetition (ts-fsrs) |
+
+- **Infrastructure:** GitHub Pages hosts the web version. A small server on the Mac updates the iPhone app over
+  Tailscale, using the Expo Updates protocol. There is no other API, no database and no hosting cost.
+- **CI/CD:** a pull request must pass `npm run verify` (types, lint, lesson files, tests), CodeQL, dependency review and
+  a Claude review. Merging publishes the web version; `npm run release` updates the iPhone app.
+- **Logging:** no analytics. The last 300 events (never recordings) stay on the phone in Settings → Report a problem,
+  and leave only when you tap **Share report**.
+- **Data:** JSON on the phone (AsyncStorage), with progress, reviews and weak spots kept per language, such as
+  `progress.mandarin`. A service worker keeps the web version for offline use (77 MB, plus 255 MB for the sound check).
+- **Failures:** if sounds can't be checked, only tones are, and the app says so. Each try stops after 15 seconds (30 on
+  the web).
+- **Security:** no accounts. iPhone updates are signed, and the key stays outside the repo. The only CI secret is
+  `CLAUDE_CODE_OAUTH_TOKEN`.
+- **Testing:** Jest tests for logic and screens, and a [strictness test](#4-strictness-test) with real recordings. No
+  end-to-end tests yet.
+
+| Decision | Why | The catch |
+|---|---|---|
+| Runs on the phone | Free, private, offline | Big first download; the first check takes a few seconds |
+| Own tone check | Speech recognition gives words, not tones | Needs tuning to be fair |
+| Free Apple ID | No yearly fee | The iPhone app stops after 7 days; the web version doesn't |
+| No accounts | Nothing to run or protect | Progress doesn't sync; you copy it in Settings |
+
+```
+src/app       screens
+src/…         the rest of the code, by topic
+content-src   lesson text, built into src/content/course
+assets        dictionaries and web voices
+public        web-only files (offline copy, microphone)
+modules       native iPhone code (photo text)
+scripts       builds, releases, update server
+__tests__     tests, in the same folders as src
+```
+
+More: [how changes are made](CONTRIBUTING.md) and the [full design document](docs/2026-12-05-chinese-speaking-app-design.md).
 
 ## Requirements
 
@@ -41,7 +102,7 @@ npx expo run:ios --device
 
 Pick your iPhone when asked. The first time, on the phone, go to **Settings → General → VPN & Device Management** and trust your developer certificate.
 
-**A free Apple ID install expires after 7 days.** When the app stops opening, plug in and rerun `npx expo run:ios --device`. Your progress is kept.
+**A free Apple ID install expires after 7 days.** Settings shows the days left, and the Learn tab warns from day 5. When the app stops opening, plug in and rerun `npx expo run:ios --device`. Your progress is kept.
 
 ## 2b. Web version (no 7-day limit, no Mac needed)
 
@@ -67,14 +128,8 @@ npm run doctor        # health check: Node, Tailscale, iPhone online, signing ke
 npx expo start        # dev server for the installed dev build
 ```
 
-GitHub Actions runs `npm run verify` on every push to `master` and every pull request (`.github/workflows/ci.yml`).
 After editing `content-src/*.txt`, run `npm run content:build`; CI fails if the lesson JSON is out of date.
 Travel phrases for the phrasebook are in `src/lookup/travelPhrases.ts`; its tests check the words, the readings and that no two phrases clash.
-
-**Diagnostics.** Settings → Diagnostics shows, on the phone only, what speech recognition heard when it differed
-from the expected words (never recordings), voice and recording failures, and crashes. **Share report** sends it
-as text only when you tap it. Settings also shows when this copy was installed and how many days of the 7-day
-free signing are left; the Learn tab warns from day 5.
 
 ### Away from home (Tailscale)
 
