@@ -2,6 +2,7 @@
 jest.setTimeout(30000);
 import * as fs from 'fs';
 import * as path from 'path';
+import { EVERYDAY_ANSWERS, OWN_ENTRIES } from '../../src/lookup/coreWords';
 import { cardMeaning, loadDictionary, searchEnglish, lookupChinese, segment, toSimplified } from '../../src/lookup/dictionary';
 
 beforeAll(async () => { await loadDictionary(); });
@@ -19,7 +20,7 @@ test('everyday words come first', () => {
 test.each([
   ['beer', '啤酒'], ['father', '爸爸'], ['fire', '火'], ['spicy', '辣'], ['house', '房子'],
   ['east', '东'], ['west', '西'], ['like', '喜欢'], ['this', '这'], ['all right', '好'],
-  ['husband', '丈夫'], ['coke', '可乐'], ['burger', '汉堡'], ['fried rice', '炒饭'], ['ice cream', '冰淇淋'], ['apples', '苹果'], ['eggs', '鸡蛋'], ['shoes', '鞋'],
+  ['husband', '丈夫'], ['coke', '可乐'], ['burger', '汉堡'], ['fried rice', '炒饭'], ['ice cream', '冰淇淋'], ['apples', '苹果'], ['eggs', '鸡蛋'], ['shoes', '鞋子'],
   ['when', '什么时候'], ['yes', '是的'], ['okay', '行'], ['sorry', '对不起'], ['bye', '再见'],
 ])('everyday word: "%s" → %s first', (q, want) => {
   expect(first(q)).toBe(want);
@@ -203,4 +204,37 @@ test('everyday characters show their everyday reading, one syllable at a time', 
 test('an insult is never a card’s meaning', () => {
   expect(cardMeaning(lookupChinese('戲子')[0])).toBe('actor'); // first "(derog.) opera singer"
   expect(cardMeaning(lookupChinese('㗎')[0], [], 'mandarin')).toBeNull(); // "a derogatory way to address someone who is Japanese"
+});
+
+test.each([
+  ['passport', '护照'], ['sick', '生病'], ['roof', '屋顶'], ['petrol', '汽油'], ['bin', '垃圾桶'], ['nobody', '没有人'], ['too expensive', '太贵了'],
+  // Spelled the Australian way.
+  ['colour', '颜色'], ['mum', '妈妈'], ['favourite', '最喜欢的'],
+  // Joined on, with the iPhone's curly apostrophe too.
+  ["I'm", '我'], ['what’s', '什么'], ['don’t', '不'],
+  // Forms of a word: not "not" in "notes", nor "car" in "caring".
+  ['tickets', '票'], ['notes', '笔记'], ['cherries', '樱桃'], ['asked', '问'], ['running', '跑'], ['hoping', '希望'], ['went', '去'],
+])('"%s" finds what people say, %s, not a rarer word that can mean it', (q, want) => {
+  expect(first(q)).toBe(want);
+});
+
+test.each([['symptom', '症状'], ['cartoon', '漫画'], ['living-room', '客厅']])('without an everyday answer, "%s" finds the word people use most, %s', (q, want) => {
+  expect(EVERYDAY_ANSWERS.has(q)).toBe(false);
+  expect(first(q)).toBe(want);
+});
+
+test('every everyday answer can be opened: it is in the dictionary or has an entry of its own', () => {
+  const { answers } = JSON.parse(fs.readFileSync(path.join(__dirname, '../../assets/dict/everyday.dict'), 'utf8')) as { answers: Record<string, string> };
+  const all = [...EVERYDAY_ANSWERS.values(), ...Object.values(answers).map((a) => a.split(','))].flat();
+  expect(all.length).toBeGreaterThan(4000);
+  expect(all.filter((word) => !OWN_ENTRIES.has(word) && lookupChinese(word).length === 0)).toEqual([]);
+});
+
+test('an entry of its own is used by an answer and has a reading for each character', () => {
+  const used = new Set([...EVERYDAY_ANSWERS.values()].flat());
+  for (const e of OWN_ENTRIES.values()) {
+    expect(used).toContain(e.simplified);
+    expect(e.pinyin.split(' ')).toHaveLength([...e.simplified].length);
+    expect([...e.traditional]).toHaveLength([...e.simplified].length);
+  }
 });

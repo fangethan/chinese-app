@@ -1,3 +1,4 @@
+import { EVERYDAY_ANSWERS } from './coreWords';
 import { capitalisedNames, englishVocabulary, exactEnglish, searchEnglish, type DictEntry } from './dictionary';
 
 /**
@@ -14,29 +15,17 @@ export interface EnglishPiece {
   suggested?: boolean;
 }
 
-/** Everyday ordering and request phrases the dictionary doesn't gloss as such. */
-const PHRASES: Record<string, DictEntry> = Object.fromEntries(([
-  [['may i get', 'can i get', 'can i have', 'could i get', 'could i have', 'may i have', 'i would like', "i'd like", 'i want', 'i will have', "i'll have"], '我要', '我要', 'wo3 yao4', 'I want; I\'ll have'],
-  [['less ice', 'little ice', 'light ice'], '少冰', '少冰', 'shao3 bing1', 'less ice'],
-  [['no ice', 'without ice'], '去冰', '去冰', 'qu4 bing1', 'no ice'],
-  [['less sugar', 'less sweet', 'light sugar'], '少糖', '少糖', 'shao3 tang2', 'less sugar'],
-  [['half sugar', 'half sweet'], '半糖', '半糖', 'ban4 tang2', 'half sugar'],
-  [['no sugar', 'sugar free', 'without sugar'], '无糖', '無糖', 'wu2 tang2', 'no sugar'],
-  [['to go', 'take away', 'takeaway', 'take out'], '打包', '打包', 'da3 bao1', 'to go; take away'],
-  [['how much', 'how much is it', 'how much is this'], '多少钱', '多少錢', 'duo1 shao5 qian2', 'how much (money)?'],
-  [["don't", 'do not', "doesn't", 'does not'], '不', '不', 'bu4', 'not; don\'t'],
-  [["didn't", 'did not'], '没', '沒', 'mei2', 'didn\'t'],
-  [["isn't", "aren't"], '不是', '不是', 'bu4 shi4', 'is not'],
-  [["can't", 'cannot', 'can not'], '不能', '不能', 'bu4 neng2', 'can\'t'],
-  [["won't", 'will not'], '不会', '不會', 'bu4 hui4', 'won\'t'],
-  [['pay', 'pay for'], '付钱', '付錢', 'fu4 qian2', 'pay'],
-] as [string[], string, string, string, string][]).flatMap(([keys, simplified, traditional, pinyin, english]) =>
-  keys.map((k) => [k, { simplified, traditional, pinyin, english: [english] }])));
-
 /** Little words that carry no meaning on their own in an order or question. */
-const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to', 'is', 'are', 'be', 'at', 'in', 'on', 'my', 'me', 'it', 'please', 'pls', 'plz', 'thanks', 'thx']);
+const SKIP = new Set(['a', 'an', 'the', 'and', 'of', 'with', 'some', 'for', 'to', 'is', 'are', 'am', 'was', 'were', 'be', 'been', 'at', 'in', 'on', 'by', 'my', 'me', 'it', "it's", 'its', 'please', 'pls', 'plz', 'thanks', 'thx', 'yo', 'lol']);
 
 const MAX_PHRASE = 4;
+
+const HELPERS = new Set(['do', 'does', 'did', 'have', 'has']);
+const SUBJECTS = new Set(['i', 'you', 'u', 'he', 'she', 'it', 'we', 'they', 'this', 'that', 'the', 'your']);
+/** What comes before a real "do" or "have": "I did it", "let's do it", "can you do that". */
+const BEFORE_VERB = new Set([...SUBJECTS, 'to', 'can', "can't", 'will', "don't", "let's", 'just', 'please']);
+/** "Do" isn't 做 in "do you know" or "how long did it take", nor "have" 有 in "have you been". */
+const onlyAsks = (word: string, i: number, all: string[]) => HELPERS.has(word) && SUBJECTS.has(all[i + 1]) && !BEFORE_VERB.has(all[i - 1]);
 
 /**
  * The meaningful words typed (3+ letters, no filler), lowercase: what a word card's meaning may match. Not "like" and
@@ -48,21 +37,25 @@ export function meaningWords(english: string): string[] {
 
 export function breakDownEnglish(text: string): EnglishPiece[] {
   // The iPhone keyboard types curly apostrophes: "don’t" must stay one word, not "don" + "t".
-  const ws = text.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+  const ws = text.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean)
+    .filter((w, i, all) => !onlyAsks(w, i, all));
   const out: EnglishPiece[] = [];
   let i = 0;
   while (i < ws.length) {
     let done = false;
-    // Longest phrase first: built-in phrases, then dictionary meanings of 2+ words.
+    // Longest phrase first.
     for (let n = Math.min(MAX_PHRASE, ws.length - i); n >= 2 && !done; n--) {
       const p = ws.slice(i, i + n).join(' ');
-      const entry = PHRASES[p] ?? exactEnglish(p);
+      // The dictionary's "(paid) for work" and "a week (in Islam)" aren't what "for work" and "a week" mean here.
+      const filler = (SKIP.has(ws[i]) || SKIP.has(ws[i + n - 1])) && !EVERYDAY_ANSWERS.has(p);
+      const entry = filler ? null : exactEnglish(p);
       if (entry) { out.push({ english: p, entry }); i += n; done = true; }
     }
     if (done) continue;
     const w = ws[i++];
     if (SKIP.has(w)) continue;
-    const entry = PHRASES[w] ?? searchEnglish(w, 1)[0] ?? null;
+    // "So" is 很 in "so tired", 所以 in "so I left".
+    const entry = searchEnglish(w === 'so' && ws[i] && !SUBJECTS.has(ws[i]) ? 'very' : w, 1)[0] ?? null;
     if (entry) { out.push({ english: w, entry }); continue; }
     const fix = suggestSpelling(w);
     const fixed = fix ? searchEnglish(fix, 1)[0] ?? null : null;

@@ -17,8 +17,8 @@ export default function Credits() {
       {Platform.OS === 'web' && p('SenseVoiceSmall by FunASR, Alibaba Group (github.com/modelscope/FunASR), under the FunASR Model License 1.1, run on this phone by sherpa-onnx (github.com/k2-fsa/sherpa-onnx, Apache-2.0).')}
       {Platform.OS !== 'web' && <Text style={[styles.h, { color: t.text }]}>Sentence translator</Text>}
       {Platform.OS !== 'web' && p('Hy-MT3 1.8B by Tencent (huggingface.co/tencent, Apache-2.0), run on this iPhone by llama.rn (github.com/mybigday/llama.rn, MIT) and llama.cpp (github.com/ggml-org/llama.cpp, MIT).')}
-      <Text style={[styles.h, { color: t.text }]}>Checking the course</Text>
-      {p('Course sentences are checked against sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr).')}
+      <Text style={[styles.h, { color: t.text }]}>Everyday sentences</Text>
+      {p('Sentences written and translated by people on Tatoeba (tatoeba.org), shared under CC BY 2.0 FR (creativecommons.org/licenses/by/2.0/fr), are used to check the course and to choose which word Look it up shows first.')}
       <Text style={[styles.h, { color: t.text }]}>{Platform.OS === 'web' ? 'Voices' : 'Apple'}</Text>
       {p(Platform.OS === 'web' ? 'Mandarin words and sentences are made with Kokoro-82M v1.1-zh by hexgrad (Apache-2.0). Single characters and dictionary words: Audio-CMN (github.com/hugolpz/audio-cmn), 2015, by Chen Wang, Yue Tan, Nicolas Vion and Hugo Pierre Lopez, trimmed and compressed, shared under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0). Cantonese is made with hk-cantonese-cc0 v0.0.6 (huggingface.co/jmtl, Apache-2.0), a Hong Kong voice for Qwen3-TTS by the Qwen team (Apache-2.0).' : 'Voices, speech recognition, translation and reading text in photos use Apple’s built-in features on this iPhone.')}
     </ScrollView>
