@@ -116,8 +116,11 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
   return (
     <ScrollView style={{ backgroundColor: t.bg }} contentContainerStyle={styles.page}>
       <Stack.Screen options={{ title: unit.title }} />
-      <View style={[styles.bar, { backgroundColor: t.line }]}>
-        <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.answered / progress.needed) * 100}%` }]} />
+      <View style={styles.progress}>
+        <View style={[styles.bar, { backgroundColor: t.line }]}>
+          <View style={[styles.fill, { backgroundColor: t.accent, width: `${(progress.answered / progress.needed) * 100}%` }]} />
+        </View>
+        <Text style={[styles.count, { color: t.muted }]}>{progress.answered + 1} / {progress.needed}</Text>
       </View>
       {lookingBack && previous && (
         <View style={{ gap: 14 }}>
@@ -152,7 +155,9 @@ export function UnitPlayer({ unit, onComplete, initial, part = 'all' }: {
 
 const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
-  bar: { height: 8, borderRadius: 4, overflow: 'hidden' },
+  progress: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  bar: { flex: 1, height: 8, borderRadius: 4, overflow: 'hidden' },
+  count: { fontWeight: '700' },
   fill: { height: 8 },
   hidden: { display: 'none' },
   invisible: { opacity: 0 },
