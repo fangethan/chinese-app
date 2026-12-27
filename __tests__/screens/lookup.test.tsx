@@ -170,6 +170,7 @@ test('Chinese the dictionary, the lessons or the phrasebook know isn’t left to
   const view = await renderRouter(routes, { initialUrl: '/lookup' });
   await search(view, '停車！');
   expect(await view.findByLabelText('Play Mandarin')).toBeTruthy();
+  expect(view.getAllByText('停車')).toHaveLength(1); // one card, not the word card and the dictionary's
   await search(view, '碌卡');
   expect(await view.findByText('to pay by card')).toBeTruthy();
   await search(view, '便宜一點'); // the lesson has 便宜一点

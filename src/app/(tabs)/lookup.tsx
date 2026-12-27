@@ -28,7 +28,7 @@ type View_ =
   | { kind: 'idle' }
   | { kind: 'words'; results: DictEntry[] }
   | { kind: 'sentence'; mandarin: TranslateResult; cantonese?: TranslateResult & { written: boolean }; pieces: EnglishPiece[]; phrase?: MyWord; fix: string | null; typed: string[] }
-  | { kind: 'chinese'; text: string; english?: TranslateResult }
+  | { kind: 'chinese'; text: string; english?: TranslateResult } // no `english`: a word, which the dictionary answers
   | { kind: 'lines'; lines: string[] }
   | { kind: 'camera-denied' }
   | { kind: 'message'; text: string };
@@ -454,14 +454,14 @@ export default function Lookup() {
 
       {view.kind === 'chinese' && (
         <View style={{ gap: 12 }}>
-          {breakdown(view.text)}
-          {view.english && translation(view.english, 'English')}
-          {segment(view.text).length > 1 ? (
+          {view.english ? (
             <>
+              {breakdown(view.text)}
+              {translation(view.english, 'English')}
               {sayRow(view.text, 'mandarin')}
               {sayRow(view.text, 'cantonese')}
             </>
-          ) : !open && lookupChinese(view.text).map((e) => (
+          ) : lookupChinese(view.text).map((e) => (
             <LookupResult key={`${e.simplified}|${e.pinyin}`} entry={e} saved={isSaved(e)} onToggleSave={() => toggle(e)} />
           ))}
         </View>
